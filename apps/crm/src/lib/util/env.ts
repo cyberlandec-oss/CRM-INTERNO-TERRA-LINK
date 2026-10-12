@@ -1,0 +1,14 @@
+/** Variables de entorno del CRM con valores seguros por defecto para desarrollo. */
+export const env = {
+  publicUrl: (process.env.CRM_PUBLIC_URL ?? "http://localhost:3002").replace(/\/$/, ""),
+  ingestSecret: process.env.CRM_INGEST_SECRET ?? "",
+  cronSecret: process.env.CRM_CRON_SECRET ?? "",
+  isProd: process.env.NODE_ENV === "production",
+  whatsappNumber: "593987781303",
+};
+
+export function requireSecret(name: "CRM_INGEST_SECRET" | "CRM_CRON_SECRET"): string {
+  const v = process.env[name];
+  if (!v || v.length < 32) throw new Error(`${name} no está configurada o es demasiado corta (mínimo 32 caracteres)`);
+  return v;
+}

@@ -1,0 +1,73 @@
+@font-face { font-family: "Inter"; src: url("file:///home/claude/tl/apps/marketing/src/app/fonts/InterVariable-latin.woff2") format("woff2"); font-weight: 100 900; }
+:root { --bosque:#173D35; --operacion:#2B6650; --hoja:#B4CF8B; --marfil:#F5F2E9; --cacao:#C47F54; --tinta:#172B29; --muted:#4A5A57; --line:rgba(23,43,41,.16); }
+@page { size: A4; margin: 18mm 16mm 20mm; }
+@page :first { margin: 0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Inter", Arial, sans-serif; color: var(--tinta); font-size: 10pt; line-height: 1.5; }
+h1, h2, h3 { color: var(--bosque); font-weight: 600; line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 17pt; margin-bottom: 6pt; }
+h3 { font-size: 11.5pt; margin: 14pt 0 4pt; }
+p { margin: 0 0 7pt; }
+.muted { color: var(--muted); }
+.eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--operacion); margin-bottom: 6pt; }
+.page { page-break-after: always; break-after: page; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+/* Portada */
+.cover { height: 297mm; padding: 26mm 22mm; background: var(--bosque); color: var(--marfil); display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.cover .brand { font-weight: 700; letter-spacing: .06em; font-size: 12pt; }
+.cover .tag { display: inline-block; align-self: flex-start; margin-top: 46mm; padding: 4pt 10pt; border-radius: 99pt; background: var(--hoja); color: var(--bosque); font-weight: 700; font-size: 8.5pt; letter-spacing: .08em; text-transform: uppercase; }
+.cover h1 { color: #fff; font-size: 34pt; margin-top: 10pt; max-width: 150mm; letter-spacing: -0.02em; }
+.cover .sub { margin-top: 12pt; font-size: 12.5pt; max-width: 140mm; color: rgba(245,242,233,.88); }
+.cover .meta { margin-top: auto; display: grid; grid-template-columns: repeat(3, auto); gap: 4pt 24pt; justify-content: start; font-size: 9pt; color: rgba(245,242,233,.82); }
+.cover .meta strong { display: block; color: var(--hoja); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; }
+.cover .stripes { position: absolute; right: -30mm; top: 40mm; width: 120mm; height: 120mm; opacity: .18; }
+.cover .platform { margin-top: 14pt; font-size: 9pt; color: rgba(245,242,233,.75); }
+/* Bloques */
+.lead { font-size: 11.5pt; color: var(--muted); margin-bottom: 12pt; }
+.box { border: 1px solid var(--line); border-radius: 8pt; padding: 10pt 12pt; margin: 8pt 0; background: #fff; break-inside: avoid; }
+.box--note { background: var(--marfil); border-color: transparent; }
+.box--dark { background: var(--bosque); color: var(--marfil); border: 0; }
+.box--dark h3 { color: #fff; margin-top: 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; }
+.kv { display: grid; grid-template-columns: 34mm 1fr; gap: 3pt 10pt; font-size: 9.5pt; }
+.kv dt { font-weight: 600; color: var(--bosque); }
+.kv dd { margin: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 6pt 0 10pt; break-inside: auto; }
+th { text-align: left; font-weight: 600; color: var(--bosque); background: var(--marfil); padding: 6pt 7pt; border-bottom: 1px solid var(--line); }
+td { padding: 6pt 7pt; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr { break-inside: avoid; }
+ul, ol { margin: 0 0 8pt; padding-left: 14pt; }
+li { margin-bottom: 3pt; }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; padding: 1pt 7pt; border-radius: 99pt; background: var(--hoja); color: var(--bosque); font-size: 7.5pt; font-weight: 700; }
+/* Checklist */
+.cl-block { margin-top: 12pt; break-inside: avoid-page; }
+.cl-head { display: flex; align-items: baseline; gap: 8pt; border-bottom: 2px solid var(--bosque); padding-bottom: 4pt; }
+.cl-head .letter { display: inline-grid; place-items: center; width: 18pt; height: 18pt; border-radius: 50%; background: var(--bosque); color: var(--hoja); font-weight: 700; font-size: 9pt; }
+.cl-head h3 { margin: 0; }
+.cl-head .why { margin-left: auto; font-size: 8pt; color: var(--muted); }
+.cl-row { display: grid; grid-template-columns: 9mm 1fr 40mm; align-items: center; gap: 6pt; padding: 5pt 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.cl-row .n { color: var(--operacion); font-weight: 700; font-size: 8.5pt; font-variant-numeric: tabular-nums; }
+.cl-row .opts { display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--muted); }
+.cl-row .opts span { display: flex; align-items: center; gap: 3pt; }
+.cl-row .opts i { display: inline-block; width: 9pt; height: 9pt; border: 1.2px solid var(--bosque); border-radius: 2pt; }
+.score { display: grid; grid-template-columns: 1fr repeat(3, 18mm); font-size: 9pt; }
+.score div { padding: 5pt 6pt; border-bottom: 1px solid var(--line); }
+.score .h { font-weight: 600; background: var(--marfil); color: var(--bosque); }
+.score .c { text-align: center; }
+.cta { margin-top: 14pt; padding: 14pt 16pt; border-radius: 10pt; background: var(--operacion); color: #fff; break-inside: avoid; }
+.cta h3 { color: #fff; margin: 0 0 4pt; }
+.cta p { margin: 0; color: rgba(255,255,255,.92); }
+.cta .contact { margin-top: 8pt; font-weight: 600; }
+.legal { margin-top: 14pt; font-size: 7.8pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6pt; }
+.flow { display: flex; align-items: stretch; gap: 4pt; margin: 8pt 0 12pt; }
+.flow div { flex: 1; text-align: center; padding: 7pt 3pt; border: 1px solid var(--line); border-radius: 6pt; background: #fff; font-size: 8.5pt; }
+.flow div strong { display: block; color: var(--bosque); font-size: 9pt; }
+.flow div.dark { background: var(--bosque); color: var(--marfil); border-color: var(--bosque); }
+.flow div.dark strong { color: #fff; }
+.step { display: grid; grid-template-columns: 16mm 1fr; gap: 8pt; padding: 7pt 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.step .w { font-weight: 700; color: var(--operacion); font-size: 9pt; }
+.step h3 { margin: 0 0 3pt; }
+.cta .contact + .contact { margin-top: 2pt; font-weight: 400; }

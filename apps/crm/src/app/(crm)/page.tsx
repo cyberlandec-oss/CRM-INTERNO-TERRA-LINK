@@ -1,0 +1,325 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { BarList, Funnel, MaturityBars, WeeklyBars } from "@/components/charts";
+import { Badge, Flash, PageHead, Stat, pct } from "@/components/ui";
+import { requireUser } from "@/lib/auth/session";
+import { abm, attribution, conversion, diagnosis, filterOptions, inboundFunnel, nurturing, productViews, quality, weeklyLeads, type Filters } from "@/lib/metrics";
+import { ABM_STATUS_LABEL, HANDOFF_STATUS_LABEL, LOSS_REASONS, MISSING_FEATURES, SEGMENTS, STAGE_LABEL, labelOf } from "@/lib/options";
+import { getSetting } from "@/lib/settings";
+import { fmtDate } from "@/lib/time/business";
+
+export const metadata: Metadata = { title: "Dashboard" };
+
+const TABS = [
+  { id: "inbound", label: "Inbound" },
+  { id: "nurturing", label: "Nurturing" },
+  { id: "diagnostico", label: "Diagnóstico" },
+  { id: "conversion", label: "Conversión y SLA" },
+  { id: "abm", label: "ABM" },
+  { id: "calidad", label: "Consentimiento y calidad" },
+  { id: "sitio", label: "Sitio y contenido" },
+] as const;
+
+const day = (s: string | undefined, fallback: Date) => {
+  const d = s && /^\d{4}-\d{2}-\d{2}$/.test(s) ? new Date(`${s}T00:00:00-05:00`) : fallback;
+  return Number.isNaN(d.getTime()) ? fallback : d;
+};
+
+export default async function Dashboard({ searchParams }: PageProps<"/">) {
+  await requireUser();
+  const sp = await searchParams;
+  const general = await getSetting("general");
+  const tab = TABS.find((t) => t.id === sp.tab)?.id ?? "inbound";
+  const start = new Date(`${general.campaignStart}T00:00:00-05:00`);
+  const from = day(typeof sp.desde === "string" ? sp.desde : undefined, start);
+  const toRaw = day(typeof sp.hasta === "string" ? sp.hasta : undefined, new Date());
+  const to = new Date(toRaw.getTime() + (typeof sp.hasta === "string" ? 86_399_000 : 0));
+  const f: Filters = {
+    from,
+    to,
+    segment: typeof sp.segmento === "string" && sp.segmento ? sp.segmento : undefined,
+    source: typeof sp.fuente === "string" && sp.fuente ? sp.fuente : undefined,
+    campaign: typeof sp.campana === "string" && sp.campana ? sp.campana : undefined,
+  };
+  const opts = await filterOptions();
+  const qs = (t: string) => {
+    const p = new URLSearchParams();
+    for (const [k, v] of Object.entries(sp)) if (typeof v === "string" && k !== "tab" && k !== "ok") p.set(k, v);
+    p.set("tab", t);
+    return `/?${p.toString()}`;
+  };
+  const iso = (d: Date) => new Date(d.getTime() - 5 * 3_600_000).toISOString().slice(0, 10);
+
+  return (
+    <>
+      <PageHead title="Dashboard comercial y de marketing" sub="Definiciones de MKT-08. Inbound cuenta contactos y ABM cuenta cuentas: nunca se suman. Se excluyen contactos de prueba." />
+      <Flash sp={sp} />
+      <form className="filters card" method="get" aria-label="Filtros del dashboard">
+        <input type="hidden" name="tab" value={tab} />
+        <div className="field"><label htmlFor="desde">Desde</label><input id="desde" type="date" name="desde" defaultValue={iso(from)} /></div>
+        <div className="field"><label htmlFor="hasta">Hasta</label><input id="hasta" type="date" name="hasta" defaultValue={iso(toRaw)} /></div>
+        <div className="field"><label htmlFor="segmento">Segmento</label>
+          <select id="segmento" name="segmento" defaultValue={f.segment ?? ""}><option value="">Todos</option>{SEGMENTS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</select></div>
+        <div className="field"><label htmlFor="fuente">Fuente (primer toque)</label>
+          <select id="fuente" name="fuente" defaultValue={f.source ?? ""}><option value="">Todas</option>{opts.sources.map((s) => <option key={s} value={s}>{s}</option>)}</select></div>
+        <div className="field"><label htmlFor="campana">Campaña</label>
+          <select id="campana" name="campana" defaultValue={f.campaign ?? ""}><option value="">Todas</option>{opts.campaigns.map((s) => <option key={s} value={s}>{s}</option>)}</select></div>
+        <button className="btn btn-secondary" type="submit">Aplicar</button>
+        <Link className="btn btn-ghost" href={`/?tab=${tab}`}>Limpiar</Link>
+      </form>
+      <nav className="tabs" aria-label="Dashboards">
+        {TABS.map((t) => <Link key={t.id} href={qs(t.id)} aria-current={t.id === tab ? "page" : undefined}>{t.label}</Link>)}
+      </nav>
+      {tab === "inbound" && <Inbound f={f} goals={general} />}
+      {tab === "nurturing" && <Nurturing f={f} />}
+      {tab === "diagnostico" && <Diagnosis f={f} />}
+      {tab === "conversion" && <Conversion f={f} business={{ start: general.businessStart, end: general.businessEnd }} />}
+      {tab === "abm" && <Abm />}
+      {tab === "calidad" && <Quality f={f} />}
+      {tab === "sitio" && <Site f={f} />}
+    </>
+  );
+}
+
+async function Inbound({ f, goals }: { f: Filters; goals: { goalLeads: number; goalMql: number; goalDemos: number; campaignStart: string } }) {
+  const [fun, weeks, attr] = await Promise.all([inboundFunnel(f), weeklyLeads(f), attribution(f)]);
+  const start = new Date(`${goals.campaignStart}T00:00:00-05:00`);
+  const elapsed = Math.max(1, Math.min(90, Math.ceil((Date.now() - start.getTime()) / 86_400_000)));
+  const linear = (goals.goalLeads * elapsed) / 90;
+  const last4 = weeks.slice(-4);
+  const avg = last4.length ? last4.reduce((a, w) => a + w.n, 0) / last4.length : 0;
+  const weeksLeft = Math.max(0, (90 - elapsed) / 7);
+  const projection = Math.round(fun.leads + avg * weeksLeft);
+  return (
+    <div className="stack" style={{ gap: 16 }}>
+      <div className="grid grid-4">
+        <Stat label="Leads B2B" value={fun.leads} sub={`Meta 90 días: ${goals.goalLeads} · ritmo ${pct(fun.leads, linear)} de lo esperado al día ${elapsed}`} goal={goals.goalLeads} current={fun.leads} />
+        <Stat label="Leads calificados (MQL)" value={fun.mql} sub={`Meta ${goals.goalMql} · Lead → MQL ${pct(fun.mql, fun.leads)} (ref. 20 %)`} goal={goals.goalMql} current={fun.mql} />
+        <Stat label="Demos solicitadas" value={fun.demoRequested} sub={`Meta ${goals.goalDemos} · MQL → demo ${pct(fun.demoRequested, fun.mql)} (ref. 50 %)`} goal={goals.goalDemos} current={fun.demoRequested} />
+        <Stat label="Proyección a 90 días" value={projection} sub={`Promedio últimas 4 semanas: ${avg.toFixed(1)} leads/semana`} />
+      </div>
+      <section className="card">
+        <div className="card-head"><h2>Embudo principal</h2><p>Cada etapa se cuenta por la fecha de su propio evento.</p></div>
+        <Funnel
+          caption="Embudo inbound del periodo"
+          steps={[
+            { label: "Leads B2B", value: fun.leads, goal: goals.goalLeads },
+            { label: "MQL", value: fun.mql, goal: goals.goalMql },
+            { label: "Demo solicitada", value: fun.demoRequested, goal: goals.goalDemos },
+            { label: "Demo agendada", value: fun.scheduled },
+            { label: "Demo realizada", value: fun.completed },
+            { label: "Oportunidad", value: fun.opportunities },
+            { label: "Piloto", value: fun.pilots },
+            { label: "Cliente", value: fun.customers },
+          ]}
+        />
+        <details className="box mt">
+          <summary>Tasas de conversión del periodo</summary>
+          <table className="t mt">
+            <thead><tr><th>Tasa</th><th className="num">Valor</th><th>Referencia del plan</th></tr></thead>
+            <tbody>
+              <tr><td>Lead → MQL</td><td className="num">{pct(fun.mql, fun.leads)}</td><td>20 %</td></tr>
+              <tr><td>MQL → demo solicitada</td><td className="num">{pct(fun.demoRequested, fun.mql)}</td><td>50 %</td></tr>
+              <tr><td>Demo solicitada → agendada</td><td className="num">{pct(fun.scheduled, fun.demoRequested)}</td><td>Seguimiento</td></tr>
+              <tr><td>Agendada → realizada (asistencia)</td><td className="num">{pct(fun.completed, fun.scheduled)}</td><td>Seguimiento</td></tr>
+              <tr><td>Realizada → oportunidad</td><td className="num">{pct(fun.opportunities, fun.completed)}</td><td>Seguimiento</td></tr>
+            </tbody>
+          </table>
+          <p className="small muted mt">Son tasas del periodo. Las tasas de cohorte se calculan aparte cuando haya 60 días de datos.</p>
+        </details>
+      </section>
+      <section className="card">
+        <div className="card-head"><h2>Leads por semana</h2><p>Primera conversión de cada contacto (lunes como inicio de semana).</p></div>
+        <WeeklyBars data={weeks.map((w) => ({ label: w.week, value: w.n }))} goalPerWeek={(goals.goalLeads / 90) * 7} caption="Leads nuevos por semana" />
+      </section>
+      <div className="grid grid-2">
+        <section className="card"><h2>Por fuente · primer toque</h2><p className="small muted">Explica de dónde vienen los leads.</p><BarList rows={attr.firstSource.map((r) => ({ label: r.k, value: r.leads, extra: `${r.mql} MQL · ${r.demos} demos` }))} /></section>
+        <section className="card"><h2>Por fuente · último toque</h2><p className="small muted">Explica qué los hizo convertir.</p><BarList rows={attr.lastSource.map((r) => ({ label: r.k, value: r.leads, extra: `${r.mql} MQL · ${r.demos} demos` }))} /></section>
+        <section className="card"><h2>Por campaña</h2><BarList rows={attr.campaign.map((r) => ({ label: r.k, value: r.leads, extra: `${r.mql} MQL · ${r.demos} demos` }))} /></section>
+        <section className="card"><h2>Por CTA del sitio (ref)</h2><BarList rows={attr.cta.map((r) => ({ label: r.k, value: r.leads, extra: `${r.mql} MQL · ${r.demos} demos` }))} /></section>
+        <section className="card"><h2>Por pieza (utm_content)</h2><BarList rows={attr.content.map((r) => ({ label: r.k, value: r.leads, extra: `${r.demos} demos` }))} /></section>
+        <section className="card"><h2>Por recurso</h2><BarList rows={attr.resources.map((r) => ({ label: r.k, value: r.downloads, extra: `${r.newLeads} leads nuevos · ${r.mqlAfter} MQL después` }))} valueLabel=" desc." /></section>
+      </div>
+    </div>
+  );
+}
+
+async function Nurturing({ f }: { f: Filters }) {
+  const d = await nurturing(f);
+  const totalSent = d.perEmail.reduce((a, r) => a + r.sent, 0);
+  const totalUnsub = d.perEmail.reduce((a, r) => a + r.unsub, 0);
+  return (
+    <div className="stack" style={{ gap: 16 }}>
+      <div className="grid grid-4">
+        <Stat label="Contactos en WF-02" value={d.active?.wf02 ?? 0} sub="Nurturing educativo activo" />
+        <Stat label="En track MQL (WF-03)" value={d.active?.wf03 ?? 0} sub="Invitación a diagnóstico o demo" />
+        <Stat label="En re-engagement (WF-06)" value={d.active?.wf06 ?? 0} sub={`Reactivados ${d.reengagement?.reactivated ?? 0} de ${d.reengagement?.entered ?? 0} (${pct(d.reengagement?.reactivated ?? 0, d.reengagement?.entered ?? 0)})`} />
+        <Stat label="Contactos INACTIVE" value={d.active?.inactive ?? 0} sub="Se conservan sin automatizaciones frecuentes" />
+      </div>
+      <section className="card">
+        <div className="card-head"><h2>Tasa de clic por correo</h2><p>Meta orientativa ≥ 3 % · bajas &lt; 0,5 % por envío. La apertura no se usa (poco fiable).</p></div>
+        <div className="table-wrap">
+          <table className="t">
+            <thead><tr><th>Correo</th><th className="num">Enviados</th><th className="num">Con clic</th><th className="num">Tasa de clic</th><th className="num">Bajas (7 días)</th><th>Estado</th></tr></thead>
+            <tbody>
+              {d.perEmail.map((r) => {
+                const rate = r.sent ? r.clicked / r.sent : 0;
+                const unsub = r.sent ? r.unsub / r.sent : 0;
+                return (
+                  <tr key={r.k}>
+                    <td><Link href={`/correos/plantillas/${r.k}`}>{r.k}</Link></td>
+                    <td className="num">{r.sent}</td><td className="num">{r.clicked}</td><td className="num">{pct(r.clicked, r.sent)}</td><td className="num">{pct(r.unsub, r.sent)}</td>
+                    <td>{unsub >= 0.005 ? <Badge tone="bad">Bajas altas</Badge> : r.sent >= 20 && rate < 0.03 ? <Badge tone="warn">Clic bajo</Badge> : <Badge tone="ok">Normal</Badge>}</td>
+                  </tr>
+                );
+              })}
+              {!d.perEmail.length && <tr><td colSpan={6} className="empty">Sin envíos en el periodo.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+        <p className="small muted mt">Total: {totalSent} envíos de marketing · {totalUnsub} bajas · {d.delivery?.failed ?? 0} fallidos · {d.delivery?.bounced ?? 0} contactos con rebote marcado.</p>
+      </section>
+      <div className="grid grid-2">
+        <section className="card"><h2>Tasa de clic por segmento (WF-02)</h2><BarList rows={d.perSegment.map((r) => ({ label: labelOf(SEGMENTS, r.k), value: r.sent ? Math.round((r.clicked / r.sent) * 1000) / 10 : 0, extra: `${r.clicked} de ${r.sent}` }))} valueLabel=" %" max={Math.max(10, ...d.perSegment.map((r) => (r.sent ? (r.clicked / r.sent) * 100 : 0)))} /></section>
+        <section className="card"><h2>Salidas de WF-02 por motivo</h2><BarList rows={d.exits.map((r) => ({ label: r.k.replace(/_/g, " "), value: r.n }))} /></section>
+      </div>
+    </div>
+  );
+}
+
+async function Diagnosis({ f }: { f: Filters }) {
+  const d = await diagnosis(f);
+  const NEXT: Record<string, string> = { pilot: "Hablar de un piloto", demo: "Ver una demostración", conversation: "Conversar con un especialista", info: "Solo información" };
+  return (
+    <div className="stack" style={{ gap: 16 }}>
+      <div className="grid grid-4">
+        <Stat label="Diagnósticos iniciados" value={d.totals.started} sub="Registrados en el CRM (los abandonos se ven en la analítica web)" />
+        <Stat label="Diagnósticos completados" value={d.totals.completed} />
+        <Stat label="Tasa de finalización" value={pct(d.totals.completed, d.totals.started)} />
+        <Stat label="Diagnóstico → demo (14 días)" value={pct(d.totals.demo14, d.totals.completed)} sub={`${d.totals.demo14} con demo solicitada`} />
+      </div>
+      <div className="grid grid-2">
+        <section className="card"><div className="card-head"><h2>Madurez por bloque</h2><p>Indica qué contenido hace falta.</p></div><MaturityBars rows={d.maturity} /></section>
+        <section className="card"><h2>Próximo paso elegido</h2><BarList rows={d.nextStep.map((r) => ({ label: NEXT[r.k] ?? r.k, value: r.n }))} /></section>
+      </div>
+    </div>
+  );
+}
+
+async function Conversion({ f, business }: { f: Filters; business: { start: string; end: string } }) {
+  const d = await conversion(f, business);
+  return (
+    <div className="stack" style={{ gap: 16 }}>
+      <div className="grid grid-4">
+        <Stat label="Tiempo al primer contacto (mediana)" value={d.medianHours === null ? "—" : `${d.medianHours.toFixed(1)} h`} sub="Horas hábiles · meta ≤ 4 h" />
+        <Stat label="Cumplimiento del SLA" value={d.slaRate === null ? "—" : `${Math.round(d.slaRate * 100)} %`} sub={`Meta ≥ 90 % · ${d.slaDue} solicitudes vencibles`} />
+        <Stat label="No asistencia" value={d.noShowRate === null ? "—" : `${Math.round(d.noShowRate * 100)} %`} sub="Meta < 20 % de las agendadas" />
+        <Stat label="Solicitud → demo (mediana)" value={d.medianDaysToDemo === null ? "—" : `${d.medianDaysToDemo.toFixed(1)} días`} sub="Meta ≤ 5 días hábiles" />
+      </div>
+      <div className="grid grid-3">
+        <section className="card"><h2>Handoffs por estado</h2><BarList rows={d.byStatus.map((r) => ({ label: HANDOFF_STATUS_LABEL[r.k] ?? r.k, value: r.n }))} /></section>
+        <section className="card"><h2>Oportunidades por etapa</h2><BarList rows={d.stages.map((r) => ({ label: STAGE_LABEL[r.k] ?? r.k, value: r.n, extra: r.amount ? `US$ ${r.amount.toLocaleString("es-EC")}` : "" }))} /></section>
+        <section className="card"><h2>Motivos de pérdida</h2><BarList rows={d.loss.map((r) => ({ label: labelOf(LOSS_REASONS, r.k), value: r.n }))} /></section>
+      </div>
+      <section className="card"><div className="card-head"><h2>Funciones faltantes pedidas</h2><p>Entrada para Producto.</p></div><BarList rows={d.features.map((r) => ({ label: labelOf(MISSING_FEATURES, r.k), value: r.n }))} /></section>
+    </div>
+  );
+}
+
+async function Abm() {
+  const d = await abm();
+  const t = d.totals as Record<string, number>;
+  const tier1 = t.tier1 || 0;
+  const steps = [
+    { label: "Cuentas Tier 1", value: tier1, hint: "10–15" },
+    { label: "Investigadas", value: t.researched ?? 0 },
+    { label: "Con ≥ 3 contactos", value: t.with_contacts ?? 0 },
+    { label: "Coverage ≥ 60 %", value: t.coverage ?? 0 },
+    { label: "Engaged", value: t.engaged ?? 0 },
+    { label: "Conversación", value: t.conversation ?? 0, goal: 6 },
+    { label: "Reunión", value: t.meeting ?? 0, goal: 4 },
+    { label: "Oportunidad", value: t.opportunity ?? 0, goal: 2 },
+    { label: "Piloto", value: t.pilot ?? 0, goal: 1 },
+  ];
+  const stale = Date.now() - 21 * 86_400_000;
+  return (
+    <div className="stack" style={{ gap: 16 }}>
+      <div className="grid grid-4">
+        <Stat label="Cuentas Tier 1" value={tier1} sub="Objetivo 10–15 (1:1)" />
+        <Stat label="ABM eligible (≥ 80)" value={t.eligible ?? 0} sub={`ABM ligero (60–79): ${t.light ?? 0}`} />
+        <Stat label="Tier 2 / Tier 3" value={`${t.tier2 ?? 0} / ${t.tier3 ?? 0}`} />
+        <Stat label="Engaged (Medio o Alto)" value={pct(t.engaged ?? 0, tier1)} sub="Meta ≥ 50 % de Tier 1" />
+      </div>
+      <section className="card"><div className="card-head"><h2>Embudo ABM (cuentas, no leads)</h2><p>Metas de 90 días propuestas en MKT-07 §6.</p></div><Funnel caption="Embudo ABM por cuentas" steps={steps} /></section>
+      <section className="card">
+        <h2>Cuentas Tier 1</h2>
+        <div className="table-wrap mt">
+          <table className="t">
+            <thead><tr><th>Cuenta</th><th className="num">Account Score</th><th className="num">Coverage</th><th>Engagement</th><th>Estado</th><th className="num">Contactos</th><th>Última actividad</th><th>Responsable</th></tr></thead>
+            <tbody>
+              {d.tier1.map((a) => (
+                <tr key={a.id}>
+                  <td><Link className="rowlink" href={`/cuentas/${a.id}`}>{a.name}</Link></td>
+                  <td className="num">{a.account_score}</td>
+                  <td className="num">{Math.round(a.coverage * 100)} %</td>
+                  <td><Badge tone={a.engagement_level === "Alto" ? "ok" : a.engagement_level === "Medio" ? "info" : undefined}>{a.engagement_level}</Badge></td>
+                  <td>{ABM_STATUS_LABEL[a.abm_status]}</td>
+                  <td className="num">{a.contacts}</td>
+                  <td>{a.last_activity_at ? fmtDate(a.last_activity_at) : "—"} {(!a.last_activity_at || new Date(a.last_activity_at).getTime() < stale) && <Badge tone="warn">+21 días</Badge>}</td>
+                  <td>{a.owner ?? <span className="muted">Sin asignar</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+async function Quality({ f }: { f: Filters }) {
+  const d = await quality(f);
+  const c = d.contacts as Record<string, number>;
+  const noUtm = c.period_leads ? c.no_utm / c.period_leads : 0;
+  return (
+    <div className="stack" style={{ gap: 16 }}>
+      <div className="grid grid-4">
+        <Stat label="Con consentimiento de marketing" value={pct(c.opt_in ?? 0, c.total ?? 0)} sub={`${c.opt_in ?? 0} de ${c.total ?? 0} contactos`} />
+        <Stat label="Suprimidos (MARKETING_SUPPRESSED)" value={c.suppressed ?? 0} sub="Acumulado" />
+        <Stat label="Solicitudes LOPDP abiertas" value={d.requests?.open ?? 0} sub={`${d.requests?.late ?? 0} con más de 15 días · promedio ${d.requests?.avg_days ? Number(d.requests.avg_days).toFixed(1) : "—"} días`} />
+        <Stat label="Contactos de prueba excluidos" value={c.test ?? 0} />
+      </div>
+      <section className="card">
+        <h2>Alertas de calidad de datos</h2>
+        <table className="t mt">
+          <thead><tr><th>Métrica</th><th className="num">Valor</th><th>Umbral</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td>Leads sin UTM</td><td className="num">{pct(c.no_utm ?? 0, c.period_leads ?? 0)}</td><td>&gt; 30 %</td><td>{noUtm > 0.3 ? <Badge tone="warn">Revisar enlaces de campañas</Badge> : <Badge tone="ok">OK</Badge>}</td></tr>
+            <tr><td>Duplicados fusionados por correo (varios formularios)</td><td className="num">{d.duplicates}</td><td>—</td><td><Badge>Informativo</Badge></td></tr>
+            <tr><td>Leads sin tipo de empresa o mercado</td><td className="num">{c.missing_fields ?? 0}</td><td>&gt; 0</td><td>{(c.missing_fields ?? 0) > 0 ? <Badge tone="bad">Revisar</Badge> : <Badge tone="ok">OK</Badge>}</td></tr>
+            <tr><td>Formularios con correo confirmado (diagnóstico, demo, contacto)</td><td className="num">{pct(d.verification.confirmed, d.verification.sent)}</td><td>&lt; 60 %</td><td>{d.verification.sent && d.verification.confirmed / d.verification.sent < 0.6 ? <Badge tone="warn">Revisar entrega del correo de confirmación</Badge> : <Badge tone="ok">OK</Badge>} <span className="small muted">{d.verification.waiting} esperando · {d.verification.expired} vencidos sin confirmar</span></td></tr>
+            <tr><td>Correos con error de envío</td><td className="num">{pct(d.mail?.failed ?? 0, d.mail?.total ?? 0)}</td><td>&gt; 2 %</td><td>{(d.mail?.total ?? 0) && (d.mail!.failed / d.mail!.total) > 0.02 ? <Badge tone="bad">Revisar SMTP</Badge> : <Badge tone="ok">OK</Badge>}</td></tr>
+            <tr><td>Errores de los formularios del sitio</td><td className="num">—</td><td>&gt; 2 %</td><td><span className="small muted">Se miden en los registros del sitio (/api/leads, /api/diagnosis)</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  );
+}
+
+async function Site({ f }: { f: Filters }) {
+  const views = await productViews(f);
+  return (
+    <div className="grid grid-side">
+      <section className="card">
+        <div className="card-head"><h2>Páginas de producto visitadas por contactos identificados</h2><p>Evento PRODUCT_VIEWED (con consentimiento de analítica).</p></div>
+        <BarList rows={views.map((v) => ({ label: v.k, value: v.n }))} />
+      </section>
+      <section className="card">
+        <h2>Analítica del sitio</h2>
+        <p className="small">Visitas a la Home, clics en CTA por sección, tasa de conversión de formularios, preguntas frecuentes y aceptación de cookies se miden en la herramienta de analítica web (GTM/GA4), que solo registra a quien acepta cookies analíticas.</p>
+        <p className="small muted">Por eso los números del sitio son una muestra y los del CRM (formularios) son completos: no se dividen unos entre otros sin advertirlo (MKT-08 §2).</p>
+      </section>
+    </div>
+  );
+}

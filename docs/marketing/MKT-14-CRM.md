@@ -1,0 +1,160 @@
+% MKT-14 · CRM interno: scoring, workflows de correo y dashboards
+%% Sistema construido el 7-10-2026 en apps/crm · implementa MKT-00 a MKT-08 · uso interno del personal de AG TECH EC
+
+## Resumen
+
+El CRM interno reemplaza la herramienta externa que MKT-09 proponía evaluar. Recibe cada formulario del sitio, calcula el Lead Score y el Account Score, decide en qué workflow está cada persona, envía los correos que corresponden a su puntaje y a su nivel en el embudo, avisa al equipo comercial y muestra los dashboards de MKT-08.
+
+| Pieza | Dónde |
+|---|---|
+| Aplicación | `apps/crm` (Next.js 16 + PostgreSQL), puerto 3002, dominio sugerido `crm.agtech.ec` |
+| Acceso | Usuario y contraseña. Roles: Superusuario, Marketing, Comercial, Solo lectura |
+| Conexión con el sitio | `apps/marketing` envía cada formulario firmado (HMAC) a `/api/ingest/*` |
+| Correo | SMTP genérico (Zoho, Google Workspace, Microsoft 365). Sin SMTP: modo prueba |
+| Base de datos | Base `terra_link_crm`, separada de la plataforma Terra Link |
+
+# 1. Acceso y seguridad
+
+| Regla | Valor |
+|---|---|
+| Superusuario | Se crea por consola: `npm run superadmin -- --email … --name "…"`. Al primer ingreso obliga a cambiar la contraseña |
+| Altas de usuarios | Solo el superusuario, en Configuración → Usuarios. El sistema genera una contraseña temporal que se muestra una sola vez |
+| Contraseñas | 12+ caracteres con letras y números, cifradas con bcrypt |
+| Sesión | 12 horas; se cierran todas al restablecer la contraseña o desactivar al usuario |
+| Bloqueo | 15 minutos tras 5 intentos fallidos; límite de 30 intentos por conexión cada 15 minutos |
+| Auditoría | Ingresos, cambios de usuarios, ajustes, plantillas, bajas, exportaciones y eliminaciones (solo superusuario) |
+| Protección | Siempre queda al menos un superusuario activo; la eliminación de datos (LOPDP) solo la hace el superusuario |
+
+| Rol | Puede |
+|---|---|
+| Superusuario | Todo: usuarios, puntuación, operación y metas, SMTP, auditoría, eliminar contactos |
+| Marketing | Contactos, plantillas, campañas, workflows, ajustes manuales de puntaje, ejecutar el motor |
+| Comercial | Contactos, demos y handoff, oportunidades, cuentas ABM, correos manuales (D2, D4, D5, cierre) |
+| Solo lectura | Dashboards y fichas |
+
+# 2. Recorrido de un lead
+
+| Paso | Qué hace el sistema |
+|---|---|
+| Confirmación del correo | Diagnóstico, demo y contacto: el sitio revisa que el dominio reciba correo (MX) y el CRM envía un enlace de un solo uso (vf1, vence en 24 h). Nada entra al CRM hasta que la persona lo abre (ver §2.1) |
+| Formulario del sitio | Valida, deduplica por correo, crea o actualiza el contacto, asocia la cuenta por dominio corporativo, guarda primer y último toque (UTM, página, CTA) y el consentimiento con su versión |
+| Scoring inicial | Fit del formulario + eventos. Si el ICP es válido y llega a 70 → MQL. Si además hay intención comercial y al menos 50 puntos → SQL |
+| Recurso | Envía n00 (entrega del PDF, transaccional) y, con opt-in, entra a WF-02 |
+| Demo o contacto | Crea el handoff (WF-04), pausa el nurturing, asigna responsable, envía D1 o c1 y avisa al comercial |
+| Diagnóstico | Al confirmar el correo: recalcula el diagnóstico desde las respuestas, suma su delta al score, actualiza la cuenta, calcula el plan sugerido, envía la bienvenida con el resultado, el camino y el plan (dg1) y, si pidió demo o piloto, crea el handoff |
+| Clic en un correo | Suma +2 (una vez por correo, máximo +8 por semana) y reactiva si estaba en re-engagement o inactivo |
+| Visitas posteriores | Con cookies analíticas aceptadas, las visitas a soluciones, plataforma y EUDR suman +3 (una vez cada 7 días) |
+
+## 2.1 Confirmación del correo y plan recomendado (8-10-2026)
+
+| Paso | Detalle |
+|---|---|
+| 1. Envío del formulario | El sitio valida los campos y que el dominio del correo reciba correo (registro MX). Si el DNS no responde, no bloquea |
+| 2. Pendiente | El CRM guarda el envío en `pending_submissions` y manda vf1 «Confirme su correo». El mismo correo y tipo reutiliza el pendiente; máx. 5 envíos por correo al día; reenvío cada 60 s |
+| 3. Enlace | Lleva a `agtech.ec/confirmar`. La página lo confirma por POST (los antivirus de correo no pueden confirmarlo solos) y borra el token de la barra de direcciones. En la bandeja del CRM el enlace aparece enmascarado |
+| 4. Ingreso | El envío entra al CRM igual que antes (WF-01 → WF-03/WF-04, scoring, handoff, aviso al equipo) más el evento «Confirmó su correo». La ficha muestra la fecha de confirmación |
+| 5. Resultado | Diagnóstico: madurez, por dónde empezar, camino propuesto, plan recomendado y beneficios, en pantalla y en el correo dg1. Demo/contacto: confirmación con SLA de 4 h hábiles. La pestaña original se actualiza sola si la persona confirma desde el celular |
+| 6. Limpieza (LOPDP) | Sin confirmar: se borran a los 7 días. Confirmados: a los 30 (sus datos ya viven en el contacto) |
+
+**Plan recomendado (propuesta inicial, `lib/diagnosis/plan.ts`):** por número de productores o proveedores (menos de 50 → Starter · 50–500 → Professional · 500–2.000 → Business · más de 2.000 → Business, o Enterprise con más de 5 centros e integración) · importador o fabricante grande → Enterprise · necesita integración → mínimo Professional · Piloto EUDR primero si eligió piloto o si la madurez promedio es menor al 50 % (salvo Starter y Enterprise). Los beneficios solo mencionan capacidades disponibles hoy y nunca prometen ni certifican cumplimiento. El plan sugerido queda en la ficha del contacto y en la ficha de handoff. Las demos pedidas desde /precios llevan «Plan de interés» en el mensaje.
+
+**Dashboard → Consentimiento y calidad:** % de formularios con correo confirmado (alerta bajo 60 %), esperando y vencidos.
+
+**Motor de prioridad (MKT-00 §7).** En cada cambio el sistema decide el workflow activo: suprimido → STOP · handoff u oportunidad abiertos → WF-04 · cuenta Tier 1 con estrategia ABM activa → WF-05 · MQL → WF-03 · lead con opt-in → WF-02 · re-engagement → WF-06. Una condición superior pausa la inferior; cuando desaparece, la inferior se reanuda.
+
+# 3. Puntuación
+
+**Topes y umbrales del plan (no editables):** Fit ≤ 40 + Engagement ≤ 40 + Señales comerciales ≤ 20. 0–39 frío · 40–69 nurturing · 70–84 potencial MQL · 85+ alta. 85 puntos no implican SQL. Sin score decay.
+
+**Fit del formulario — propuesta inicial.** El plan no fijaba estos puntos. Son editables por el superusuario y conviene calibrarlos con los primeros 30 leads.
+
+| Dato | Puntos |
+|---|---|
+| Tipo de empresa (máx. 16) | Exportador 16 · Procesador 14 · Importador 14 · Acopiador 12 · Cooperativa 12 · Fabricante 10 · Productor 4 · Otro 0 |
+| Mercado (máx. 10) | UE 10 · Varios 6 · Norteamérica 5 · Asia 4 · Latinoamérica 3 · Nacional 2 |
+| Cargo (máx. 6) | Gerencia, dirección o jefatura 6 · coordinación, técnico o analista 3 · otro 1 |
+| Correo corporativo | 4 (gratuito 0) |
+| Trazabilidad declarada (máx. 4) | Mejorar/reemplazar 4 · Parcial o manual 4 · Sin sistema 3 · Implementado 1 |
+
+**Comportamiento (MKT-04 §1) y señales comerciales.**
+
+| Evento | Engagement | Comercial | Tope |
+|---|---|---|---|
+| Descarga de un recurso | +5 | — | 1 vez por recurso |
+| Clic en un correo | +2 | — | 1 vez por correo, máx. +8 por semana |
+| Visita a solución, plataforma o EUDR | +3 | — | 1 vez cada 7 días |
+| Diagnóstico iniciado / completado | +5 / +15 | Delta del diagnóstico (≤ 20) | 1 vez |
+| Demo solicitada (formulario) | — | +12 *(propuesta)* | 1 vez |
+| Intención comercial (contacto, respuesta con intención) | — | +6 *(propuesta)* | 1 vez cada 30 días |
+| Respuesta a un correo | +3 *(propuesta)* | — | 1 vez cada 7 días; con intención pasa a WF-04 |
+| Ajuste manual | ±20 | ±20 | Con motivo obligatorio; queda en la auditoría |
+
+**Account Score (MKT-07).** 12 criterios Alto/Medio/Bajo/Sin dato → 4 dimensiones de 25. Por dimensión se toma el mayor entre la investigación y lo declarado en el diagnóstico. 80+ ABM eligible (aviso para decidir Tier) · 60–79 ABM ligero. Las 18 cuentas investigadas el 5-10-2026 vienen cargadas con sus criterios y Tier propuesto.
+
+# 4. Workflows y correos
+
+| Workflow | Entrada | Correos | Salida |
+|---|---|---|---|
+| WF-02 Nurturing | Lead con opt-in | n00 (entrega) y n01…n09 en los días 3…27; n02 y n06 por segmento; n05 lleva al diagnóstico si ya descargó el checklist | Fin → contenido mensual; MQL → WF-03; demo → WF-04 |
+| WF-03 Track MQL | Llega a MQL | B1 día 0 (diagnóstico si no lo hizo; demo si ya lo hizo, citando su bloque más débil) · B2 día 7 | Demo → WF-04; fin → contenido mensual |
+| WF-04 Conversión | Demo, contacto, intención o SQL | D1 inmediato, c1 (contacto), D2 con invitación .ics al agendar, D3 24 h antes (automático), D4 no asistió, D5 resumen, cierre tras 3 intentos | Oportunidad, o vuelta a nurturing si se cierra sin respuesta |
+| WF-05 ABM | Account Score ≥ 80 o Tier 1 | Toques 1:1 registrados por el equipo | Aviso si un Tier 1 pasa 21 días sin actividad |
+| WF-06 Re-engagement | 30 días sin engagement significativo | R1 día 0 · R2 día 7 · R3 día 15 | Día 20 sin respuesta → INACTIVE (se conserva); clic o preferencia → reactivado |
+
+**Reglas de envío:** máximo 1 correo automatizado cada 3 días sumando workflows (los transaccionales no cuentan) · solo con opt-in y sin `MARKETING_SUPPRESSED` · ventana 08:00–18:00 hora de Ecuador · enlace de preferencias y de baja en cada correo de marketing, más baja en un clic para Gmail y Outlook · UTM automáticos según MKT-02 · seguimiento de clics sin redirecciones abiertas.
+
+**Plantillas nuevas que redactó el CRM** (marcadas «Revisar» hasta que Marketing las apruebe): B1 diagnóstico, B1 demo, B2, bienvenida y resultado del diagnóstico con plan (dg1), confirmación de correo (vf1), confirmación de contacto (c1), avisos internos y la base de campañas.
+
+# 5. Ventas (WF-04)
+
+| Elemento | Regla |
+|---|---|
+| Asignación | Responsable de la cuenta → del contacto → comercial con menos handoffs abiertos → superusuario |
+| SLA | Primer contacto humano en 4 h hábiles (lunes a viernes, 08:30–17:30). Aviso al vencer; aviso de reasignación a las 8 h (reasignación automática opcional) |
+| Ficha de handoff | Contacto, cuenta, situación, diagnóstico, brechas, intención, Lead Score y atribución (MKT-06 §3) |
+| Descubrimiento | Volumen, productores, compradores, quién decide, usa y paga, plazo y próximo paso |
+| Estados separados | Solicitada ≠ contactada ≠ agendada ≠ realizada ≠ no asistió ≠ oportunidad |
+| Oportunidad | Solo con siguiente paso y fecha. Etapas: descubrimiento, propuesta, sesión técnica, piloto, negociación, ganada, perdida (con motivo y funciones faltantes) |
+
+# 6. Dashboards (MKT-08)
+
+| Pestaña | Contenido |
+|---|---|
+| Inbound | 4 indicadores con meta, embudo de 8 etapas con metas de 90 días, tasas de conversión, leads por semana con ritmo necesario, proyección, atribución por fuente (primer y último toque), campaña, pieza, CTA y recurso |
+| Nurturing | Contactos en WF-02, WF-03 y WF-06, inactivos, tasa de clic y bajas por correo con alertas, clic por segmento, salidas de WF-02 |
+| Diagnóstico | Iniciados, completados, tasa de finalización, diagnóstico → demo en 14 días, madurez por bloque, próximo paso elegido |
+| Conversión y SLA | Mediana al primer contacto, cumplimiento del SLA, no asistencia, solicitud → demo, handoffs por estado, oportunidades por etapa, motivos de pérdida, funciones faltantes |
+| ABM | Embudo por cuentas (nunca mezclado con leads), tabla de Tier 1 con alerta de 21 días |
+| Consentimiento y calidad | Opt-in, suprimidos, solicitudes LOPDP, leads sin UTM, duplicados, correos confirmados, errores de envío |
+| Sitio y contenido | Páginas de producto vistas por contactos identificados; el resto de la analítica web queda en GTM/GA4 |
+
+Filtros: periodo, segmento, fuente y campaña. Se excluyen los contactos de prueba y, en Inbound, las campañas `abm_%`.
+
+# 7. Consentimiento y LOPDP
+
+- `MARKETING_SUPPRESSED` detiene todo correo de marketing; los mensajes sobre una solicitud en curso (por ejemplo, la demo pedida) siguen siendo posibles.
+- Con solo escribir su correo en el sitio, una persona puede darse de baja o pedir «solo recursos»; volver a recibir todo exige su enlace personal.
+- Derechos: registro de solicitudes con plazo de 15 días, exportación de datos en JSON (acceso y portabilidad) y eliminación definitiva (solo superusuario, queda en la auditoría).
+- Se actualizaron la política de privacidad (CRM propio y puntuación interna) y la de cookies (`agtech_cid`, usada solo con cookies analíticas).
+
+# 8. Lo que el CRM no hace todavía
+
+| Límite | Cómo se cubre hoy |
+|---|---|
+| No lee la bandeja de entrada: las respuestas a correos no se detectan solas | El equipo registra «Respuesta a un correo» en la ficha |
+| No recibe avisos de rebote del servidor de correo | Botón «Marcar rebote duro» en la ficha |
+| No envía WhatsApp | El handoff indica si la persona escribió por WhatsApp; los toques se registran como actividad |
+| No mide visitas anónimas ni abandonos del sitio | Analítica web (GTM/GA4) con consentimiento |
+| No adjunta la ficha PDF en D5 | Se adjunta desde el correo personal o se enlaza |
+
+# 9. Pendientes para activar en producción
+
+- [ ] Servidor y dominio del CRM (`crm.agtech.ec`) con HTTPS y la base `terra_link_crm`.
+- [ ] Cuenta SMTP del dominio con SPF, DKIM y DMARC.
+- [ ] Razón social y remitente real en Configuración → Operación.
+- [ ] Revisar y aprobar las 8 plantillas marcadas «Revisar» (incluye vf1 y la nueva dg1).
+- [ ] Validar con Ventas las reglas del plan recomendado.
+- [ ] Confirmar que `CRM_VERIFY_TEST_LINKS` NO esté activo en producción.
+- [ ] Crear los usuarios del equipo (responsable ABM y comercial asignado).
+- [ ] Calibrar los puntos propuestos con los primeros 30 leads.
+- [ ] Revisión legal de los cambios en privacidad y cookies.

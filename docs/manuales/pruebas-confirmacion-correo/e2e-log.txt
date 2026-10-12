@@ -1,0 +1,23 @@
+OK   diagnóstico queda pendiente (no entra al CRM aún) · diagnosis|lucia.paredes@cacaoandino-export.com|t|1
+OK   sin contacto antes de confirmar
+OK   correo vf1 en bandeja del CRM con enlace enmascarado
+OK   enlace de prueba visible (modo sin SMTP) · http://localhost:3000/confirmar?t=…
+OK   URL sin token tras abrir el enlace · http://localhost:3000/confirmar
+OK   plan recomendado en pantalla · Professional
+OK   pestaña del test muestra el resultado sola (consulta periódica)
+OK   contacto creado en el CRM con correo confirmado y UTM · f5070be9-fcf6-48a9-9e59-23f55fb1bc06|80|SQL|t|linkedin|t
+OK   eventos: FORM_SUBMITTED, DIAGNOSIS_COMPLETED, DEMO_REQUESTED, EMAIL_VERIFIED · CONTACT_CREATED,ACCOUNT_ASSOCIATED,FORM_SUBMITTED,DIAGNOSIS_STARTED,DIAGNOSIS_COMPLETED,COMMERCIAL_INTENT_DETECTED,DEMO_REQUESTED,MQL_REACHED,SQL_REACHED,EMAIL_VERIFIED
+OK   diagnóstico guardado con plan sugerido
+OK   correo de bienvenida con resultados (dg1) generado
+OK   handoff de demo creado (WF-04) y aviso al equipo
+OK   reabrir el enlace vuelve a mostrar el resultado sin duplicar
+OK   móvil sin desbordamiento horizontal
+OK   demo pendiente sin handoff todavía
+OK   reenvío bloqueado 60 s
+OK   demo: contacto + handoff en el CRM
+OK   demo: plan de interés llega al comercial
+OK   corregir correo conserva el formulario
+OK   mismo correo reutiliza el pendiente (sin duplicar)
+OK   contacto: lead + handoff (contacto)
+OK   enlace inválido muestra aviso
+OK   sin errores de JavaScript

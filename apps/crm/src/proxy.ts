@@ -1,0 +1,20 @@
+import { NextResponse, type NextRequest } from "next/server";
+
+/**
+ * Comprobación optimista: sin cookie de sesión → /login. La autorización real se hace en cada página y acción
+ * (requireUser), nunca solo aquí. Rutas públicas: login, seguimiento de clics, preferencias, baja y APIs firmadas.
+ */
+const PUBLIC = [/^\/login$/, /^\/r\//, /^\/preferencias/, /^\/api\/public\//, /^\/api\/ingest\//, /^\/api\/cron$/, /^\/api\/health$/, /^\/_next\//, /^\/favicon/, /^\/robots\.txt$/];
+
+export function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  if (PUBLIC.some((r) => r.test(pathname))) return NextResponse.next();
+  if (!request.cookies.get("crm_session")?.value) {
+    const url = new URL("/login", request.url);
+    if (pathname !== "/") url.searchParams.set("next", pathname);
+    return NextResponse.redirect(url);
+  }
+  return NextResponse.next();
+}
+
+export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"] };

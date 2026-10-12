@@ -1,0 +1,63 @@
+import type { Metadata } from "next";
+import { home } from "@/content/marketing/home-neutral";
+import { site } from "@/content/marketing/site";
+import { Hero } from "@/components/marketing/Hero";
+import { ProblemSection } from "@/components/marketing/ProblemSection";
+import { SolutionOverview } from "@/components/marketing/SolutionOverview";
+import { HowItWorks } from "@/components/marketing/HowItWorks";
+import { Capabilities } from "@/components/marketing/Capabilities";
+import { AudienceSolutions } from "@/components/marketing/AudienceSolutions";
+import { IntegrationsSection } from "@/components/marketing/IntegrationsSection";
+import { ResourcesSection } from "@/components/marketing/ResourcesSection";
+import { FinalCta } from "@/components/marketing/FinalCta";
+import { BlogSection } from "@/components/marketing/BlogSection";
+import { PageViewEvent } from "@/components/marketing/PageTracker";
+import { OFFICE } from "@/lib/contact/office";
+
+export const metadata: Metadata = {
+  title: { absolute: home.meta.title },
+  description: home.meta.description,
+  alternates: { canonical: "/" },
+  openGraph: { title: home.meta.ogTitle, description: home.meta.ogDescription, url: "/" },
+  twitter: { card: "summary_large_image", title: home.meta.ogTitle, description: home.meta.ogDescription },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: site.name,
+      url: site.url,
+      areaServed: "EC",
+      telephone: OFFICE.phoneE164,
+      address: { "@type": "PostalAddress", streetAddress: OFFICE.street, addressLocality: OFFICE.city, addressRegion: OFFICE.region, addressCountry: OFFICE.countryCode },
+      contactPoint: { "@type": "ContactPoint", telephone: OFFICE.phoneE164, contactType: "sales", areaServed: "EC", availableLanguage: ["es"] },
+    },
+    {
+      "@type": "WebSite",
+      name: site.name,
+      url: site.url,
+    },
+  ],
+};
+
+/** H01 — Home AG TECH EC. Orden y contenido según H01-WIREFRAME y H01-COPY. */
+export default function HomePage() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <PageViewEvent event="HOME_VIEWED" section="home" />
+      <Hero content={home.hero} />
+      <ProblemSection content={home.problems} />
+      <SolutionOverview content={home.solution} />
+      <HowItWorks content={home.howItWorks} />
+      <Capabilities content={home.capabilities} />
+      <AudienceSolutions content={home.segments} />
+      <IntegrationsSection content={home.integrations} />
+      <ResourcesSection content={home.resources} />
+      <BlogSection />
+      <FinalCta content={home.finalCta} />
+    </>
+  );
+}
