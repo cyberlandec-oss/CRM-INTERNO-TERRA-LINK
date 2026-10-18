@@ -1,29 +1,38 @@
+import { readFileSync, existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { recommendPlan } from "@/lib/diagnosis/plan";
+import { PLAN_SUMMARY, recommendPlan } from "@/lib/diagnosis/plan";
 
-const base = { a1_customers: "50_500", a2_leads: "lt50", a3_team_size: "1", b1_activities: ["lead_generation"], b2_shared_system: "no", b3_history: "no", b4_ownership: "no", c1_audience: "some", c2_calendar: "archivos", c3_messaging: "no", d1_attribution: "most", d2_reporting: "sometimes", d3_channels: "no", d4_alignment: "no", e1_tools: "excel", e2_connected_tools: "no", e3_evaluation: "considerando", f1_priority: "leads", f2_timeline: "3_6", f3_next_step: "info" };
+const base = { a1_volumen: "50_500", a2_proveedores: "lt50", a3_instalaciones: "1", b1_etapas: ["acopio"], b2_lotes: "no", b3_atras: "no", b4_adelante: "no", c1_cobertura: "parte", c2_almacen: "archivos", c3_deforestacion: "no", d1_ue: "gt50", d2_compradores: "mencion", d3_documentos: "no", d4_riesgo: "no", e1_herramienta: "excel", e2_integracion: "no", e3_evaluando: "considerando", f1_problema: "compradores", f2_plazo: "3_6", f3_siguiente: "info" };
 
-describe("Siguiente paso del diagnóstico", () => {
-  it("recomienda una revisión comercial sin proponer paquetes", () => {
-    const r = recommendPlan(base, "servicios");
-    expect(r.planId).toBe("consultation");
+describe("Plan recomendado por el diagnóstico", () => {
+  it("cooperativa pequeña → Starter, sin piloto", () => {
+    const r = recommendPlan(base, "cooperativa");
+    expect(r.planId).toBe("starter");
+    expect(r.pilot).toBe(false);
     expect(r.path.length).toBeGreaterThanOrEqual(3);
     expect(r.benefits.length).toBeGreaterThanOrEqual(3);
-    expect(r.demoHref).toBe("/contacto");
   });
-  it("no inventa una tarifa ni recomienda un piloto", () => {
-    const r = recommendPlan({ ...base, a2_leads: "50_500", f3_next_step: "proyecto" }, "tecnologia");
-    expect(r.price).toBe("A convenir");
-    expect(r.path.join(" ")).not.toMatch(/piloto|productores|parcelas/i);
+  it("exportador mediano con madurez baja → Professional con piloto primero", () => {
+    const r = recommendPlan({ ...base, a2_proveedores: "50_500" }, "exportador");
+    expect(r.planId).toBe("professional");
+    expect(r.pilot).toBe(true);
+    expect(r.path[1]).toContain("Piloto EUDR");
   });
-  it("incluye los temas prioritarios y deja el alcance para conversar", () => {
-    const r = recommendPlan({ ...base, f3_next_step: "conversacion" });
-    expect(r.reason).toContain("antes de definir servicios");
-    expect(r.path.join(" ")).toContain("alcance");
+  it("integración con ERP sube de Starter a Professional", () => {
+    expect(recommendPlan({ ...base, e2_integracion: "si" }, "acopiador").planId).toBe("professional");
   });
-  it("no hace promesas comerciales no confirmadas", () => {
-    const r = recommendPlan({ ...base, f3_next_step: "proyecto", e2_connected_tools: "si" }, "servicios");
+  it("exportador grande → Business; comprador europeo grande → Enterprise", () => {
+    expect(recommendPlan({ ...base, a2_proveedores: "gt2000", a1_volumen: "gt2000" }, "exportador").planId).toBe("business");
+    expect(recommendPlan({ ...base, a2_proveedores: "gt2000", a1_volumen: "gt2000" }, "importador").planId).toBe("enterprise");
+  });
+  it("nunca promete ni certifica cumplimiento", () => {
+    const r = recommendPlan({ ...base, f3_siguiente: "piloto", e2_integracion: "si" }, "exportador");
     const all = [r.reason, r.note ?? "", ...r.path, ...r.benefits].join(" ");
-    expect(all).not.toMatch(/garantiza|certifica|\$\d|100 ?%|EUDR|cacao/i);
+    expect(all).not.toMatch(/garantiza|certifica|100 ?%/i);
+  });
+  const pricing = new URL("../../marketing/src/content/marketing/pricing.ts", import.meta.url);
+  it.runIf(existsSync(pricing))("precios iguales a la página /precios", () => {
+    const src = readFileSync(pricing, "utf8");
+    for (const p of Object.values(PLAN_SUMMARY)) expect(src).toMatch(new RegExp(`name: "${p.name}"[\\s\\S]{0,200}price: "\\${p.price.replace(".", "\\.")}"`));
   });
 });

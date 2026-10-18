@@ -219,3 +219,54 @@ export async function filterOptions() {
   const campaigns = await q<{ k: string }>(sql`SELECT DISTINCT COALESCE(first_utm_campaign, '—') AS k FROM contacts ORDER BY 1`);
   return { sources: sources.map((s) => s.k), campaigns: campaigns.map((s) => s.k) };
 }
+
+// ---------------------------------------------------------------- MKT-15 · Sitio y contenido (cookies con consentimiento)
+
+/** Solo visitantes que aceptaron analítica: es una muestra del tráfico, no el total (MKT-08 §2). Excluye contactos de prueba. */
+export async function webMetrics(f: Filters, read: { seconds: number; scroll: number }) {
+  const notTest = sql`(we.contact_id IS NULL OR NOT EXISTS (SELECT 1 FROM contacts ct WHERE ct.id = we.contact_id AND ct.is_test))`;
+  const [tot] = await q<{ visitors: number; sessions: number; pageviews: number; identified: number }>(sql`
+    SELECT count(DISTINCT we.visitor_id)::int AS visitors, count(DISTINCT we.session_id)::int AS sessions, count(*)::int AS pageviews,
+      count(DISTINCT we.contact_id)::int AS identified
+    FROM web_events we WHERE we.type = 'page_view' AND we.occurred_at BETWEEN ${f.from} AND ${f.to} AND ${notTest}`);
+  const [nv] = await q<{ fresh: number; converted: number }>(sql`
+    SELECT count(*) FILTER (WHERE v.first_seen_at BETWEEN ${f.from} AND ${f.to})::int AS fresh,
+      count(*) FILTER (WHERE v.linked_at BETWEEN ${f.from} AND ${f.to} AND NOT COALESCE(c.is_test, false))::int AS converted
+    FROM visitors v LEFT JOIN contacts c ON c.id = v.contact_id`);
+  const [conv] = await q<{ days: number | null; sessions: number | null; n: number }>(sql`
+    SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY (e.data->>'daysToConvert')::numeric) AS days,
+      percentile_cont(0.5) WITHIN GROUP (ORDER BY (e.data->>'sessions')::numeric) AS sessions, count(*)::int AS n
+    FROM events e JOIN contacts c ON c.id = e.contact_id
+    WHERE e.type = 'WEB_HISTORY_LINKED' AND e.occurred_at BETWEEN ${f.from} AND ${f.to} AND c.is_test = false`);
+  const landings = await q<{ k: string; n: number; conv: number }>(sql`
+    WITH firsts AS (
+      SELECT DISTINCT ON (we.session_id) we.session_id, we.path, we.visitor_id FROM web_events we
+      WHERE we.type = 'page_view' AND we.occurred_at BETWEEN ${f.from} AND ${f.to} AND ${notTest} ORDER BY we.session_id, we.occurred_at)
+    SELECT f.path AS k, count(*)::int AS n, count(*) FILTER (WHERE v.linked_at IS NOT NULL)::int AS conv
+    FROM firsts f JOIN visitors v ON v.id = f.visitor_id GROUP BY 1 ORDER BY n DESC LIMIT 10`);
+  const channelRows = await q<{ first_touch: { utms?: Record<string, string>; referrerHost?: string } | null; linked: boolean }>(sql`
+    SELECT v.first_touch, (v.linked_at IS NOT NULL) AS linked FROM visitors v WHERE v.first_seen_at BETWEEN ${f.from} AND ${f.to}`);
+  const assisted = await q<{ k: string; g: string; n: number }>(sql`
+    SELECT we.path AS k, min(we.page_group) AS g, count(DISTINCT we.contact_id)::int AS n
+    FROM web_events we JOIN contacts c ON c.id = we.contact_id
+    WHERE we.type = 'page_view' AND c.is_test = false AND c.first_conversion_at BETWEEN ${f.from} AND ${f.to}
+      AND we.occurred_at <= c.first_conversion_at AND we.data->>'kind' NOT IN ('conversion')
+    GROUP BY 1 ORDER BY n DESC LIMIT 12`);
+  const content = await q<{ k: string; title: string | null; views: number; reads: number; leads: number }>(sql`
+    SELECT we.path AS k, max(we.title) AS title,
+      count(*) FILTER (WHERE we.type = 'page_view')::int AS views,
+      count(*) FILTER (WHERE we.type = 'page_engaged' AND (COALESCE(we.seconds, 0) >= ${read.seconds} OR COALESCE(we.scroll, 0) >= ${read.scroll}))::int AS reads,
+      count(DISTINCT we.contact_id) FILTER (WHERE we.type = 'page_view' AND we.contact_id IS NOT NULL)::int AS leads
+    FROM web_events we
+    WHERE we.data->>'kind' = 'contenido' AND we.occurred_at BETWEEN ${f.from} AND ${f.to} AND ${notTest}
+    GROUP BY 1 ORDER BY views DESC LIMIT 12`);
+  const [signals] = await q<{ returning: number; intent: number; reads: number }>(sql`
+    SELECT count(DISTINCT e.contact_id) FILTER (WHERE e.type = 'SITE_VISIT')::int AS returning,
+      count(*) FILTER (WHERE e.type = 'HIGH_INTENT_PAGES')::int AS intent,
+      count(*) FILTER (WHERE e.type = 'CONTENT_READ')::int AS reads
+    FROM events e JOIN contacts c ON c.id = e.contact_id WHERE e.occurred_at BETWEEN ${f.from} AND ${f.to} AND c.is_test = false`);
+  const fromDay = f.from.toISOString().slice(0, 10);
+  const toDay = f.to.toISOString().slice(0, 10);
+  const consent = await q<{ k: string; n: number }>(sql`SELECT decision AS k, sum(count)::int AS n FROM consent_stats WHERE day BETWEEN ${fromDay} AND ${toDay} GROUP BY 1`);
+  return { totals: tot, fresh: n(nv?.fresh), converted: n(nv?.converted), conv, landings, channelRows, assisted, content, signals, consent };
+}

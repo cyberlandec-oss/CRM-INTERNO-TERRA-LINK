@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "installCommand": "cd ../.. && npm ci --workspace=@terra-link/marketing --no-audit --no-fund",
+  "installCommand": "cd ../.. && npm ci --workspace=@agtech/marketing --no-audit --no-fund",
   "buildCommand": "npm run build"
 }

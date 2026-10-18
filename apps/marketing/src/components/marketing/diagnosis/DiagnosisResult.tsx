@@ -3,27 +3,28 @@
 import Link from "next/link";
 import { LEVEL_LABEL } from "@/lib/diagnosis/score";
 import type { PublicResult } from "@/lib/diagnosis/present";
+import { PILOT_SUMMARY } from "@/lib/diagnosis/plan";
 import { track } from "@/lib/analytics/track";
 import { WHATSAPP, whatsappHref } from "@/lib/contact/whatsapp";
 
 const NEXT_STEP_COPY: Record<PublicResult["nextStep"], { title: string; text: string }> = {
-  project: { title: "Conversemos sobre un proyecto", text: "Registramos su interés. El equipo revisará sus respuestas y confirmará opciones y alcance." },
-  contact: { title: "Conversemos sobre sus objetivos", text: "Registramos su solicitud. El equipo se pondrá en contacto para coordinar los próximos pasos." },
-  conversation: { title: "Un integrante del equipo le contactará", text: "Revisaremos sus respuestas antes de conversar sobre sus prioridades." },
-  info: { title: "Su resumen está listo", text: "Puede contactar al equipo cuando quiera conversar sobre sus objetivos comerciales." },
+  pilot: { title: "Hablemos de su piloto", text: "Registramos su interés en un piloto. Nuestro equipo le contactará para revisar su operación y definir el alcance." },
+  demo: { title: "Su demostración está solicitada", text: "Registramos su solicitud. Le contactaremos para coordinar una demostración centrada en las brechas de este diagnóstico." },
+  conversation: { title: "Un especialista le contactará", text: "Registramos su interés en conversar. Revisaremos sus respuestas antes de llamarle." },
+  info: { title: "Siga avanzando a su ritmo", text: "Cuando quiera ver cómo cerrar estas brechas con su propia operación, solicite una demostración." },
 };
 
-/** Resultado del cuestionario: temas prioritarios y siguiente paso. */
+/** Resultado del diagnóstico: madurez, por dónde empezar, camino y plan recomendado. Se muestra tras confirmar el correo. */
 export function DiagnosisResult({ result, firstName, company, headingRef }: { result: PublicResult; firstName: string; company: string; headingRef?: React.Ref<HTMLHeadingElement> }) {
   const copy = NEXT_STEP_COPY[result.nextStep];
   const plan = result.plan;
-  const requested = result.nextStep === "project" || result.nextStep === "contact";
-  const waHref = whatsappHref(result.nextStep === "info" ? "diagnosis" : "contact", { firstName, company, ctaId: `diagnosis_result_${result.nextStep}` });
+  const requested = result.nextStep === "pilot" || result.nextStep === "demo";
+  const waHref = whatsappHref(result.nextStep === "info" ? "diagnosis" : "demo", { firstName, company, ctaId: `diagnosis_result_${result.nextStep}` });
   return (
     <div className="diag" aria-live="polite">
       <p className="eyebrow">Resultado del diagnóstico</p>
-      <h2 ref={headingRef} tabIndex={-1}>{firstName}, este es su resumen comercial</h2>
-      <p className="diag__lead">Resumen orientativo basado en sus respuestas. También le enviamos este resultado a su correo.</p>
+      <h2 ref={headingRef} tabIndex={-1}>{firstName}, este es el estado de su trazabilidad</h2>
+      <p className="diag__lead">Lectura orientativa según sus respuestas. Mide qué tiene organizado hoy; no evalúa ni certifica el cumplimiento del EUDR. También le enviamos este resultado a su correo.</p>
 
       <ul className="diag__maturity">
         {result.maturity.map((item) => (
@@ -52,10 +53,12 @@ export function DiagnosisResult({ result, firstName, company, headingRef }: { re
       <section className="diag__plan" aria-labelledby="diag-plan-title">
         <div className="diag__plan-head">
           <div>
-            <p className="eyebrow">Siguiente paso para {company}</p>
+            <p className="eyebrow">Plan recomendado para {company}</p>
             <h3 id="diag-plan-title">{plan.planName}</h3>
             <p className="diag__plan-reason">{plan.reason}{plan.note ? ` ${plan.note}` : ""}</p>
+            {plan.pilot && <p className="diag__plan-pilot"><strong>Le sugerimos empezar con un {PILOT_SUMMARY.name}</strong> ({PILOT_SUMMARY.price} por proyecto) y continuar en {plan.planName} al terminarlo.</p>}
           </div>
+          <p className="diag__plan-price"><strong>{plan.planId === "enterprise" ? `Desde ${plan.price}` : plan.price}</strong><span>{plan.planId === "enterprise" ? "USD / año" : plan.priceNote}</span></p>
         </div>
         <div className="grid grid--2 diag__plan-body">
           <div>
@@ -63,10 +66,13 @@ export function DiagnosisResult({ result, firstName, company, headingRef }: { re
             <ol className="diag__path">{plan.path.map((step) => <li key={step}>{step}</li>)}</ol>
           </div>
           <div>
-            <h4>Temas para conversar</h4>
+            <h4>Lo que gana al trabajar con Terra Link</h4>
             <ul className="diag__benefits">{plan.benefits.map((b) => <li key={b}>{b}</li>)}</ul>
           </div>
         </div>
+        <p className="diag__plan-links">
+          <Link className="text-link" href="/precios" onClick={() => track("CTA_CLICKED", { section: "diagnosis_result_plan", cta_id: `diagnosis_plan_${plan.planId}_precios`, destination: "/precios" })}>Ver todos los planes y precios</Link>
+        </p>
       </section>
 
       <div className="diag__next">
@@ -75,7 +81,7 @@ export function DiagnosisResult({ result, firstName, company, headingRef }: { re
         <div className="cta-row">
           {!requested && (
             <Link className="btn btn--inverse" href={plan.demoHref} onClick={() => track("DEMO_CTA_CLICKED", { section: "diagnosis_result", cta_id: `diagnosis_result_demo_${plan.planId}`, destination: plan.demoHref })}>
-              Contactar al equipo
+              Solicitar una demostración
             </Link>
           )}
           <a className={`btn ${requested ? "btn--inverse" : "btn--outline-inverse"}`} href={waHref} target="_blank" rel="noopener noreferrer"

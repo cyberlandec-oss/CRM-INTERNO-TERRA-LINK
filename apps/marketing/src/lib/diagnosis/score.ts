@@ -71,7 +71,7 @@ export function computeMaturity(answers: Answers): BlockMaturity[] {
 }
 
 /** Tipos de empresa con mayor relevancia comercial para el ICP (MKT-00 §3). */
-const ICP_RELEVANCE: Record<string, number> = { servicios: 5, tecnologia: 5, manufactura: 5, comercio: 4, profesional: 4, otro: 0 };
+const ICP_RELEVANCE: Record<string, number> = { exportador: 5, procesador: 5, importador: 5, fabricante: 4, acopiador: 3, cooperativa: 3, productor: 1, otro: 0 };
 
 export function computeDiagnosis(answers: Answers, companyType?: string): DiagnosisResult {
   const picks = selectedOptions(answers);
@@ -93,7 +93,7 @@ export function computeDiagnosis(answers: Answers, companyType?: string): Diagno
   const accountTotal = cap(relevance + scale + exposure + strategic, 100);
 
   const critical = flags.includes("critical_intent");
-  const commercialIntent = critical || flags.includes("conversation") || answers.e3_evaluation === "activo" || (answers.f2_timeline === "lt3" && commercial >= 8);
+  const commercialIntent = critical || flags.includes("conversation") || answers.e3_evaluando === "activo" || (answers.f2_plazo === "lt3" && commercial >= 8);
 
   // Oportunidad = Gap + Fit + Intención (nunca solo gap).
   const opportunity = gaps >= 3 && fit >= 8 && commercialIntent;
@@ -103,7 +103,7 @@ export function computeDiagnosis(answers: Answers, companyType?: string): Diagno
 
   const crmEvents = ["DIAGNOSIS_COMPLETED"];
   if (commercialIntent) crmEvents.push("COMMERCIAL_INTENT_DETECTED");
-  if (flags.includes("contact")) crmEvents.push("DEMO_REQUESTED");
+  if (flags.includes("demo") || flags.includes("pilot")) crmEvents.push("DEMO_REQUESTED");
 
   return {
     maturity,
@@ -117,31 +117,31 @@ export function computeDiagnosis(answers: Answers, companyType?: string): Diagno
   };
 }
 
-/** Temas para conversar según las respuestas del prospecto. */
+/** Recomendaciones para el prospecto según sus bloques más débiles. Sin lenguaje de certificación. */
 export const RECOMMENDATIONS: Record<string, { title: string; text: string; href: string; linkLabel: string }> = {
   B: {
-    title: "Organice el seguimiento comercial",
-    text: "Centralice el historial, los responsables y los siguientes pasos de cada oportunidad.",
-    href: "/servicios",
-    linkLabel: "Conocer el enfoque",
+    title: "Vincule lotes con entregas y parcelas",
+    text: "Registre de qué entregas se forma cada lote y las pérdidas por etapa. Es la base para reconstruir un embarque hasta su origen.",
+    href: "/recursos/guia-trazabilidad",
+    linkLabel: "Leer la guía práctica de trazabilidad",
   },
   C: {
-    title: "Defina públicos y mensajes prioritarios",
-    text: "Documente a quién quiere llegar y adapte la comunicación a cada audiencia.",
-    href: "/servicios",
-    linkLabel: "Revisar áreas de trabajo",
+    title: "Complete la geolocalización de sus parcelas",
+    text: "Levante puntos y polígonos en campo con un formato estándar y guárdelos en un solo lugar, vinculados a cada productor.",
+    href: "/recursos/guia-trazabilidad",
+    linkLabel: "Ver buenas prácticas de geolocalización",
   },
   D: {
-    title: "Mida resultados con regularidad",
-    text: "Elija indicadores útiles y comparta los aprendizajes con las personas responsables de decidir.",
-    href: "/servicios",
-    linkLabel: "Conversar sobre objetivos",
+    title: "Ordene la evidencia y el riesgo",
+    text: "Vincule cada documento a la entrega, parcela o lote que respalda, y escriba los criterios con los que evalúa a sus proveedores.",
+    href: "/recursos/checklist-eudr",
+    linkLabel: "Revisar el checklist de preparación EUDR",
   },
   E: {
-    title: "Revise sus herramientas actuales",
-    text: "Identifique dónde se repiten tareas y qué información necesita compartir el equipo.",
+    title: "Saque la trazabilidad de las hojas sueltas",
+    text: "Cuando la información depende de archivos dispersos o de una persona, cada solicitud de un comprador se vuelve un proyecto.",
     href: "/soluciones",
-    linkLabel: "Ver enfoques por equipo",
+    linkLabel: "Ver cómo se aplica Terra Link a su operación",
   },
 };
 

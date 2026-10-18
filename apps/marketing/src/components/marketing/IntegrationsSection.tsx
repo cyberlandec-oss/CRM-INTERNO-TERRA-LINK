@@ -2,7 +2,7 @@ import type { HomeContent } from "@/lib/marketing/types";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { Icon } from "@/components/ui/Icon";
 
-/** Sección para conversar sobre procesos y herramientas del equipo. */
+/** S10 — Integraciones (H01-T016, P1). Solo capacidades verificadas (REPO-AUDIT §5 #6). Sin logos de terceros. */
 export function IntegrationsSection({ content }: { content: HomeContent["integrations"] }) {
   return (
     <section id="integraciones" aria-labelledby="integraciones-title" className="section section--blanco section--compact">
@@ -23,10 +23,10 @@ export function IntegrationsSection({ content }: { content: HomeContent["integra
           </CtaLink>
         </div>
         <figure className="integration-diagram" aria-hidden="true">
-          <div className="integration-diagram__core">AG TECH EC</div>
-          <div className="integration-diagram__edge">Marketing</div>
-          <div className="integration-diagram__edge">Ventas</div>
-          <div className="integration-diagram__edge">Seguimiento</div>
+          <div className="integration-diagram__core">Terra Link</div>
+          <div className="integration-diagram__edge">API REST</div>
+          <div className="integration-diagram__edge">PDF · JSON · GeoJSON</div>
+          <div className="integration-diagram__edge">Sus sistemas</div>
           <figcaption>Esquema</figcaption>
         </figure>
       </div>

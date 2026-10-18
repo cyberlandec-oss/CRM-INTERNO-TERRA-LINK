@@ -4,7 +4,8 @@
  */
 export type IconName =
   | "user" | "plot" | "truck" | "process" | "box" | "shield" | "ship" | "file" | "clipboard"
-  | "layers" | "route" | "pin" | "code" | "download" | "link" | "arrow" | "check" | "menu" | "close" | "chevron";
+  | "layers" | "route" | "pin" | "code" | "download" | "link" | "arrow" | "check" | "menu" | "close" | "chevron"
+  | "offline" | "globe" | "lock" | "users" | "eye" | "scale";
 
 const paths: Record<IconName, React.ReactNode> = {
   user: <><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" /></>,
@@ -27,6 +28,12 @@ const paths: Record<IconName, React.ReactNode> = {
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
   chevron: <path d="m7 10 5 5 5-5" />,
+  offline: <><rect x="7" y="3.5" width="10" height="17" rx="2" /><path d="M10.5 17.5h3M4 4l16 16" /></>,
+  globe: <><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.5 2.6 3.7 5.4 3.7 8.5S14.5 17.9 12 20.5c-2.5-2.6-3.7-5.4-3.7-8.5S9.5 6.1 12 3.5z" /></>,
+  lock: <><rect x="5.5" y="10.5" width="13" height="10" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2.5" /></>,
+  users: <><circle cx="9" cy="8.5" r="3" /><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" /><circle cx="17" cy="9.5" r="2.4" /><path d="M16 14.6c2.3.1 4 1.7 4.5 4.4" /></>,
+  eye: <><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.8" /></>,
+  scale: <><path d="M12 4v16M7 20h10M5 7h14" /><path d="m5 7-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z" /></>,
 };
 
 export function Icon({ name, size = 24, className }: { name: IconName; size?: number; className?: string }) {

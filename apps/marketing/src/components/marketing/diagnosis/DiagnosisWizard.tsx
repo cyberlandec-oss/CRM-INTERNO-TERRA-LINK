@@ -1,5 +1,6 @@
 "use client";
 
+import { consentHeaders } from "@/lib/visitor/tracker";
 import { useEffect, useRef, useState } from "react";
 import { BLOCKS, type Answers } from "@/lib/diagnosis/questions";
 import type { PublicResult } from "@/lib/diagnosis/present";
@@ -12,7 +13,7 @@ import { track } from "@/lib/analytics/track";
 
 const DRAFT_KEY = "agtech.diagnosis.draft";
 const CONTACT_STEP = BLOCKS.length + 1;
-const FIELD_ORDER: FieldName[] = ["firstName", "lastName", "company", "jobTitle", "email", "companyType", "market", "businessNeed", "consent"];
+const FIELD_ORDER: FieldName[] = ["firstName", "lastName", "company", "jobTitle", "email", "companyType", "market", "traceabilityStatus", "consent"];
 
 /** WF-03 — Diagnóstico en pasos: introducción → bloques A–F → contacto → confirmar correo → resultado. */
 export function DiagnosisWizard() {
@@ -90,7 +91,7 @@ export function DiagnosisWizard() {
     try {
       const response = await fetch("/api/diagnosis", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "content-type": "application/json" , ...consentHeaders() },
         body: JSON.stringify({ contact, answers, attribution: getAttribution() }),
       });
       const data = (await response.json()) as Partial<PublicResult> & { ok: boolean; fields?: FieldErrors; error?: string; pending?: boolean; pendingId?: string; email?: string; testLink?: string };

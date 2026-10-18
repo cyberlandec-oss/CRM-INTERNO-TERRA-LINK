@@ -1,15 +1,15 @@
 import Link from "next/link";
-import type { SolutionPage } from "@/content/marketing/solutions-generic";
-import { solutions } from "@/content/marketing/solutions-generic";
+import type { SolutionPage } from "@/content/marketing/solutions";
+import { solutions } from "@/content/marketing/solutions";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { Icon } from "@/components/ui/Icon";
 import { PageViewEvent } from "@/components/marketing/PageTracker";
 import { Faq } from "./Faq";
 
 /**
- * Plantilla de landing por tipo de equipo.
+ * L02 — Plantilla de landing por segmento.
  * Orden: hero → retos → capacidades → recorrido → demo → alcance → FAQ → otros segmentos → CTA final.
- * El CTA principal dirige al formulario de contacto.
+ * BOFU: el CTA primario es la demo, con el segmento preseleccionado en el formulario.
  */
 export function SolutionPageView({ page }: { page: SolutionPage }) {
   const s = `sol_${page.id}`;
@@ -37,7 +37,7 @@ export function SolutionPageView({ page }: { page: SolutionPage }) {
               Solicitar una demostración
             </CtaLink>
             <CtaLink href="/diagnostico" ctaId={`${s}_hero_diagnosis`} section={`${s}_hero`} event="DIAGNOSIS_CTA_CLICKED" variant="secondary" segmentId={page.id}>
-              Conversar sobre objetivos
+              Evaluar mi trazabilidad
             </CtaLink>
           </div>
           <p className="sol-hero__proof">{page.hero.proof}</p>
@@ -163,7 +163,7 @@ export function SolutionPageView({ page }: { page: SolutionPage }) {
               Solicitar una demostración
             </CtaLink>
             <CtaLink href="/diagnostico" ctaId={`${s}_final_diagnosis`} section={`${s}_final`} event="DIAGNOSIS_CTA_CLICKED" variant="outline-inverse" segmentId={page.id}>
-              Conversar sobre objetivos
+              Evaluar mi trazabilidad
             </CtaLink>
           </div>
         </div>

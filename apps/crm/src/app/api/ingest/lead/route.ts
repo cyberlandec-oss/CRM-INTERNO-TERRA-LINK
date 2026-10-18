@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { ingestLead, type LeadPayload } from "@/lib/engine/ingest";
 import { env } from "@/lib/util/env";
+import { linkVisitor } from "@/lib/engine/web";
 import { readSigned } from "@/lib/util/ingest-guard";
 import { contactToken } from "@/lib/util/sign";
 
@@ -10,6 +11,8 @@ export async function POST(request: Request) {
   if (read instanceof NextResponse) return read;
   try {
     const result = await ingestLead(read.body as LeadPayload);
+    const vid = (read.body as { visitorId?: string; contact?: { visitorId?: string } }).visitorId ?? (read.body as { contact?: { visitorId?: string } }).contact?.visitorId;
+    if (result.ok && vid) await linkVisitor(vid, result.contactId).catch(() => undefined);
     if (!result.ok) return NextResponse.json(result, { status: 422 });
     return NextResponse.json({ ok: true, created: result.created, contactToken: contactToken(env.ingestSecret, result.contactId) }, { status: 201 });
   } catch (e) {

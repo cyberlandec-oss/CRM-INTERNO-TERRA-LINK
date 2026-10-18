@@ -1,11 +1,16 @@
-/** Catálogo de eventos de navegación y conversión del sitio. */
+/**
+ * Catálogo de eventos de H01 (H01 §4, H01-BACKLOG-DETAIL T021).
+ * Mantener sincronizado con el registro de cta_id de H01-WIREFRAME §4.
+ */
 export const ANALYTICS_EVENTS = [
   "HOME_VIEWED",
   "CTA_CLICKED",
   "DIAGNOSIS_CTA_CLICKED",
   "DEMO_CTA_CLICKED",
   "SOLUTION_SELECTED",
+  "PLATFORM_EXPLORED",
   "RESOURCE_SELECTED",
+  "EUDR_CONTENT_EXPLORED",
   "INTEGRATION_CTA_CLICKED",
   "LEAD_SUBMITTED",
   "SOLUTION_PAGE_VIEWED",

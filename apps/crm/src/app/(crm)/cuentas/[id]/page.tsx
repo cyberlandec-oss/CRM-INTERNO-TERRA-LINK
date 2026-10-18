@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { accountWebSummary } from "@/lib/engine/web";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { asc, desc, eq } from "drizzle-orm";
@@ -20,6 +21,7 @@ export default async function AccountPage({ params, searchParams }: PageProps<"/
   const sp = await searchParams;
   const [a] = await db.select().from(accounts).where(eq(accounts.id, id));
   if (!a) notFound();
+  const web = await accountWebSummary(a.id, 30);
   const [people, acts, opps, team] = await Promise.all([
     db.select().from(contacts).where(eq(contacts.accountId, id)).orderBy(desc(contacts.leadScore)),
     db.select({ x: activities, who: users.name, contact: contacts.firstName }).from(activities).leftJoin(users, eq(users.id, activities.userId)).leftJoin(contacts, eq(contacts.id, activities.contactId)).where(eq(activities.accountId, id)).orderBy(desc(activities.at)).limit(40),
@@ -32,7 +34,7 @@ export default async function AccountPage({ params, searchParams }: PageProps<"/
   const dims = [
     { label: "Relevancia comercial", v: a.scoreRelevance, d: a.diagRelevance },
     { label: "Escala", v: a.scoreScale, d: a.diagScale },
-    { label: "Alcance comercial", v: a.scoreExposure, d: a.diagExposure },
+    { label: "Exposición EUDR / internacional", v: a.scoreExposure, d: a.diagExposure },
     { label: "Potencial estratégico", v: a.scoreStrategic, d: a.diagStrategic },
   ];
   return (
@@ -83,9 +85,24 @@ export default async function AccountPage({ params, searchParams }: PageProps<"/
           </section>
 
           <section className="card">
+            <div className="card-head"><h2>Actividad web de la cuenta</h2><p>Últimos 30 días · personas que aceptaron cookies analíticas</p></div>
+            {web && web.pageviews > 0 ? (
+              <div className="grid grid-2 mt">
+                <dl className="kv small">
+                  <dt>Personas activas</dt><dd>{web.people}</dd>
+                  <dt>Sesiones</dt><dd>{web.sessions}</dd>
+                  <dt>Páginas vistas</dt><dd>{web.pageviews}</dd>
+                  <dt>Última visita</dt><dd>{fmtDate(web.lastAt, true)}</dd>
+                </dl>
+                <div><p className="small"><strong>Lo que más vieron</strong></p><ul className="small" style={{ margin: "4px 0 0", paddingLeft: 18 }}>{web.topGroups.map(([g, n]) => <li key={g}>{g} <span className="muted">({n})</span></li>)}</ul></div>
+              </div>
+            ) : <p className="small muted mt">Sin visitas registradas de personas de esta cuenta en los últimos 30 días.</p>}
+          </section>
+
+          <section className="card">
             <h2>Investigación</h2>
             <dl className="kv mt">
-              {Object.entries({ Tamaño: research.organizationSize, Equipo: research.teamSize, Mercados: research.markets, Necesidades: research.needs, "Actividad comercial": research.recentActivity, Fuentes: research.sources, "Fuente principal": a.source ?? "" })
+              {Object.entries({ Volumen: research.volumen, Productores: research.productores, Mercados: research.mercados, Certificaciones: research.certificaciones, "Señal de trazabilidad": research.senal, Fuentes: research.fuentes, "Fuente principal": a.source ?? "" })
                 .filter(([, v]) => v)
                 .map(([k, v]) => (
                   <div key={k} style={{ display: "contents" }}><dt>{k}</dt><dd>{v}</dd></div>

@@ -1,60 +1,77 @@
 /**
- * Catálogos del CRM. Mantener sincronizados los campos públicos con apps/marketing/src/lib/leads/validation.ts.
+ * Catálogos del CRM. Los valores del formulario son los mismos de apps/marketing/src/lib/leads/validation.ts (MKT-00 §5).
  */
 export const COMPANY_TYPES = [
-  { value: "servicios", label: "Servicios" },
-  { value: "tecnologia", label: "Tecnología" },
-  { value: "manufactura", label: "Manufactura" },
-  { value: "comercio", label: "Comercio" },
-  { value: "profesional", label: "Servicios profesionales" },
+  { value: "exportador", label: "Exportador" },
+  { value: "procesador", label: "Procesador" },
+  { value: "acopiador", label: "Acopiador" },
+  { value: "cooperativa", label: "Cooperativa o asociación" },
+  { value: "productor", label: "Productor" },
+  { value: "importador", label: "Importador o comprador" },
+  { value: "fabricante", label: "Fabricante" },
   { value: "otro", label: "Otro" },
 ] as const;
 
 export const MARKETS = [
-  { value: "ecuador", label: "Ecuador" },
+  { value: "ue", label: "Unión Europea" },
+  { value: "norteamerica", label: "Estados Unidos o Canadá" },
+  { value: "asia", label: "Asia" },
   { value: "latam", label: "América Latina" },
-  { value: "norteamerica", label: "Norteamérica" },
-  { value: "europa", label: "Europa" },
-  { value: "global", label: "Mercado global" },
+  { value: "nacional", label: "Mercado nacional (Ecuador)" },
   { value: "otro", label: "Otro o varios" },
 ] as const;
 
-export const BUSINESS_NEEDS = [
-  { value: "generar_contactos", label: "Generar más oportunidades" },
-  { value: "organizar_campanas", label: "Organizar campañas" },
-  { value: "mejorar_seguimiento", label: "Mejorar el seguimiento comercial" },
-  { value: "medir_resultados", label: "Medir resultados" },
+export const TRACEABILITY_STATUS = [
+  { value: "sin_sistema", label: "Sin sistema" },
+  { value: "parcial_manual", label: "Parcial o manual" },
+  { value: "sistema_implementado", label: "Sistema implementado" },
+  { value: "mejorar_reemplazar", label: "Buscando mejorar o reemplazar" },
 ] as const;
 
-/** Segmentos de contenido y seguimiento. */
+/** Segmentos de contenido de nurturing (MKT-04 §4). */
 export const SEGMENTS = [
-  { value: "small-business", label: "Equipo pequeño" },
-  { value: "growing-teams", label: "Equipo en crecimiento" },
-  { value: "enterprise", label: "Organización grande" },
-  { value: "other", label: "Otro equipo" },
+  { value: "exportador", label: "Exportador" },
+  { value: "procesador", label: "Procesador" },
+  { value: "acopiador", label: "Acopiador" },
+  { value: "cooperativa", label: "Cooperativa o asociación" },
+  { value: "comprador", label: "Comprador o importador europeo" },
+  { value: "enterprise", label: "Enterprise" },
 ] as const;
 
-/** Tipo de organización → segmento. */
+/** Tipo de empresa → módulo de segmento (MKT-04 §4: productor recibe cooperativa; otro recibe exportador). */
 export const SEGMENT_BY_COMPANY_TYPE: Record<string, string> = {
-  servicios: "small-business",
-  tecnologia: "growing-teams",
-  manufactura: "enterprise",
-  comercio: "growing-teams",
-  profesional: "small-business",
-  otro: "other",
+  exportador: "exportador",
+  procesador: "procesador",
+  acopiador: "acopiador",
+  cooperativa: "cooperativa",
+  productor: "cooperativa",
+  importador: "comprador",
+  fabricante: "comprador",
+  otro: "exportador",
 };
 
-/** Tipo de organización → página de enfoque del sitio. */
+/** Tipo de empresa → landing de solución del sitio (MKT-02 §1). */
 export const SOLUTION_SLUG: Record<string, string> = {
-  servicios: "small-business",
-  tecnologia: "growing-teams",
-  manufactura: "enterprise",
-  comercio: "growing-teams",
-  profesional: "small-business",
-  otro: "other",
+  exportador: "exportadores",
+  procesador: "exportadores",
+  acopiador: "cooperativas",
+  cooperativa: "cooperativas",
+  comprador: "compradores",
+  enterprise: "enterprise",
 };
 
-export const RESOURCES: Record<string, { title: string; pdf: string; landing: string }> = {};
+export const RESOURCES: Record<string, { title: string; pdf: string; landing: string }> = {
+  "checklist-eudr": {
+    title: "Checklist de preparación EUDR",
+    pdf: "/recursos/archivos/checklist-preparacion-eudr-agtech-ec.pdf",
+    landing: "/recursos/checklist-eudr",
+  },
+  "guia-trazabilidad": {
+    title: "Guía práctica de trazabilidad",
+    pdf: "/recursos/archivos/guia-practica-trazabilidad-agtech-ec.pdf",
+    landing: "/recursos/guia-trazabilidad",
+  },
+};
 
 export const LIFECYCLE_LABEL: Record<string, string> = {
   LEAD: "Lead",
@@ -94,6 +111,7 @@ export const HANDOFF_STATUS_LABEL: Record<string, string> = {
 export const HANDOFF_TRIGGER_LABEL: Record<string, string> = {
   demo: "Formulario de demo",
   diagnostico_demo: "Diagnóstico: pidió demo",
+  diagnostico_piloto: "Diagnóstico: pidió piloto",
   contacto: "Formulario de contacto",
   intencion_comercial: "Intención comercial",
   whatsapp: "WhatsApp",
@@ -122,22 +140,24 @@ export const LOSS_REASONS = [
 ] as const;
 
 export const MISSING_FEATURES = [
-  { value: "integracion", label: "Integración con otras herramientas" },
-  { value: "analitica", label: "Informes y analítica" },
-  { value: "automatizacion", label: "Automatización de tareas" },
-  { value: "segmentacion", label: "Segmentación de audiencias" },
-  { value: "contenido", label: "Gestión de contenidos" },
-  { value: "reportes", label: "Reportes personalizados" },
-  { value: "permisos", label: "Administración de permisos" },
-  { value: "capacitacion", label: "Capacitación del equipo" },
+  { value: "captura_sin_conexion", label: "Captura móvil sin conexión" },
+  { value: "deforestacion", label: "Análisis de deforestación" },
+  { value: "riesgo_legal", label: "Riesgo legal y de tenencia" },
+  { value: "portal_proveedores", label: "Portal de proveedores" },
+  { value: "monitoreo_satelital", label: "Monitoreo satelital" },
+  { value: "sso", label: "Inicio de sesión único (SSO)" },
+  { value: "envio_traces", label: "Envío de la declaración a TRACES" },
+  { value: "importacion_excel", label: "Importación desde Excel" },
+  { value: "integracion_erp", label: "Integración con ERP" },
   { value: "otra", label: "Otra" },
 ] as const;
 
 export const PLANS = [
-  { value: "consulta", label: "Consulta inicial" },
-  { value: "servicios", label: "Servicios" },
-  { value: "proyecto", label: "Proyecto" },
-  { value: "otro", label: "Otro" },
+  { value: "piloto", label: "Piloto EUDR" },
+  { value: "starter", label: "Starter" },
+  { value: "professional", label: "Professional" },
+  { value: "business", label: "Business" },
+  { value: "enterprise", label: "Enterprise" },
 ] as const;
 
 export const BUYING_ROLE_LABEL: Record<string, string> = {
@@ -167,11 +187,12 @@ export const ABM_STATUS_LABEL: Record<string, string> = {
 };
 
 export const ACCOUNT_SEGMENTS = [
-  { value: "servicios", label: "Servicios" },
-  { value: "tecnologia", label: "Tecnología" },
-  { value: "manufactura", label: "Manufactura" },
-  { value: "comercio", label: "Comercio" },
-  { value: "profesional", label: "Servicios profesionales" },
+  { value: "exportador", label: "Exportador" },
+  { value: "procesador", label: "Procesador" },
+  { value: "acopiador", label: "Acopiador" },
+  { value: "cooperativa", label: "Cooperativa" },
+  { value: "comprador_ue", label: "Comprador UE" },
+  { value: "fabricante", label: "Fabricante" },
   { value: "enterprise", label: "Enterprise" },
   { value: "otro", label: "Otro" },
 ] as const;
@@ -180,6 +201,10 @@ export const EVENT_LABEL: Record<string, string> = {
   FORM_SUBMITTED: "Formulario enviado",
   CONTACT_CREATED: "Contacto creado",
   EMAIL_VERIFIED: "Confirmó su correo",
+  SITE_VISIT: "Volvió al sitio",
+  CONTENT_READ: "Leyó contenido del sitio",
+  HIGH_INTENT_PAGES: "Interés alto en el sitio",
+  WEB_HISTORY_LINKED: "Recorrido previo en el sitio unido",
   ACCOUNT_ASSOCIATED: "Cuenta asociada",
   EMAIL_SENT: "Correo enviado",
   EMAIL_CLICKED: "Clic en correo",

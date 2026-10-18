@@ -30,7 +30,7 @@ export default async function PreferencesPage({ searchParams }: PageProps<"/pref
   const MSG: Record<string, string> = {
     baja: "Listo. No volverá a recibir correos de marketing de AG TECH EC. Si tiene una solicitud en curso (por ejemplo, una demostración), le seguiremos escribiendo solo sobre ella.",
     solo_recursos: "Listo. Solo le escribiremos cuando publiquemos un recurso nuevo.",
-    todo: "Listo. Seguirá recibiendo novedades de AG TECH EC.",
+    todo: "Listo. Seguirá recibiendo nuestros correos sobre trazabilidad y EUDR.",
   };
   return (
     <main className="auth">
@@ -46,7 +46,7 @@ export default async function PreferencesPage({ searchParams }: PageProps<"/pref
             <input type="hidden" name="t" value={t} />
             <fieldset style={{ border: 0, padding: 0, margin: 0 }} className="stack">
               <legend className="label" style={{ marginBottom: 8 }}>¿Qué quiere recibir?</legend>
-              <label className="checkbox"><input type="radio" name="choice" value="todo" defaultChecked={preselect === "todo"} /> Todo: noticias y recursos de AG TECH EC</label>
+              <label className="checkbox"><input type="radio" name="choice" value="todo" defaultChecked={preselect === "todo"} /> Todo: guías, recursos y novedades sobre trazabilidad y EUDR</label>
               <label className="checkbox"><input type="radio" name="choice" value="solo_recursos" defaultChecked={preselect === "solo_recursos"} /> Solo recursos nuevos</label>
               <label className="checkbox"><input type="radio" name="choice" value="baja" defaultChecked={preselect === "baja"} /> Nada: darme de baja</label>
             </fieldset>

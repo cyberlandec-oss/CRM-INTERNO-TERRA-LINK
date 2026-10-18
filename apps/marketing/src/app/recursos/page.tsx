@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { resources, resourcesIndex } from "@/content/marketing/resources-neutral";
+import { resources, resourcesIndex } from "@/content/marketing/resources";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { Icon } from "@/components/ui/Icon";
 

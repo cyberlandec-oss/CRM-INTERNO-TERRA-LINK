@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { settings } from "@/db/schema";
 import { DEFAULT_SCORING, type ScoringConfig } from "@/lib/scoring/config";
+import { DEFAULT_WEB, type WebSettings } from "@/lib/web/config";
 
 /** Ajustes operativos. Valores por defecto según MKT-04 §1, MKT-06 §1.3, MKT-07 y MKT-08. Editables por el superusuario. */
 export type GeneralSettings = {
@@ -54,8 +55,8 @@ export const DEFAULT_GENERAL: GeneralSettings = {
   campaignStart: "2026-10-01",
 };
 
-type SettingMap = { general: GeneralSettings; scoring: ScoringConfig };
-const DEFAULTS: SettingMap = { general: DEFAULT_GENERAL, scoring: DEFAULT_SCORING };
+type SettingMap = { general: GeneralSettings; scoring: ScoringConfig; web: WebSettings };
+const DEFAULTS: SettingMap = { general: DEFAULT_GENERAL, scoring: DEFAULT_SCORING, web: DEFAULT_WEB };
 
 function merge<T>(base: T, override: unknown): T {
   if (!override || typeof override !== "object" || Array.isArray(override)) return base;

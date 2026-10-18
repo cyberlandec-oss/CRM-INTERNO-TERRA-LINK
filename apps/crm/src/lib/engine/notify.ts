@@ -4,7 +4,7 @@ import { notifications, users } from "@/db/schema";
 import { sendInternal } from "./mailer";
 
 export type NotifyInput = {
-  kind: "handoff_nuevo" | "sla_vencido" | "reasignar" | "mql" | "abm_eligible" | "abm_sin_actividad" | "demo_sin_cierre" | "opp_vencida" | "respuesta" | "sistema";
+  kind: "handoff_nuevo" | "sla_vencido" | "reasignar" | "mql" | "abm_eligible" | "abm_sin_actividad" | "demo_sin_cierre" | "opp_vencida" | "respuesta" | "interes_web" | "en_el_sitio" | "sistema";
   title: string;
   body?: string;
   href?: string;

@@ -15,6 +15,20 @@
       "when": 1791437802143,
       "tag": "0001_email_verification",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792358745708,
+      "tag": "0002_web_tracking",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792362147725,
+      "tag": "0003_cacao_restore",
+      "breakpoints": true
     }
   ]
 }

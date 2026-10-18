@@ -22,7 +22,7 @@ export default async function NewCampaign({ searchParams }: PageProps<"/correos/
           <div className="field full"><label htmlFor="preheader">Preheader</label><input id="preheader" name="preheader" type="text" /></div>
           <div className="field full"><label htmlFor="body">Texto (se agrega «Hola, {"{{nombre}}"}:», la firma y el pie legal con la baja)</label><textarea id="body" name="body" required style={{ minHeight: 220 }} /></div>
           <div className="field"><label htmlFor="ctaLabel">Botón</label><input id="ctaLabel" name="ctaLabel" type="text" /></div>
-          <div className="field"><label htmlFor="ctaUrl">Enlace (ej. /servicios)</label><input id="ctaUrl" name="ctaUrl" type="text" /></div>
+          <div className="field"><label htmlFor="ctaUrl">Enlace (ej. /blog/eudr-fechas-vigentes)</label><input id="ctaUrl" name="ctaUrl" type="text" /></div>
         </div>
         <fieldset style={{ border: "1px solid var(--linea-2)", borderRadius: 8 }}>
           <legend className="label">Audiencia</legend>

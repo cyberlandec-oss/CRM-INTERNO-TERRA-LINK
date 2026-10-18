@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fillVars, missingVars, renderEmail } from "@/lib/email/render";
-import { PLAN_TEMPLATES } from "@/lib/email/templates-plan-neutral";
-import { EXTRA_TEMPLATES } from "@/lib/email/templates-extra-neutral";
+import { PLAN_TEMPLATES } from "@/lib/email/templates-plan";
+import { EXTRA_TEMPLATES } from "@/lib/email/templates-extra";
 
 const opts = { token: "tok", publicUrl: "https://crm.agtech.ec", siteUrl: "https://agtech.ec", senderName: "Ana", senderTitle: "Comercial", companyLegalName: "AG TECH EC S.A.", preferencesUrl: "https://crm.agtech.ec/preferencias?t=abc" };
 
@@ -28,15 +28,15 @@ describe("Render de correos", () => {
     expect(missingVars("{{fecha_demo}} {{nombre}}", { nombre: "A" })).toEqual(["fecha_demo"]);
     expect(fillVars("{{a}}-{{b}}", { a: 1 })).toBe("1-");
   });
-  it("todas las plantillas tienen asunto y texto y no contienen copy del producto anterior", () => {
+  it("todas las plantillas tienen asunto y texto, y ninguna promete cumplimiento EUDR", () => {
     for (const t of [...PLAN_TEMPLATES, ...EXTRA_TEMPLATES]) {
       expect(t.subject.length, t.key).toBeGreaterThan(3);
       expect(t.body.length, t.key).toBeGreaterThan(5);
-      expect(/EUDR|cacao|Terra Link|trazabilidad|parcelas|embarques/i.test(t.subject + t.body), t.key).toBe(false);
+      expect(/(?<!no )(garantiza|certifica)(mos)? el cumplimiento/i.test(t.subject + t.body), t.key).toBe(false);
     }
   });
-  it("hay módulo por segmento para los correos 2 y 6", () => {
-    for (const seg of ["small-business", "growing-teams", "enterprise", "other"]) {
+  it("hay módulo por segmento para los correos 2 y 6 (MKT-04 §4)", () => {
+    for (const seg of ["exportador", "procesador", "acopiador", "cooperativa", "comprador", "enterprise"]) {
       expect(PLAN_TEMPLATES.some((t) => t.key === `n02_${seg}`)).toBe(true);
       expect(PLAN_TEMPLATES.some((t) => t.key === `n06_${seg}`)).toBe(true);
     }

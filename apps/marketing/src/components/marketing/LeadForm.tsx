@@ -1,5 +1,6 @@
 "use client";
 
+import { consentHeaders } from "@/lib/visitor/tracker";
 import { useEffect, useRef, useState } from "react";
 import { ContactFields, readContact } from "./ContactFields";
 import {
@@ -17,21 +18,24 @@ import { WHATSAPP, whatsappHref, type WhatsAppIntent } from "@/lib/contact/whats
 import { resourceFiles } from "@/content/marketing/site";
 import { VerifyPending } from "./VerifyPending";
 
+const PLAN_NAME: Record<string, string> = { starter: "Starter", professional: "Professional", business: "Business", enterprise: "Enterprise" };
+
 type Status = "idle" | "submitting" | "pending" | "success" | "error";
 
-const FIELD_ORDER: FieldName[] = ["firstName", "lastName", "company", "jobTitle", "email", "companyType", "market", "businessNeed", "message", "consent"];
+const FIELD_ORDER: FieldName[] = ["firstName", "lastName", "company", "jobTitle", "email", "companyType", "market", "traceabilityStatus", "message", "consent"];
 
 const INTENT: Record<LeadType, WhatsAppIntent> = { demo: "demo", diagnosis: "diagnosis", resource: "resource", contact: "contact" };
 
 const SUCCESS: Record<LeadType, { title: string; text: string }> = {
   demo: { title: "Gracias. Su solicitud de demostración está confirmada.", text: "Nuestro equipo le contactará en menos de 4 horas hábiles para coordinar una demostración adaptada a su operación. Si prefiere avanzar ahora, escríbanos por WhatsApp." },
-  diagnosis: { title: "Gracias. Recibimos sus respuestas.", text: "Le contactaremos para conversar sobre sus prioridades. También puede escribirnos por WhatsApp." },
+  diagnosis: { title: "Gracias. Recibimos su interés en el diagnóstico.", text: "Le contactaremos con los siguientes pasos para evaluar la trazabilidad de su operación. También puede escribirnos por WhatsApp." },
   resource: { title: "Listo. Su recurso está disponible.", text: "Descárguelo ahora. Si quiere comentarlo con nuestro equipo, escríbanos por WhatsApp." },
-  contact: { title: "Gracias. Su mensaje está confirmado.", text: "El equipo de AG TECH EC revisará su solicitud. Si prefiere, continúe la conversación por WhatsApp." },
+  contact: { title: "Gracias. Su mensaje está confirmado.", text: "El equipo de Terra Link le responderá en menos de 4 horas hábiles. Si prefiere, continúe la conversación por WhatsApp." },
 };
 
 /**
- * Formulario público para contacto, cuestionario y solicitudes de información.
+ * Formulario inicial de 8 campos (MKT-00 §5) para demo, diagnóstico, recursos y contacto.
+ * Opción B (MKT-01 §3.2): tras el envío, la confirmación ofrece continuar por WhatsApp.
  */
 export function LeadForm({ type, submitLabel, resourceId, showMessage }: { type: LeadType; submitLabel: string; resourceId?: string; showMessage?: boolean }) {
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -39,6 +43,7 @@ export function LeadForm({ type, submitLabel, resourceId, showMessage }: { type:
   const [requestId, setRequestId] = useState<string | null>(null);
   const [lead, setLead] = useState<{ firstName: string; company: string; segment?: string; refCta: string } | null>(null);
   const [pending, setPending] = useState<{ pendingId: string; email: string; testLink?: string } | null>(null);
+  const [plan, setPlan] = useState<string | null>(null);
   const [errorCode, setErrorCode] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const withMessage = showMessage ?? (type === "demo" || type === "contact");
@@ -49,6 +54,9 @@ export function LeadForm({ type, submitLabel, resourceId, showMessage }: { type:
     const companyType = segmento ? COMPANY_TYPE_BY_SEGMENT[segmento] : undefined;
     const select = formRef.current?.querySelector<HTMLSelectElement>("#companyType");
     if (companyType && select) select.value = companyType;
+    // Desde /precios: ?plan=professional queda registrado en el mensaje para el comercial
+    const p = new URLSearchParams(window.location.search).get("plan");
+    if (p && PLAN_NAME[p]) setPlan(PLAN_NAME[p]);
   }, []);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -56,6 +64,7 @@ export function LeadForm({ type, submitLabel, resourceId, showMessage }: { type:
     const data = new FormData(event.currentTarget);
     const attribution = getAttribution();
     const payload: Partial<LeadInput> = { type, resourceId, ...readContact(data), attribution };
+    if (plan && type === "demo") payload.message = `[Plan de interés: ${plan}] ${payload.message ?? ""}`.trim();
 
     const clientErrors = validateLead(payload);
     setErrors(clientErrors);
@@ -67,7 +76,7 @@ export function LeadForm({ type, submitLabel, resourceId, showMessage }: { type:
 
     setStatus("submitting");
     try {
-      const response = await fetch("/api/leads", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+      const response = await fetch("/api/leads", { method: "POST", headers: { "content-type": "application/json", ...consentHeaders() }, body: JSON.stringify(payload) });
       const result = (await response.json()) as { ok: boolean; fields?: FieldErrors; requestId?: string; pending?: boolean; pendingId?: string; email?: string; testLink?: string; error?: string };
       setErrorCode(result.error ?? null);
       setRequestId(result.requestId ?? null);
@@ -118,7 +127,7 @@ export function LeadForm({ type, submitLabel, resourceId, showMessage }: { type:
           <p className="form-success__next">
             ¿Quiere saber en qué punto está su operación?{" "}
             <a className="text-link" href="/diagnostico" onClick={() => track("DIAGNOSIS_CTA_CLICKED", { section: "resource_success", cta_id: "resource_success_diagnosis", destination: "/diagnostico", resource_id: resourceId })}>
-              Revisar prioridades comerciales
+              Evaluar mi trazabilidad (6 minutos)
             </a>
           </p>
         )}
@@ -154,6 +163,7 @@ export function LeadForm({ type, submitLabel, resourceId, showMessage }: { type:
         </div>
       )}
 
+      {plan && type === "demo" && <p className="field__hint">Plan de interés: <strong>{plan}</strong>. Lo revisaremos en la demostración.</p>}
       {(type === "demo" || type === "contact") && <p className="field__hint">Le enviaremos un enlace para confirmar su correo antes de registrar la solicitud.</p>}
 
       <button type="submit" className="btn btn--primary" disabled={status === "submitting"}>

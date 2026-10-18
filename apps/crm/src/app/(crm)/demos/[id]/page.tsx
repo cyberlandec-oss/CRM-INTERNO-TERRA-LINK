@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { WebActivity } from "@/components/WebActivity";
+import { contactWebSummary } from "@/lib/engine/web";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { asc, desc, eq } from "drizzle-orm";
@@ -19,6 +21,7 @@ export default async function HandoffPage({ params, searchParams }: PageProps<"/
   const sp = await searchParams;
   const [row] = await db.select({ h: handoffs, c: contacts }).from(handoffs).innerJoin(contacts, eq(contacts.id, handoffs.contactId)).where(eq(handoffs.id, id));
   if (!row) notFound();
+  const web = await contactWebSummary(row.c.id, row.c.firstConversionAt);
   const { h, c } = row;
   const [acts, team] = await Promise.all([
     db.select({ a: activities, who: users.name }).from(activities).leftJoin(users, eq(users.id, activities.userId)).where(eq(activities.contactId, c.id)).orderBy(desc(activities.at)).limit(30),
@@ -54,7 +57,7 @@ export default async function HandoffPage({ params, searchParams }: PageProps<"/
             <dl className="kv mt">
               <dt>Contacto</dt><dd>{String(summary.contacto?.nombre ?? "")} · {String(summary.contacto?.cargo ?? "")} · <a href={`mailto:${c.email}`}>{c.email}</a>{c.phone ? ` · ${c.phone}` : ""} · opt-in {summary.contacto?.opt_in ? "sí" : "no"}</dd>
               <dt>Cuenta</dt><dd>{String(summary.cuenta?.empresa ?? "")} · {String(summary.cuenta?.tipo ?? "")} · {String(summary.cuenta?.mercado ?? "")} · Account Score {String(summary.cuenta?.account_score ?? "—")} · {String(summary.cuenta?.tier ?? "")}</dd>
-              <dt>Situación</dt><dd>Prioridad: {String(summary.situacion?.necesidad ?? "")}<br />{String(summary.situacion?.diagnostico ?? "")}</dd>
+              <dt>Situación</dt><dd>Trazabilidad: {String(summary.situacion?.trazabilidad ?? "")}<br />{String(summary.situacion?.diagnostico ?? "")}</dd>
               <dt>Brechas principales</dt><dd>{Array.isArray(summary.situacion?.brechas) && (summary.situacion.brechas as string[]).length ? (summary.situacion.brechas as string[]).join(" · ") : "—"}</dd>
               <dt>Intención</dt><dd>{String(summary.intencion?.disparador ?? "")} · Lead Score {String(summary.intencion?.lead_score ?? "")} {summary.intencion?.mql ? "· MQL" : ""}</dd>
               <dt>Atribución</dt><dd>Primer toque {String(summary.atribucion?.primer ?? "")} · último {String(summary.atribucion?.ultimo ?? "")} · CTA {String(summary.atribucion?.cta ?? "—")}</dd>
@@ -62,13 +65,15 @@ export default async function HandoffPage({ params, searchParams }: PageProps<"/
             </dl>
           </section>
 
+          <WebActivity data={web} compact />
+
           <section className="card">
             <h2>Descubrimiento (primera llamada)</h2>
             <form action={discoveryAction.bind(null, id)} className="form-grid mt">
               {[
-                ["organizationSize", "Tamaño de la organización"],
-                ["teamSize", "Tamaño del equipo"],
-                ["audience", "Público o clientes prioritarios"],
+                ["volumen", "Volumen anual aproximado"],
+                ["productores", "Productores o proveedores"],
+                ["compradores", "Compradores principales"],
                 ["plazo", "Plazo o evento que motiva la búsqueda"],
                 ["decide", "Quién decide"],
                 ["usa", "Quién usa"],

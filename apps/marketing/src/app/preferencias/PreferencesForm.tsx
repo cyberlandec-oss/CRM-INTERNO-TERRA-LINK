@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { track } from "@/lib/analytics/track";
 
 const OPTIONS = [
-  { value: "todo", label: "Recibir todo", text: "Noticias y recursos de AG TECH EC. Como máximo un correo cada 3 días." },
-  { value: "solo_recursos", label: "Solo recursos nuevos", text: "Un aviso cuando publiquemos nuevos materiales." },
+  { value: "todo", label: "Recibir todo", text: "Recursos, guías y novedades de AG TECH EC y Terra Link. Como máximo un correo cada 3 días." },
+  { value: "solo_recursos", label: "Solo recursos nuevos", text: "Un aviso cuando publiquemos una guía o checklist nuevo." },
   { value: "baja", label: "Darme de baja", text: "No volverá a recibir correos de marketing. Seguiremos respondiendo si nos escribe." },
 ];
 

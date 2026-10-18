@@ -23,7 +23,7 @@ export type FlowStep = { id: string; label: string; hint: string; icon: IconName
 
 export type Step = { step: string; title: string; description: string };
 
-export type SegmentId = "small-business" | "growing-teams" | "enterprise" | "other";
+export type SegmentId = "exportadores" | "cooperativas" | "compradores" | "enterprise";
 
 export type Segment = {
   id: SegmentId;
@@ -43,6 +43,21 @@ export type HomeContent = {
   howItWorks: { title: string; subtitle: string; steps: Step[]; cta: Cta };
   capabilities: { title: string; subtitle: string; items: Card[] };
   segments: { title: string; subtitle: string; items: Segment[] };
+  traceability: {
+    title: string;
+    subtitle: string;
+    nodes: string[];
+    states: Record<"backward" | "forward", { label: string; hint: string; title: string; text: string; example: string }>;
+    exampleLabel: string;
+  };
+  eudr: { eyebrow: string; title: string; intro: string; items: Card[]; lifecycle?: { label: string; hint: string }[]; lifecycleNote?: string; cta: Cta; disclaimer: string };
+  roles: { eyebrow: string; title: string; subtitle: string; groups: { id: string; label: string; icon: IconName; roles: { name: string; does: string }[] }[]; note: string };
+  buyer: {
+    eyebrow: string; title: string; subtitle: string;
+    lot: { code: string; caption: string; rows: { label: string; value: string; tone?: "ok" | "info" | "warn" }[]; actions: string[] };
+    points: string[]; cta: Cta; disclaimer: string;
+  };
+  differentiators: { title: string; subtitle: string; items: Card[] };
   integrations: { title: string; intro: string; items: { id: string; text: string; icon: IconName }[]; cta: Cta };
   resources: { title: string; subtitle: string; items: Resource[]; all: Cta };
   finalCta: { title: string; subtitle: string; primary: Cta; secondary: Cta; microcopy: string };

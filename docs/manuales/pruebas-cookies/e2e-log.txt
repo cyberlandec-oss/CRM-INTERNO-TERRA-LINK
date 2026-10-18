@@ -1,0 +1,26 @@
+OK   A · cookie agtech_vid creada al aceptar (httpOnly, 12 meses)
+OK   A · vista de la Home registrada con UTM
+OK   A · una sola sesión entre páginas · 1
+OK   A · lectura registrada (page_engaged en /recursos)
+OK   A · anónimo: sin contacto todavía
+OK   A · visitante unido al contacto al confirmar
+OK   A · páginas previas pasan a la ficha
+OK   A · evento WEB_HISTORY_LINKED
+OK   A · PRODUCT_VIEWED por recorrido previo (+3)
+OK   A · agtech_cid guardada (aceptó analítica)
+OK   A · SITE_VISIT al volver
+OK   A · aviso «Está en el sitio ahora» (contacto sin atender)
+OK   A · interés alto: páginas de alta intención en 2 días
+OK   A · no duplica PRODUCT_VIEWED dentro de 7 días
+OK   A · revocar borra agtech_vid y agtech_cid
+OK   A · revocar borra el visitante y sus páginas en el CRM
+OK   A · revocación contada (anónima)
+OK   A · tras revocar no se envían visitas
+OK   B · rechazo: ninguna llamada a /api/track · 0
+OK   B · rechazo: sin agtech_vid ni agtech_cid
+OK   B · el lead entra igual al CRM, sin recorrido web
+OK   C · GPC: no se registra aunque acepte
+OK   D · ficha muestra la actividad en el sitio
+OK   D · avisos de interés web visibles
+OK   D · dashboard Sitio y contenido con datos
+OK   sin errores de JavaScript

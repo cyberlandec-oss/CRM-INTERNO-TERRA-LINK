@@ -1,47 +1,51 @@
 /**
- * Validación compartida cliente/servidor para los formularios públicos.
+ * Formulario inicial de 8 campos (MKT-00 §5) — validación compartida cliente/servidor.
  * El servidor es la autoridad. Sin dependencias externas.
  */
 export const COMPANY_TYPES = [
-  { value: "servicios", label: "Servicios" },
-  { value: "tecnologia", label: "Tecnología" },
-  { value: "manufactura", label: "Manufactura" },
-  { value: "comercio", label: "Comercio" },
-  { value: "profesional", label: "Servicios profesionales" },
+  { value: "exportador", label: "Exportador" },
+  { value: "procesador", label: "Procesador" },
+  { value: "acopiador", label: "Acopiador" },
+  { value: "cooperativa", label: "Cooperativa o asociación" },
+  { value: "productor", label: "Productor" },
+  { value: "importador", label: "Importador o comprador" },
+  { value: "fabricante", label: "Fabricante" },
   { value: "otro", label: "Otro" },
 ] as const;
 
 export const MARKETS = [
-  { value: "ecuador", label: "Ecuador" },
+  { value: "ue", label: "Unión Europea" },
+  { value: "norteamerica", label: "Estados Unidos o Canadá" },
+  { value: "asia", label: "Asia" },
   { value: "latam", label: "América Latina" },
-  { value: "norteamerica", label: "Norteamérica" },
-  { value: "europa", label: "Europa" },
-  { value: "global", label: "Mercado global" },
+  { value: "nacional", label: "Mercado nacional (Ecuador)" },
   { value: "otro", label: "Otro o varios" },
 ] as const;
 
-export const BUSINESS_NEEDS = [
-  { value: "generar_contactos", label: "Generar más oportunidades" },
-  { value: "organizar_campanas", label: "Organizar campañas" },
-  { value: "mejorar_seguimiento", label: "Mejorar el seguimiento comercial" },
-  { value: "medir_resultados", label: "Medir resultados" },
+export const TRACEABILITY_STATUS = [
+  { value: "sin_sistema", label: "Sin sistema" },
+  { value: "parcial_manual", label: "Parcial o manual (hojas de cálculo, cuadernos)" },
+  { value: "sistema_implementado", label: "Sistema implementado" },
+  { value: "mejorar_reemplazar", label: "Buscando mejorar o reemplazar" },
 ] as const;
 
-/** Tipo de organización → segmento del sitio. */
-export const SEGMENT_BY_COMPANY_TYPE: Record<string, "small-business" | "growing-teams" | "enterprise" | "other"> = {
-  servicios: "small-business",
-  tecnologia: "growing-teams",
-  manufactura: "enterprise",
-  comercio: "growing-teams",
-  profesional: "small-business",
-  otro: "other",
+/** Tipo de empresa → segmento de contenido (MKT-01 §3.4). Enterprise se identifica por la cuenta. */
+export const SEGMENT_BY_COMPANY_TYPE: Record<string, "exportadores" | "cooperativas" | "compradores" | null> = {
+  exportador: "exportadores",
+  procesador: "exportadores",
+  acopiador: "cooperativas",
+  cooperativa: "cooperativas",
+  productor: "cooperativas",
+  importador: "compradores",
+  fabricante: "compradores",
+  otro: null,
 };
 
+/** Segmento de la landing → tipo de empresa sugerido en el formulario. */
 export const COMPANY_TYPE_BY_SEGMENT: Record<string, string> = {
-  "small-business": "servicios",
-  "growing-teams": "tecnologia",
-  enterprise: "manufactura",
-  other: "otro",
+  exportadores: "exportador",
+  cooperativas: "cooperativa",
+  compradores: "importador",
 };
 
 export type LeadType = "demo" | "diagnosis" | "resource" | "contact";
@@ -56,7 +60,7 @@ export type LeadInput = {
   email: string;
   companyType: string;
   market: string;
-  businessNeed: string;
+  traceabilityStatus: string;
   message?: string;
   consent: boolean;
   marketingOptIn?: boolean;
@@ -66,7 +70,7 @@ export type LeadInput = {
 
 export type FieldName =
   | "firstName" | "lastName" | "company" | "jobTitle" | "email"
-  | "companyType" | "market" | "businessNeed" | "message" | "consent";
+  | "companyType" | "market" | "traceabilityStatus" | "message" | "consent";
 
 export type FieldErrors = Partial<Record<FieldName, string>>;
 
@@ -84,7 +88,7 @@ export function validateLead(input: Partial<LeadInput>): FieldErrors {
   if (!EMAIL.test(text(input.email))) errors.email = "Indique un correo electrónico válido.";
   if (!has(COMPANY_TYPES, input.companyType)) errors.companyType = "Seleccione el tipo de empresa.";
   if (!has(MARKETS, input.market)) errors.market = "Seleccione su mercado o destino principal.";
-  if (!has(BUSINESS_NEEDS, input.businessNeed)) errors.businessNeed = "Seleccione su prioridad comercial principal.";
+  if (!has(TRACEABILITY_STATUS, input.traceabilityStatus)) errors.traceabilityStatus = "Seleccione el estado actual de su trazabilidad.";
   if (text(input.message).length > 1000) errors.message = "El mensaje no puede superar 1000 caracteres.";
   if (input.consent !== true) errors.consent = "Necesitamos su autorización para responder a su solicitud.";
   return errors;

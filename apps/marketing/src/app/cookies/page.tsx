@@ -34,16 +34,16 @@ export default function CookiesPage() {
             <td>Se borran al cerrar el navegador</td>
           </tr>
           <tr>
-            <td><strong>Seguimiento de su solicitud</strong><br />Propia, se crea al enviar un formulario</td>
-            <td><code>agtech_cid</code> (cookie)</td>
-            <td>Identificador cifrado, sin datos personales, que relaciona su solicitud con las páginas que visite después. Solo se usa si acepta las cookies analíticas; si no, no se registra ninguna visita.</td>
-            <td>180 días</td>
+            <td><strong>Analítica propia</strong><br />Solo con su permiso</td>
+            <td><code>agtech_vid</code> (cookie) y <code>agtech.visit_session</code> (almacenamiento local)</td>
+            <td>Identificador aleatorio, sin datos personales, para contar visitas y saber qué páginas y artículos interesan más. Registra la página, su título, el tiempo de lectura, la página de referencia y la campaña (UTM). No registra lo que escribe en formularios ni le sigue en otros sitios. Si completa un formulario, sus visitas anteriores y posteriores se relacionan con su solicitud para que el equipo le atienda mejor.</td>
+            <td>12 meses desde su última visita (la sesión se cierra tras 30 minutos sin actividad)</td>
           </tr>
           <tr>
-            <td><strong>Analítica</strong><br />Solo con su permiso</td>
-            <td>[Herramienta de analítica y nombres de sus cookies]</td>
-            <td>Medir visitas, páginas vistas y uso de botones para mejorar el contenido.</td>
-            <td>[Según la herramienta]</td>
+            <td><strong>Seguimiento de su solicitud</strong><br />Solo con su permiso, se crea al enviar un formulario</td>
+            <td><code>agtech_cid</code> (cookie)</td>
+            <td>Identificador cifrado, sin datos personales, que relaciona su solicitud con las páginas que visite después. Si no acepta la analítica no se crea.</td>
+            <td>180 días</td>
           </tr>
           <tr>
             <td><strong>Marketing</strong><br />Solo con su permiso</td>
@@ -55,7 +55,10 @@ export default function CookiesPage() {
       </table>
 
       <h2>Sin su permiso no medimos</h2>
-      <p>Mientras no acepte la analítica, los eventos de uso no salen de su navegador. Si rechaza, el sitio funciona igual.</p>
+      <p>Mientras no acepte la analítica, los eventos de uso no salen de su navegador y no se crean <code>agtech_vid</code> ni <code>agtech_cid</code>. Si rechaza, el sitio funciona igual. También respetamos la señal «Global Privacy Control» de su navegador: si está activa, no registramos visitas aunque haya aceptado.</p>
+
+      <h2>Si cambia de opinión</h2>
+      <p>Al retirar el permiso de analítica borramos las cookies <code>agtech_vid</code> y <code>agtech_cid</code> y eliminamos de nuestros sistemas las páginas registradas con ese identificador. Las visitas de personas que no completan un formulario se eliminan a los 90 días.</p>
 
       <h2>Cómo borrar estos datos</h2>
       <p>Puede borrar las cookies y el almacenamiento del sitio desde la configuración de privacidad de su navegador. Al hacerlo, le volveremos a preguntar sus preferencias.</p>

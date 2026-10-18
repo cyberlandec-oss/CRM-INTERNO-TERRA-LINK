@@ -16,7 +16,7 @@ export default function ContactoPage() {
         <div className="container">
           <p className="eyebrow">Contacto</p>
           <h1 id="page-title">Hable con nuestro equipo</h1>
-          <p>Cuéntenos sobre su organización y sus prioridades de marketing o ventas. Al enviar el formulario podrá continuar la conversación por WhatsApp ({WHATSAPP.display}).</p>
+          <p>Cuéntenos quién es y qué necesita revisar de su trazabilidad. Al enviar el formulario podrá continuar la conversación por WhatsApp ({WHATSAPP.display}).</p>
         </div>
       </section>
       <div className="page-body">

@@ -56,8 +56,8 @@ export default function PrivacidadPage() {
         <table>
           <tbody>
             <tr><th scope="row">Responsable</th><td>AG TECH EC ([Razón social], RUC [número]) · {OFFICE.street}, {OFFICE.city}, {OFFICE.country} · {OFFICE.phoneDisplay}</td></tr>
-            <tr><th scope="row">Qué datos</th><td>Los que usted escribe en los formularios (nombre, empresa, cargo, correo, tipo de organización, mercado, necesidad comercial y, si lo completa, el cuestionario), el origen de su visita y, solo si las acepta, cookies de analítica.</td></tr>
-            <tr><th scope="row">Para qué</th><td>Responder a su solicitud de contacto o cuestionario y, solo si lo autoriza aparte, enviarle novedades por correo.</td></tr>
+            <tr><th scope="row">Qué datos</th><td>Los que usted escribe en los formularios (nombre, empresa, cargo, correo, tipo de empresa, mercado, estado de su trazabilidad y, si lo completa, el diagnóstico), el origen de su visita y, solo si las acepta, cookies de analítica.</td></tr>
+            <tr><th scope="row">Para qué</th><td>Responder a su solicitud (demostración, diagnóstico, recurso o contacto) y, solo si lo autoriza aparte, enviarle recursos por correo.</td></tr>
             <tr><th scope="row">Base legal</th><td>Su consentimiento y la atención de su solicitud previa a un posible contrato.</td></tr>
             <tr><th scope="row">Con quién</th><td>Solo con proveedores que nos prestan servicios (alojamiento, gestión de contactos, correo) y por nuestra cuenta. No vendemos sus datos.</td></tr>
             <tr><th scope="row">Sus derechos</th><td>Acceso, rectificación y actualización, eliminación, oposición, portabilidad, suspensión, no ser objeto de decisiones solo automatizadas y revocación del consentimiento.</td></tr>
@@ -68,27 +68,31 @@ export default function PrivacidadPage() {
 
       <h2 id="responsable">1. Quién es el responsable</h2>
       <ul>
-        <li><strong>Responsable del tratamiento:</strong> [Razón social], que opera con el nombre comercial AG TECH EC.</li>
+        <li><strong>Responsable del tratamiento:</strong> [Razón social], que opera con el nombre comercial AG TECH EC. Terra Link es la plataforma de trazabilidad de AG TECH EC.</li>
         <li><strong>RUC:</strong> [número].</li>
         <li><strong>Domicilio:</strong> {OFFICE.street}, {OFFICE.city}, {OFFICE.country}.</li>
         <li><strong>Teléfono:</strong> <a href={OFFICE.phoneHref}>{OFFICE.phoneDisplay}</a>.</li>
         <li><strong>Correo para temas de privacidad:</strong> [correo de privacidad].</li>
         <li><strong>Delegado de protección de datos:</strong> [nombre y contacto, si corresponde designarlo].</li>
       </ul>
-      <p>Esta política se aplica a los datos que recogemos en este sitio web, en sus formularios y en las conversaciones que usted inicie con nosotros por correo o WhatsApp.</p>
+      <p>
+        Esta política se aplica a los datos que recogemos en este sitio web, en sus formularios y en las conversaciones que usted inicie con
+        nosotros desde él (correo o WhatsApp). Los datos que nuestros clientes registran dentro de la plataforma Terra Link se rigen por el
+        contrato y las condiciones de servicio de esa plataforma.
+      </p>
 
       <h2 id="datos">2. Qué datos tratamos</h2>
       <table tabIndex={0} aria-label="Datos que tratamos">
         <thead><tr><th>Categoría</th><th>Datos</th><th>De dónde vienen</th></tr></thead>
         <tbody>
           <tr><td>Identificación y contacto profesional</td><td>Nombre, apellido, empresa u organización, cargo y correo corporativo.</td><td>Usted, en los formularios.</td></tr>
-          <tr><td>Perfil de su organización</td><td>Tipo de organización, mercado y prioridad comercial principal.</td><td>Usted, en los formularios.</td></tr>
-          <tr><td>Cuestionario comercial</td><td>Sus respuestas y el resumen generado a partir de ellas.</td><td>Usted, si completa el cuestionario.</td></tr>
+          <tr><td>Perfil de su organización</td><td>Tipo de empresa, mercado o destino principal y estado actual de su trazabilidad.</td><td>Usted, en los formularios.</td></tr>
+          <tr><td>Diagnóstico de trazabilidad</td><td>Sus respuestas a las 20 preguntas y el resultado por bloque.</td><td>Usted, si completa el diagnóstico.</td></tr>
           <tr><td>Mensajes</td><td>El texto que escriba en el formulario de contacto y lo que nos envíe por correo o WhatsApp, incluido su número de teléfono.</td><td>Usted, si decide escribirnos.</td></tr>
           <tr><td>Preferencias</td><td>Si acepta recibir comunicaciones, qué temas prefiere y, si se da de baja, la fecha de la baja.</td><td>Usted, en los formularios y en la página de preferencias.</td></tr>
           <tr><td>Origen de la visita</td><td>Campaña o enlace por el que llegó (parámetros UTM), página y botón desde el que envió el formulario, fecha y hora.</td><td>El sitio, al enviar un formulario.</td></tr>
           <tr><td>Datos técnicos</td><td>Dirección IP y datos del navegador, usados para seguridad y para evitar envíos automatizados.</td><td>El sitio, de forma automática.</td></tr>
-          <tr><td>Uso del sitio</td><td>Páginas visitadas y botones pulsados.</td><td>Solo si acepta las cookies de analítica.</td></tr>
+          <tr><td>Uso del sitio</td><td>Páginas visitadas, tiempo de lectura, página de referencia, campaña (UTM) y botones pulsados, con un identificador aleatorio. Si envía un formulario, se relacionan con su solicitud.</td><td>Solo si acepta las cookies de analítica.</td></tr>
         </tbody>
       </table>
       <p>
@@ -101,12 +105,12 @@ export default function PrivacidadPage() {
       <table tabIndex={0} aria-label="Finalidades y bases legales">
         <thead><tr><th>Finalidad</th><th>Base legal (art. 7 LOPDP)</th></tr></thead>
         <tbody>
-          <tr><td>Responder a su solicitud de contacto o cuestionario y coordinar una conversación.</td><td>Su consentimiento y la ejecución de medidas precontractuales a petición suya.</td></tr>
-          <tr><td>Calcular y mostrarle un resumen de sus respuestas al cuestionario.</td><td>Su consentimiento.</td></tr>
+          <tr><td>Responder a su solicitud de demostración, diagnóstico, recurso o contacto, y entregarle lo que pidió.</td><td>Su consentimiento y la ejecución de medidas precontractuales a petición suya.</td></tr>
+          <tr><td>Calcular y mostrarle el resultado del diagnóstico de trazabilidad.</td><td>Su consentimiento.</td></tr>
           <tr><td>Ordenar las solicitudes según el tipo de organización e interés para que le atienda la persona adecuada (ver la sección 4).</td><td>Su consentimiento.</td></tr>
           <tr><td>Hacer seguimiento comercial de su solicitud (coordinar la demostración, enviarle el resumen y la propuesta).</td><td>Ejecución de medidas precontractuales a petición suya.</td></tr>
-          <tr><td>Enviarle por correo noticias y recursos de AG TECH EC.</td><td>Su consentimiento específico, solo si marca la casilla opcional. Puede retirarlo en cualquier momento.</td></tr>
-          <tr><td>Medir el uso del sitio para mejorarlo.</td><td>Su consentimiento a las cookies de analítica.</td></tr>
+          <tr><td>Enviarle por correo recursos, guías y novedades sobre trazabilidad.</td><td>Su consentimiento específico, solo si marca la casilla opcional. Puede retirarlo en cualquier momento.</td></tr>
+          <tr><td>Medir el uso del sitio para mejorarlo y, si nos envió una solicitud, conocer qué páginas y contenidos le interesaron para atenderle mejor (no se toman decisiones automáticas con efectos jurídicos: un miembro del equipo revisa cada caso).</td><td>Su consentimiento a las cookies de analítica, que puede retirar en cualquier momento.</td></tr>
           <tr><td>Proteger el sitio y los formularios frente a abusos, fraudes y envíos automatizados.</td><td>Interés legítimo de AG TECH EC en la seguridad de sus sistemas.</td></tr>
           <tr><td>Conservar la prueba de su consentimiento y atender reclamos o requerimientos de autoridades.</td><td>Cumplimiento de obligaciones legales.</td></tr>
         </tbody>
@@ -116,7 +120,8 @@ export default function PrivacidadPage() {
       <h2 id="decisiones">4. Clasificación de solicitudes y decisiones automatizadas</h2>
       <p>
         Usamos reglas para ordenar las solicitudes según el perfil de la organización y el interés mostrado (por ejemplo, para decidir a quién
-        contactar primero). Para eso asignamos una puntuación interna con su tipo de organización, mercado, cargo, necesidad comercial e interacciones con nuestros canales. El cuestionario ofrece un resumen orientativo de sus respuestas.
+        contactar primero o qué contenido enviarle). Para eso asignamos una puntuación interna con su tipo de organización, mercado, cargo y las interacciones que usted tiene con nuestros correos, recursos y páginas de soluciones. El resultado del diagnóstico es una lectura orientativa de sus respuestas: no evalúa ni
+        certifica el cumplimiento de ninguna norma.
       </p>
       <p>
         Estas reglas no producen decisiones con efectos jurídicos sobre usted ni le afectan de forma significativa: siempre interviene una
@@ -128,6 +133,8 @@ export default function PrivacidadPage() {
         <thead><tr><th>Datos</th><th>Plazo</th></tr></thead>
         <tbody>
           <tr><td>Solicitudes, diagnóstico y seguimiento comercial</td><td>24 meses desde su última interacción con nosotros, salvo que se convierta en cliente (en ese caso, mientras dure la relación contractual y los plazos legales posteriores).</td></tr>
+          <tr><td>Visitas al sitio sin formulario (identificador aleatorio)</td><td>90 días; el identificador caduca a los 12 meses sin visitas.</td></tr>
+          <tr><td>Visitas al sitio relacionadas con su solicitud</td><td>12 meses desde cada visita. Se borran antes si retira el permiso de analítica.</td></tr>
           <tr><td>Comunicaciones comerciales</td><td>Hasta que retire su consentimiento. Después conservamos solo su correo en una lista de exclusión para no volver a escribirle.</td></tr>
           <tr><td>Prueba del consentimiento (fecha, texto aceptado y versión de esta política)</td><td>Mientras se traten los datos y durante el plazo de prescripción de posibles reclamos.</td></tr>
           <tr><td>Registros técnicos de seguridad</td><td>90 días.</td></tr>

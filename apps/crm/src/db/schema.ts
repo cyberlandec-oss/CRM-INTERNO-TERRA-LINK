@@ -138,6 +138,8 @@ export const contacts = pgTable("contacts", {
   phone: text("phone"),
   companyType: text("company_type"),
   market: text("market"),
+  traceabilityStatus: text("traceability_status"),
+  /** Legado de la versión genérica del sitio (oct-2026); ya no se captura. */
   businessNeed: text("business_need"),
   segment: text("segment"),
   freeEmail: boolean("free_email").notNull().default(false),
@@ -178,6 +180,11 @@ export const contacts = pgTable("contacts", {
   bounced: boolean("bounced").notNull().default(false),
   /** Primera vez que la persona confirmó su correo con el enlace enviado (formularios del sitio). */
   emailVerifiedAt: ts("email_verified_at"),
+  /** Actividad en el sitio (cookie agtech_vid, solo con consentimiento de analítica). Resumen de web_events. */
+  webFirstSeenAt: ts("web_first_seen_at"),
+  webLastSeenAt: ts("web_last_seen_at"),
+  webSessions: integer("web_sessions").notNull().default(0),
+  webPageviews: integer("web_pageviews").notNull().default(0),
 
   firstTouch: jsonb("first_touch").$type<Touch>(),
   lastTouch: jsonb("last_touch").$type<Touch>(),
@@ -220,6 +227,56 @@ export const events = pgTable("events", {
   dedupeKey: text("dedupe_key").unique(),
   userId: text("user_id"),
 }, (t) => [index("events_type_idx").on(t.type, t.occurredAt), index("events_contact_idx").on(t.contactId, t.occurredAt)]);
+
+// ---------------------------------------------------------------- Actividad en el sitio (MKT-15)
+
+/**
+ * Visitante del sitio identificado por la cookie propia agtech_vid (aleatoria, sin datos personales).
+ * Solo existe si la persona aceptó las cookies analíticas. Cuando confirma un formulario se une a su contacto
+ * y su recorrido previo pasa a la ficha. Sin contacto: se borra a los 13 meses sin visitas (y sus páginas a los 90 días).
+ */
+export const visitors = pgTable("visitors", {
+  id: text("id").primaryKey(), // valor de la cookie agtech_vid
+  contactId: text("contact_id").references(() => contacts.id, { onDelete: "cascade" }),
+  firstSeenAt: ts("first_seen_at").notNull().defaultNow(),
+  lastSeenAt: ts("last_seen_at").notNull().defaultNow(),
+  linkedAt: ts("linked_at"),
+  firstTouch: jsonb("first_touch").$type<WebTouch>(),
+  sessions: integer("sessions").notNull().default(0),
+  pageviews: integer("pageviews").notNull().default(0),
+  device: text("device"), // movil | escritorio
+}, (t) => [index("visitors_contact_idx").on(t.contactId), index("visitors_seen_idx").on(t.lastSeenAt)]);
+export type WebTouch = { utms?: Record<string, string>; referrerHost?: string; landing?: string; at?: string };
+
+export const webEvents = pgTable("web_events", {
+  id: id(),
+  visitorId: text("visitor_id").notNull().references(() => visitors.id, { onDelete: "cascade" }),
+  contactId: text("contact_id").references(() => contacts.id, { onDelete: "cascade" }),
+  sessionId: text("session_id").notNull(),
+  type: text("type").notNull(), // page_view | page_engaged | cta
+  path: text("path").notNull(),
+  pageGroup: text("page_group").notNull(),
+  title: text("title"),
+  referrerHost: text("referrer_host"),
+  utms: jsonb("utms").$type<Record<string, string>>(),
+  seconds: integer("seconds"),
+  scroll: integer("scroll"),
+  data: jsonb("data").$type<Record<string, unknown>>(),
+  occurredAt: ts("occurred_at").notNull().defaultNow(),
+}, (t) => [
+  index("web_events_visitor_idx").on(t.visitorId, t.occurredAt),
+  index("web_events_contact_idx").on(t.contactId, t.occurredAt),
+  index("web_events_time_idx").on(t.occurredAt),
+  index("web_events_session_idx").on(t.sessionId),
+]);
+export type WebEvent = typeof webEvents.$inferSelect;
+
+/** Decisiones del banner de cookies por día (conteo anónimo, sin identificadores). */
+export const consentStats = pgTable("consent_stats", {
+  day: text("day").notNull(), // AAAA-MM-DD (hora de Ecuador)
+  decision: text("decision").notNull(), // todas | rechazo | personalizado | revocado
+  count: integer("count").notNull().default(0),
+}, (t) => [uniqueIndex("consent_stats_pk").on(t.day, t.decision)]);
 
 // ---------------------------------------------------------------- Envíos pendientes de confirmar el correo (WF-01)
 
@@ -266,6 +323,7 @@ export const diagnoses = pgTable("diagnoses", {
   nextStep: text("next_step"),
   /** Plan sugerido al prospecto en la pantalla de resultados y en el correo dg1 (starter|professional|business|enterprise). */
   recommendedPlan: text("recommended_plan"),
+  recommendedPilot: boolean("recommended_pilot").notNull().default(false),
 }, (t) => [index("diagnoses_contact_idx").on(t.contactId)]);
 
 // ---------------------------------------------------------------- Workflows

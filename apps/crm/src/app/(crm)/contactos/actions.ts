@@ -11,7 +11,7 @@ import { applyPreference } from "@/lib/engine/ingest";
 import { afterChange } from "@/lib/engine/lifecycle";
 import { sendTemplateToContact } from "@/lib/engine/mailer";
 import { syncWorkflows } from "@/lib/engine/workflows";
-import { BUSINESS_NEEDS, BUYING_ROLE_LABEL, COMPANY_TYPES, MARKETS, SEGMENT_BY_COMPANY_TYPE } from "@/lib/options";
+import { BUYING_ROLE_LABEL, COMPANY_TYPES, MARKETS, SEGMENT_BY_COMPANY_TYPE, TRACEABILITY_STATUS } from "@/lib/options";
 import { parseLocalDateTime } from "@/lib/time/business";
 import { audit } from "@/lib/util/audit";
 import { back, bool, int, opt, s } from "@/lib/util/form";
@@ -42,7 +42,7 @@ export async function createContactAction(fd: FormData) {
       phone: opt(fd, "phone", 40),
       companyType: companyType || null,
       market: opt(fd, "market"),
-      businessNeed: opt(fd, "businessNeed"),
+      traceabilityStatus: opt(fd, "traceabilityStatus"),
       segment: SEGMENT_BY_COMPANY_TYPE[companyType] ?? null,
       freeEmail,
       source,
@@ -73,7 +73,7 @@ export async function updateContactAction(id: string, fd: FormData) {
     phone: opt(fd, "phone", 40),
     companyType: COMPANY_TYPES.some((t) => t.value === companyType) ? companyType : null,
     market: MARKETS.some((t) => t.value === s(fd, "market")) ? s(fd, "market") : null,
-    businessNeed: BUSINESS_NEEDS.some((need) => need.value === s(fd, "businessNeed")) ? s(fd, "businessNeed") : null,
+    traceabilityStatus: TRACEABILITY_STATUS.some((t) => t.value === s(fd, "traceabilityStatus")) ? s(fd, "traceabilityStatus") : null,
     segment: opt(fd, "segment"),
     buyingRole: role && role in BUYING_ROLE_LABEL ? (role as BuyingRole) : null,
     contactEngagement: opt(fd, "contactEngagement"),
@@ -176,7 +176,7 @@ export async function createOpportunityAction(id: string, fd: FormData) {
   if (!s(fd, "nextStep") || !nextStepAt) back(path(id), { error: "Una oportunidad exige un siguiente paso con fecha (MKT-06 §1)." });
   const [o] = await db
     .insert(opportunities)
-    .values({ name: s(fd, "name") || `${c.company ?? c.email} · ${s(fd, "plan") || "Oportunidad"}`, accountId: c.accountId, contactId: c.id, plan: opt(fd, "plan"), amountUsd: int(fd, "amountUsd"), nextStep: s(fd, "nextStep"), nextStepAt: nextStepAt!, source: c.source === "abm" ? "abm" : "inbound", ownerId: user.id })
+    .values({ name: s(fd, "name") || `${c.company ?? c.email} · ${s(fd, "plan") || "Terra Link"}`, accountId: c.accountId, contactId: c.id, plan: opt(fd, "plan"), amountUsd: int(fd, "amountUsd"), nextStep: s(fd, "nextStep"), nextStepAt: nextStepAt!, source: c.source === "abm" ? "abm" : "inbound", ownerId: user.id })
     .returning();
   await recordEvent({ contactId: c.id, accountId: c.accountId, type: "OPPORTUNITY_CREATED", source: "user", userId: user.id, data: { opportunityId: o.id, plan: o.plan } });
   await db.update(contacts).set({ lifecycle: "OPPORTUNITY" }).where(eq(contacts.id, c.id));

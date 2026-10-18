@@ -155,7 +155,7 @@ export function renderEmail(tpl: RenderInput, opts: RenderOptions): Rendered {
           prefUrl
             ? `<a href="${esc(prefUrl)}" style="color:#2B6650;">Elegir qué recibo</a> · <a href="${esc(prefUrl + (prefUrl.includes("?") ? "&" : "?") + "accion=baja")}" style="color:#2B6650;">Darme de baja</a> · `
             : ""
-        }<a href="${esc(opts.siteUrl.replace(/\/$/, ""))}/privacidad" style="color:#2B6650;">Política de privacidad</a><br>${esc(opts.companyLegalName)} · Av. de los Shyris N35-174 y Suecia, Quito, Ecuador · Tel. <a href="tel:+59325155524" style="color:#2B6650;">+593 2 515 5524</a><br>AG TECH EC · Marketing y ventas.`;
+        }<a href="${esc(opts.siteUrl.replace(/\/$/, ""))}/privacidad" style="color:#2B6650;">Política de privacidad</a><br>${esc(opts.companyLegalName)} · Av. de los Shyris N35-174 y Suecia, Quito, Ecuador · Tel. <a href="tel:+59325155524" style="color:#2B6650;">+593 2 515 5524</a><br>Terra Link es la plataforma de trazabilidad de AG TECH EC.`;
 
   const greeting = opts.greeting === false || isInternal ? "" : `<p style="margin:0 0 16px;">Hola, ${esc(String(opts.vars.nombre ?? ""))}:</p>`;
 

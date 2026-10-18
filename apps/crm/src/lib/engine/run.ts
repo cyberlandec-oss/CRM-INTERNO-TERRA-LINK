@@ -1,4 +1,5 @@
 import { purgePending } from "./verification";
+import { purgeWeb } from "./web";
 import { and, eq, gte, inArray, isNull, lte, ne, notInArray, or, sql } from "drizzle-orm";
 import { db, getPool } from "@/db";
 import { accounts, contacts, engineRuns, handoffs, opportunities, users } from "@/db/schema";
@@ -90,6 +91,8 @@ export async function runEngine(trigger: "cron" | "manual" | "autorun" | "script
 
     // 8. LOPDP: borrar formularios sin confirmar (7 días) y confirmados ya ingresados (30 días)
     summary.pendingPurged = await purgePending();
+    // 9. LOPDP: actividad web según los plazos de Configuración → Sitio web (MKT-15)
+    summary.webPurged = await purgeWeb();
 
     await db.update(engineRuns).set({ finishedAt: new Date(), summary }).where(eq(engineRuns.id, run.id));
     return { skipped: false as const, summary };

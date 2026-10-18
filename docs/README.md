@@ -2,6 +2,15 @@
 
 Este repositorio contiene el sitio de marketing y el CRM interno de AG TECH EC.
 
+## Guías maestras
+
+- [Resumen maestro de Marketing Automation y Ventas — checkpoint V1.0](marketing/MKT-00-RESUMEN-MAESTRO-CHECKPOINT.md)
+- [Plan maestro de Marketing Automation y Ventas](marketing/MKT-00-PLAN-MAESTRO.md)
+- [CRM interno: scoring, workflows y dashboards (MKT-14)](marketing/MKT-14-CRM.md)
+- [Cookies y seguimiento web del lead (MKT-15)](marketing/MKT-15-COOKIES-SEGUIMIENTO-WEB.md)
+
+## Aplicaciones y manuales
+
 - [Resumen del rol Comercial](manuales/Resumen%20rol%20Comercial.md)
 - [Resumen del rol Marketing](manuales/Resumen%20rol%20Marketing.md)
 - [Resumen del rol Solo lectura](manuales/Resumen%20rol%20Solo%20lectura.md)

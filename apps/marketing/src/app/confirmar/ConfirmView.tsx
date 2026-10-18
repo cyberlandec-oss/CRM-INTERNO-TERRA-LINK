@@ -1,5 +1,6 @@
 "use client";
 
+import { consentHeaders } from "@/lib/visitor/tracker";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { DiagnosisResult } from "@/components/marketing/diagnosis/DiagnosisResult";
@@ -11,8 +12,8 @@ type Confirmed = { kind: "diagnosis" | "demo" | "contact"; firstName: string; co
 type State = { phase: "loading" } | { phase: "done"; data: Confirmed } | { phase: "error"; error: string };
 
 const LEAD_COPY = {
-  demo: { title: "Su solicitud está confirmada", text: "Gracias por confirmar su correo. Nuestro equipo le contactará para conocer sus objetivos y coordinar los próximos pasos." },
-  contact: { title: "Su mensaje está confirmado", text: "Gracias por confirmar su correo. El equipo de AG TECH EC revisará su solicitud y se pondrá en contacto." },
+  demo: { title: "Su solicitud de demostración está confirmada", text: "Gracias por confirmar su correo. Nuestro equipo le contactará en menos de 4 horas hábiles para coordinar una demostración con un lote real de su operación. Le enviamos un correo con los detalles." },
+  contact: { title: "Su mensaje está confirmado", text: "Gracias por confirmar su correo. El equipo de Terra Link le responderá en menos de 4 horas hábiles." },
 };
 
 /**
@@ -30,7 +31,7 @@ export function ConfirmView() {
     const token = new URLSearchParams(window.location.search).get("t");
     window.history.replaceState(null, "", "/confirmar");
     if (!token) { setState({ phase: "error", error: "invalid" }); return; }
-    fetch("/api/verify/confirm", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token }) })
+    fetch("/api/verify/confirm", { method: "POST", headers: { "content-type": "application/json", ...consentHeaders() }, body: JSON.stringify({ token }) })
       .then(async (res) => {
         const data = (await res.json()) as { ok: boolean; error?: string } & Partial<Confirmed>;
         if (!data.ok || !data.kind) { setState({ phase: "error", error: data.error ?? "invalid" }); return; }
@@ -57,8 +58,8 @@ export function ConfirmView() {
             ? "Hubo un problema de conexión. Vuelva a abrir el enlace del correo en unos minutos."
             : "Puede que ya se haya usado un enlace más reciente. Use el último correo que recibió o vuelva a enviar el formulario."}</p>
         <div className="cta-row">
-          <Link className="btn btn--primary" href="/diagnostico">Revisar prioridades</Link>
-          <Link className="btn btn--secondary" href="/contacto">Contactar al equipo</Link>
+          <Link className="btn btn--primary" href="/diagnostico">Evaluar mi trazabilidad</Link>
+          <Link className="btn btn--secondary" href="/demo">Solicitar una demostración</Link>
         </div>
       </div>
     );
@@ -79,7 +80,7 @@ export function ConfirmView() {
         <a className="btn btn--primary" href={waHref} target="_blank" rel="noopener noreferrer" onClick={() => track("WHATSAPP_CLICKED", { section: "confirmar", cta_id: `${data.kind}_confirmed_whatsapp`, destination: "whatsapp" })}>
           Continuar por WhatsApp<span className="visually-hidden"> (abre WhatsApp)</span>
         </a>
-        {data.kind === "demo" && <Link className="btn btn--secondary" href="/diagnostico">Revisar prioridades</Link>}
+        {data.kind === "demo" && <Link className="btn btn--secondary" href="/diagnostico">Mientras tanto, evaluar mi trazabilidad</Link>}
       </div>
       <p className="field__hint">WhatsApp {WHATSAPP.display}</p>
     </div>

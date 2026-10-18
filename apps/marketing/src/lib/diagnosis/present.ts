@@ -6,7 +6,7 @@ import { computeDiagnosis, RECOMMENDATIONS, type BlockMaturity } from "./score";
 export type PublicResult = {
   maturity: BlockMaturity[];
   recommendations: { blockId: string; title: string; text: string; href: string; linkLabel: string }[];
-  nextStep: "project" | "contact" | "conversation" | "info";
+  nextStep: "pilot" | "demo" | "conversation" | "info";
   plan: PlanRecommendation;
 };
 
@@ -17,7 +17,7 @@ export function publicResult(answers: Answers, companyType?: string): PublicResu
   return {
     maturity: result.maturity,
     recommendations: weakest.map((b) => ({ blockId: b.blockId, ...RECOMMENDATIONS[b.blockId] })),
-    nextStep: flags.includes("project") ? "project" : flags.includes("contact") ? "contact" : flags.includes("conversation") ? "conversation" : "info",
+    nextStep: flags.includes("pilot") ? "pilot" : flags.includes("demo") ? "demo" : flags.includes("conversation") ? "conversation" : "info",
     plan: recommendPlan(answers, companyType),
   };
 }

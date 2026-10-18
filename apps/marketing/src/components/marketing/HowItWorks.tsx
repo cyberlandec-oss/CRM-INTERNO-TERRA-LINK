@@ -7,7 +7,7 @@ import { Icon } from "@/components/ui/Icon";
 export function HowItWorks({ content }: { content: HomeContent["howItWorks"] }) {
   return (
     <Section id="como-funciona" tone="blanco" title={content.title} subtitle={content.subtitle}>
-      <ol className="steps">
+      <ol className={`steps steps--${content.steps.length}`}>
         {content.steps.map((step) => (
           <li key={step.step} className="steps__item">
             <span className="steps__number" aria-hidden="true">{step.step}</span>

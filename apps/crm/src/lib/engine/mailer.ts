@@ -1,11 +1,11 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { contacts, emailMessages, emailTemplates, newToken, users, type Contact, type EmailTemplate } from "@/db/schema";
-import { EXTRA_TEMPLATES } from "@/lib/email/templates-extra-neutral";
-import { PLAN_TEMPLATES } from "@/lib/email/templates-plan-neutral";
+import { EXTRA_TEMPLATES } from "@/lib/email/templates-extra";
+import { PLAN_TEMPLATES } from "@/lib/email/templates-plan";
 import { renderEmail, type RenderInput } from "@/lib/email/render";
 import { deliver } from "@/lib/email/transport";
-import { BUSINESS_NEEDS, COMPANY_TYPES, MARKETS, RESOURCES, SOLUTION_SLUG, labelOf } from "@/lib/options";
+import { COMPANY_TYPES, MARKETS, RESOURCES, SOLUTION_SLUG, TRACEABILITY_STATUS, labelOf } from "@/lib/options";
 import { getSetting } from "@/lib/settings";
 import { env } from "@/lib/util/env";
 
@@ -46,7 +46,7 @@ export async function contactVars(contact: Contact, extra: Record<string, string
     email: contact.email,
     tipo_empresa: labelOf(COMPANY_TYPES, contact.companyType),
     mercado: labelOf(MARKETS, contact.market),
-    business_need: labelOf(BUSINESS_NEEDS, contact.businessNeed),
+    estado_trazabilidad: labelOf(TRACEABILITY_STATUS, contact.traceabilityStatus),
     segmento: contact.segment ?? "",
     solucion: SOLUTION_SLUG[contact.segment ?? ""] ?? "",
     recurso: resource?.title ?? "",

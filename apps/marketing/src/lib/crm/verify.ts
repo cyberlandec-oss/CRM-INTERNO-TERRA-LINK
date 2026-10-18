@@ -7,7 +7,7 @@ import { CRM_COOKIE, crmCookieOptions } from "./client";
 export type CrmConfirmed = { ok: true; kind: "diagnosis" | "demo" | "contact"; firstName: string; company: string; companyType: string; answers?: Answers; contactToken?: string; alreadyConfirmed?: boolean };
 
 /** Arma lo que ve la persona: resultado del diagnóstico o confirmación de demo/contacto. Guarda la cookie del contacto. */
-export function confirmedResponse(body: CrmConfirmed) {
+export function confirmedResponse(body: CrmConfirmed, allowTracking = false) {
   const data = {
     ok: true,
     confirmed: true,
@@ -18,7 +18,8 @@ export function confirmedResponse(body: CrmConfirmed) {
     result: body.kind === "diagnosis" && body.answers ? publicResult(body.answers, body.companyType) : undefined,
   };
   const res = NextResponse.json(data);
-  if (body.contactToken) res.cookies.set(CRM_COOKIE, body.contactToken, crmCookieOptions);
+  // agtech_cid solo con consentimiento de analítica (MKT-15)
+  if (body.contactToken && allowTracking) res.cookies.set(CRM_COOKIE, body.contactToken, crmCookieOptions);
   return res;
 }
 

@@ -6,6 +6,7 @@
  */
 import { CONSENT_EVENT, getConsent } from "@/lib/consent/consent";
 import { getCurrentUtms, getSessionId } from "@/lib/attribution/utm";
+import { trackCta } from "@/lib/visitor/tracker";
 import type { AnalyticsEventName, AnalyticsPayload, TrackInput } from "./events";
 
 type Adapter = (payload: AnalyticsPayload) => void;
@@ -25,13 +26,10 @@ const devAdapter: Adapter = (payload) => {
   if (process.env.NODE_ENV !== "production") console.info("[analytics]", payload.event_name, payload);
 };
 
-/** Envía al CRM las señales de interés de contactos ya identificados (el servidor descarta si no hay cookie del CRM). */
-const CRM_EVENTS = new Set(["SOLUTION_PAGE_VIEWED", "INTEGRATION_CTA_CLICKED", "WHATSAPP_CLICKED", "DIAGNOSIS_STARTED"]);
+/** MKT-15: clics en CTA y señales de interés hacia el CRM (cookie agtech_vid; el sitio ya comprobó el permiso). */
+const CRM_EVENTS = new Set(["CTA_CLICKED", "DEMO_CTA_CLICKED", "DIAGNOSIS_CTA_CLICKED", "SOLUTION_SELECTED", "RESOURCE_SELECTED", "INTEGRATION_CTA_CLICKED", "WHATSAPP_CLICKED", "DIAGNOSIS_STARTED", "FAQ_OPENED", "PLATFORM_EXPLORED", "EUDR_CONTENT_EXPLORED"]);
 const crmAdapter: Adapter = (payload) => {
-  if (!CRM_EVENTS.has(payload.event_name)) return;
-  const data = JSON.stringify({ event: payload.event_name, page: payload.page, cta_id: payload.cta_id });
-  if (navigator.sendBeacon) navigator.sendBeacon("/api/events", new Blob([data], { type: "application/json" }));
-  else void fetch("/api/events", { method: "POST", body: data, keepalive: true, headers: { "content-type": "application/json" } });
+  if (CRM_EVENTS.has(payload.event_name)) trackCta(payload.event_name, payload.cta_id);
 };
 
 let adapters: Adapter[] = [dataLayerAdapter, crmAdapter, devAdapter];

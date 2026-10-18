@@ -23,7 +23,7 @@ const inter = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "AG TECH EC", template: "%s · AG TECH EC" },
-  description: "Marketing y ventas para empresas. Conozca al equipo de AG TECH EC.",
+  description: "Trazabilidad y evidencia para cadenas de cacao.",
   applicationName: "AG TECH EC",
   openGraph: { type: "website", locale: "es_EC", siteName: "AG TECH EC" },
   robots: { index: true, follow: true },

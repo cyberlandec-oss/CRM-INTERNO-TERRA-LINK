@@ -31,3 +31,9 @@ npm run test:crm
 npm run build:marketing
 npm run build:crm
 ```
+
+## Documentación
+
+- [Índice de documentación](docs/README.md)
+- [Checkpoint maestro de Marketing Automation y Ventas V1.0](docs/marketing/MKT-00-RESUMEN-MAESTRO-CHECKPOINT.md)
+- [Plan maestro de marketing](docs/marketing/MKT-00-PLAN-MAESTRO.md)

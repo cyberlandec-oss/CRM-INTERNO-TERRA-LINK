@@ -1,4 +1,4 @@
-import { BLOG_CTAS, type BlogCta } from "@/content/marketing/blog-neutral";
+import { BLOG_CTAS, type BlogCta } from "@/content/marketing/blog";
 import { CtaLink } from "@/components/ui/CtaLink";
 
 export function BlogCtaBox({ cta, slug, position }: { cta: BlogCta; slug: string; position: "mid" | "end" }) {

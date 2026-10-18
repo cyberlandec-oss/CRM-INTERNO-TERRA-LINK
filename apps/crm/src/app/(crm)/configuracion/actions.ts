@@ -106,6 +106,31 @@ export async function saveGeneralAction(fd: FormData) {
   back("/configuracion?tab=general", { ok: "Ajustes guardados." });
 }
 
+export async function saveWebAction(fd: FormData) {
+  const admin = await requireUser(["SUPERADMIN"]);
+  const w = await getSetting("web");
+  const num = (k: string, min: number, max: number, def: number) => {
+    const v = int(fd, k);
+    return v === null || v < min || v > max ? def : v;
+  };
+  const rules = s(fd, "rules", 8000).split("\n").map((l) => l.trim()).filter((l) => l.startsWith("/") && l.split("|").length >= 3).join("\n");
+  const next = {
+    ...w,
+    enabled: bool(fd, "enabled"),
+    rules: rules || w.rules,
+    highIntent: s(fd, "highIntent", 1000).split(/[,\s]+/).map((x) => x.trim().toLowerCase()).filter((x) => x.startsWith("/")),
+    readSeconds: num("readSeconds", 5, 600, w.readSeconds),
+    readScroll: num("readScroll", 10, 100, w.readScroll),
+    anonymousEventsDays: num("anonymousEventsDays", 7, 395, w.anonymousEventsDays),
+    anonymousVisitorDays: num("anonymousVisitorDays", 30, 395, w.anonymousVisitorDays),
+    contactEventsDays: num("contactEventsDays", 30, 730, w.contactEventsDays),
+    alertReturningHandoff: bool(fd, "alertReturningHandoff"),
+  };
+  await saveSetting("web", next, admin.id);
+  await audit("settings.web", { userId: admin.id, detail: next as unknown as Record<string, unknown> });
+  back("/configuracion?tab=web", { ok: "Ajustes del sitio web guardados." });
+}
+
 export async function saveScoringAction(fd: FormData) {
   const admin = await requireUser(["SUPERADMIN"]);
   const cfg = structuredClone(await getSetting("scoring"));
@@ -119,7 +144,7 @@ export async function saveScoringAction(fd: FormData) {
   cfg.thresholds.abmLight = n("t_abml", cfg.thresholds.abmLight);
   for (const k of Object.keys(cfg.fitForm.companyType)) cfg.fitForm.companyType[k] = n(`ct_${k}`, cfg.fitForm.companyType[k], 40);
   for (const k of Object.keys(cfg.fitForm.market)) cfg.fitForm.market[k] = n(`mk_${k}`, cfg.fitForm.market[k], 40);
-  for (const key of Object.keys(cfg.fitForm.businessNeed)) cfg.fitForm.businessNeed[key] = n(`need_${key}`, cfg.fitForm.businessNeed[key], 40);
+  for (const k of Object.keys(cfg.fitForm.traceability)) cfg.fitForm.traceability[k] = n(`tr_${k}`, cfg.fitForm.traceability[k], 40);
   cfg.fitForm.seniority.senior = n("sn_senior", cfg.fitForm.seniority.senior, 40);
   cfg.fitForm.seniority.mid = n("sn_mid", cfg.fitForm.seniority.mid, 40);
   cfg.fitForm.seniority.other = n("sn_other", cfg.fitForm.seniority.other, 40);

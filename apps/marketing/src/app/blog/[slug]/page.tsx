@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { publishedPosts } from "@/content/marketing/blog-neutral";
+import { publishedPosts } from "@/content/marketing/blog";
 import { site } from "@/content/marketing/site";
 import { BlogCtaBox } from "@/components/marketing/blog/BlogCtaBox";
 
@@ -79,7 +79,7 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
                 <ul>{post.sources.map((s) => <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}<span className="visually-hidden"> (se abre en una pestaña nueva)</span></a></li>)}</ul>
               </>
             )}
-            <p className="field__hint">Contenido publicado por AG TECH EC.</p>
+            <p className="field__hint">{post.category === "Capacidades" ? "Describe funciones disponibles en Terra Link. Lo que llega más adelante se indica como «Próximamente»." : "Información general, no asesoría legal. Revisamos los artículos cuando cambian las fuentes oficiales."}</p>
           </section>
           <nav aria-label="Lecturas relacionadas" className="blog-post__related">
             <h2>Siga leyendo</h2>

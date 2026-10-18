@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { resources } from "@/content/marketing/resources-neutral";
+import { resources } from "@/content/marketing/resources";
 import { LeadForm } from "@/components/marketing/LeadForm";
 import { Icon } from "@/components/ui/Icon";
 

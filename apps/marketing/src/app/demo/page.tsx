@@ -3,7 +3,7 @@ import { LeadForm } from "@/components/marketing/LeadForm";
 
 export const metadata: Metadata = {
   title: "Solicitar una demostración",
-  description: "Converse con el equipo de AG TECH EC sobre sus objetivos comerciales.",
+  description: "Vea cómo Terra Link conecta productores, parcelas, entregas, lotes y evidencia en su operación.",
   alternates: { canonical: "/demo" },
 };
 
@@ -14,7 +14,10 @@ export default function DemoPage() {
         <div className="container">
           <p className="eyebrow">Demostración</p>
           <h1 id="page-title">Solicitar una demostración</h1>
-          <p>Comparta el contexto de su organización. Revisaremos sus objetivos y acordaremos los próximos pasos con el equipo.</p>
+          <p>
+            Vamos a seguir un lote desde su origen, revisar qué datos y evidencias se relacionan y señalar qué información falta.
+            Adaptamos la demostración a su tipo de organización.
+          </p>
         </div>
       </section>
       <div className="page-body">

@@ -1,5 +1,6 @@
 "use client";
 
+import { consentHeaders } from "@/lib/visitor/tracker";
 import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics/track";
 import type { PublicResult } from "@/lib/diagnosis/present";
@@ -39,7 +40,7 @@ export function VerifyPending({ pendingId, email, kind, testLink, onVerified, on
     async function check() {
       if (stop || done.current || document.visibilityState === "hidden") return;
       try {
-        const res = await fetch("/api/verify/status", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pendingId }) });
+        const res = await fetch("/api/verify/status", { method: "POST", headers: { "content-type": "application/json", ...consentHeaders() }, body: JSON.stringify({ pendingId }) });
         const data = (await res.json()) as { ok: boolean; confirmed?: boolean; expired?: boolean } & Partial<VerifiedData>;
         if (data.ok && data.confirmed && data.kind && !done.current) {
           done.current = true;

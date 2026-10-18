@@ -4,6 +4,8 @@
 **Mercado inicial:** cacao en Ecuador · **Modelo:** B2B, Inbound + ABM
 **Fuente:** resumen maestro aportado por el usuario (2026-10-04). Versión condensada; conserva todas las reglas y cifras.
 
+> Para el checkpoint completo de 46 secciones, usa [MKT-00-RESUMEN-MAESTRO-CHECKPOINT.md](MKT-00-RESUMEN-MAESTRO-CHECKPOINT.md). Este archivo conserva la versión condensada.
+
 ## 1. Producto y posicionamiento
 Plataforma para cadenas agrícolas (inicio: cacao EC): trazabilidad, productores/proveedores, parcelas y geolocalización, lotes, evidencia, riesgo, deforestación, debida diligencia, preparación EUDR, integraciones. No posicionar como “software EUDR barato”. Dirección: **trazabilidad + inteligencia y evidencia para cadenas agrícolas latinoamericanas, diseñada desde Latinoamérica.**
 

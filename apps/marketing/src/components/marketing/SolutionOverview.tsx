@@ -1,11 +1,16 @@
 import type { HomeContent } from "@/lib/marketing/types";
 import { Section } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
-/** Resumen del enfoque comercial de AG TECH EC. */
+import { TerraLinkLockupPlaceholder } from "@/components/ui/BrandMarks";
+
+/** S04 — Solución (H01-T008). Vista conceptual sin interacción; validada contra el modelo (REPO-AUDIT §4). */
 export function SolutionOverview({ content }: { content: HomeContent["solution"] }) {
   return (
     <Section id="solucion" tone="marfil" align="center" title={content.title} subtitle={content.subtitle}>
-      <p className="eyebrow">{content.eyebrow}</p>
+      <div className="solution__brand">
+        <TerraLinkLockupPlaceholder />
+        <span>{content.eyebrow.split("·")[1]?.trim()}</span>
+      </div>
       <ol className="flow">
         {content.flow.map((step) => (
           <li key={step.id} className={`flow__step ${step.crossCutting ? "flow__step--cross" : ""}`}>

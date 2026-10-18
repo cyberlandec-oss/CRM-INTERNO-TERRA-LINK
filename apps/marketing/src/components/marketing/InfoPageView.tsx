@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Block, Cta, InfoPage } from "@/content/marketing/pages-generic";
+import type { Block, Cta, InfoPage } from "@/content/marketing/pages";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { Icon } from "@/components/ui/Icon";
 import { Faq } from "@/components/marketing/solution/Faq";
@@ -89,10 +89,10 @@ function BlockView({ block, pageId, index }: { block: Block; pageId: string; ind
                   {block.bullets.map((b) => <li key={b}><Icon name="check" size={18} /> <span>{b}</span></li>)}
                 </ul>
               )}
-              {block.callout && (
+              {block.terraLink && (
                 <div className="detail-tl">
                   <span className="card__icon"><Icon name={block.icon} /></span>
-                  <p>{block.callout}</p>
+                  <p><strong>Con Terra Link: </strong>{block.terraLink}</p>
                 </div>
               )}
             </div>
@@ -186,7 +186,7 @@ function BlockView({ block, pageId, index }: { block: Block; pageId: string; ind
   }
 }
 
-/** Plantilla de páginas informativas del sitio. */
+/** Plantilla de páginas informativas (Plataforma, EUDR, Integraciones, Nosotros). */
 export function InfoPageView({ page }: { page: InfoPage }) {
   return (
     <>

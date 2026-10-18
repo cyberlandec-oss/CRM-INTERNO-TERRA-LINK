@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { home } from "@/content/marketing/home-neutral";
+import { home } from "@/content/marketing/home";
 import { site } from "@/content/marketing/site";
 import { Hero } from "@/components/marketing/Hero";
 import { ProblemSection } from "@/components/marketing/ProblemSection";
@@ -7,8 +7,13 @@ import { SolutionOverview } from "@/components/marketing/SolutionOverview";
 import { HowItWorks } from "@/components/marketing/HowItWorks";
 import { Capabilities } from "@/components/marketing/Capabilities";
 import { AudienceSolutions } from "@/components/marketing/AudienceSolutions";
+import { TraceabilityFlow } from "@/components/marketing/TraceabilityFlow";
+import { EudrSection } from "@/components/marketing/EudrSection";
 import { IntegrationsSection } from "@/components/marketing/IntegrationsSection";
 import { ResourcesSection } from "@/components/marketing/ResourcesSection";
+import { RolesSection } from "@/components/marketing/RolesSection";
+import { BuyerSection } from "@/components/marketing/BuyerSection";
+import { Differentiators } from "@/components/marketing/Differentiators";
 import { FinalCta } from "@/components/marketing/FinalCta";
 import { BlogSection } from "@/components/marketing/BlogSection";
 import { PageViewEvent } from "@/components/marketing/PageTracker";
@@ -35,9 +40,12 @@ const jsonLd = {
       contactPoint: { "@type": "ContactPoint", telephone: OFFICE.phoneE164, contactType: "sales", areaServed: "EC", availableLanguage: ["es"] },
     },
     {
-      "@type": "WebSite",
-      name: site.name,
-      url: site.url,
+      "@type": "SoftwareApplication",
+      name: site.platformName,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      description: home.meta.description,
+      publisher: { "@type": "Organization", name: site.name },
     },
   ],
 };
@@ -54,6 +62,11 @@ export default function HomePage() {
       <HowItWorks content={home.howItWorks} />
       <Capabilities content={home.capabilities} />
       <AudienceSolutions content={home.segments} />
+      <RolesSection content={home.roles} />
+      <TraceabilityFlow content={home.traceability} />
+      <EudrSection content={home.eudr} />
+      <BuyerSection content={home.buyer} />
+      <Differentiators content={home.differentiators} />
       <IntegrationsSection content={home.integrations} />
       <ResourcesSection content={home.resources} />
       <BlogSection />

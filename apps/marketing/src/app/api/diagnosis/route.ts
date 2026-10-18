@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { readVisitorId } from "@/lib/visitor/server";
 import { isFreeEmail, SEGMENT_BY_COMPANY_TYPE, validateLead, type LeadInput } from "@/lib/leads/validation";
 import { computeDiagnosis, validateAnswers } from "@/lib/diagnosis/score";
 import { publicResult } from "@/lib/diagnosis/present";
@@ -52,6 +53,7 @@ export async function POST(request: Request) {
   if (!(await domainAcceptsMail(email))) return NextResponse.json({ ok: false, error: "validation", fields: { email: MX_ERROR }, requestId }, { status: 422 });
 
   const crmContact = {
+    visitorId: readVisitorId(request) ?? undefined, // MKT-15: une el recorrido previo al confirmar
     firstName: String(contact.firstName).trim(),
     lastName: String(contact.lastName).trim(),
     company: String(contact.company).trim(),
@@ -61,7 +63,7 @@ export async function POST(request: Request) {
     companyType,
     contentSegment: SEGMENT_BY_COMPANY_TYPE[companyType] ?? null,
     market: contact.market,
-    businessNeed: contact.businessNeed,
+    traceabilityStatus: contact.traceabilityStatus,
     consent: true,
     consentAt: new Date().toISOString(),
     privacyPolicyVersion: PRIVACY_POLICY_VERSION,

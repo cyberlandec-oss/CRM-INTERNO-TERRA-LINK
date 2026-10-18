@@ -1,4 +1,8 @@
-/** Canal WhatsApp con contexto del formulario y la referencia del CTA. */
+/**
+ * Canal WhatsApp — opción B (MKT-01 §3.2): el visitante completa primero el formulario corto
+ * (WF-01: CRM, UTM, consentimiento) y en la confirmación puede continuar por WhatsApp con un
+ * mensaje prellenado que incluye su nombre, empresa y la referencia del CTA de origen.
+ */
 import { resourcePages, segmentPages } from "@/content/marketing/site";
 import type { AnalyticsEventName } from "@/lib/analytics/events";
 import type { SegmentId } from "@/lib/marketing/types";
@@ -22,18 +26,18 @@ export function whatsappMessage(intent: WhatsAppIntent, { segmentId, resourceId,
   if (firstName) lines.push(`Hola, soy ${firstName}${company ? ` de ${company}` : ""}. Acabo de completar el formulario en agtech.ec.`);
   switch (intent) {
     case "demo":
-      lines.push("Hola, quiero conversar con el equipo de AG TECH EC.");
+      lines.push("Hola, quiero solicitar una demostración de Terra Link.");
       if (segment) lines.push(`Tipo de organización: ${segment}.`);
       break;
     case "diagnosis":
-      lines.push("Hola, quiero revisar mis prioridades comerciales.");
+      lines.push("Hola, quiero evaluar la trazabilidad de mi operación.");
       if (segment) lines.push(`Tipo de organización: ${segment}.`);
       break;
     case "resource":
-      lines.push(`Hola, quiero recibir información sobre: ${(resourceId && resourcePages[resourceId]) || "los servicios de AG TECH EC"}.`);
+      lines.push(`Hola, quiero recibir el recurso: ${(resourceId && resourcePages[resourceId]) || "material de trazabilidad"}.`);
       break;
     case "integrations":
-      lines.push("Hola, quiero conversar sobre las herramientas y procesos de nuestro equipo.");
+      lines.push("Hola, quiero conocer las opciones de integración de Terra Link con nuestros sistemas.");
       break;
     case "contact":
       lines.push("Hola, quiero hablar con el equipo de AG TECH EC.");

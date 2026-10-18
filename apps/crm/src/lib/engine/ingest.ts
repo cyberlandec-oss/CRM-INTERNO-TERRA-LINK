@@ -1,9 +1,9 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { accounts, contacts, diagnoses, type Contact, type Touch } from "@/db/schema";
-import { recommendPlan } from "@/lib/diagnosis/plan";
+import { PILOT_SUMMARY, recommendPlan } from "@/lib/diagnosis/plan";
 import { computeDiagnosis, RECOMMENDATIONS, validateAnswers } from "@/lib/diagnosis/score";
-import { BUSINESS_NEEDS, COMPANY_TYPES, MARKETS, RESOURCES, SEGMENT_BY_COMPANY_TYPE } from "@/lib/options";
+import { COMPANY_TYPES, MARKETS, RESOURCES, SEGMENT_BY_COMPANY_TYPE, TRACEABILITY_STATUS } from "@/lib/options";
 import { getSetting } from "@/lib/settings";
 import { associateAccount } from "./accounts";
 import { recordEvent } from "./events";
@@ -28,7 +28,7 @@ export type LeadPayload = {
   email: string;
   companyType: string;
   market: string;
-  businessNeed: string;
+  traceabilityStatus: string;
   message?: string;
   consent: boolean;
   consentAt?: string;
@@ -49,7 +49,7 @@ export function validateLeadPayload(p: Partial<LeadPayload>): Record<string, str
   if (!EMAIL.test(str(p.email))) e.email = "inválido";
   if (!has(COMPANY_TYPES, p.companyType)) e.companyType = "inválido";
   if (!has(MARKETS, p.market)) e.market = "inválido";
-  if (!has(BUSINESS_NEEDS, p.businessNeed)) e.businessNeed = "inválido";
+  if (!has(TRACEABILITY_STATUS, p.traceabilityStatus)) e.traceabilityStatus = "inválido";
   if (p.consent !== true) e.consent = "requerido";
   if (!["demo", "diagnosis", "resource", "contact"].includes(String(p.type))) e.type = "inválido";
   if (p.type === "resource" && !(p.resourceId && RESOURCES[p.resourceId])) e.resourceId = "inválido";
@@ -84,7 +84,7 @@ async function upsertContact(p: LeadPayload, source: string): Promise<{ contact:
     jobTitle: str(p.jobTitle, 120),
     companyType: p.companyType,
     market: p.market,
-    businessNeed: p.businessNeed,
+    traceabilityStatus: p.traceabilityStatus,
     segment: SEGMENT_BY_COMPANY_TYPE[p.companyType] ?? "exportador",
     freeEmail,
     accountId: account?.id ?? null,
@@ -195,7 +195,7 @@ export async function ingestDiagnosis(p: DiagnosisPayload): Promise<IngestResult
   // El CRM recalcula: nunca confía en puntajes enviados por el cliente
   const result = computeDiagnosis(checked.answers, lead.companyType);
   const plan = recommendPlan(checked.answers, lead.companyType);
-  const nextStep = result.intent.flags.includes("project") ? "project" : result.intent.flags.includes("contact") ? "contact" : result.intent.flags.includes("conversation") ? "conversation" : "info";
+  const nextStep = result.intent.flags.includes("pilot") ? "pilot" : result.intent.flags.includes("demo") ? "demo" : result.intent.flags.includes("conversation") ? "conversation" : "info";
   await db.insert(diagnoses).values({
     contactId: contact.id,
     answers: checked.answers,
@@ -215,6 +215,7 @@ export async function ingestDiagnosis(p: DiagnosisPayload): Promise<IngestResult
     routing: result.routing,
     nextStep,
     recommendedPlan: plan.planId,
+    recommendedPilot: plan.pilot,
   });
   if (contact.accountId) {
     await db.update(accounts).set({ diagRelevance: result.accountScore.relevance, diagScale: result.accountScore.scale, diagExposure: result.accountScore.exposure, diagStrategic: result.accountScore.strategic }).where(eq(accounts.id, contact.accountId));
@@ -223,7 +224,8 @@ export async function ingestDiagnosis(p: DiagnosisPayload): Promise<IngestResult
   await recordEvent({ contactId: contact.id, accountId: contact.accountId, type: "DIAGNOSIS_COMPLETED", source: "site", dedupeKey: `${rid}:diag_done`, data: { routing: result.routing, gaps: result.gaps, nextStep } });
   // Los puntos comerciales del diagnóstico ya están en el delta: estos eventos marcan la intención sin sumar dos veces.
   if (result.intent.commercial) await recordEvent({ contactId: contact.id, accountId: contact.accountId, type: "COMMERCIAL_INTENT_DETECTED", source: "site", dedupeKey: `${rid}:intent`, noPoints: true, data: { via: "diagnostico" } });
-  const wantsContact = result.intent.flags.includes("contact") || result.intent.flags.includes("project");
+  const wantsDemo = result.intent.flags.includes("demo") || result.intent.flags.includes("pilot");
+  if (wantsDemo) await recordEvent({ contactId: contact.id, accountId: contact.accountId, type: "DEMO_REQUESTED", source: "site", dedupeKey: `${rid}:demo`, noPoints: true, data: { via: "diagnostico", nextStep } });
 
   const c = (await afterChange(contact.id, { meaningful: true })) ?? contact;
 
@@ -240,15 +242,15 @@ export async function ingestDiagnosis(p: DiagnosisPayload): Promise<IngestResult
       recomendacion_url: rec.href,
       camino: plan.path.map((step, i) => `${i + 1}. ${step}`).join("\n"),
       plan_nombre: plan.planName,
-      plan_precio: `${plan.price} ${plan.priceNote}`,
-      plan_motivo: [plan.reason, plan.note].filter(Boolean).join(" "),
+      plan_precio: plan.planId === "enterprise" ? `desde ${plan.price} USD / año` : `${plan.price} ${plan.priceNote}`,
+      plan_motivo: [plan.reason, plan.note, plan.pilot ? `Le sugerimos empezar con un Piloto EUDR (${PILOT_SUMMARY.price} por proyecto) y continuar en ${plan.planName} al terminarlo.` : ""].filter(Boolean).join(" "),
       beneficios: plan.benefits.map((b) => `- ${b}`).join("\n"),
       plan_demo_url: plan.demoHref,
     },
   });
 
   // Salidas (MKT-05 §5): intención crítica → WF-04; conversación → revisión comercial (handoff sin demo)
-  if (wantsContact) await createHandoff(c, "intencion_comercial", { sendConfirmation: false });
+  if (wantsDemo) await createHandoff(c, nextStep === "pilot" ? "diagnostico_piloto" : "diagnostico_demo");
   else if (result.intent.flags.includes("conversation")) await createHandoff(c, "intencion_comercial", { sendConfirmation: false });
   await syncWorkflows(c.id);
   return { ok: true, contactId: c.id, created, result };
@@ -256,7 +258,9 @@ export async function ingestDiagnosis(p: DiagnosisPayload): Promise<IngestResult
 
 /** Eventos del sitio de contactos ya identificados (cookie firmada). Solo los que van al CRM según MKT-02 §3. */
 export const SITE_EVENTS_TO_CRM: Record<string, string> = {
+  PLATFORM_EXPLORED: "PRODUCT_VIEWED",
   SOLUTION_PAGE_VIEWED: "PRODUCT_VIEWED",
+  EUDR_CONTENT_EXPLORED: "PRODUCT_VIEWED",
   INTEGRATION_CTA_CLICKED: "PRODUCT_VIEWED",
   PRICING_VIEWED: "PRODUCT_VIEWED",
   WHATSAPP_CLICKED: "WHATSAPP_CLICKED",

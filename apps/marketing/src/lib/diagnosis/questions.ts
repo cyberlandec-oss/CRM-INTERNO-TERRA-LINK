@@ -1,5 +1,5 @@
 /**
- * Cuestionario de descubrimiento comercial.
+ * WF-03 — Cuestionario de diagnóstico V1.0 (MKT-05).
  * 6 bloques (A–F). Cada opción declara:
  *  - `maturity` (0–2): madurez que se muestra al prospecto. Solo en preguntas de práctica.
  *  - `score`: aportes internos al scoring. Nunca se muestran al prospecto.
@@ -10,7 +10,7 @@ export type ScoreDelta = {
   commercial?: number; // Lead Score · señales comerciales (≤20)
   relevance?: number; // Account Score · relevancia comercial (≤25)
   scale?: number; // Account Score · escala (≤25)
-  exposure?: number; // Account Score · alcance comercial (≤25)
+  exposure?: number; // Account Score · exposición EUDR/internacional (≤25)
   strategic?: number; // Account Score · potencial estratégico (≤25)
 };
 
@@ -29,24 +29,24 @@ export type Block = { id: "A" | "B" | "C" | "D" | "E" | "F"; title: string; intr
 export const BLOCKS: Block[] = [
   {
     id: "A",
-    title: "Su organización",
-    intro: "Para entender el tamaño y el contexto de su equipo.",
+    title: "Su operación",
+    intro: "Para dimensionar su caso. Use valores aproximados.",
     questions: [
       {
-        id: "a1_customers",
-        label: "¿Cuántos clientes activos atiende su organización?",
+        id: "a1_volumen",
+        label: "¿Cuánto cacao gestiona su organización al año?",
         type: "single",
         options: [
-          { value: "lt50", label: "Menos de 50 clientes", score: { scale: 3 } },
-          { value: "50_500", label: "Entre 50 y 500 clientes", score: { scale: 8, fit: 3 } },
-          { value: "500_2000", label: "Entre 500 y 2 000 clientes", score: { scale: 12, fit: 5 } },
-          { value: "gt2000", label: "Más de 2 000 clientes", score: { scale: 15, fit: 6 } },
+          { value: "lt50", label: "Menos de 50 toneladas", score: { scale: 3 } },
+          { value: "50_500", label: "Entre 50 y 500 toneladas", score: { scale: 8, fit: 3 } },
+          { value: "500_2000", label: "Entre 500 y 2 000 toneladas", score: { scale: 12, fit: 5 } },
+          { value: "gt2000", label: "Más de 2 000 toneladas", score: { scale: 15, fit: 6 } },
           { value: "ns", label: "No lo sé" },
         ],
       },
       {
-        id: "a2_leads",
-        label: "¿Cuántos contactos nuevos recibe al mes?",
+        id: "a2_proveedores",
+        label: "¿Con cuántos productores o proveedores trabaja?",
         type: "single",
         options: [
           { value: "lt50", label: "Menos de 50", score: { scale: 2 } },
@@ -56,59 +56,59 @@ export const BLOCKS: Block[] = [
         ],
       },
       {
-        id: "a3_team_size",
-        label: "¿Cuántas personas participan en marketing y ventas?",
+        id: "a3_instalaciones",
+        label: "¿Cuántos centros de acopio o plantas opera?",
         type: "single",
         options: [
-          { value: "0", label: "Solo una persona" },
-          { value: "1", label: "Dos a cinco personas", score: { strategic: 2 } },
-          { value: "2_5", label: "Seis a diez personas", score: { strategic: 5 } },
-          { value: "gt5", label: "Más de diez personas", score: { strategic: 7 } },
+          { value: "0", label: "Ninguno (no recibo cacao directamente)" },
+          { value: "1", label: "Uno", score: { strategic: 2 } },
+          { value: "2_5", label: "Entre 2 y 5", score: { strategic: 5 } },
+          { value: "gt5", label: "Más de 5", score: { strategic: 7 } },
         ],
       },
     ],
   },
   {
     id: "B",
-    title: "Su proceso comercial",
-    intro: "Cómo coordina actividades y da seguimiento a las oportunidades.",
-    maturityLabel: "Proceso y seguimiento",
+    title: "Su cadena de suministro",
+    intro: "Qué etapas maneja y hasta dónde puede reconstruir el recorrido.",
+    maturityLabel: "Trazabilidad de la cadena",
     questions: [
       {
-        id: "b1_activities",
-        label: "¿Qué actividades gestiona su equipo? (puede marcar varias)",
+        id: "b1_etapas",
+        label: "¿Qué etapas maneja directamente? (puede marcar varias)",
         type: "multi",
         options: [
-          { value: "lead_generation", label: "Generación de demanda", score: { relevance: 4 } },
-          { value: "content", label: "Contenido y comunicación", score: { relevance: 4 } },
-          { value: "campaigns", label: "Publicidad y campañas", score: { relevance: 4, strategic: 3 } },
-          { value: "opportunities", label: "Gestión de oportunidades", score: { relevance: 8, fit: 4 } },
-          { value: "retention", label: "Atención y retención de clientes", score: { relevance: 8, fit: 4 } },
+          { value: "acopio", label: "Acopio o recepción", score: { relevance: 4 } },
+          { value: "beneficio", label: "Fermentación y secado", score: { relevance: 4 } },
+          { value: "industria", label: "Procesamiento industrial (pasta, manteca, polvo, chocolate)", score: { relevance: 4, strategic: 3 } },
+          { value: "exportacion", label: "Exportación", score: { relevance: 8, fit: 4 } },
+          { value: "importacion", label: "Importación o compra internacional", score: { relevance: 8, fit: 4 } },
         ],
       },
       {
-        id: "b2_shared_system",
-        label: "¿Su equipo registra las actividades en un lugar compartido?",
+        id: "b2_lotes",
+        label: "¿Puede relacionar cada lote con las entregas que lo componen?",
         type: "single",
         options: [
-          { value: "si", label: "Sí, de forma consistente", maturity: 2 },
-          { value: "parcial", label: "Solo en algunos casos", maturity: 1 },
+          { value: "si", label: "Sí, en todos los lotes", maturity: 2 },
+          { value: "parcial", label: "En algunos lotes", maturity: 1 },
           { value: "no", label: "No", maturity: 0 },
         ],
       },
       {
-        id: "b3_history",
-        label: "¿Puede consultar el historial antes de contactar a un cliente?",
+        id: "b3_atras",
+        label: "Desde un embarque, ¿puede llegar hasta las parcelas de origen?",
         type: "single",
         options: [
-          { value: "si", label: "Sí, en el mismo sistema", maturity: 2 },
-          { value: "lento", label: "A veces; la información está dispersa", maturity: 1 },
+          { value: "si", label: "Sí, en menos de un día", maturity: 2 },
+          { value: "lento", label: "Sí, pero toma días o depende de una persona", maturity: 1 },
           { value: "no", label: "No", maturity: 0 },
         ],
       },
       {
-        id: "b4_ownership",
-        label: "¿Cada oportunidad tiene un responsable y un siguiente paso?",
+        id: "b4_adelante",
+        label: "Desde un productor, ¿puede saber en qué lotes y embarques terminó su cacao?",
         type: "single",
         options: [
           { value: "si", label: "Sí", maturity: 2 },
@@ -120,38 +120,38 @@ export const BLOCKS: Block[] = [
   },
   {
     id: "C",
-    title: "Audiencias y contenido",
-    intro: "Cómo define a quién quiere llegar y qué comunicar.",
-    maturityLabel: "Planificación de marketing",
+    title: "Geolocalización",
+    intro: "La ubicación de las parcelas es el dato que más piden los compradores.",
+    maturityLabel: "Geolocalización de parcelas",
     questions: [
       {
-        id: "c1_audience",
-        label: "¿Qué tan definidos están sus públicos prioritarios?",
+        id: "c1_cobertura",
+        label: "¿Qué parte de sus parcelas tiene geolocalización?",
         type: "single",
         options: [
-          { value: "documented", label: "Definidos y documentados", maturity: 2 },
-          { value: "informal", label: "Definidos, pero no documentados", maturity: 1 },
-          { value: "some", label: "Solo una parte", maturity: 1 },
-          { value: "none", label: "Ninguno por ahora", maturity: 0 },
+          { value: "todas_poligono", label: "Todas, con polígono cuando la parcela lo requiere", maturity: 2 },
+          { value: "todas_punto", label: "Todas, pero solo con un punto GPS", maturity: 1 },
+          { value: "parte", label: "Solo una parte", maturity: 1 },
+          { value: "ninguna", label: "Ninguna", maturity: 0 },
         ],
       },
       {
-        id: "c2_calendar",
-        label: "¿Tiene un calendario de contenidos o campañas?",
+        id: "c2_almacen",
+        label: "¿Dónde guarda esa información?",
         type: "single",
         options: [
-          { value: "sistema", label: "Sí, compartido con el equipo", maturity: 2 },
-          { value: "archivos", label: "Existe, pero no está actualizado", maturity: 1 },
-          { value: "papel", label: "No tenemos uno actualmente", maturity: 0 },
+          { value: "sistema", label: "En un sistema GIS o una plataforma", maturity: 2 },
+          { value: "archivos", label: "En archivos sueltos (Excel, KML, fotos)", maturity: 1 },
+          { value: "papel", label: "En papel o no la tenemos", maturity: 0 },
         ],
       },
       {
-        id: "c3_messaging",
-        label: "¿Adapta sus mensajes a los distintos públicos?",
+        id: "c3_deforestacion",
+        label: "¿Verifica que las parcelas no tengan deforestación posterior a 2020?",
         type: "single",
         options: [
-          { value: "sistematico", label: "Sí, con mensajes definidos por público", maturity: 2 },
-          { value: "ocasional", label: "A veces, según la campaña", maturity: 1 },
+          { value: "sistematico", label: "Sí, de forma sistemática", maturity: 2 },
+          { value: "ocasional", label: "Ocasionalmente o solo en algunas", maturity: 1 },
           { value: "no", label: "No", maturity: 0 },
         ],
       },
@@ -159,34 +159,34 @@ export const BLOCKS: Block[] = [
   },
   {
     id: "D",
-    title: "Medición de resultados",
-    intro: "Qué indicadores revisa y cómo mejora sus acciones.",
-    maturityLabel: "Medición y aprendizaje",
+    title: "Evidencia y EUDR",
+    intro: "Qué tan expuesta está su operación y qué evidencia tiene lista.",
+    maturityLabel: "Evidencia y preparación",
     questions: [
       {
-        id: "d1_attribution",
-        label: "¿Qué parte de sus nuevos contactos proviene de acciones medibles?",
+        id: "d1_ue",
+        label: "¿Qué parte de su cacao va a la Unión Europea?",
         type: "single",
         options: [
-          { value: "most", label: "La mayoría", score: { exposure: 15, fit: 8 } },
-          { value: "some", label: "Una parte", score: { exposure: 10, fit: 6 } },
-          { value: "few", label: "Una parte pequeña", score: { exposure: 4, fit: 2 } },
-          { value: "none", label: "Todavía no lo medimos" },
+          { value: "gt50", label: "Más de la mitad", score: { exposure: 15, fit: 8 } },
+          { value: "10_50", label: "Entre 10 % y 50 %", score: { exposure: 10, fit: 6 } },
+          { value: "lt10", label: "Menos del 10 %", score: { exposure: 4, fit: 2 } },
+          { value: "0", label: "Nada por ahora" },
         ],
       },
       {
-        id: "d2_reporting",
-        label: "¿Su equipo revisa resultados de campañas con regularidad?",
+        id: "d2_compradores",
+        label: "¿Sus compradores ya le piden información para el EUDR?",
         type: "single",
         options: [
-          { value: "regular", label: "Sí, con indicadores y responsables", score: { exposure: 10, commercial: 6 } },
-          { value: "sometimes", label: "A veces, sin una rutina fija", score: { exposure: 5, commercial: 3 } },
+          { value: "si_plazo", label: "Sí, con formato y fechas", score: { exposure: 10, commercial: 6 } },
+          { value: "mencion", label: "Lo han mencionado", score: { exposure: 5, commercial: 3 } },
           { value: "no", label: "No" },
         ],
       },
       {
-        id: "d3_channels",
-        label: "¿Puede identificar qué canales generan más oportunidades?",
+        id: "d3_documentos",
+        label: "¿Tiene los documentos de respaldo (tenencia, recepción, verificaciones) vinculados a cada lote?",
         type: "single",
         options: [
           { value: "si", label: "Sí", maturity: 2 },
@@ -195,12 +195,12 @@ export const BLOCKS: Block[] = [
         ],
       },
       {
-        id: "d4_alignment",
-        label: "¿Comparte los resultados con quienes toman decisiones?",
+        id: "d4_riesgo",
+        label: "¿Evalúa y documenta el riesgo de sus proveedores y parcelas?",
         type: "single",
         options: [
-          { value: "si", label: "Sí, de forma periódica", maturity: 2 },
-          { value: "informal", label: "De manera ocasional", maturity: 1 },
+          { value: "si", label: "Sí, con criterios escritos", maturity: 2 },
+          { value: "informal", label: "De manera informal", maturity: 1 },
           { value: "no", label: "No", maturity: 0 },
         ],
       },
@@ -209,23 +209,23 @@ export const BLOCKS: Block[] = [
   {
     id: "E",
     title: "Tecnología",
-    intro: "Qué herramientas utiliza el equipo.",
-    maturityLabel: "Herramientas y coordinación",
+    intro: "Con qué herramientas trabaja hoy.",
+    maturityLabel: "Herramientas y datos",
     questions: [
       {
-        id: "e1_tools",
-        label: "¿Qué herramientas utiliza para organizar contactos y campañas?",
+        id: "e1_herramienta",
+        label: "¿Con qué registra hoy la trazabilidad?",
         type: "single",
         options: [
-          { value: "papel", label: "Archivos o herramientas sin compartir", maturity: 0 },
-          { value: "excel", label: "Hojas de cálculo compartidas", maturity: 1 },
-          { value: "erp", label: "CRM u otras herramientas generales", maturity: 1 },
-          { value: "plataforma", label: "Herramientas conectadas a un proceso común", maturity: 2 },
+          { value: "papel", label: "Papel o cuadernos", maturity: 0 },
+          { value: "excel", label: "Hojas de cálculo", maturity: 1 },
+          { value: "erp", label: "Un ERP o sistema contable, sin módulo de trazabilidad", maturity: 1 },
+          { value: "plataforma", label: "Una plataforma de trazabilidad", maturity: 2 },
         ],
       },
       {
-        id: "e2_connected_tools",
-        label: "¿Necesita conectar sus herramientas actuales?",
+        id: "e2_integracion",
+        label: "¿Necesitaría conectar la trazabilidad con otros sistemas (ERP, compras, BI)?",
         type: "single",
         options: [
           { value: "si", label: "Sí", score: { strategic: 8 } },
@@ -234,8 +234,8 @@ export const BLOCKS: Block[] = [
         ],
       },
       {
-        id: "e3_evaluation",
-        label: "¿Está evaluando nuevas formas de mejorar marketing o ventas?",
+        id: "e3_evaluando",
+        label: "¿Está evaluando herramientas de trazabilidad?",
         type: "single",
         options: [
           { value: "activo", label: "Sí, comparamos alternativas ahora", score: { commercial: 5, strategic: 5 } },
@@ -247,24 +247,24 @@ export const BLOCKS: Block[] = [
   },
   {
     id: "F",
-    title: "Sus prioridades",
-    intro: "Para acordar un siguiente paso útil.",
+    title: "Su necesidad",
+    intro: "Para proponerle el siguiente paso adecuado.",
     questions: [
       {
-        id: "f1_priority",
+        id: "f1_problema",
         label: "¿Cuál es su problema principal hoy?",
         type: "single",
         options: [
-          { value: "leads", label: "Generar más oportunidades" },
-          { value: "audiences", label: "Aclarar el mensaje y la audiencia" },
-          { value: "followup", label: "Organizar el seguimiento comercial" },
-          { value: "measurement", label: "Medir resultados de campañas" },
-          { value: "coordination", label: "Coordinar marketing y ventas" },
-          { value: "tools", label: "Conectar las herramientas del equipo" },
+          { value: "compradores", label: "Responder lo que piden los compradores" },
+          { value: "geolocalizacion", label: "Geolocalizar parcelas" },
+          { value: "lotes", label: "No perder el origen en lotes y procesamiento" },
+          { value: "evidencia", label: "Ordenar la evidencia y los documentos" },
+          { value: "riesgo", label: "Evaluar el riesgo de proveedores" },
+          { value: "integracion", label: "Integrar datos con otros sistemas" },
         ],
       },
       {
-        id: "f2_timeline",
+        id: "f2_plazo",
         label: "¿Para cuándo necesita tenerlo resuelto?",
         type: "single",
         options: [
@@ -275,12 +275,12 @@ export const BLOCKS: Block[] = [
         ],
       },
       {
-        id: "f3_next_step",
-        label: "¿Qué le gustaría hacer después de esta revisión?",
+        id: "f3_siguiente",
+        label: "¿Qué le gustaría hacer después de este diagnóstico?",
         type: "single",
         options: [
-          { value: "proyecto", label: "Conversar sobre un proyecto", score: { commercial: 10 }, flags: ["critical_intent", "project"] },
-          { value: "contacto", label: "Contactar al equipo", score: { commercial: 8 }, flags: ["critical_intent", "contact"] },
+          { value: "piloto", label: "Hablar de un piloto con mi operación", score: { commercial: 10 }, flags: ["critical_intent", "pilot"] },
+          { value: "demo", label: "Ver una demostración", score: { commercial: 8 }, flags: ["critical_intent", "demo"] },
           { value: "conversacion", label: "Conversar con un especialista", score: { commercial: 5 }, flags: ["conversation"] },
           { value: "info", label: "Solo recibir información por ahora" },
         ],

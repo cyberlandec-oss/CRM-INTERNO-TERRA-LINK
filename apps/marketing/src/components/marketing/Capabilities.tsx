@@ -11,7 +11,7 @@ export function Capabilities({ content }: { content: HomeContent["capabilities"]
         {content.items.map((item) => (
           <li key={item.id} id={item.id} className="anchor-target">
             <CtaLink
-              href={item.href ?? "/servicios"}
+              href={item.href ?? "/plataforma"}
               ctaId={`capability_${item.id.replace("cap-", "")}`}
               section="capacidades"
               event="CTA_CLICKED"

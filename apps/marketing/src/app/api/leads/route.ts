@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { analyticsAllowed, readVisitorId } from "@/lib/visitor/server";
 import { isFreeEmail, SEGMENT_BY_COMPANY_TYPE, validateLead, type LeadInput, type LeadType } from "@/lib/leads/validation";
 import { resourcePages } from "@/content/marketing/site";
 import { PRIVACY_POLICY_VERSION } from "@/lib/legal/privacy";
@@ -89,6 +90,7 @@ export async function POST(request: Request) {
   }
   const lead = {
     requestId,
+    visitorId: readVisitorId(request) ?? undefined, // MKT-15: une el recorrido previo al confirmar
     receivedAt: new Date().toISOString(),
     type: body.type,
     crmEvents: CRM_EVENTS[body.type],
@@ -102,7 +104,7 @@ export async function POST(request: Request) {
     companyType: body.companyType,
     contentSegment: SEGMENT_BY_COMPANY_TYPE[String(body.companyType)] ?? null,
     market: body.market,
-    businessNeed: body.businessNeed,
+    traceabilityStatus: body.traceabilityStatus,
     message: body.message ? String(body.message).trim().slice(0, 1000) : undefined,
     consent: true,
     consentAt: new Date().toISOString(),
@@ -136,6 +138,6 @@ export async function POST(request: Request) {
   }
 
   const response = NextResponse.json({ ok: true, requestId }, { status: 201 });
-  if (contactToken) response.cookies.set(CRM_COOKIE, contactToken, crmCookieOptions);
+  if (contactToken && analyticsAllowed(request)) response.cookies.set(CRM_COOKIE, contactToken, crmCookieOptions);
   return response;
 }

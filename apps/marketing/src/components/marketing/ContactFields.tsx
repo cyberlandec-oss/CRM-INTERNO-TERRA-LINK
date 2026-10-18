@@ -1,6 +1,6 @@
 "use client";
 
-import { BUSINESS_NEEDS, COMPANY_TYPES, MARKETS, type FieldErrors, type FieldName } from "@/lib/leads/validation";
+import { COMPANY_TYPES, MARKETS, TRACEABILITY_STATUS, type FieldErrors, type FieldName } from "@/lib/leads/validation";
 import { PrivacyNotice } from "@/components/marketing/PrivacyNotice";
 
 /** Los 8 campos del formulario inicial + consentimiento (MKT-00 §5). Compartido por LeadForm y el diagnóstico. */
@@ -40,7 +40,7 @@ export function ContactFields({ errors, withMessage, messageLabel }: { errors: F
         {select("companyType", "Tipo de empresa", COMPANY_TYPES)}
         {select("market", "Mercado o destino principal", MARKETS)}
       </div>
-      {select("businessNeed", "Prioridad comercial principal", BUSINESS_NEEDS)}
+      {select("traceabilityStatus", "Estado actual de su trazabilidad", TRACEABILITY_STATUS)}
 
       {withMessage && (
         <div className="field">
@@ -67,7 +67,7 @@ export function ContactFields({ errors, withMessage, messageLabel }: { errors: F
 
       <label className="check">
         <input type="checkbox" name="marketingOptIn" />
-        <span>Quiero recibir por correo noticias y recursos de AG TECH EC. Puedo darme de baja en cualquier momento. <span className="field__hint">(opcional)</span></span>
+        <span>Quiero recibir por correo recursos y novedades sobre trazabilidad. Puedo darme de baja en cualquier momento. <span className="field__hint">(opcional)</span></span>
       </label>
 
       <PrivacyNotice />
@@ -86,7 +86,7 @@ export function readContact(data: FormData) {
     email: value("email"),
     companyType: value("companyType"),
     market: value("market"),
-    businessNeed: value("businessNeed"),
+    traceabilityStatus: value("traceabilityStatus"),
     message: value("message"),
     consent: data.get("consent") === "on",
     marketingOptIn: data.get("marketingOptIn") === "on",

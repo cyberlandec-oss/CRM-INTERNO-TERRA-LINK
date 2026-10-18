@@ -3,7 +3,7 @@ import { and, asc, desc, eq, inArray, notInArray, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { accounts, activities, contacts, diagnoses, handoffs, opportunities, users, type Contact, type Handoff, type HandoffStatus } from "@/db/schema";
 import { buildIcs } from "@/lib/email/transport";
-import { BUSINESS_NEEDS, COMPANY_TYPES, HANDOFF_TRIGGER_LABEL, MARKETS, TIER_LABEL, labelOf } from "@/lib/options";
+import { COMPANY_TYPES, HANDOFF_TRIGGER_LABEL, MARKETS, TIER_LABEL, TRACEABILITY_STATUS, labelOf } from "@/lib/options";
 import { getSetting } from "@/lib/settings";
 import { addBusinessHours, fmtDate, fmtLongDate, fmtTime } from "@/lib/time/business";
 import { recordEvent } from "./events";
@@ -11,7 +11,7 @@ import { sendInternal, sendTemplateToContact } from "./mailer";
 import { notify } from "./notify";
 
 export const OPEN_HANDOFF: HandoffStatus[] = ["SOLICITADA", "CONTACTADA", "AGENDADA", "REALIZADA", "NO_ASISTIO"];
-export const DEMO_TRIGGERS = ["demo", "diagnostico_demo", "whatsapp"];
+export const DEMO_TRIGGERS = ["demo", "diagnostico_demo", "diagnostico_piloto", "whatsapp"];
 
 export async function findOpenHandoff(contactId: string) {
   const [h] = await db.select().from(handoffs).where(and(eq(handoffs.contactId, contactId), inArray(handoffs.status, OPEN_HANDOFF))).orderBy(desc(handoffs.requestedAt)).limit(1);
@@ -55,7 +55,7 @@ async function buildSummary(contact: Contact, trigger: string) {
   return {
     contacto: { nombre: `${contact.firstName} ${contact.lastName}`, cargo: contact.jobTitle, correo: contact.email, telefono: contact.phone, opt_in: contact.marketingOptIn, consentimiento: contact.consentAt },
     cuenta: { empresa: contact.company, tipo: labelOf(COMPANY_TYPES, contact.companyType), segmento: contact.segment, mercado: labelOf(MARKETS, contact.market), account_score: acc?.accountScore ?? null, tier: acc ? TIER_LABEL[acc.tier] : null },
-    situacion: { necesidad: labelOf(BUSINESS_NEEDS, contact.businessNeed), diagnostico: diag ? diag.maturity.map((m) => `${m.label}: ${m.level}`).join(" · ") + (diag.recommendedPlan ? ` · siguiente paso: ${diag.recommendedPlan}` : "") : "Sin diagnóstico", brechas: weakest },
+    situacion: { trazabilidad: labelOf(TRACEABILITY_STATUS, contact.traceabilityStatus), diagnostico: diag ? diag.maturity.map((m) => `${m.label}: ${m.level}`).join(" · ") + (diag.recommendedPlan ? ` · plan sugerido: ${PLAN_SUMMARY[diag.recommendedPlan as PlanId]?.name ?? diag.recommendedPlan}${diag.recommendedPilot ? " (con piloto)" : ""}` : "") : "Sin diagnóstico", brechas: weakest },
     intencion: { disparador: HANDOFF_TRIGGER_LABEL[trigger] ?? trigger, lead_score: contact.leadScore, fit: contact.scoreFit, engagement: contact.scoreEngagement, comercial: contact.scoreCommercial, mql: contact.lifecycle !== "LEAD" },
     atribucion: { primer: [contact.firstUtmSource, contact.firstUtmMedium, contact.firstUtmCampaign, contact.firstUtmContent].filter(Boolean).join(" / ") || "directo", ultimo: [contact.lastUtmSource, contact.lastUtmMedium, contact.lastUtmCampaign, contact.lastUtmContent].filter(Boolean).join(" / ") || "directo", cta: contact.lastCtaId },
   };
@@ -104,7 +104,7 @@ export async function createHandoff(contact: Contact, trigger: string, opts: { u
         cargo: contact.jobTitle ?? "",
         disparador: summary.intencion.disparador,
         lead_score: contact.leadScore,
-        business_need: summary.situacion.necesidad,
+        estado_trazabilidad: summary.situacion.trazabilidad,
         resumen_diagnostico: summary.situacion.diagnostico,
         utm_source: contact.lastUtmSource ?? contact.firstUtmSource ?? "directo",
         utm_campaign: contact.lastUtmCampaign ?? contact.firstUtmCampaign ?? "—",
@@ -165,7 +165,7 @@ export async function scheduleDemo(handoffId: string, when: Date, meetingUrl: st
   if (sendEmail) {
     const [c] = await db.select().from(contacts).where(eq(contacts.id, h.contactId));
     const [u] = await db.select().from(users).where(eq(users.id, userId));
-    const ics = buildIcs({ uid: handoffId, start: when, minutes: 30, title: "Reunión comercial · AG TECH EC", description: `Enlace de la reunión: ${meetingUrl}`, url: meetingUrl, organizerEmail: u?.email, attendeeEmail: c.email });
+    const ics = buildIcs({ uid: handoffId, start: when, minutes: 30, title: "Demostración de Terra Link · AG TECH EC", description: `Enlace de la reunión: ${meetingUrl}`, url: meetingUrl, organizerEmail: u?.email, attendeeEmail: c.email });
     return sendTemplateToContact(c, "d2", {
       workflow: "WF-04",
       userId,

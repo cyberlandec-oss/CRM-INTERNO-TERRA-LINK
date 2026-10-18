@@ -10,6 +10,7 @@ import { env } from "@/lib/util/env";
 import { recordEvent } from "./events";
 import { ingestDiagnosis, ingestLead, validateLeadPayload, type LeadPayload } from "./ingest";
 import { getTemplate } from "./mailer";
+import { linkVisitor } from "./web";
 
 /**
  * WF-01 · Confirmación del correo antes de ingresar al CRM.
@@ -27,9 +28,9 @@ const hash = (t: string) => createHash("sha256").update(t).digest("hex");
 const str = (v: unknown, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 const ACTION: Record<PendingKind, { long: string; short: string }> = {
-  diagnosis: { long: "ver el resumen de sus respuestas", short: "ver su resumen" },
-  demo: { long: "solicitar una conversación con AG TECH EC", short: "confirmar su solicitud" },
-  contact: { long: "escribir al equipo de AG TECH EC", short: "enviar su mensaje" },
+  diagnosis: { long: "ver el resultado de su diagnóstico de trazabilidad", short: "ver su diagnóstico" },
+  demo: { long: "solicitar una demostración de Terra Link", short: "confirmar su demostración" },
+  contact: { long: "escribir al equipo de Terra Link", short: "enviar su mensaje" },
 };
 
 type CreateInput = { kind: PendingKind; requestId?: string; contact: Partial<LeadPayload>; answers?: unknown };
@@ -119,6 +120,9 @@ export async function confirmPending(token: string): Promise<ConfirmResult> {
     const [c] = await db.select({ id: contacts.id, accountId: contacts.accountId, verified: contacts.emailVerifiedAt }).from(contacts).where(eq(contacts.id, result.contactId));
     if (c && !c.verified) await db.update(contacts).set({ emailVerifiedAt: now }).where(eq(contacts.id, c.id));
     await recordEvent({ contactId: result.contactId, accountId: c?.accountId ?? null, type: "EMAIL_VERIFIED", source: "site", dedupeKey: `${p.requestId}:verified`, data: { form: row.kind } });
+    // MKT-15: une el recorrido previo en el sitio (cookie agtech_vid, solo si aceptó analítica)
+    const vid = (p.lead as { visitorId?: string }).visitorId;
+    if (vid) await linkVisitor(vid, result.contactId).catch((e) => console.error(JSON.stringify({ level: "error", msg: "link_visitor_failed", error: String(e) })));
     const [done] = await db.update(pendingSubmissions).set({ contactId: result.contactId }).where(eq(pendingSubmissions.id, row.id)).returning();
     return publicData(done, false);
   } catch (e) {

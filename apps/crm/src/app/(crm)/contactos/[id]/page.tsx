@@ -6,12 +6,14 @@ import { asc, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { accounts, activities, contacts, diagnoses, emailMessages, enrollments, events, handoffs, opportunities, users } from "@/db/schema";
 import { SubmitButton } from "@/components/SubmitButton";
+import { WebActivity } from "@/components/WebActivity";
+import { contactWebSummary } from "@/lib/engine/web";
 import { Badge, Flash, PageHead, Score } from "@/components/ui";
 import { can, requireUser } from "@/lib/auth/session";
 import { WORKFLOW_STEPS } from "@/lib/engine/workflows";
 import {
   BUYING_ROLE_LABEL, COMPANY_TYPES, ENGAGEMENT_STATUS_LABEL, EVENT_LABEL, HANDOFF_STATUS_LABEL, HANDOFF_TRIGGER_LABEL,
-  BUSINESS_NEEDS, LIFECYCLE_LABEL, MARKETS, PLANS, SEGMENTS, STAGE_LABEL, TIER_LABEL, WORKFLOW_LABEL, labelOf,
+  LIFECYCLE_LABEL, MARKETS, PLANS, SEGMENTS, STAGE_LABEL, TIER_LABEL, TRACEABILITY_STATUS, WORKFLOW_LABEL, labelOf,
 } from "@/lib/options";
 import { formFit, scoreBand } from "@/lib/scoring/config";
 import { getSetting } from "@/lib/settings";
@@ -30,6 +32,7 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
   const [c] = await db.select().from(contacts).where(eq(contacts.id, id));
   if (!c) notFound();
   const cfg = await getSetting("scoring");
+  const web = await contactWebSummary(c.id, c.firstConversionAt);
   const [acc, evs, mails, acts, diags, enrs, hos, opps, team, accountList] = await Promise.all([
     c.accountId ? db.select().from(accounts).where(eq(accounts.id, c.accountId)).then((r) => r[0]) : Promise.resolve(undefined),
     db.select().from(events).where(eq(events.contactId, id)).orderBy(desc(events.occurredAt)).limit(150),
@@ -98,7 +101,7 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
                 <tr><td>Mercado: {labelOf(MARKETS, c.market)}</td><td className="num">+{fit.parts.market}</td></tr>
                 <tr><td>Cargo: {c.jobTitle ?? "—"}</td><td className="num">+{fit.parts.seniority}</td></tr>
                 <tr><td>Correo {c.freeEmail ? "gratuito" : "corporativo"}</td><td className="num">+{fit.parts.corporateEmail}</td></tr>
-                <tr><td>Necesidad comercial: {labelOf(BUSINESS_NEEDS, c.businessNeed)}</td><td className="num">+{fit.parts.businessNeed}</td></tr>
+                <tr><td>Trazabilidad declarada: {labelOf(TRACEABILITY_STATUS, c.traceabilityStatus)}</td><td className="num">+{fit.parts.traceability}</td></tr>
                 <tr><td>Fit del diagnóstico (máx. {cfg.diagnosisFitCap})</td><td className="num">+{c.scoreFitDiag}</td></tr>
                 <tr><td><strong>Fit</strong> (tope 40)</td><td className="num"><strong>{c.scoreFit}</strong></td></tr>
                 <tr><td><strong>Engagement</strong> (suma de eventos con topes, tope 40)</td><td className="num"><strong>{c.scoreEngagement}</strong></td></tr>
@@ -122,8 +125,8 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
                 </div>
                 <dl className="kv small">
                   <dt>Brechas (nivel 0)</dt><dd>{diag.gaps}</dd>
-                  <dt>Próximo paso</dt><dd>{({ project: "Conversar sobre un proyecto", contact: "Contactar al equipo", conversation: "Conversación", info: "Solo información" } as Record<string, string>)[diag.nextStep ?? ""] ?? diag.nextStep}</dd>
-                  <dt>Siguiente paso</dt><dd>{diag.recommendedPlan ? PLAN_SUMMARY[diag.recommendedPlan as PlanId]?.name ?? diag.recommendedPlan : "—"}</dd>
+                  <dt>Próximo paso</dt><dd>{({ pilot: "Piloto", demo: "Demo", conversation: "Conversación", info: "Solo información" } as Record<string, string>)[diag.nextStep ?? ""] ?? diag.nextStep}</dd>
+                  <dt>Plan sugerido</dt><dd>{diag.recommendedPlan ? `${PLAN_SUMMARY[diag.recommendedPlan as PlanId]?.name ?? diag.recommendedPlan}${diag.recommendedPilot ? " · empezar con Piloto EUDR" : ""}` : "—"}</dd>
                   <dt>Oportunidad</dt><dd>{diag.opportunity ? "Sí (gap + fit + intención)" : "No"}</dd>
                   <dt>Salida</dt><dd>{diag.routing}</dd>
                   <dt>Delta Lead</dt><dd>Fit +{diag.fitDelta} · Comercial +{diag.commercialDelta}</dd>
@@ -133,6 +136,8 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
               <details className="box mt"><summary>Respuestas completas</summary><pre className="mono small" style={{ whiteSpace: "pre-wrap" }}>{JSON.stringify(diag.answers, null, 2)}</pre></details>
             </section>
           )}
+
+          <WebActivity data={web} />
 
           <section className="card">
             <h2>Historial de eventos</h2>
@@ -289,7 +294,7 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
                   <h2>Crear oportunidad</h2>
                   <p className="small muted">Solo si hay necesidad, encaje y un siguiente paso acordado con fecha.</p>
                   <form action={createOpportunityAction.bind(null, id)} className="stack mt">
-                    <div className="field"><label htmlFor="oname">Nombre</label><input id="oname" name="name" type="text" placeholder={`${c.company ?? ""} · Oportunidad`} /></div>
+                    <div className="field"><label htmlFor="oname">Nombre</label><input id="oname" name="name" type="text" placeholder={`${c.company ?? ""} · Piloto EUDR`} /></div>
                     <div className="form-grid">
                       <div className="field"><label htmlFor="plan">Plan</label><select id="plan" name="plan"><option value="">—</option>{PLANS.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}</select></div>
                       <div className="field"><label htmlFor="amountUsd">Valor anual (USD)</label><input id="amountUsd" name="amountUsd" type="number" min={0} /></div>
@@ -350,7 +355,7 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
                       <div className="field"><label htmlFor="phone">Teléfono</label><input id="phone" name="phone" type="text" defaultValue={c.phone ?? ""} /></div>
                       <div className="field"><label htmlFor="companyType">Tipo de empresa</label><select id="companyType" name="companyType" defaultValue={c.companyType ?? ""}><option value="">—</option>{COMPANY_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}</select></div>
                       <div className="field"><label htmlFor="market">Mercado</label><select id="market" name="market" defaultValue={c.market ?? ""}><option value="">—</option>{MARKETS.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}</select></div>
-                      <div className="field"><label htmlFor="businessNeed">Prioridad comercial</label><select id="businessNeed" name="businessNeed" defaultValue={c.businessNeed ?? ""}><option value="">—</option>{BUSINESS_NEEDS.map((need) => <option key={need.value} value={need.value}>{need.label}</option>)}</select></div>
+                      <div className="field"><label htmlFor="traceabilityStatus">Trazabilidad</label><select id="traceabilityStatus" name="traceabilityStatus" defaultValue={c.traceabilityStatus ?? ""}><option value="">—</option>{TRACEABILITY_STATUS.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}</select></div>
                       <div className="field"><label htmlFor="segment">Segmento de contenido</label><select id="segment" name="segment" defaultValue={c.segment ?? ""}><option value="">—</option>{SEGMENTS.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}</select></div>
                       <div className="field"><label htmlFor="accountId">Cuenta</label><select id="accountId" name="accountId" defaultValue={c.accountId ?? ""}><option value="">—</option>{accountList.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select></div>
                       <div className="field"><label htmlFor="buyingRole">Rol en la compra</label><select id="buyingRole" name="buyingRole" defaultValue={c.buyingRole ?? ""}><option value="">—</option>{Object.entries(BUYING_ROLE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
@@ -387,6 +392,6 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
 function describe(data: unknown): string {
   if (!data || typeof data !== "object") return "";
   const d = data as Record<string, unknown>;
-  const parts = [d.form && `formulario ${d.form}`, d.resourceId && `recurso ${d.resourceId}`, d.template && `correo ${d.template}`, d.workflow && `${d.workflow}`, d.reason && `${d.reason}`, d.via && `vía ${d.via}`, d.page && `${d.page}`, d.choice && `${d.choice}`].filter(Boolean);
+  const parts = [d.form && `formulario ${d.form}`, d.resourceId && `recurso ${d.resourceId}`, d.template && `correo ${d.template}`, d.workflow && `${d.workflow}`, d.reason && `${d.reason}`, d.via && `vía ${d.via}`, d.page && `${d.page}`, d.choice && `${d.choice}`, typeof d.sessions === "number" && `${d.sessions} sesiones y ${d.pageviews} páginas antes del formulario (${d.daysToConvert} días) · llegó por ${d.channel}`, Array.isArray(d.pages) && `páginas: ${(d.pages as string[]).join(", ")}`, typeof d.seconds === "number" && d.title && `«${d.title}» ${d.seconds} s`].filter(Boolean);
   return parts.length ? ` · ${parts.join(" · ")}` : "";
 }

@@ -8,11 +8,11 @@ import { SubmitButton } from "@/components/SubmitButton";
 import { Badge, Flash, PageHead } from "@/components/ui";
 import { requireUser } from "@/lib/auth/session";
 import { smtpSummary } from "@/lib/email/transport";
-import { BUSINESS_NEEDS, COMPANY_TYPES, MARKETS } from "@/lib/options";
+import { COMPANY_TYPES, MARKETS, TRACEABILITY_STATUS } from "@/lib/options";
 import { getSetting } from "@/lib/settings";
 import { fmtDate } from "@/lib/time/business";
 import { env } from "@/lib/util/env";
-import { createUserAction, recalcAllAction, resetPasswordAction, saveGeneralAction, saveScoringAction, testSmtpAction, unlockUserAction, updateUserAction } from "./actions";
+import { createUserAction, recalcAllAction, resetPasswordAction, saveGeneralAction, saveWebAction, saveScoringAction, testSmtpAction, unlockUserAction, updateUserAction } from "./actions";
 
 export const metadata: Metadata = { title: "Configuración" };
 
@@ -22,6 +22,7 @@ const TABS = [
   { id: "general", label: "Operación y metas" },
   { id: "envio", label: "Envío de correo" },
   { id: "integracion", label: "Integración con el sitio" },
+  { id: "web", label: "Sitio web y cookies" },
 ];
 const ROLE_NAME = { SUPERADMIN: "Superusuario", MARKETING: "Marketing", COMERCIAL: "Comercial", LECTURA: "Solo lectura" } as const;
 const ROLE_HELP = {
@@ -35,7 +36,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/configu
   const me = await requireUser(["SUPERADMIN"]);
   const sp = await searchParams;
   const tab = TABS.find((t) => t.id === sp.tab)?.id ?? "usuarios";
-  const [team, general, scoring] = await Promise.all([db.select().from(users).orderBy(asc(users.name)), getSetting("general"), getSetting("scoring")]);
+  const [team, general, scoring, web] = await Promise.all([db.select().from(users).orderBy(asc(users.name)), getSetting("general"), getSetting("scoring"), getSetting("web")]);
   const tempRaw = (await cookies()).get("crm_temp_pw")?.value;
   const temp = tempRaw ? (JSON.parse(tempRaw) as { email: string; temp: string }) : null;
   const smtp = smtpSummary();
@@ -130,8 +131,8 @@ export default async function SettingsPage({ searchParams }: PageProps<"/configu
               <h3>Cargo (máx. 6)</h3>
               {(["senior", "mid", "other"] as const).map((k) => <div key={k} className="row-between small"><label htmlFor={`sn_${k}`}>{k === "senior" ? "Gerencia, dirección, jefatura" : k === "mid" ? "Coordinación, técnico, analista" : "Otro"}</label><input id={`sn_${k}`} name={`sn_${k}`} type="number" style={{ width: 70 }} defaultValue={scoring.fitForm.seniority[k]} /></div>)}
               <div className="row-between small"><label htmlFor="corp">Correo corporativo</label><input id="corp" name="corp" type="number" style={{ width: 70 }} defaultValue={scoring.fitForm.corporateEmail} /></div>
-              <h3 className="mt">Necesidad comercial (máx. 4)</h3>
-              {BUSINESS_NEEDS.map((need) => <div key={need.value} className="row-between small"><label htmlFor={`need_${need.value}`}>{need.label}</label><input id={`need_${need.value}`} name={`need_${need.value}`} type="number" style={{ width: 70 }} defaultValue={scoring.fitForm.businessNeed[need.value] ?? 0} /></div>)}
+              <h3 className="mt">Trazabilidad declarada (máx. 4)</h3>
+              {TRACEABILITY_STATUS.map((t) => <div key={t.value} className="row-between small"><label htmlFor={`tr_${t.value}`}>{t.label}</label><input id={`tr_${t.value}`} name={`tr_${t.value}`} type="number" style={{ width: 70 }} defaultValue={scoring.fitForm.traceability[t.value] ?? 0} /></div>)}
             </section>
           </div>
           <section className="card">
@@ -209,6 +210,29 @@ export default async function SettingsPage({ searchParams }: PageProps<"/configu
         </section>
       )}
 
+      {tab === "web" && (
+        <form action={saveWebAction} className="grid grid-2">
+          <section className="card form-grid">
+            <h2 className="full">Clasificación de páginas</h2>
+            <p className="small full">Una regla por línea: <span className="mono">prefijo | grupo | tipo</span>. Tipos: producto (suma PRODUCT_VIEWED, +3 cada 7 días), contenido (lectura de artículos y recursos), conversion, institucional, otro. «/*» al final abarca las subpáginas; gana la regla más específica. Actualícelas cuando cambien las páginas del sitio.</p>
+            <div className="field full"><label htmlFor="rules">Reglas</label><textarea id="rules" name="rules" rows={16} className="mono" defaultValue={web.rules} /></div>
+            <div className="field full"><label htmlFor="highIntent">Páginas de alta intención (aviso si las visita en 2 días distintos de una semana)</label><input id="highIntent" name="highIntent" type="text" defaultValue={web.highIntent.join(", ")} /></div>
+          </section>
+          <section className="card form-grid">
+            <h2 className="full">Señales, avisos y retención</h2>
+            <label className="checkbox full"><input type="checkbox" name="enabled" defaultChecked={web.enabled} /> Registrar la actividad web (solo visitantes que aceptaron cookies analíticas)</label>
+            <label className="checkbox full"><input type="checkbox" name="alertReturningHandoff" defaultChecked={web.alertReturningHandoff} /> Avisar al responsable cuando un lead con demo o contacto sin atender vuelve al sitio</label>
+            <div className="field"><label htmlFor="readSeconds">Lectura de un artículo: segundos visibles</label><input id="readSeconds" name="readSeconds" type="number" defaultValue={web.readSeconds} /></div>
+            <div className="field"><label htmlFor="readScroll">… o % de desplazamiento</label><input id="readScroll" name="readScroll" type="number" defaultValue={web.readScroll} /></div>
+            <div className="field"><label htmlFor="anonymousEventsDays">Páginas de visitantes anónimos (días)</label><input id="anonymousEventsDays" name="anonymousEventsDays" type="number" defaultValue={web.anonymousEventsDays} /></div>
+            <div className="field"><label htmlFor="anonymousVisitorDays">Visitante anónimo sin visitas (días)</label><input id="anonymousVisitorDays" name="anonymousVisitorDays" type="number" defaultValue={web.anonymousVisitorDays} /></div>
+            <div className="field"><label htmlFor="contactEventsDays">Páginas de contactos (días)</label><input id="contactEventsDays" name="contactEventsDays" type="number" defaultValue={web.contactEventsDays} /></div>
+            <p className="small full muted">Sin consentimiento de analítica, o con «Global Privacy Control» activo en el navegador, el sitio no crea la cookie agtech_vid ni envía visitas. Si la persona retira el consentimiento se borran su visitante y sus páginas. Detalle en MKT-15.</p>
+            <div className="full"><SubmitButton>Guardar</SubmitButton></div>
+          </section>
+        </form>
+      )}
+
       {tab === "integracion" && (
         <section className="card" style={{ maxWidth: 860 }}>
           <h2>Integración con el sitio (apps/marketing)</h2>
@@ -216,7 +240,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/configu
             <dt>URL pública del CRM</dt><dd className="mono">{env.publicUrl}</dd>
             <dt>Clave de integración</dt><dd>{env.ingestSecret.length >= 32 ? <Badge tone="ok">Configurada</Badge> : <Badge tone="bad">Falta CRM_INGEST_SECRET (32+ caracteres)</Badge>}</dd>
             <dt>Cron del motor</dt><dd>{env.cronSecret.length >= 32 ? <Badge tone="ok">Configurado</Badge> : <Badge tone="warn">Falta CRM_CRON_SECRET</Badge>} · GET {env.publicUrl}/api/cron cada 5 minutos con «Authorization: Bearer …»</dd>
-            <dt>Endpoints firmados</dt><dd className="mono small">/api/ingest/pending (+ /confirm, /status, /resend) · /api/ingest/lead · /api/ingest/diagnosis · /api/ingest/event · /api/ingest/preferences</dd>
+            <dt>Endpoints firmados</dt><dd className="mono small">/api/ingest/pending (+ /confirm, /status, /resend) · /api/ingest/web (+ /forget) · /api/ingest/consent · /api/ingest/lead · /api/ingest/diagnosis · /api/ingest/event · /api/ingest/preferences</dd>
             <dt>Públicos</dt><dd className="mono small">/r/… (clics) · /preferencias?t=… · /api/public/unsubscribe/… · /api/health</dd>
           </dl>
           <p className="small mt">El sitio firma cada envío con HMAC-SHA256 (cabeceras x-crm-timestamp y x-crm-signature). En el sitio se configuran CRM_URL y la misma CRM_INGEST_SECRET. Ver docs/marketing/MKT-14-CRM.md.</p>

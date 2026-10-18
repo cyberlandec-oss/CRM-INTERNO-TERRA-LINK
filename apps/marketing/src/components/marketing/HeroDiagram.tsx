@@ -1,10 +1,13 @@
-/** Diagrama ilustrativo del proceso comercial. */
+/**
+ * Esquema plano del recorrido (BB §21): formas simples, vista cenital, rotulado como esquema.
+ * No representa parcelas ni datos reales.
+ */
 export function HeroDiagram({ label }: { label: string }) {
   const nodes = [
-    { x: 70, y: 84, title: "Objetivo", sub: "Meta comercial" },
-    { x: 250, y: 84, title: "Audiencia", sub: "Público prioritario" },
-    { x: 70, y: 250, title: "Acción", sub: "Campaña" },
-    { x: 250, y: 250, title: "Resultado", sub: "Aprendizaje" },
+    { x: 70, y: 84, title: "Productor", sub: "P-0381" },
+    { x: 250, y: 84, title: "Parcela", sub: "Polígono · 4,2 ha" },
+    { x: 70, y: 250, title: "Entrega", sub: "620 kg · 12 sep" },
+    { x: 250, y: 250, title: "Lote", sub: "EXP-0142" },
   ];
   return (
     <figure className="hero-diagram">
@@ -22,7 +25,7 @@ export function HeroDiagram({ label }: { label: string }) {
         {nodes.map((node, index) => (
           <g key={node.title} transform={`translate(${node.x - 50} ${node.y - 26})`}>
             <rect width="140" height="60" rx="12" fill="var(--color-marfil)" stroke="var(--color-bosque)" strokeWidth="1.25" />
-            <circle cx="20" cy="30" r="7" fill={index === 3 ? "var(--color-accent)" : "var(--color-operacion)"} />
+            <circle cx="20" cy="30" r="7" fill={index === 3 ? "var(--color-cacao)" : "var(--color-operacion)"} />
             <text x="36" y="27" className="hero-diagram__title">{node.title}</text>
             <text x="36" y="44" className="hero-diagram__sub">{node.sub}</text>
           </g>

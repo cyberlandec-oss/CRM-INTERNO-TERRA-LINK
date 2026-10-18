@@ -12,6 +12,7 @@ export const ENGINE_LABELS: Record<string, string> = {
   abmAlerts: "alertas ABM",
   oppAlerts: "oportunidades con paso vencido",
   pendingPurged: "formularios sin confirmar borrados",
+  webPurged: "registros web vencidos borrados",
 };
 
 export function describeEngine(summary: Record<string, number> | null | undefined): string {

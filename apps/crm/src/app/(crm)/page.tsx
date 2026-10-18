@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { channelOf } from "@/lib/web/config";
 import { BarList, Funnel, MaturityBars, WeeklyBars } from "@/components/charts";
 import { Badge, Flash, PageHead, Stat, pct } from "@/components/ui";
 import { requireUser } from "@/lib/auth/session";
-import { abm, attribution, conversion, diagnosis, filterOptions, inboundFunnel, nurturing, productViews, quality, weeklyLeads, type Filters } from "@/lib/metrics";
+import { abm, attribution, conversion, diagnosis, filterOptions, inboundFunnel, nurturing, productViews, quality, webMetrics, weeklyLeads, type Filters } from "@/lib/metrics";
 import { ABM_STATUS_LABEL, HANDOFF_STATUS_LABEL, LOSS_REASONS, MISSING_FEATURES, SEGMENTS, STAGE_LABEL, labelOf } from "@/lib/options";
 import { getSetting } from "@/lib/settings";
 import { fmtDate } from "@/lib/time/business";
@@ -308,17 +309,44 @@ async function Quality({ f }: { f: Filters }) {
 }
 
 async function Site({ f }: { f: Filters }) {
-  const views = await productViews(f);
+  const webCfg = await getSetting("web");
+  const [views, w] = await Promise.all([productViews(f), webMetrics(f, { seconds: webCfg.readSeconds, scroll: webCfg.readScroll })]);
+  const ch = new Map<string, { v: number; c: number }>();
+  for (const r of w.channelRows) { const k = channelOf(r.first_touch); const cur = ch.get(k) ?? { v: 0, c: 0 }; cur.v++; if (r.linked) cur.c++; ch.set(k, cur); }
+  const channels = Array.from(ch.entries()).sort((a, b) => b[1].v - a[1].v).slice(0, 10);
+  const cons = Object.fromEntries(w.consent.map((r) => [r.k, r.n])) as Record<string, number>;
+  const decided = (cons.todas ?? 0) + (cons.rechazo ?? 0) + (cons.personalizado ?? 0);
   return (
-    <div className="grid grid-side">
+    <div className="stack" style={{ gap: 16 }}>
+      <p className="small muted">Datos del sitio con la cookie propia agtech_vid: solo personas que aceptaron cookies analíticas (una muestra, no el total del tráfico). Los formularios del CRM sí son completos; no se dividen unos entre otros sin advertirlo (MKT-08 §2).</p>
+      <div className="grid grid-4">
+        <Stat label="Visitantes con consentimiento" value={w.totals?.visitors ?? 0} sub={`${w.totals?.sessions ?? 0} sesiones · ${w.totals?.pageviews ?? 0} páginas`} />
+        <Stat label="Visitante → lead" value={pct(w.converted, w.fresh)} sub={`${w.converted} se unieron a un contacto · ${w.fresh} visitantes nuevos`} />
+        <Stat label="Recorrido hasta el formulario" value={w.conv?.n ? `${Number(w.conv.sessions ?? 0).toFixed(0)} sesiones` : "—"} sub={w.conv?.n ? `Mediana · ${Number(w.conv.days ?? 0).toFixed(0)} días desde la primera visita (${w.conv.n} leads)` : "Sin leads con recorrido en el periodo"} />
+        <Stat label="Aceptación de cookies" value={pct(cons.todas ?? 0, decided)} sub={`${cons.todas ?? 0} aceptan todo · ${cons.rechazo ?? 0} rechazan · ${cons.personalizado ?? 0} personalizan · ${cons.revocado ?? 0} revocan`} />
+      </div>
+      <div className="grid grid-4">
+        <Stat label="Contactos que volvieron al sitio" value={w.signals?.returning ?? 0} sub="Evento SITE_VISIT (1 por día)" />
+        <Stat label="Avisos de interés alto" value={w.signals?.intent ?? 0} sub="Páginas de alta intención en 2+ días" />
+        <Stat label="Lecturas de contactos" value={w.signals?.reads ?? 0} sub="Artículos y recursos leídos (CONTENT_READ)" />
+        <Stat label="Contactos identificados navegando" value={w.totals?.identified ?? 0} sub="Visitaron el sitio en el periodo" />
+      </div>
+      <div className="grid grid-2">
+        <section className="card"><div className="card-head"><h2>Canal de la primera visita</h2><p>Visitantes nuevos · cuántos terminaron en lead</p></div><BarList rows={channels.map(([k, v]) => ({ label: k, value: v.v, extra: `${v.c} leads` }))} /></section>
+        <section className="card"><div className="card-head"><h2>Páginas de entrada</h2><p>Primera página de cada sesión</p></div><BarList rows={w.landings.map((r) => ({ label: r.k, value: r.n, extra: `${r.conv} terminaron en lead` }))} /></section>
+        <section className="card"><div className="card-head"><h2>Contenido que asiste la conversión</h2><p>Páginas vistas antes del primer formulario por leads del periodo</p></div><BarList rows={w.assisted.map((r) => ({ label: `${r.k}`, value: r.n, extra: `leads · ${r.g}` }))} /></section>
+        <section className="card">
+          <div className="card-head"><h2>Blog y recursos</h2><p>Lectura = {webCfg.readSeconds} s visibles o {webCfg.readScroll} % de desplazamiento</p></div>
+          {w.content.length ? (
+            <table className="t mt"><thead><tr><th>Página</th><th className="num">Vistas</th><th className="num">Lecturas</th><th className="num">Leads</th></tr></thead>
+              <tbody>{w.content.map((r) => <tr key={r.k}><td className="small">{r.title ? <>{r.title.replace(/ · AG TECH EC$/, "")}<div className="mono muted">{r.k}</div></> : <span className="mono">{r.k}</span>}</td><td className="num">{r.views}</td><td className="num">{r.reads}</td><td className="num">{r.leads}</td></tr>)}</tbody>
+            </table>
+          ) : <p className="muted small">Sin datos en el periodo.</p>}
+        </section>
+      </div>
       <section className="card">
-        <div className="card-head"><h2>Páginas de producto visitadas por contactos identificados</h2><p>Evento PRODUCT_VIEWED (con consentimiento de analítica).</p></div>
+        <div className="card-head"><h2>Páginas de producto visitadas por contactos identificados</h2><p>Evento PRODUCT_VIEWED (+3 cada 7 días, MKT-04)</p></div>
         <BarList rows={views.map((v) => ({ label: v.k, value: v.n }))} />
-      </section>
-      <section className="card">
-        <h2>Analítica del sitio</h2>
-        <p className="small">Visitas a la Home, clics en CTA por sección, tasa de conversión de formularios, preguntas frecuentes y aceptación de cookies se miden en la herramienta de analítica web (GTM/GA4), que solo registra a quien acepta cookies analíticas.</p>
-        <p className="small muted">Por eso los números del sitio son una muestra y los del CRM (formularios) son completos: no se dividen unos entre otros sin advertirlo (MKT-08 §2).</p>
       </section>
     </div>
   );

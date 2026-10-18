@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { InfoPageView } from "@/components/marketing/InfoPageView";
-import { infoPages } from "@/content/marketing/pages-generic";
+import { infoPages } from "@/content/marketing/pages";
 import { site } from "@/content/marketing/site";
 
 const page = infoPages.nosotros;

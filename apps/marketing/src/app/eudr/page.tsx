@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { InfoPageView } from "@/components/marketing/InfoPageView";
-import { infoPages } from "@/content/marketing/pages-generic";
+import { infoPages } from "@/content/marketing/pages";
 import { site } from "@/content/marketing/site";
 
-const page = infoPages.servicios;
+const page = infoPages.eudr;
 
 export const metadata: Metadata = {
   title: page.meta.title,
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: { title: page.meta.title, description: page.meta.description, url: page.path },
 };
 
-export default function ServicesPage() {
+export default function Page() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

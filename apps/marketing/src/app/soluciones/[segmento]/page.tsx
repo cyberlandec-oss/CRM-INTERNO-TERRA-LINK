@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { solutions } from "@/content/marketing/solutions-generic";
+import { solutions } from "@/content/marketing/solutions";
 import { site } from "@/content/marketing/site";
 import { SolutionPageView } from "@/components/marketing/solution/SolutionPageView";
 import type { SegmentId } from "@/lib/marketing/types";

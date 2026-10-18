@@ -1,14 +1,14 @@
-import { publishedPosts } from "@/content/marketing/blog-neutral";
+import { publishedPosts } from "@/content/marketing/blog";
 import { Section } from "@/components/ui/Section";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { Icon } from "@/components/ui/Icon";
 
-/** Home · Blog: artículos recientes. */
+/** Home · Blog: los 3 artículos más recientes, entre Recursos y la conversión final. */
 export function BlogSection() {
   const posts = publishedPosts().slice(0, 3);
   if (!posts.length) return null;
   return (
-    <Section id="blog" tone="blanco" title="Ideas y novedades" subtitle="Contenidos de AG TECH EC.">
+    <Section id="blog" tone="blanco" title="Del blog: EUDR y trazabilidad, explicados" subtitle="Artículos prácticos con fuentes oficiales para exportadores, cooperativas y compradores.">
       <ul className="grid grid--3">
         {posts.map((post) => (
           <li key={post.slug} className="card card--plain blog-card">

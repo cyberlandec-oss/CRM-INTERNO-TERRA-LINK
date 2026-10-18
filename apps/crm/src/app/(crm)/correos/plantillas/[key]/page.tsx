@@ -23,8 +23,8 @@ async function saveTemplate(key: string, fd: FormData) {
   const subject = s(fd, "subject", 300);
   const body = s(fd, "body", 20000);
   if (!subject || !body) back(`/correos/plantillas/${key}`, { error: "Asunto y texto son obligatorios." });
-  const banned = /garantizamos? resultados|ventas garantizadas|resultados asegurados/i;
-  if (banned.test(subject + body)) back(`/correos/plantillas/${key}`, { error: "Evite promesas de resultados garantizados. Describa el alcance y las condiciones con precisión." });
+  const banned = /((?<!no )(garantiza|certifica)(mos)? (el )?cumplimiento|certificado eudr|100 ?% (libre|cumplimiento))/i;
+  if (banned.test(subject + body)) back(`/correos/plantillas/${key}`, { error: "El texto promete o certifica cumplimiento EUDR. Use «organiza la evidencia» (H01-COPY, lista negra)." });
   await db.update(emailTemplates).set({
     subject, body,
     preheader: opt(fd, "preheader", 300),

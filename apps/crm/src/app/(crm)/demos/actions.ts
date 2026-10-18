@@ -63,9 +63,9 @@ export async function statusAction(id: string, fd: FormData) {
 export async function discoveryAction(id: string, fd: FormData) {
   const user = await requireUser(["COMERCIAL"]);
   const discovery = {
-    organizationSize: s(fd, "organizationSize", 300),
-    teamSize: s(fd, "teamSize", 300),
-    audience: s(fd, "audience", 500),
+    volumen: s(fd, "volumen", 300),
+    productores: s(fd, "productores", 300),
+    compradores: s(fd, "compradores", 500),
     decide: s(fd, "decide", 300),
     usa: s(fd, "usa", 300),
     paga: s(fd, "paga", 300),

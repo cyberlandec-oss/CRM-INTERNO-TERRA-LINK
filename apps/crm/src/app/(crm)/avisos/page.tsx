@@ -11,7 +11,7 @@ import { back } from "@/lib/util/form";
 
 export const metadata: Metadata = { title: "Avisos" };
 
-const KIND: Record<string, { label: string; tone: "bad" | "warn" | "info" | "ok" }> = {
+const KIND: Record<string, { label: string; tone: "bad" | "warn" | "info" | "ok" | "brand" }> = {
   handoff_nuevo: { label: "Nuevo lead WF-04", tone: "info" },
   sla_vencido: { label: "SLA vencido", tone: "bad" },
   reasignar: { label: "Reasignar", tone: "bad" },
@@ -20,6 +20,8 @@ const KIND: Record<string, { label: string; tone: "bad" | "warn" | "info" | "ok"
   abm_sin_actividad: { label: "Tier 1 sin actividad", tone: "warn" },
   demo_sin_cierre: { label: "Demo sin resultado", tone: "warn" },
   opp_vencida: { label: "Próximo paso vencido", tone: "warn" },
+  interes_web: { label: "Interés alto en el sitio", tone: "brand" },
+  en_el_sitio: { label: "Está en el sitio ahora", tone: "info" },
   respuesta: { label: "Respuesta", tone: "info" },
   sistema: { label: "Sistema", tone: "info" },
 };
@@ -37,7 +39,7 @@ export default async function AlertsPage({ searchParams }: PageProps<"/avisos">)
   const rows = await db.select().from(notifications).where(eq(notifications.userId, user.id)).orderBy(desc(notifications.createdAt)).limit(200);
   return (
     <>
-      <PageHead title="Avisos" sub="Lo que el motor le pide revisar: nuevos handoffs, SLA vencidos, MQL, cuentas ABM y oportunidades vencidas." actions={<form action={markAll}><SubmitButton className="btn btn-secondary">Marcar todo como leído</SubmitButton></form>} />
+      <PageHead title="Avisos" sub="Lo que el motor le pide revisar: nuevos handoffs, SLA vencidos, MQL, cuentas ABM, oportunidades vencidas y actividad de leads en el sitio." actions={<form action={markAll}><SubmitButton className="btn btn-secondary">Marcar todo como leído</SubmitButton></form>} />
       <Flash sp={sp} />
       <div className="table-wrap">
         <table className="t">

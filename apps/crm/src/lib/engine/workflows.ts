@@ -7,11 +7,16 @@ import { recordEvent } from "./events";
 import { findOpenHandoff, hasOpenOpportunity } from "./handoff";
 import { canReceive, sendTemplateToContact } from "./mailer";
 
-/** Secuencias de nurturing, seguimiento comercial y re-engagement. */
+/**
+ * Definición de los workflows con correo (MKT-04, MKT-00 §7–8).
+ * WF-02: n01…n09 en los días 3…27 (n00 es la entrega transaccional del recurso, se envía al registrar).
+ * WF-03 (track MQL/BOFU): B1 día 0 (diagnóstico o demo según si ya lo hizo) y B2 al día bofuAfterDays.
+ * WF-06: R1 día 0, R2 día 7, R3 día 15 y evaluación el día 20 → INACTIVE si no hubo engagement.
+ */
 export type Step = { day: number; template: (ctx: StepContext) => string | null };
 type StepContext = { contact: Contact; hasDiagnosis: boolean; downloaded: Set<string> };
 
-const seg = (c: Contact) => c.segment || "small-business";
+const seg = (c: Contact) => c.segment || "exportador";
 
 export const WORKFLOW_STEPS: Record<"WF-02" | "WF-03" | "WF-06", Step[]> = {
   "WF-02": [
@@ -191,7 +196,9 @@ export async function runDueSteps(limit = 200) {
     const key = step.template({ contact, hasDiagnosis: Boolean(diag), downloaded })!;
     const vars: Record<string, string> = {};
     let override: Record<string, string> | undefined;
-    if (key === "b1_demo" && diag) vars.bloque_debil = [...diag.maturity].sort((a, b) => a.ratio - b.ratio)[0]?.label ?? "sus prioridades";
+    // MKT-04 correo 5: si ya descargó el checklist, el CTA lleva al diagnóstico
+    if (key === "n05" && downloaded.has("checklist-eudr")) override = { ctaLabel: "Evaluar mi trazabilidad", ctaUrl: "/diagnostico" };
+    if (key === "b1_demo" && diag) vars.bloque_debil = [...diag.maturity].sort((a, b) => a.ratio - b.ratio)[0]?.label ?? "su trazabilidad";
 
     const res = await sendTemplateToContact(contact, key, { workflow: wf, vars, override });
     if (res.status === "SENT" || res.status === "OUTBOX") summary.sent++;

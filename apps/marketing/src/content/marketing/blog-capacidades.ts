@@ -1,0 +1,473 @@
+import type { BlogPost } from "./blog";
+
+/**
+ * Serie «Capacidades de Terra Link», enlazada desde la sección Capacidades de la Home.
+ * Actualizada el 18-10-2026 con la documentación raíz de Terra Link (docs 05, 07, 08, 10, 11, 12, 13, 14).
+ * Reglas: describir lo que hace la plataforma; marcar la evolución (P1) como «próximamente»;
+ * nunca «certifica» ni «garantiza cumplimiento»; paquete listo/exportado ≠ declaración oficial.
+ */
+const EURLEX = { label: "Reglamento (UE) 2023/1115 (EUR-Lex)", href: "https://eur-lex.europa.eu/eli/reg/2023/1115/oj" };
+const EU_IS = { label: "Comisión Europea: sistema de información EUDR", href: "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation/information-system-deforestation-regulation_en" };
+
+export const capabilityPosts: BlogPost[] = [
+  {
+    slug: "trazabilidad-de-extremo-a-extremo",
+    title: "Trazabilidad de extremo a extremo: del productor al comprador en Europa",
+    description: "Qué eslabones deben quedar unidos, cómo funcionan los eventos críticos (CTE) y datos clave (KDE) y cómo Terra Link reconstruye la cadena hacia atrás y hacia adelante.",
+    date: "2026-10-05",
+    updated: "2026-10-18",
+    minutes: 6,
+    category: "Capacidades",
+    keywords: ["trazabilidad del cacao", "trazabilidad de extremo a extremo", "CTE KDE trazabilidad", "software trazabilidad cacao"],
+    intro: "Para un comprador europeo, «trazabilidad» significa algo concreto: tomar un embarque y llegar, sin saltos, hasta las parcelas donde se cosechó el cacao. Y hacer el camino inverso cuando aparece un problema en una finca.",
+    sections: [
+      {
+        heading: "Los eslabones que deben quedar unidos",
+        paragraphs: ["La cadena se rompe en el eslabón que no se registra. En Terra Link cada paso queda vinculado al anterior:"],
+        bullets: [
+          "Productor: código único dentro de su organización, con deduplicación asistida.",
+          "Parcela: punto o polígono GPS con su versión vigente.",
+          "Entrega y recepción: productor, parcela, peso declarado y peso real confirmado.",
+          "Procesamiento: insumos consumidos, producto obtenido y merma.",
+          "Lote: entradas y salidas, con su saldo.",
+          "Embarque: lotes reservados y despachados, con destino y comprador.",
+        ],
+        numbered: true,
+      },
+      {
+        heading: "Eventos críticos y datos clave",
+        paragraphs: [
+          "Cada hito físico de la cadena (cosecha, recepción, transformación, despacho) es un evento crítico de seguimiento (CTE) con sus datos clave (KDE): quién, qué, cuánto, dónde y cuándo. Los eventos no se borran ni se sobrescriben: una corrección es un nuevo registro enlazado al original, así se conserva la historia completa.",
+        ],
+      },
+      {
+        heading: "Hacia atrás y hacia adelante",
+        paragraphs: [
+          "Con esos vínculos, el grafo de lotes responde dos preguntas. Hacia atrás: ¿de qué parcelas y productores viene este embarque, con cuántos kilos cada uno? Hacia adelante: ¿en qué lotes y embarques terminó el cacao de esta parcela? La segunda es la que necesitará ante un hallazgo de riesgo o una auditoría.",
+          "Si un vínculo falta, el sistema lo muestra como origen incompleto. Nunca completa un origen desconocido con un dato inventado.",
+        ],
+      },
+      {
+        heading: "El lote como centro",
+        paragraphs: [
+          "La ficha del lote reúne todo lo que importa: resumen y cantidad, origen con parcelas y productores, procesamiento con merma, inventario y calidad, evidencia, riesgo y estado del expediente, embarques y auditoría. Cada sección se muestra según los permisos de quien la consulta.",
+        ],
+      },
+    ],
+    midCta: "guia",
+    endCta: "demo",
+    related: [{ label: "Recepción, lotes y balance de masa", href: "/blog/gestion-de-lotes" }, { label: "Plataforma Terra Link", href: "/plataforma" }],
+    sources: [EURLEX],
+  },
+  {
+    slug: "geolocalizacion-y-parcelas",
+    title: "Geolocalización y parcelas: validación, precisión y versiones",
+    description: "Cómo registra Terra Link cada parcela con punto o polígono en WGS 84, qué valida, cómo trata la precisión del GPS y por qué cada cambio crea una nueva versión.",
+    date: "2026-10-05",
+    updated: "2026-10-18",
+    minutes: 6,
+    category: "Capacidades",
+    keywords: ["geolocalización de parcelas cacao", "georreferenciación de fincas cacao", "GeoJSON EUDR", "polígono parcela EUDR"],
+    intro: "Sin la ubicación de las parcelas no hay forma de demostrar el origen. Pero una coordenada suelta tampoco basta: debe estar ligada a un productor, tener una precisión conocida y no cambiar sin dejar rastro.",
+    sections: [
+      {
+        heading: "Qué guarda Terra Link de cada parcela",
+        paragraphs: [],
+        bullets: [
+          "El productor al que pertenece y la superficie declarada.",
+          "La geometría en WGS 84 (GeoJSON, longitud-latitud): punto o polígono según la regla de superficie vigente.",
+          "Cada muestra GPS con hora, método y precisión horizontal informada por el dispositivo.",
+          "La superficie calculada geodésicamente, en hectáreas, cuando hay polígono.",
+        ],
+      },
+      {
+        heading: "Validación en cada registro",
+        paragraphs: ["Antes de aceptar una geometría, el sistema revisa:"],
+        bullets: [
+          "Coordenadas válidas y sistema de referencia conocido (un CRS desconocido se rechaza).",
+          "Polígonos cerrados, sin autointersecciones ni vacíos.",
+          "Superficie calculada frente a la declarada, con tolerancia configurada.",
+          "Duplicados y solapes con otras parcelas: generan revisión, no una acusación automática.",
+        ],
+      },
+      {
+        heading: "Estados claros",
+        paragraphs: [
+          "Cada validación termina en un estado visible: válida, con advertencia, inválida o requiere revisión, con sus motivos. Si se propone reparar una geometría, se muestra el antes y el después y lo confirma una persona con permiso.",
+        ],
+      },
+      {
+        heading: "Precisión honesta",
+        paragraphs: [
+          "Que una coordenada tenga muchos decimales no significa que el GPS fue preciso. Terra Link muestra cuántas muestras tienen precisión conocida, cuántas no y la peor precisión conocida. Un dato faltante nunca se reemplaza por cero ni por un promedio.",
+        ],
+      },
+      {
+        heading: "Versiones que protegen el expediente",
+        paragraphs: [
+          "Cambiar un polígono crea una nueva versión: la anterior se conserva. Las evaluaciones de riesgo y los análisis satelitales apuntan a la versión exacta que usaron, y un cambio marca como desactualizado el expediente que dependía de ella. Así nadie presenta un paquete con una parcela distinta de la que se analizó.",
+          "Las parcelas se importan y exportan en GeoJSON y se revisan en el mapa de la ficha de parcela.",
+        ],
+      },
+    ],
+    midCta: "guia",
+    endCta: "demo",
+    related: [{ label: "Punto o polígono: guía práctica", href: "/blog/georreferenciacion-fincas-cacao-punto-o-poligono" }, { label: "Captura móvil sin conexión", href: "/blog/captura-movil-sin-conexion" }],
+    sources: [EURLEX, EU_IS],
+  },
+  {
+    slug: "captura-movil-sin-conexion",
+    title: "Captura móvil sin conexión: el campo no espera a la señal",
+    description: "Cómo trabaja el técnico de campo con la app de Terra Link sin internet: qué se guarda en el teléfono, cómo sincroniza sin duplicar y cómo se resuelven los conflictos.",
+    date: "2026-10-18",
+    minutes: 5,
+    category: "Capacidades",
+    keywords: ["app trazabilidad cacao offline", "captura de parcelas sin internet", "georreferenciación móvil cacao"],
+    intro: "Las fincas de cacao rara vez tienen buena señal. Una herramienta que solo funciona en línea obliga a anotar en papel y transcribir después, y ahí nacen los errores. La app de Terra Link está pensada para trabajar sin conexión.",
+    sections: [
+      {
+        heading: "Qué puede hacer el técnico sin señal",
+        paragraphs: [],
+        bullets: [
+          "Descargar sus asignaciones: solo los productores y parcelas que le tocan.",
+          "Registrar o completar productores.",
+          "Levantar parcelas con punto o polígono y la precisión de cada muestra.",
+          "Tomar fotos y registrar entregas y evidencias de campo.",
+        ],
+      },
+      {
+        heading: "Guardado de verdad, no en memoria",
+        paragraphs: [
+          "Cada captura se guarda en el teléfono junto con su operación pendiente, en una sola transacción. Si la app se cierra o el teléfono se reinicia, la información sigue ahí. El botón dice «guardado en este dispositivo» y muestra cuántos pendientes hay: no promete que ya está en el servidor.",
+        ],
+      },
+      {
+        heading: "Sincronizar sin duplicar",
+        paragraphs: [
+          "Al volver la conexión, la app envía las operaciones en orden: productor antes que parcela, parcela antes que entrega. Cada operación tiene un identificador único, así que un reintento tras un corte no crea un productor, un peso ni un stock duplicado. Si una operación falla, las demás siguen.",
+        ],
+      },
+      {
+        heading: "Conflictos a la vista",
+        paragraphs: [
+          "Si alguien cambió el mismo dato en la oficina, la app no impone «el último que guarda gana» en geometrías, pesos u orígenes. Muestra el valor local, el del servidor y el motivo, y una persona autorizada resuelve con historial.",
+        ],
+      },
+      {
+        heading: "Seguridad en el teléfono",
+        paragraphs: [
+          "Solo se descarga lo asignado, las credenciales se guardan en almacenamiento seguro y los datos de una cuenta no aparecen si otra persona inicia sesión en el mismo teléfono. Un dispositivo revocado no puede enviar datos como autorizado.",
+        ],
+      },
+    ],
+    midCta: "guia",
+    endCta: "demo",
+    related: [{ label: "Geolocalización y parcelas", href: "/blog/geolocalizacion-y-parcelas" }, { label: "Solución para acopio y cooperativas", href: "/soluciones/cooperativas" }],
+    sources: [],
+  },
+  {
+    slug: "gestion-de-lotes",
+    title: "Recepción, lotes y balance de masa: el origen no se pierde en la planta",
+    description: "Recepción con peso real, procesamiento con merma, inventario, reservas y balance de masa que bloquea el doble consumo y el saldo negativo.",
+    date: "2026-10-05",
+    updated: "2026-10-18",
+    minutes: 5,
+    category: "Capacidades",
+    keywords: ["gestión de lotes cacao", "balance de masa cacao", "trazabilidad lotes cacao", "merma fermentación secado"],
+    intro: "El origen del cacao rara vez se pierde en el campo. Se pierde en el acopio y en la planta, cuando se agrupa y transforma sin registrar qué entró, qué salió y qué se perdió.",
+    sections: [
+      {
+        heading: "Recepción con peso real",
+        paragraphs: [
+          "El operador de recepción busca la entrega o al proveedor, pesa, clasifica y confirma. El peso real queda registrado junto al declarado y la recepción se vincula al origen. Confirmar dos veces la misma recepción no crea doble stock.",
+        ],
+      },
+      {
+        heading: "Procesamiento con merma",
+        paragraphs: ["Un ejemplo sencillo: dos entregas de 500 kg y 300 kg forman un lote de 800 kg."],
+        bullets: [
+          "El proceso consume los 800 kg disponibles.",
+          "Registra 750 kg de producto y 50 kg de merma.",
+          "El proceso se cierra una sola vez y el grafo muestra entradas y salidas.",
+        ],
+      },
+      {
+        heading: "Balance de masa que no se puede romper",
+        paragraphs: [
+          "El inventario lleva entradas, pérdidas, reservas y despachos. El sistema bloquea el consumo doble y el saldo negativo, también cuando dos personas operan al mismo tiempo. Si hay que corregir, se hace con un ajuste documentado y auditado, nunca editando el pasado.",
+          "Un saldo positivo no autoriza mezclar material de origen desconocido: esa regla se evalúa aparte.",
+        ],
+      },
+      {
+        heading: "Del lote al embarque",
+        paragraphs: [
+          "El responsable de exportación reserva el lote, revisa los controles previos (cantidad disponible, calidad, expediente y documentos) y despacha. Siguiendo el ejemplo, al despachar 300 kg el saldo queda en 450 kg y el embarque conserva el vínculo con cada entrega y parcela.",
+        ],
+      },
+    ],
+    midCta: "guia",
+    endCta: "demo",
+    related: [{ label: "Solución para exportadores y procesadores", href: "/soluciones/exportadores" }, { label: "Trazabilidad de extremo a extremo", href: "/blog/trazabilidad-de-extremo-a-extremo" }],
+    sources: [],
+  },
+  {
+    slug: "documentos-y-evidencia",
+    title: "Centro de evidencia: cada documento vinculado a lo que demuestra",
+    description: "Diferencia entre documento y evidencia, cómo se suben, escanean, versionan y revisan los soportes, y por qué un PDF subido no es evidencia validada.",
+    date: "2026-10-05",
+    updated: "2026-10-18",
+    minutes: 5,
+    category: "Capacidades",
+    keywords: ["evidencia EUDR", "documentos trazabilidad cacao", "debida diligencia evidencia", "Evidence Center"],
+    intro: "Muchas organizaciones tienen los documentos: actas de recepción, títulos, análisis de cobertura, registros de planta. El problema es que están sueltos y nadie sabe qué demuestran ni si siguen vigentes.",
+    sections: [
+      {
+        heading: "Documento no es lo mismo que evidencia",
+        paragraphs: [
+          "Un documento es un archivo con tipo, titular, emisor, fecha, vencimiento y versiones. La evidencia es lo que se usa para respaldar (o contradecir) una afirmación concreta. Un PDF subido no es automáticamente evidencia validada.",
+        ],
+        bullets: [
+          "«La parcela fue capturada en campo»: muestras GPS, técnico, fecha y fotos.",
+          "«El lote tiene origen identificado»: entregas, recepción, grafo y versiones de parcelas.",
+          "«Se realizó análisis ambiental»: proveedor, dataset, fecha y geometría analizada.",
+          "«Una mitigación fue verificada»: acción, soporte, revisión y responsable.",
+        ],
+      },
+      {
+        heading: "Carga segura y versiones",
+        paragraphs: [
+          "Los archivos se guardan de forma privada, se comprueba su tipo real y su huella (checksum) y se escanean. Si el escaneo falla, el archivo queda pendiente, nunca «limpio». Una versión nueva no reemplaza la anterior ni hereda su aprobación.",
+        ],
+      },
+      {
+        heading: "Revisión por una persona autorizada",
+        paragraphs: [
+          "Quien aporta el soporte no es quien lo verifica. Un revisor con permiso lo acepta o rechaza con motivo y fecha. Cuando un documento vence, se revoca o cambia, los expedientes que dependían de él se marcan para revisión.",
+        ],
+      },
+      {
+        heading: "Una vista por afirmación",
+        paragraphs: [
+          "El centro de evidencia muestra qué pretende probar cada soporte, qué archivos usa, si hay contradicciones, quién lo revisó y qué expedientes dependen de él. La evidencia contraria no se oculta para mejorar un puntaje.",
+          "La información de la debida diligencia debe conservarse al menos cinco años; tenerla vinculada desde el inicio evita reconstrucciones.",
+        ],
+      },
+    ],
+    midCta: "checklist",
+    endCta: "demo",
+    related: [{ label: "Qué documento va con cada dato (checklist)", href: "/recursos/checklist-eudr" }, { label: "Riesgo explicable", href: "/blog/evaluacion-de-riesgo" }],
+    sources: [EURLEX],
+  },
+  {
+    slug: "evaluacion-de-riesgo",
+    title: "Riesgo explicable: causa, acción y responsable en cada lote",
+    description: "Categorías de riesgo, reglas versionadas, por qué un riesgo bajo no prueba cumplimiento y cómo se mitiga y verifica en Terra Link.",
+    date: "2026-10-05",
+    updated: "2026-10-18",
+    minutes: 6,
+    category: "Capacidades",
+    keywords: ["evaluación de riesgo deforestación cacao", "riesgo EUDR", "mitigación de riesgo", "riesgo explicable"],
+    intro: "Un puntaje sin explicación no ayuda a nadie: ni a su equipo, que no sabe qué corregir, ni a su comprador, que no puede justificar su decisión. En Terra Link cada factor de riesgo dice qué pasa, por qué y qué hacer.",
+    sections: [
+      {
+        heading: "Categorías que se evalúan",
+        paragraphs: [],
+        bullets: [
+          "Deforestación y legalidad.",
+          "Mezcla con material de otro origen y cadena de suministro.",
+          "Credibilidad de los documentos y trazabilidad.",
+          "Evasión, derechos humanos y derechos de pueblos indígenas.",
+          "Calidad de los datos.",
+        ],
+      },
+      {
+        heading: "Cuatro dimensiones que no se mezclan",
+        paragraphs: [
+          "La severidad técnica (no evaluado, baja, media, alta, crítica), el avance de la revisión, la conclusión regulatoria y la preparación del expediente son cosas distintas. Un riesgo «bajo» no significa jurídicamente «insignificante», y si faltan datos el resultado es «no evaluado», no cero: genera una tarea para reunirlos.",
+        ],
+      },
+      {
+        heading: "Reglas versionadas y reproducibles",
+        paragraphs: [
+          "Cada regla tiene categoría, condición, datos que necesita, severidad, explicación, evidencia requerida, fuente y versión. La evaluación se calcula sobre una foto de productores, parcelas, entregas y lotes; si algo cambia, se crea una nueva evaluación enlazada a la anterior, nunca se sobrescribe. Un factor crítico bloquea aunque el promedio sea bueno.",
+        ],
+        bullets: [
+          "Origen faltante: bloquea y crea la tarea de completarlo.",
+          "Geometría inválida: bloquea el análisis hasta repararla.",
+          "Cobertura satelital desconocida: queda «no evaluado»; sin alertas no prueba ausencia de deforestación.",
+          "Documento vencido o mitigación sin verificar: bloquean el cierre de la revisión.",
+        ],
+      },
+      {
+        heading: "Mitigar y verificar",
+        paragraphs: [
+          "Cada acción de mitigación tiene causa, responsable, fecha, evidencia requerida y criterio de aceptación. Se aporta el soporte, otra persona lo verifica o rechaza con motivo, y después se reevalúa.",
+        ],
+      },
+      {
+        heading: "Quién decide",
+        paragraphs: [
+          "Ecuador está clasificado como país de riesgo estándar por la Comisión Europea, lo que implica debida diligencia completa. La conclusión final corresponde al operador y a un revisor autorizado: Terra Link respalda esa decisión con evidencia, no la reemplaza.",
+        ],
+      },
+    ],
+    midCta: "checklist",
+    endCta: "demo",
+    related: [{ label: "Cacao libre de deforestación", href: "/blog/cacao-libre-de-deforestacion-ecuador" }, { label: "Expediente de debida diligencia", href: "/blog/debida-diligencia-expediente" }],
+    sources: [{ label: "Comisión Europea: clasificación de países", href: "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation/eudr-cooperation-and-partnerships/country-classification-list_en" }],
+  },
+  {
+    slug: "debida-diligencia-expediente",
+    title: "Expediente de debida diligencia: de borrador a listo, sin atajos",
+    description: "El ciclo del expediente en Terra Link, qué se necesita para que esté «listo», qué contiene el paquete y por qué exportarlo no es presentar la DDS.",
+    date: "2026-10-05",
+    updated: "2026-10-18",
+    minutes: 6,
+    category: "Capacidades",
+    keywords: ["expediente debida diligencia", "debida diligencia EUDR", "declaración de diligencia debida", "paquete DDS"],
+    intro: "Toda la trazabilidad, la evidencia y el riesgo de un lote terminan en un solo lugar: el expediente de debida diligencia. Es lo que usted entrega a su comprador para que pueda presentar su declaración.",
+    sections: [
+      {
+        heading: "El ciclo del expediente",
+        paragraphs: ["El caso avanza por estados con controles en cada paso:"],
+        bullets: [
+          "Borrador → recopilación de datos → evaluación de riesgo.",
+          "Si hay hallazgos: mitigación; con evidencia suficiente: verificación.",
+          "Listo: solo si no quedan bloqueos.",
+          "Exportado: el paquete se descargó. Después se cierra internamente.",
+          "Reabierto: cualquier cambio relevante (una parcela, un documento, una cantidad) lo devuelve a recopilación.",
+        ],
+        numbered: true,
+      },
+      {
+        heading: "Qué exige «listo»",
+        paragraphs: [
+          "Todos los requisitos aplicables cubiertos, trazabilidad y cantidades consistentes, evidencia vigente, riesgo revisado y mitigaciones aceptadas. Un porcentaje alto no elimina un bloqueo.",
+        ],
+      },
+      {
+        heading: "Qué contiene el paquete",
+        paragraphs: [],
+        bullets: [
+          "Producto, cantidades y unidades, país y periodo.",
+          "Lista completa de orígenes con sus geometrías.",
+          "Evidencia ambiental y legal, evaluación, mitigaciones y verificación.",
+          "Auditoría y un manifiesto con versiones, huellas (hash), fecha y responsable.",
+          "En PDF para leer, JSON para sistemas y GeoJSON para mapas.",
+        ],
+      },
+      {
+        heading: "Generado desde una foto inmutable",
+        paragraphs: [
+          "El paquete se genera desde una foto aprobada del lote, no leyendo datos que pueden cambiar durante la descarga. Un paquete exportado no se reescribe: si algo cambia, se prepara una nueva revisión.",
+        ],
+      },
+      {
+        heading: "Exportar no es presentar",
+        paragraphs: [
+          "«Listo» y «exportado» son estados internos. La declaración de debida diligencia (DDS) la presenta el operador en el sistema de información de la Unión Europea, con su propio acceso y responsabilidad. La conexión directa con ese sistema está en preparación y se activará solo tras probarla en el entorno de ensayo oficial.",
+        ],
+      },
+    ],
+    midCta: "checklist",
+    endCta: "demo",
+    related: [{ label: "Lo que recibe su comprador en Europa", href: "/blog/expediente-para-el-comprador-europeo" }, { label: "Declaración de diligencia debida: qué datos necesita su comprador", href: "/blog/declaracion-diligencia-debida-datos-comprador" }],
+    sources: [EURLEX, EU_IS],
+  },
+  {
+    slug: "expediente-para-el-comprador-europeo",
+    title: "Lo que recibe su comprador en Europa: el lote completo, no un PDF suelto",
+    description: "Cómo se comparte la información de un lote con un importador europeo: qué ve, en qué formatos, con qué controles de acceso y qué no se expone.",
+    date: "2026-10-18",
+    minutes: 5,
+    category: "Capacidades",
+    keywords: ["importador europeo cacao EUDR", "información para comprador EUDR", "pasaporte digital cacao"],
+    intro: "El importador europeo es quien presenta la declaración ante la Unión Europea. Para hacerlo necesita algo más que un PDF: necesita poder revisar el origen, el riesgo y la evidencia de cada lote, y cargar la información en sus sistemas.",
+    sections: [
+      {
+        heading: "Lo que ve el comprador",
+        paragraphs: ["Por cada lote compartido:"],
+        bullets: [
+          "Origen: país, provincia, cantón y número de parcelas.",
+          "Estado de trazabilidad y cantidades.",
+          "Análisis de deforestación con proveedor y fecha.",
+          "Evaluación de riesgo y mitigaciones verificadas.",
+          "Evidencia disponible y estado del expediente.",
+          "Según su acceso: ver evidencia, ver mapa, descargar GeoJSON y descargar el reporte.",
+        ],
+      },
+      {
+        heading: "Acceso concedido, no datos públicos",
+        paragraphs: [
+          "El proveedor decide qué comparte, con quién, para qué y hasta cuándo. El acceso se puede revocar y cada descarga queda auditada. Compartir un lote no cambia de dueño la información ni une cadenas privadas por un código coincidente.",
+          "Los datos personales de los productores y sus documentos de identidad no se exponen en vistas públicas ni en códigos QR.",
+        ],
+      },
+      {
+        heading: "Hoy y próximamente",
+        paragraphs: [],
+        bullets: [
+          "Hoy: el proveedor exporta el paquete del lote (PDF, JSON y GeoJSON con manifiesto) y lo entrega a su comprador.",
+          "Próximamente: portal del comprador con acceso concedido y revocable a lotes y embarques.",
+          "Próximamente: pasaporte digital por lote con vistas por audiencia, sin datos personales.",
+        ],
+      },
+      {
+        heading: "Lo que no reemplaza",
+        paragraphs: [
+          "Ni el portal ni el pasaporte sustituyen la declaración de debida diligencia del operador. Son la forma de entregarle información completa y verificable para que pueda decidir.",
+        ],
+      },
+    ],
+    midCta: "checklist",
+    endCta: "demo",
+    related: [{ label: "Solución para compradores", href: "/soluciones/compradores" }, { label: "Expediente de debida diligencia", href: "/blog/debida-diligencia-expediente" }],
+    sources: [EU_IS],
+  },
+  {
+    slug: "roles-y-permisos-cadena-cacao",
+    title: "Doce roles en la cadena del cacao: cada persona ve y hace lo que le corresponde",
+    description: "Los roles de Terra Link del campo a la exportación, cómo se aíslan los datos de cada organización y por qué quien aporta una mitigación no la verifica.",
+    date: "2026-10-18",
+    minutes: 5,
+    category: "Capacidades",
+    keywords: ["roles trazabilidad cacao", "permisos plataforma EUDR", "separación de funciones debida diligencia"],
+    intro: "En una cadena de cacao trabajan técnicos de campo, operadores de acopio, responsables de calidad, de trazabilidad, de cumplimiento y de exportación, además del productor y del comprador. Cada uno necesita ver cosas distintas y no debería poder hacer lo que no le corresponde.",
+    sections: [
+      {
+        heading: "Los roles de Terra Link",
+        paragraphs: [],
+        bullets: [
+          "Técnico de campo y productor: captura y confirmación de datos de finca, parcela y entregas.",
+          "Operador de recepción y de calidad: pesaje, clasificación, análisis y liberación de calidad.",
+          "Gerente de operación y responsable de trazabilidad: asignación, excepciones, procesos y grafo de lotes.",
+          "Responsable EUDR y auditor: riesgo, evidencia, mitigación, expediente y auditoría dentro de su alcance.",
+          "Responsable de exportación y comprador: reservas, controles previos, despacho y revisión de lo compartido.",
+          "Administrador de la organización y de la plataforma: configuración, usuarios e integraciones.",
+        ],
+      },
+      {
+        heading: "Permisos que se comprueban en el servidor",
+        paragraphs: [
+          "El menú se arma con los permisos efectivos de cada usuario, pero la seguridad no depende de esconder botones: cada operación se autoriza en el servidor por usuario, organización, acción y recurso, también en descargas, búsquedas y mapas.",
+        ],
+      },
+      {
+        heading: "Datos aislados por organización",
+        paragraphs: [
+          "Cada organización ve solo sus datos. Compartir información con otra (por ejemplo, con un comprador) exige una concesión explícita, con alcance, vigencia y revocación. El administrador de la plataforma no tiene acceso implícito al contenido operativo.",
+        ],
+      },
+      {
+        heading: "Separación de funciones",
+        paragraphs: [
+          "Quien aporta una mitigación no la verifica, y el técnico de campo no aprueba riesgos ni expedientes. En equipos pequeños cualquier excepción requiere permiso, motivo y queda en la auditoría.",
+        ],
+      },
+    ],
+    midCta: "guia",
+    endCta: "demo",
+    related: [{ label: "Plataforma Terra Link", href: "/plataforma" }, { label: "Solución para empresas", href: "/soluciones/enterprise" }],
+    sources: [],
+  },
+];
