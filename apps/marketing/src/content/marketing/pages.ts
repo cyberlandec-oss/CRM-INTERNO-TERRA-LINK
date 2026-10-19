@@ -3,9 +3,10 @@ import type { AnalyticsEventName } from "@/lib/analytics/events";
 
 /**
  * Copy de las páginas Plataforma, EUDR, Integraciones y Nosotros.
- * Fuente: documentación raíz de Terra Link (oct-2026). Núcleo P0 = disponible; evolución P1 = «Próximamente»
- * (portal del comprador, pasaporte QR, GUIA/Agrocalidad, envío a EUDR-IS/TRACES, conectores ERP, SSO,
- * simulador, perfil legal Ecuador, monitoreo continuo). Nada de “certifica” ni “garantiza cumplimiento”.
+ * Fuente: documentación raíz y repositorio de Terra Link (oct-2026). Disponible: P0 y P1-001 a P1-015
+ * (portal del comprador, pasaporte QR, GUIA por archivo, simulador, perfil jurídico, histórico y alertas,
+ * precio/prima, extracción asistida, indicadores). Próximamente: EUDR-IS/TRACES y SSO. ERP: por proyecto.
+ * Nada de “certifica” ni “garantiza cumplimiento”.
  */
 
 export type Cta = { label: string; href: string; ctaId: string; event: AnalyticsEventName; variant?: "primary" | "secondary" | "inverse" | "outline-inverse" };
@@ -41,7 +42,7 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
     label: "Plataforma",
     meta: {
       title: "Plataforma Terra Link: trazabilidad del cacao de la parcela al embarque",
-      description: "Captura en campo sin conexión, parcelas georreferenciadas, recepción, lotes con balance de masa, evidencia, riesgo explicable y expediente de debida diligencia para su comprador europeo.",
+      description: "Captura en campo sin conexión, parcelas georreferenciadas, lotes con balance de masa, evidencia, riesgo explicable, expediente de debida diligencia y portal del comprador europeo.",
     },
     hero: {
       eyebrow: "Plataforma Terra Link",
@@ -52,7 +53,7 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
     blocks: [
       {
         kind: "cards", id: "modulos", tone: "blanco", title: "Los módulos de Terra Link",
-        subtitle: "Cinco pilares: identidad, origen, cadena, evidencia y mercado.",
+        subtitle: "Cinco pilares: identidad, origen, cadena, evidencia y mercado. Dieciocho módulos en una sola plataforma.",
         items: [
           { icon: "users", title: "Productores y organizaciones", text: "Productores, cooperativas, centros de acopio y proveedores con código único, consentimiento y estado de verificación.", detail: "Importación desde Excel con vista previa y errores por fila antes de guardar." },
           { icon: "offline", title: "Captura en campo sin conexión", text: "El técnico registra productores, parcelas, entregas y fotos en el móvil sin señal; al reconectar se sincroniza sin duplicados.", detail: "Cada operación tiene un identificador único y los conflictos se muestran para resolverlos, nunca se sobrescriben en silencio." },
@@ -64,7 +65,13 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
           { icon: "shield", title: "Centro de riesgo", text: "Diez categorías de riesgo, entre ellas deforestación, legalidad, mezcla, credibilidad documental y derechos humanos, con factores explicables.", detail: "El análisis de cobertura forestal guarda proveedor, conjunto de datos, fecha y método. La ausencia de alertas no se presenta como prueba." },
           { icon: "clipboard", title: "Debida diligencia y expediente", text: "Casos que avanzan de borrador a listo con mitigación y verificación; el paquete sale de una foto inmutable con manifiesto y huellas.", detail: "PDF para leer, JSON para sistemas y GeoJSON para mapas." },
           { icon: "ship", title: "Embarques y control previo", text: "Antes de despachar, el sistema comprueba que cada lote tenga origen, geometría válida, evidencia y caso de debida diligencia." },
-          { icon: "check", title: "Mi trabajo", text: "Cada rol ve sus tareas pendientes: parcelas por validar, documentos por revisar, mitigaciones abiertas." },
+          { icon: "globe", title: "Portal del comprador", text: "El comprador europeo entra a ver los lotes y embarques que usted le concede: códigos, estados, mapa y evidencia, con vencimiento y revocables.", detail: "La descarga se identifica como vista compartida, no como declaración oficial." },
+          { icon: "link", title: "Pasaporte de lote con QR", text: "Cada lote tiene una referencia pública por audiencia, sin identificadores internos ni datos personales." },
+          { icon: "process", title: "Simulador de preparación", text: "Pruebe qué le falta a un lote antes de despacharlo, con las mismas reglas del control previo y sin tocar los datos reales." },
+          { icon: "scale", title: "Perfil jurídico de Ecuador", text: "Requisitos legales con fuente, vigencia y versión, revisables y adoptados por su responsable." },
+          { icon: "truck", title: "Precio, prima y pagos", text: "Registre el precio, la prima y los pagos informados de cada entrega, con moneda y versión, y vea indicadores comerciales por proveedor." },
+          { icon: "eye", title: "Histórico y alertas", text: "Compare geometrías, análisis y periodos de cada parcela y reciba alertas cuando algo cambia." },
+          { icon: "check", title: "Mi trabajo", text: "Cada rol ve sus tareas pendientes y la supervisión ve las del equipo: parcelas por validar, documentos por revisar, mitigaciones abiertas." },
           { icon: "eye", title: "Auditoría", text: "Eventos inmutables de la cadena: quién registró qué, cuándo y desde dónde. Las correcciones son registros nuevos enlazados." },
         ],
       },
@@ -116,18 +123,19 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
         ],
       },
       {
-        kind: "scope", id: "alcance", title: "Lo que incluye hoy y lo que viene",
+        kind: "scope", id: "alcance", title: "Lo que incluye y lo que viene",
         included: [
           "Captura en campo sin conexión e importación desde Excel con validación.",
           "Parcelas georreferenciadas con validación, versiones y mapa.",
           "Recepción, lotes, procesos y embarques con balance de masa.",
           "Centro de evidencia, centro de riesgo y casos de debida diligencia.",
-          "Expediente para el comprador en PDF, JSON y GeoJSON, API REST v1 y auditoría.",
+          "Expediente en PDF, JSON y GeoJSON, portal del comprador y pasaporte QR.",
+          "Simulador, histórico y alertas, perfil jurídico de Ecuador e intercambio con GUIA/Agrocalidad.",
+          "Precio, prima y pagos por entrega, indicadores de proveedores, API REST v1 y auditoría.",
         ],
         notIncluded: [
-          "Próximamente: portal del comprador y pasaporte de lote con código QR.",
-          "Próximamente: envío directo al sistema europeo EUDR-IS/TRACES e intercambio con GUIA/Agrocalidad.",
-          "Próximamente: monitoreo satelital continuo y perfil legal de Ecuador.",
+          "Próximamente: envío directo de la declaración al sistema europeo EUDR-IS/TRACES.",
+          "Próximamente: inicio de sesión único (SSO). Conectores ERP: por proyecto.",
           "No certifica cumplimiento EUDR: un expediente «listo» o «exportado» no es una declaración presentada.",
         ],
         note: "La evaluación final y la declaración de debida diligencia corresponden al operador. Un riesgo bajo o un certificado no prueban por sí solos el cumplimiento legal.",
@@ -223,11 +231,13 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
           "Valida la geometría de las parcelas según su superficie.",
           "Mantiene el vínculo entre parcelas, entregas, lotes y embarques.",
           "Prepara expedientes exportables por lote y embarque, con control previo al despacho.",
-          "Registra el análisis de cobertura forestal con su proveedor, fecha y método.",
+          "Registra el análisis de cobertura forestal con su proveedor, fecha y método, y el histórico de cada parcela.",
+          "Da al comprador europeo acceso a cada lote en su portal, con vencimiento y revocable.",
+          "Mantiene un perfil jurídico de Ecuador versionado e intercambia datos con GUIA/Agrocalidad.",
         ],
         notIncluded: [
           "No certifica cumplimiento EUDR ni origen libre de deforestación.",
-          "No presenta todavía la declaración en el sistema europeo (próximamente). Un expediente «listo» o «exportado» no es una declaración presentada.",
+          "La declaración la presenta el operador; el envío directo al sistema europeo llega próximamente. Un expediente «listo» o «exportado» no es una declaración presentada.",
           "No reemplaza la visita de campo: el GPS registra su precisión real y la ausencia de alertas satelitales no prueba la ausencia de deforestación.",
           "No sustituye el análisis legal de su caso.",
         ],
@@ -285,6 +295,8 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
           { icon: "layers", title: "Registro de auditoría", text: "Eventos guardados en un registro de solo anexado, exportable para auditorías." },
           { icon: "link", title: "Modelo de datos interoperable", text: "Eventos críticos de seguimiento (CTE) y datos clave (KDE) como base del modelo." },
           { icon: "clipboard", title: "Importación desde Excel", text: "Productores, parcelas y entregas desde plantillas, con vista previa y errores por fila antes de guardar." },
+          { icon: "users", title: "Portal del comprador", text: "Acceso del comprador a lotes y embarques concedidos, con vencimiento, revocación y descarga identificada." },
+          { icon: "pin", title: "GUIA/Agrocalidad", text: "Intercambio por archivo con mapeo, conciliación y registro de cada intercambio, sin sobrescribir evidencia validada." },
           { icon: "globe", title: "Proveedor satelital sustituible", text: "El análisis de cobertura guarda proveedor, conjunto de datos, fecha y método; si el proveedor falla, el caso queda pendiente, no aprobado." },
         ],
       },
@@ -306,11 +318,11 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
           "Registro de auditoría de solo anexado.",
           "Exportación en PDF, JSON y GeoJSON.",
           "Importación desde Excel con validación por fila.",
+          "Portal del comprador e intercambio con GUIA/Agrocalidad por archivo.",
         ],
         notIncluded: [
-          "Próximamente: envío al sistema europeo EUDR-IS/TRACES.",
-          "Próximamente: intercambio con GUIA/Agrocalidad, por el canal oficial que se habilite.",
-          "Próximamente: inicio de sesión único (SSO) y portal del comprador con vista de varios proveedores.",
+          "Próximamente: envío al sistema europeo EUDR-IS/TRACES, con las credenciales y el rol del operador.",
+          "Próximamente: inicio de sesión único (SSO).",
           "Conectores con ERP: se diseñan según cada proyecto.",
         ],
         note: "Solo mostramos integraciones que existen. Construimos las demás a partir de necesidades comprobadas de cada proyecto.",
@@ -320,7 +332,7 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
         items: [
           { q: "¿La API es pública?", a: "El acceso se habilita dentro de un acuerdo de implementación, con credenciales por organización." },
           { q: "¿Hay conectores para mi ERP?", a: "No hay conectores preconstruidos. La integración se diseña con su equipo usando la API y los formatos de exportación." },
-          { q: "¿Terra Link envía la declaración al sistema europeo?", a: "Todavía no. Está en preparación y requiere las credenciales y el rol del operador. Hoy el expediente se exporta para que el operador lo use en su declaración." },
+          { q: "¿Terra Link envía la declaración al sistema europeo?", a: "El envío directo llega próximamente y requiere las credenciales y el rol del operador. Hoy el operador recibe el expediente completo, o lo revisa en el portal del comprador, para presentar su declaración." },
           { q: "¿Cómo se separan los datos de cada organización?", a: "Cada entidad pertenece a una organización y la API filtra por la organización del usuario autenticado, nunca por un identificador enviado por el cliente." },
           { q: "¿Se puede auditar quién hizo cada cambio?", a: "Sí. Los eventos se guardan en un registro de auditoría de solo anexado." },
         ],
@@ -359,7 +371,7 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
       {
         kind: "cards", id: "como-trabajamos", tone: "marfil", title: "Cómo trabajamos",
         items: [
-          { icon: "check", title: "Decimos lo que hacemos y lo que no", text: "Cada página indica qué está disponible hoy y qué llega próximamente. No prometemos funciones que no existen." },
+          { icon: "check", title: "Decimos lo que hacemos y lo que no", text: "Cada página indica qué está disponible y qué llega próximamente. No prometemos funciones que no existen." },
           { icon: "shield", title: "Datos que se pueden verificar", text: "Cada dato se vincula con el evento que lo respalda: quién lo registró y cuándo." },
           { icon: "offline", title: "Cerca del origen", text: "Diseñamos para la realidad del campo y de la planta en Ecuador: captura sin señal, muchos pequeños productores y parcelas sin coordenadas previas." },
           { icon: "file", title: "Sin lenguaje de certificación", text: "Organizamos la información para la debida diligencia; la evaluación y la declaración corresponden al operador." },

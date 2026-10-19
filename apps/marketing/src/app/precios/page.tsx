@@ -5,7 +5,8 @@ import { CtaLink } from "@/components/ui/CtaLink";
 import { Icon } from "@/components/ui/Icon";
 import { Faq } from "@/components/marketing/solution/Faq";
 import {
-  PRICING_DRAFT, PRICING_UPDATED, plans, pilot, matrix, matrixLegend, services, marketCategories, why, pricingFaq,
+  PRICING_DRAFT, PRICING_UPDATED, plans, pilot, matrix, matrixLegend, services, versus, versusColumns, versusLegend, versusSummary, why, pricingFaq,
+  type VsCell,
   type Availability, type Cell,
 } from "@/content/marketing/pricing";
 
@@ -29,6 +30,13 @@ function CellView({ cell }: { cell: Cell }) {
   if (cell === "no") return <><span aria-hidden="true" className="cell-no">—</span><span className="visually-hidden">No incluido</span></>;
   if (cell.status === "proximamente" || cell.status === "proyecto") return <Badge status={cell.status} />;
   return <span>{cell.value}</span>;
+}
+
+function VsView({ cell }: { cell: VsCell }) {
+  if (cell === "si") return <><Icon name="check" size={18} /><span className="visually-hidden">Incluido</span></>;
+  if (cell === "parcial") return <><span aria-hidden="true" className="cell-part" /><span className="visually-hidden">Parcial</span></>;
+  if (cell === "no") return <><span aria-hidden="true" className="cell-no">—</span><span className="visually-hidden">No suele incluirlo</span></>;
+  return <span className="cell-text">{cell.value}</span>;
 }
 
 export default function PreciosPage() {
@@ -77,7 +85,7 @@ export default function PreciosPage() {
               </li>
             ))}
           </ul>
-          <p className="plans__note">Implementación aparte, desde $1.500. Las funciones marcadas «Próximamente» están en desarrollo y no se cobran hasta que estén disponibles.</p>
+          <p className="plans__note">Implementación aparte, desde $1.500. Las funciones marcadas «Próximamente» no se cobran hasta que estén disponibles.</p>
         </div>
       </section>
 
@@ -152,23 +160,33 @@ export default function PreciosPage() {
       <section className="section section--blanco" aria-labelledby="mercado-title">
         <div className="container">
           <header className="section__header">
-            <h2 id="mercado-title">Cómo se compara Terra Link con otras soluciones EUDR</h2>
-            <p className="section__subtitle">El mercado se divide en cuatro tipos de solución. Rangos aproximados según referencias públicas consultadas en octubre de 2026; varían según el volumen.</p>
+            <p className="eyebrow">Comparación de mercado</p>
+            <h2 id="mercado-title">Terra Link frente a otras soluciones EUDR</h2>
+            <p className="section__subtitle">{versusSummary.text}</p>
           </header>
+          <ul className="legend">
+            {versusLegend.map((l) => <li key={l.cell}><VsView cell={l.cell} /> {l.label}</li>)}
+          </ul>
           <div className="matrix-wrap" tabIndex={0} role="region" aria-label="Comparación con otros tipos de solución">
-            <table className="matrix matrix--market">
+            <table className="matrix matrix--versus">
               <thead>
-                <tr><th scope="col">Tipo de solución</th><th scope="col">En qué se enfoca</th><th scope="col">Cómo cobra</th><th scope="col">Rango de precio</th><th scope="col">Qué no cubre</th></tr>
+                <tr><th scope="col">Capacidad</th>{versusColumns.map((c, i) => <th key={c} scope="col" className={i === 0 ? "matrix__ours-col" : undefined}>{c}</th>)}</tr>
               </thead>
               <tbody>
-                {marketCategories.map((m) => (
-                  <tr key={m.name} className={m.ours ? "matrix__ours" : undefined}>
-                    <th scope="row">{m.name}</th><td>{m.focus}</td><td>{m.model}</td><td>{m.range}</td><td>{m.gap}</td>
-                  </tr>
+                {versus.map((row) => (
+                  <Fragment key={row.label}>
+                    {row.group && <tr className="matrix__group"><th colSpan={6} scope="colgroup">{row.group}</th></tr>}
+                    <tr>
+                      <th scope="row">{row.label}</th>
+                      {row.cells.map((c, i) => <td key={i} className={i === 0 ? "matrix__ours-col" : undefined}><VsView cell={c} /></td>)}
+                    </tr>
+                  </Fragment>
                 ))}
               </tbody>
             </table>
           </div>
+          <p className="matrix__note">{versusSummary.note}</p>
+          <h3 className="why__title">{versusSummary.title}</h3>
           <ul className="grid grid--2 why">
             {why.map((w) => (
               <li key={w.title} className="card card--plain">

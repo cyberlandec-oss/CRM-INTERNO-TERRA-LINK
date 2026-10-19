@@ -765,3 +765,14 @@ button.btn--link { background: transparent; border: 0; padding: 0 4px; }
 .lot-card__actions span { padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 8px; font-size: var(--fs-label); font-weight: 600; color: var(--color-bosque); }
 .lot-card figcaption { margin-top: var(--space-4); color: var(--text-muted); font-size: var(--fs-label); }
 @media (max-width: 499px) { .lot-card__row { grid-template-columns: 1fr; gap: 2px; } }
+
+/* Precios · comparación con otras soluciones */
+.matrix--versus{min-width:860px}
+.matrix--versus .matrix__ours-col{background:#b4cf8b2e;font-weight:600}
+.matrix--versus thead .matrix__ours-col{background:var(--color-operacion);color:#fff}
+.matrix td > svg{margin-inline:auto}
+.cell-part{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #b07a2a;background:linear-gradient(90deg,#b07a2a 50%,transparent 50%);vertical-align:middle}
+.matrix .cell-text{font-size:var(--fs-small);white-space:nowrap}
+.legend .cell-no{color:#9aa5a2}
+.matrix__note{margin-top:var(--space-3);font-size:var(--fs-small);color:var(--color-texto-suave, #5b6664)}
+.why__title{margin-top:var(--space-6)}

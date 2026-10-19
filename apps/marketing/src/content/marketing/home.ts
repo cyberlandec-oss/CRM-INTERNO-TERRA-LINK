@@ -3,7 +3,7 @@
  * (02 Negocio y alcance, 07 RBAC, 10 GIS, 11 Offline, 12 Evidencia, 13 Riesgo y DD, 14 UX por rol, 15 Integraciones,
  * fuentes S2/S3/S4). Todo texto comercial vive aquí; los componentes no contienen copy (H01-T003, US15).
  * Reglas: sin «certifica» ni «garantiza cumplimiento»; paquete listo/exportado ≠ declaración oficial (DDS);
- * lo que es evolución (P1) se marca como «Próximamente».
+ * disponible = funciones cerradas en el repositorio (P0 y P1-001 a P1-015); «Próximamente»: EUDR-IS/TRACES y SSO.
  */
 import type { HomeContent } from "@/lib/marketing/types";
 
@@ -91,8 +91,8 @@ export const home: HomeContent = {
         description: "Deforestación, legalidad, mezcla, cadena de suministro, credibilidad documental y calidad de datos: cada factor con causa, fuente y acción." },
       { id: "cap-diligencia", title: "Expediente de debida diligencia", icon: "clipboard", href: "/blog/debida-diligencia-expediente", linkLabel: "Ver más",
         description: "De borrador a listo con bloqueos visibles. Se genera desde una foto inmutable del lote y se exporta en PDF, JSON y GeoJSON." },
-      { id: "cap-auditoria", title: "Roles, aislamiento y auditoría", icon: "lock", href: "/plataforma#datos", linkLabel: "Ver más",
-        description: "Doce roles con permisos por acción, datos aislados por organización y registro de quién hizo qué, cuándo y con qué evidencia." },
+      { id: "cap-portal", title: "Portal del comprador y pasaporte QR", icon: "globe", href: "/blog/expediente-para-el-comprador-europeo", linkLabel: "Ver más",
+        description: "Su comprador europeo entra a ver los lotes y embarques que usted le concede, con vencimiento y revocables, y cada lote tiene su pasaporte con código QR." },
     ],
   },
 
@@ -107,10 +107,10 @@ export const home: HomeContent = {
         bullets: ["Importe su padrón de productores desde Excel y depure duplicados.", "Levante parcelas en campo con la app móvil sin conexión.", "Recepción con peso real y lotes que conservan su origen."],
         cta: { id: "segment_cta_cooperativas", label: "Ver solución para acopio y cooperativas", href: "/soluciones/cooperativas", variant: "primary", event: "CTA_CLICKED" } },
       { id: "compradores", label: "Compradores e importadores en Europa", pitch: "Reciba el origen, el riesgo y la evidencia del cacao que compra.",
-        bullets: ["Expediente por lote con parcelas, mapa y GeoJSON.", "Factores de riesgo explicados y mitigaciones verificadas.", "Próximamente: portal del comprador con acceso concedido y revocable."],
+        bullets: ["Expediente por lote con parcelas, mapa y GeoJSON.", "Factores de riesgo explicados y mitigaciones verificadas.", "Portal del comprador: acceso a sus lotes, con vencimiento y revocable."],
         cta: { id: "segment_cta_compradores", label: "Ver solución para compradores", href: "/soluciones/compradores", variant: "primary", event: "CTA_CLICKED" } },
       { id: "enterprise", label: "Empresas multinacionales", pitch: "Integre la trazabilidad del cacao con sus sistemas y su red de proveedores.",
-        bullets: ["API REST documentada (OpenAPI) y formatos abiertos.", "Datos aislados por organización y auditoría completa.", "Integración con ERP y SSO según proyecto."],
+        bullets: ["API REST documentada (OpenAPI) y formatos abiertos.", "Datos aislados por organización y auditoría completa.", "Portal del comprador para ver a todos sus proveedores; ERP por proyecto."],
         cta: { id: "segment_cta_enterprise", label: "Ver solución para empresas", href: "/soluciones/enterprise", variant: "primary", event: "CTA_CLICKED" } },
     ],
   },
@@ -192,11 +192,11 @@ export const home: HomeContent = {
 
   buyer: {
     eyebrow: "Para el comprador en Europa",
-    title: "Su comprador no recibe un PDF suelto: recibe el lote completo",
+    title: "Su comprador no recibe un PDF suelto: entra a ver el lote completo",
     subtitle: "El expediente se genera desde una foto inmutable del lote, con las versiones de cada parcela, evidencia y evaluación. Si algo cambia, se prepara una nueva revisión; el paquete anterior no se reescribe.",
     lot: {
       code: "LOT-2026-00124",
-      caption: "Vista ilustrativa del expediente de un lote",
+      caption: "Vista ilustrativa del lote en el portal del comprador",
       rows: [
         { label: "Origen", value: "Ecuador · Los Ríos · Quevedo" },
         { label: "Parcelas", value: "27 · GeoJSON validado", tone: "ok" },
@@ -206,13 +206,14 @@ export const home: HomeContent = {
         { label: "Evidencia", value: "34 soportes vigentes", tone: "ok" },
         { label: "Debida diligencia", value: "Paquete listo", tone: "ok" },
       ],
-      actions: ["Ver evidencia", "Ver mapa", "Descargar GeoJSON", "Descargar reporte"],
+      actions: ["Ver evidencia", "Ver mapa", "Pasaporte QR", "Descargar GeoJSON"],
     },
     points: [
       "Lista completa de orígenes con sus geometrías, cantidades y periodo.",
       "Factores de riesgo con causa, fuente y mitigación aplicada.",
       "Manifiesto con versiones, huellas (hash), fecha y responsable.",
-      "Próximamente: portal del comprador con acceso concedido, con fecha de vencimiento y revocable.",
+      "Portal del comprador: acceso concedido a lotes y embarques concretos, con vencimiento y revocable.",
+      "Pasaporte de lote con código QR, sin datos personales de productores.",
     ],
     cta: { id: "buyer_cta", label: "Ver solución para compradores", href: "/soluciones/compradores", variant: "secondary", event: "CTA_CLICKED" },
     disclaimer: "Datos de ejemplo. El comprador solo ve lo que su proveedor le comparte; nunca datos personales de productores sin autorización.",
@@ -225,7 +226,7 @@ export const home: HomeContent = {
       { id: "dif-ecuador", title: "Hecha en Ecuador, para el cacao", icon: "pin", description: "Términos locales, español primero y el recorrido real de la finca, el acopio y la planta ecuatorianos." },
       { id: "dif-offline", title: "Offline de verdad", icon: "offline", description: "Las capturas se guardan en el teléfono, sobreviven a un reinicio y se sincronizan sin duplicar pesos ni stock." },
       { id: "dif-explicable", title: "Riesgo que se explica", icon: "eye", description: "Cada alerta dice qué pasa, por qué, qué evidencia falta y quién debe actuar. Nada de puntajes de caja negra." },
-      { id: "dif-integra", title: "Interoperable", icon: "link", description: "API documentada, GeoJSON y formatos abiertos. Próximamente, GUIA/Agrocalidad y el sistema de información de la UE." },
+      { id: "dif-integra", title: "Interoperable", icon: "link", description: "API documentada, GeoJSON y formatos abiertos, e intercambio con GUIA/Agrocalidad. Sus datos no quedan atrapados." },
       { id: "dif-honesta", title: "Sin atajos", icon: "check", description: "Un origen desconocido sigue siendo desconocido y «sin alertas» no significa «sin deforestación». Lo que falta se convierte en tarea." },
       { id: "dif-precio", title: "Precio publicado", icon: "scale", description: "Planes según productores, parcelas y usuarios, accesibles para cooperativas y exportadores medianos." },
     ],
@@ -238,7 +239,7 @@ export const home: HomeContent = {
       { id: "api", text: "API REST documentada (OpenAPI) para integrar datos de trazabilidad", icon: "code" },
       { id: "excel", text: "Importación desde Excel con mapeo, vista previa y errores por fila", icon: "layers" },
       { id: "exportacion", text: "Expedientes en PDF, JSON y GeoJSON con manifiesto de versiones", icon: "download" },
-      { id: "oficial", text: "Próximamente: GUIA/Agrocalidad, sistema de información EUDR de la UE y conectores ERP", icon: "link" },
+      { id: "oficial", text: "Intercambio con GUIA/Agrocalidad por archivo; ERP por proyecto y envío a EUDR-IS próximamente", icon: "link" },
     ],
     cta: { id: "integrations_cta", label: "Conocer integraciones", href: "/integraciones", variant: "link", event: "INTEGRATION_CTA_CLICKED" },
   },

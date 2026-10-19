@@ -3,7 +3,7 @@ import type { BlogPost } from "./blog";
 /**
  * Serie «Capacidades de Terra Link», enlazada desde la sección Capacidades de la Home.
  * Actualizada el 18-10-2026 con la documentación raíz de Terra Link (docs 05, 07, 08, 10, 11, 12, 13, 14).
- * Reglas: describir lo que hace la plataforma; marcar la evolución (P1) como «próximamente»;
+ * Reglas: describir lo que hace la plataforma; «próximamente» solo para EUDR-IS/TRACES y SSO;
  * nunca «certifica» ni «garantiza cumplimiento»; paquete listo/exportado ≠ declaración oficial.
  */
 const EURLEX = { label: "Reglamento (UE) 2023/1115 (EUR-Lex)", href: "https://eur-lex.europa.eu/eli/reg/2023/1115/oj" };
@@ -376,12 +376,12 @@ export const capabilityPosts: BlogPost[] = [
   },
   {
     slug: "expediente-para-el-comprador-europeo",
-    title: "Lo que recibe su comprador en Europa: el lote completo, no un PDF suelto",
-    description: "Cómo se comparte la información de un lote con un importador europeo: qué ve, en qué formatos, con qué controles de acceso y qué no se expone.",
+    title: "El portal del comprador: su cliente en Europa entra a ver el lote completo",
+    description: "Cómo funciona el portal del comprador de Terra Link: qué ve el importador europeo, cómo se concede y revoca el acceso, el pasaporte con QR y qué no se expone.",
     date: "2026-10-18",
     minutes: 5,
     category: "Capacidades",
-    keywords: ["importador europeo cacao EUDR", "información para comprador EUDR", "pasaporte digital cacao"],
+    keywords: ["portal del comprador cacao", "importador europeo cacao EUDR", "pasaporte digital cacao QR"],
     intro: "El importador europeo es quien presenta la declaración ante la Unión Europea. Para hacerlo necesita algo más que un PDF: necesita poder revisar el origen, el riesgo y la evidencia de cada lote, y cargar la información en sus sistemas.",
     sections: [
       {
@@ -404,12 +404,13 @@ export const capabilityPosts: BlogPost[] = [
         ],
       },
       {
-        heading: "Hoy y próximamente",
+        heading: "Tres formas de entregar el lote",
         paragraphs: [],
         bullets: [
-          "Hoy: el proveedor exporta el paquete del lote (PDF, JSON y GeoJSON con manifiesto) y lo entrega a su comprador.",
-          "Próximamente: portal del comprador con acceso concedido y revocable a lotes y embarques.",
-          "Próximamente: pasaporte digital por lote con vistas por audiencia, sin datos personales.",
+          "Portal del comprador: el importador entra con su cuenta y ve solo los lotes y embarques concedidos, con códigos, estados y agregados; descarga cuando tiene esa acción.",
+          "Pasaporte de lote con QR: una referencia por audiencia, sin identificadores internos ni datos personales, que puede acompañar al embarque.",
+          "Paquete del lote: PDF, JSON y GeoJSON con manifiesto y huellas, para cargarlo en los sistemas del comprador.",
+          "Próximamente: envío directo de la declaración al sistema europeo, con las credenciales y el rol del operador.",
         ],
       },
       {

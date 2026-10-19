@@ -1,7 +1,7 @@
 /**
  * L02 — Landings de solución por segmento (/soluciones/[segmento]).
  * Fuente única del copy. Capacidades según la documentación raíz de Terra Link (oct-2026):
- * núcleo P0 disponible; evolución P1 rotulada «Próximamente» en `scope.notIncluded`.
+ * disponible = P0 y P1-001 a P1-015 del repositorio; «Próximamente»: EUDR-IS/TRACES y SSO; ERP por proyecto.
  */
 import type { IconName } from "@/components/ui/Icon";
 import type { SegmentId } from "@/lib/marketing/types";
@@ -85,7 +85,7 @@ export const solutions: Record<SegmentId, SolutionPage> = {
         "Revisamos las entregas, productores y parcelas de ese lote.",
         "Vemos las etapas de procesamiento y el balance de cantidades.",
         "Abrimos la evaluación de riesgo, sus factores y la evidencia vinculada.",
-        "Exportamos el expediente y señalamos la información que falta.",
+        "Simulamos el despacho, exportamos el expediente y lo compartimos en el portal del comprador.",
       ],
     },
     scope: {
@@ -96,10 +96,12 @@ export const solutions: Record<SegmentId, SolutionPage> = {
         "Importación desde Excel con vista previa y errores por fila.",
         "Evaluación de riesgo explicable, mitigación y verificación.",
         "Expediente exportable en PDF, JSON y GeoJSON.",
+        "Portal del comprador y pasaporte de lote con QR para cada cliente.",
+        "Simulador de preparación antes de cada despacho.",
       ],
       notIncluded: [
-        "Próximamente: portal del comprador y pasaporte de lote con código QR.",
         "Próximamente: envío de la declaración al sistema europeo EUDR-IS/TRACES.",
+        "Conectores con su ERP: por proyecto.",
         "No certifica cumplimiento EUDR: un expediente «listo» o «exportado» no es una declaración presentada.",
       ],
       note: "La evaluación final y la declaración de debida diligencia corresponden al operador.",
@@ -170,7 +172,7 @@ export const solutions: Record<SegmentId, SolutionPage> = {
         "Vemos cómo se valida la geometría según la superficie.",
         "Recibimos entregas y las vinculamos a cada parcela.",
         "Conformamos un lote y revisamos de dónde viene cada kilo.",
-        "Exportamos la información que pediría su exportador.",
+        "Le concedemos al exportador acceso a ese lote en el portal.",
       ],
     },
     scope: {
@@ -179,12 +181,13 @@ export const solutions: Record<SegmentId, SolutionPage> = {
         "Registro de productores, parcelas y entregas por organización.",
         "Captura en campo sin conexión e importación desde Excel.",
         "Validación de geometría, versiones y mapa de parcelas.",
+        "Intercambio con GUIA/Agrocalidad por archivo.",
+        "Acceso del exportador o comprador a sus lotes mediante el portal.",
         "Conformación de lotes con origen trazable.",
         "Exportación de expedientes en PDF, JSON y GeoJSON.",
       ],
       notIncluded: [
-        "Próximamente: intercambio con GUIA/Agrocalidad.",
-        "Próximamente: acceso directo del exportador o comprador mediante portal.",
+        "Envío de la declaración al sistema europeo: lo hace el operador (próximamente desde Terra Link).",
         "No reemplaza la visita de campo: la plataforma registra la precisión real del GPS.",
       ],
       note: "La exactitud de las coordenadas depende de cómo se levanten en campo.",
@@ -192,7 +195,7 @@ export const solutions: Record<SegmentId, SolutionPage> = {
     faq: [
       { q: "¿Cómo se registra una parcela?", a: "Con su superficie y su geometría: punto o polígono según la regla de superficie configurada (el reglamento europeo usa 4 hectáreas como umbral). El sistema valida la geometría y guarda la precisión del GPS." },
       { q: "¿Un productor puede tener varias parcelas?", a: "Sí. Cada parcela queda vinculada a su productor y cada entrega indica de qué parcela proviene." },
-      { q: "¿Cómo comparto la información con el exportador?", a: "Exportando el expediente del lote en PDF, JSON o GeoJSON. El acceso directo mediante portal llega próximamente." },
+      { q: "¿Cómo comparto la información con el exportador?", a: "Le concede acceso a los lotes que le vende en el portal, con fecha de vencimiento y revocable, o le envía el expediente en PDF, JSON o GeoJSON." },
       { q: "¿Necesito internet en el campo?", a: "No. El técnico trabaja sin señal en el móvil y los datos se sincronizan al reconectar, sin duplicados y con los conflictos visibles para resolverlos." },
     ],
     finalCta: {
@@ -226,7 +229,7 @@ export const solutions: Record<SegmentId, SolutionPage> = {
     },
     capabilities: {
       title: "Qué recibe de un proveedor que usa Terra Link",
-      subtitle: "Información que su proveedor prepara y exporta desde la plataforma.",
+      subtitle: "Información que su proveedor prepara en la plataforma y que usted consulta en su portal o recibe por archivo.",
       items: [
         { icon: "clipboard", title: "Expediente por lote", text: "Lote, entregas, productores y parcelas en una sola estructura, con el estado del caso de debida diligencia." },
         { icon: "plot", title: "Parcelas en GeoJSON", text: "Geometrías validadas y versionadas, listas para abrir en su sistema de información geográfica." },
@@ -234,6 +237,8 @@ export const solutions: Record<SegmentId, SolutionPage> = {
         { icon: "globe", title: "Cobertura forestal con procedencia", text: "Proveedor, conjunto de datos, fecha y método del análisis; la ausencia de alertas no se presenta como prueba." },
         { icon: "lock", title: "Paquete inmutable", text: "Se genera desde una foto fija de los datos, con manifiesto y huellas para comprobar que no cambió." },
         { icon: "route", title: "Origen desconocido, visible", text: "Si una parte del lote no tiene origen validado, el expediente lo dice. No se completa con supuestos." },
+        { icon: "users", title: "Su propio portal", text: "Entre a ver los lotes y embarques que cada proveedor le concede, con vencimiento y revocables, y descárguelos cuando los necesite." },
+        { icon: "link", title: "Pasaporte con QR", text: "Cada lote lleva una referencia que puede consultar o compartir, sin datos personales de productores." },
       ],
     },
     flow: {
@@ -241,8 +246,8 @@ export const solutions: Record<SegmentId, SolutionPage> = {
       steps: [
         { label: "Proveedor registra", hint: "Entregas, lotes y etapas" },
         { label: "Evalúa el riesgo", hint: "Factores y mitigación" },
-        { label: "Exporta el expediente", hint: "PDF · JSON · GeoJSON" },
-        { label: "Usted revisa", hint: "En sus propias herramientas" },
+        { label: "Le concede acceso", hint: "Portal · PDF · JSON · GeoJSON" },
+        { label: "Usted revisa", hint: "En el portal o en sus herramientas" },
         { label: "Usted declara", hint: "Su debida diligencia" },
       ],
     },
@@ -250,7 +255,7 @@ export const solutions: Record<SegmentId, SolutionPage> = {
       title: "Lo que verá en la demostración",
       intro: "Le mostramos un expediente de ejemplo desde el lado del proveedor y desde el suyo.",
       steps: [
-        "Abrimos un expediente de ejemplo y su estructura.",
+        "Entramos al portal del comprador y abrimos un lote compartido.",
         "Cargamos las parcelas en una herramienta de mapas.",
         "Revisamos los factores de riesgo y la evidencia vinculada.",
         "Comentamos cómo pedir este formato a sus proveedores.",
@@ -263,16 +268,17 @@ export const solutions: Record<SegmentId, SolutionPage> = {
         "Formatos abiertos: PDF, JSON y GeoJSON.",
         "Evaluación de riesgo, mitigación y evidencia revisada incluidas.",
         "Manifiesto con huellas del paquete.",
+        "Portal del comprador: usted entra a ver los lotes que su proveedor le concede.",
+        "Pasaporte de lote con código QR.",
       ],
       notIncluded: [
-        "Próximamente: portal del comprador con vista de varios proveedores y pasaporte de lote con QR. Hoy recibe los archivos que exporta su proveedor.",
         "Próximamente: envío al sistema europeo EUDR-IS/TRACES.",
         "No sustituye su propia debida diligencia.",
         "La calidad del expediente depende de los datos que registra el proveedor.",
       ],
     },
     faq: [
-      { q: "¿Necesito una cuenta en Terra Link?", a: "No. Su proveedor exporta el expediente y se lo envía. El portal del comprador llega próximamente." },
+      { q: "¿Necesito una cuenta en Terra Link?", a: "Para entrar al portal, sí: su proveedor le concede acceso a lotes o embarques concretos y usted los consulta y descarga. Si lo prefiere, también puede recibir el expediente por archivo." },
       { q: "¿El estado «listo» significa que la declaración está presentada?", a: "No. «Listo» o «exportado» indica que el expediente está preparado. La declaración de debida diligencia la presenta el operador en el sistema europeo." },
       { q: "¿Puedo abrir las parcelas en mi herramienta de mapas?", a: "Sí. El formato GeoJSON se abre en la mayoría de los sistemas de información geográfica." },
       { q: "¿El expediente sustituye mi debida diligencia?", a: "No. Le entrega información estructurada para su propio proceso de evaluación." },
@@ -348,8 +354,7 @@ export const solutions: Record<SegmentId, SolutionPage> = {
         "Expedientes en PDF, JSON y GeoJSON.",
       ],
       notIncluded: [
-        "Próximamente: inicio de sesión único (SSO) y vista consolidada de varios proveedores.",
-        "Próximamente: envío a EUDR-IS/TRACES e intercambio con GUIA/Agrocalidad.",
+        "Próximamente: inicio de sesión único (SSO) y envío a EUDR-IS/TRACES.",
         "Conectores con ERP: se definen según cada proyecto.",
       ],
       note: "Construimos integraciones a partir de necesidades comprobadas de cada proyecto.",
