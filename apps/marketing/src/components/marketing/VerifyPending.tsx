@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics/track";
 import type { PublicResult } from "@/lib/diagnosis/present";
 
-export type VerifiedData = { kind: "diagnosis" | "demo" | "contact"; firstName: string; company: string; result?: PublicResult };
+export type VerifiedData = { kind: "diagnosis" | "demo" | "contact"; firstName: string; company: string; result?: PublicResult; downloadToken?: string };
 
 const WHAT: Record<VerifiedData["kind"], string> = {
   diagnosis: "ver el resultado de su diagnóstico",
@@ -45,7 +45,7 @@ export function VerifyPending({ pendingId, email, kind, testLink, onVerified, on
         if (data.ok && data.confirmed && data.kind && !done.current) {
           done.current = true;
           track("EMAIL_VERIFIED", { section: `${kind}_verify`, cta_id: `${kind}_verified_same_tab` });
-          onVerified({ kind: data.kind, firstName: data.firstName ?? "", company: data.company ?? "", result: data.result });
+          onVerified({ kind: data.kind, firstName: data.firstName ?? "", company: data.company ?? "", result: data.result, downloadToken: data.downloadToken });
         } else if (data.ok && data.expired) setExpired(true);
       } catch { /* sin conexión: se reintenta */ }
     }

@@ -8,7 +8,7 @@ import type { PublicResult } from "@/lib/diagnosis/present";
 import { track } from "@/lib/analytics/track";
 import { WHATSAPP, whatsappHref } from "@/lib/contact/whatsapp";
 
-type Confirmed = { kind: "diagnosis" | "demo" | "contact"; firstName: string; company: string; alreadyConfirmed: boolean; result?: PublicResult };
+type Confirmed = { kind: "diagnosis" | "demo" | "contact"; firstName: string; company: string; alreadyConfirmed: boolean; result?: PublicResult; downloadToken?: string };
 type State = { phase: "loading" } | { phase: "done"; data: Confirmed } | { phase: "error"; error: string };
 
 const LEAD_COPY = {
@@ -67,7 +67,7 @@ export function ConfirmView() {
 
   const { data } = state;
   if (data.kind === "diagnosis" && data.result) {
-    return <DiagnosisResult result={data.result} firstName={data.firstName} company={data.company} headingRef={headingRef} />;
+    return <DiagnosisResult result={data.result} firstName={data.firstName} company={data.company} headingRef={headingRef} downloadToken={data.downloadToken} />;
   }
   const copy = LEAD_COPY[data.kind === "contact" ? "contact" : "demo"];
   const waHref = whatsappHref(data.kind === "contact" ? "contact" : "demo", { firstName: data.firstName, company: data.company, ctaId: `${data.kind}_confirmed` });

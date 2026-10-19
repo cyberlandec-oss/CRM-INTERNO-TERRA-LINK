@@ -16,6 +16,8 @@ export function confirmedResponse(body: CrmConfirmed, allowTracking = false) {
     company: body.company,
     alreadyConfirmed: Boolean(body.alreadyConfirmed),
     result: body.kind === "diagnosis" && body.answers ? publicResult(body.answers, body.companyType) : undefined,
+    // Permite descargar los recursos desde el resultado sin volver a pedir el formulario (el CRM registra la descarga).
+    downloadToken: body.kind === "diagnosis" ? body.contactToken : undefined,
   };
   const res = NextResponse.json(data);
   // agtech_cid solo con consentimiento de analítica (MKT-15)

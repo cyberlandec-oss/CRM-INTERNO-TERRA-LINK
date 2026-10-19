@@ -810,3 +810,12 @@ button.btn--link { background: transparent; border: 0; padding: 0 4px; }
 .hero h1 { max-width: 22ch; }
 .hero__line { display: block; }
 .hero__line--accent { color: var(--color-operacion); }
+
+/* Diagnóstico · descargas directas */
+.diag__downloads { margin-top: var(--space-6); }
+.diag__download { display: flex; align-items: center; gap: var(--space-3); text-decoration: none; color: var(--color-tinta); }
+.diag__download:hover strong { text-decoration: underline; }
+.diag__download-icon { flex: 0 0 auto; display: grid; place-items: center; width: 48px; height: 56px; border-radius: 8px; background: var(--color-operacion); color: #fff; font-size: 0.8rem; font-weight: 700; letter-spacing: .04em; }
+.diag__download strong { display: block; color: var(--color-bosque); }
+.diag__download-meta { display: block; font-size: var(--fs-small); color: var(--text-muted, #5b6664); }
+.card.diag__download { flex-direction: row; align-items: center; justify-content: flex-start; text-align: left; }

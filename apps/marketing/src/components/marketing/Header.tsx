@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { site } from "@/content/marketing/site";
-import { AgTechWordmark } from "@/components/ui/BrandMarks";
+import { TerraLinkWordmark } from "@/components/ui/BrandMarks";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { Icon } from "@/components/ui/Icon";
 import { track } from "@/lib/analytics/track";
@@ -90,7 +90,7 @@ export function Header() {
       <a className="skip-link" href="#contenido">{site.header.skipLink}</a>
       <div className="container site-header__inner">
         <Link href="/" className="site-header__logo" aria-label={site.header.logoLabel} onClick={() => navClick("logo", "/")}>
-          <AgTechWordmark />
+          <TerraLinkWordmark />
         </Link>
 
         <nav ref={navRef} className="site-nav" aria-label="Principal">
@@ -160,7 +160,7 @@ export function Header() {
       {mobileOpen && (
         <div id="mobile-menu" ref={mobilePanelRef} className="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú">
           <div className="mobile-menu__top">
-            <AgTechWordmark />
+            <TerraLinkWordmark />
             <button type="button" className="site-header__menu-button" aria-label={site.header.closeMenu} onClick={closeMobile}>
               <Icon name="close" />
             </button>

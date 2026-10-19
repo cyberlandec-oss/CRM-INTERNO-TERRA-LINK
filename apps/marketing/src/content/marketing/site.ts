@@ -43,7 +43,7 @@ export const site = {
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
     skipLink: "Saltar al contenido",
-    logoLabel: "AG TECH EC — Inicio",
+    logoLabel: "Terra Link — Inicio",
   },
 
   footer: {

@@ -24,6 +24,7 @@ export function DiagnosisWizard() {
   const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
   const [errorCode, setErrorCode] = useState<string | null>(null);
   const [result, setResult] = useState<PublicResult | null>(null);
+  const [downloadToken, setDownloadToken] = useState<string | undefined>(undefined);
   const [pending, setPending] = useState<{ pendingId: string; email: string; testLink?: string } | null>(null);
   const [contactInfo, setContactInfo] = useState<{ firstName: string; company: string } | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -129,6 +130,7 @@ export function DiagnosisWizard() {
   }
 
   function onVerified(data: VerifiedData) {
+    setDownloadToken(data.downloadToken);
     if (data.result) showResult(data.result);
   }
 
@@ -140,7 +142,7 @@ export function DiagnosisWizard() {
 
   // ---------- Resultado ----------
   if (result && contactInfo) {
-    return <DiagnosisResult result={result} firstName={contactInfo.firstName} company={contactInfo.company} headingRef={headingRef} />;
+    return <DiagnosisResult result={result} firstName={contactInfo.firstName} company={contactInfo.company} headingRef={headingRef} downloadToken={downloadToken} />;
   }
 
   // ---------- Introducción ----------

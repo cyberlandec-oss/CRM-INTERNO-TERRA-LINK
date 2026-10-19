@@ -18,3 +18,12 @@ export function TerraLinkLockupPlaceholder() {
     </span>
   );
 }
+
+/** Firma del encabezado: el producto (Terra Link). AG TECH EC se mantiene en el pie como empresa. */
+export function TerraLinkWordmark() {
+  return (
+    <span className="wordmark wordmark--terra" data-placeholder="logo-terra-link">
+      TERRA LINK
+    </span>
+  );
+}

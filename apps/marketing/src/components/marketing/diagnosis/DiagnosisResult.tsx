@@ -6,6 +6,17 @@ import type { PublicResult } from "@/lib/diagnosis/present";
 import { PILOT_SUMMARY } from "@/lib/diagnosis/plan";
 import { track } from "@/lib/analytics/track";
 import { WHATSAPP, whatsappHref } from "@/lib/contact/whatsapp";
+import { resourceFiles, resourcePages } from "@/content/marketing/site";
+
+/** Registra la descarga en el CRM sin bloquearla (la persona ya dejó sus datos en el diagnóstico). */
+function registerDownload(resourceId: string, ctaId: string, token?: string) {
+  track("RESOURCE_SELECTED", { section: "diagnosis_result", cta_id: ctaId, resource_id: resourceId, destination: resourceFiles[resourceId]?.href });
+  try {
+    void fetch("/api/resources/download", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token, resourceId, ctaId }), keepalive: true });
+  } catch { /* la descarga sigue igual */ }
+}
+
+const resourceIdOf = (href: string) => (href.startsWith("/recursos/") ? href.split("/")[2] : undefined);
 
 const NEXT_STEP_COPY: Record<PublicResult["nextStep"], { title: string; text: string }> = {
   pilot: { title: "Hablemos de su piloto", text: "Registramos su interés en un piloto. Nuestro equipo le contactará para revisar su operación y definir el alcance." },
@@ -15,7 +26,7 @@ const NEXT_STEP_COPY: Record<PublicResult["nextStep"], { title: string; text: st
 };
 
 /** Resultado del diagnóstico: madurez, por dónde empezar, camino y plan recomendado. Se muestra tras confirmar el correo. */
-export function DiagnosisResult({ result, firstName, company, headingRef }: { result: PublicResult; firstName: string; company: string; headingRef?: React.Ref<HTMLHeadingElement> }) {
+export function DiagnosisResult({ result, firstName, company, headingRef, downloadToken }: { result: PublicResult; firstName: string; company: string; headingRef?: React.Ref<HTMLHeadingElement>; downloadToken?: string }) {
   const copy = NEXT_STEP_COPY[result.nextStep];
   const plan = result.plan;
   const requested = result.nextStep === "pilot" || result.nextStep === "demo";
@@ -43,12 +54,34 @@ export function DiagnosisResult({ result, firstName, company, headingRef }: { re
               <div key={rec.blockId} className="card">
                 <h4>{rec.title}</h4>
                 <p>{rec.text}</p>
-                <Link className="text-link" href={rec.href}>{rec.linkLabel}</Link>
+                {(() => {
+                  const rid = resourceIdOf(rec.href);
+                  const file = rid ? resourceFiles[rid] : undefined;
+                  if (!rid || !file) return <Link className="text-link" href={rec.href}>{rec.linkLabel}</Link>;
+                  return (
+                    <a className="text-link" href={file.href} download onClick={() => registerDownload(rid, `diagnosis_rec_${rec.blockId}_${rid}`, downloadToken)}>
+                      Descargar {resourcePages[rid] ?? "el recurso"} (PDF)
+                    </a>
+                  );
+                })()}
               </div>
             ))}
           </div>
         </>
       )}
+
+      <section className="diag__downloads" aria-labelledby="diag-downloads-title">
+        <h3 id="diag-downloads-title" className="diag__subtitle">Sus recursos, listos para descargar</h3>
+        <p className="diag__lead">Ya tenemos sus datos: descárguelos al instante, sin volver a llenar ningún formulario.</p>
+        <div className="grid grid--2">
+          {Object.entries(resourceFiles).map(([rid, file]) => (
+            <a key={rid} className="card card--link diag__download" href={file.href} download onClick={() => registerDownload(rid, `diagnosis_downloads_${rid}`, downloadToken)}>
+              <span className="diag__download-icon" aria-hidden="true">PDF</span>
+              <span><strong>{resourcePages[rid]}</strong><span className="diag__download-meta">{file.size}</span></span>
+            </a>
+          ))}
+        </div>
+      </section>
 
       <section className="diag__plan" aria-labelledby="diag-plan-title">
         <div className="diag__plan-head">

@@ -301,3 +301,14 @@ export async function applyPreference(contact: Contact, choice: "todo" | "solo_r
   await syncWorkflows(contact.id);
   return { ok: true };
 }
+
+/** Descarga directa de un recurso por un contacto ya identificado (p. ej. desde el resultado del diagnóstico). */
+export const DOWNLOADABLE_RESOURCES = ["checklist-eudr", "guia-trazabilidad"] as const;
+export async function ingestContentDownload(contactId: string, resourceId: string, data: { cta_id?: string } = {}) {
+  if (!(DOWNLOADABLE_RESOURCES as readonly string[]).includes(resourceId)) return { ok: false as const, error: "unknown_resource" };
+  const [c] = await db.select({ id: contacts.id, accountId: contacts.accountId }).from(contacts).where(eq(contacts.id, contactId));
+  if (!c) return { ok: false as const, error: "unknown_contact" };
+  const ev = await recordEvent({ contactId: c.id, accountId: c.accountId, type: "CONTENT_DOWNLOADED", source: "site", key: resourceId, dedupeKey: `${c.id}:${resourceId}:download`, data: { resourceId, via: "resultado_diagnostico", cta_id: str(data.cta_id, 120) } });
+  if (!ev.duplicate) await afterChange(c.id, { meaningful: ev.meaningful });
+  return { ok: true as const, duplicate: Boolean(ev.duplicate) };
+}

@@ -10,7 +10,7 @@ export function crmConfigured(): boolean {
   return Boolean(process.env.CRM_URL && (process.env.CRM_INGEST_SECRET ?? "").length >= 32);
 }
 
-export async function sendToCrm<T = Record<string, unknown>>(path: "/api/ingest/lead" | "/api/ingest/diagnosis" | "/api/ingest/event" | "/api/ingest/preferences" | "/api/ingest/pending" | "/api/ingest/pending/confirm" | "/api/ingest/pending/status" | "/api/ingest/pending/resend" | "/api/ingest/web" | "/api/ingest/web/forget" | "/api/ingest/consent", payload: unknown): Promise<{ ok: boolean; status: number; body: T | null }> {
+export async function sendToCrm<T = Record<string, unknown>>(path: "/api/ingest/lead" | "/api/ingest/diagnosis" | "/api/ingest/event" | "/api/ingest/preferences" | "/api/ingest/pending" | "/api/ingest/pending/confirm" | "/api/ingest/pending/status" | "/api/ingest/pending/resend" | "/api/ingest/web" | "/api/ingest/web/forget" | "/api/ingest/consent" | "/api/ingest/content", payload: unknown): Promise<{ ok: boolean; status: number; body: T | null }> {
   const base = (process.env.CRM_URL ?? "").replace(/\/$/, "");
   const raw = JSON.stringify(payload);
   const timestamp = Date.now().toString();
