@@ -155,7 +155,7 @@ Regla: un solo correo de reprogramación más un intento de llamada a los 3 día
 >
 > **Lo que vimos:** [capacidades mostradas, en lenguaje del cliente].
 >
-> **Lo que hoy no cubre Terra Link y conviene saber:** [sea explícito; por ejemplo, la captura móvil sin conexión está en desarrollo].
+> **Lo que hoy no cubre Terra Link y conviene saber:** [sea explícito; hoy: el envío directo a EUDR-IS/TRACES y el SSO llegan próximamente; los conectores ERP se hacen por proyecto].
 >
 > **Próximo paso acordado:** [piloto / propuesta / sesión técnica / reunión con otra persona], el [fecha].
 >
@@ -300,7 +300,7 @@ Se genera al entrar en WF-04 y se adjunta a la notificación del responsable. To
 4. **Conformar un lote de acopio** y ver de dónde viene cada kilo.
 5. **Exportar** lo que pediría su exportador.
 
-**Decir antes de que pregunten:** hoy el registro es en la plataforma web; la captura móvil sin conexión y el mapa dentro de la plataforma están en desarrollo; la exactitud de las coordenadas depende de cómo se levanten en campo.
+**Decir antes de que pregunten:** la app de campo funciona sin señal y sincroniza sin duplicados; las parcelas se ven en el mapa con su validación; la exactitud de las coordenadas depende de cómo se levanten en campo (la plataforma guarda la precisión real del GPS).
 
 ## 5.4 Compradores internacionales
 
@@ -311,7 +311,7 @@ Se genera al entrar en WF-04 y se adjunta a la notificación del responsable. To
 3. **Factores de riesgo y evidencia** vinculada a cada evento.
 4. **Cómo pedir este formato** a sus proveedores y cómo podemos presentarles la plataforma.
 
-**Decir antes de que pregunten:** hoy no hay portal para compradores; recibe los archivos que exporta su proveedor; no sustituye su propia debida diligencia.
+**Decir antes de que pregunten:** el comprador entra a su propio portal y ve los lotes y embarques que el proveedor le concede, con vencimiento y revocables, más el pasaporte QR; no sustituye su propia debida diligencia.
 
 ## 5.5 Enterprise (sesión técnica, 45–60 minutos)
 
@@ -336,7 +336,7 @@ Método: **escuchar → reconocer → preguntar → responder con un hecho → p
 | “Es muy caro / no tenemos presupuesto.” | ¿Cuánto le cuesta hoy responder a una solicitud de origen (personas, días, ventas en riesgo)? | [Pendiente: modelo de precios y piloto, sección 9]. Mientras tanto: ofrecer un piloto acotado a una parte de la operación para medir el valor antes de decidir. | Definir alcance de piloto |
 | “No tenemos tiempo para implementar ahora.” | ¿Cuándo es su temporada alta? ¿Quién podría encargarse? | Se puede empezar por lo mínimo: productores y parcelas de un centro de acopio. Lo que se registra una vez sirve para todas las temporadas. | Piloto fuera de temporada alta |
 | “Los productores no tienen coordenadas.” | ¿Cuántas parcelas, aproximadamente? ¿Tienen técnicos de campo? | Es lo más frecuente. Se registra a medida que se levanta; el sistema valida punto o polígono según la superficie. La guía práctica explica cómo levantarlas bien. | Enviar la guía práctica |
-| “Necesitamos trabajar sin internet en el campo.” | ¿En qué etapa no hay conexión? | Hoy el registro es web; la captura móvil sin conexión está en desarrollo. No damos fecha hasta tenerla validada. | Registrar el requisito; seguimiento cuando esté disponible |
+| “Necesitamos trabajar sin internet en el campo.” | ¿En qué etapa no hay conexión? | La app de campo trabaja sin señal: guarda en el teléfono, sobrevive a un reinicio y sincroniza sin duplicar pesos ni stock. | Mostrarlo en la demo; seguimiento cuando esté disponible |
 | “Ya usamos otra plataforma.” | ¿Qué les funciona y qué les falta? | Escuchar. No criticar a otros proveedores. Destacar solo lo comprobable: balance por etapa con pérdidas, expediente en PDF/JSON/GeoJSON, riesgo explicable. | Comparar con un caso real |
 | “Nuestros datos son confidenciales.” | ¿Qué les preocupa: acceso, ubicación, uso? | Los datos están aislados por organización y cada evento queda en un registro de auditoría. El tratamiento sigue la LOPDP de Ecuador. [Completar con la ubicación del alojamiento y el contrato de tratamiento.] | Enviar política de privacidad y condiciones |
 | “¿Se integra con nuestro ERP?” | ¿Qué sistema usan y qué dato necesitan mover? | Hay API REST documentada; no hay conectores preconstruidos. La integración se diseña con su equipo. | Sesión técnica (5.5) |
@@ -399,7 +399,7 @@ Terra Link relaciona cada lote con las entregas, productores y parcelas que lo c
 
 **Incluye hoy:** registro de entregas, lotes, etapas internas y embarques · balance de cantidades con pérdidas por etapa · evaluación de riesgo explicable, mitigación y verificación · expediente exportable en PDF, JSON y GeoJSON.
 
-**No incluye:** no presenta la declaración ante autoridades · no certifica cumplimiento EUDR ni origen libre de deforestación · importación masiva desde Excel: no disponible todavía.
+**No incluye:** no presenta la declaración ante autoridades · no certifica cumplimiento EUDR ni origen libre de deforestación · conectores ERP: por proyecto · envío a EUDR-IS/TRACES: próximamente.
 
 **Siguiente paso:** piloto con uno de sus embarques. Contacto: {{responsable}} · agtech.ec · Tel. +593 2 515 5524 · WhatsApp +593 98 778 1303 · Av. de los Shyris N35-174 y Suecia, Quito, Ecuador.
 
@@ -417,7 +417,7 @@ Terra Link centraliza productores, parcelas y entregas en un solo registro, geor
 
 **Incluye hoy:** registro de productores, parcelas y entregas · validación de geometría según la superficie · lotes con origen trazable · expedientes en PDF, JSON y GeoJSON.
 
-**No incluye:** captura móvil sin conexión: en desarrollo · mapa de parcelas dentro de la plataforma: en desarrollo · no verifica en terreno la ubicación de las parcelas.
+**No incluye:** no reemplaza la visita de campo · envío a EUDR-IS/TRACES: próximamente (lo presenta el operador).
 
 **Siguiente paso:** piloto con los productores de un centro de acopio. Contacto: {{responsable}} · agtech.ec · Tel. +593 2 515 5524 · WhatsApp +593 98 778 1303 · Av. de los Shyris N35-174 y Suecia, Quito, Ecuador.
 
@@ -435,7 +435,7 @@ Sus proveedores que usan Terra Link pueden enviarle expedientes estructurados po
 
 **Incluye hoy:** expedientes por lote preparados por su proveedor · formatos abiertos PDF, JSON y GeoJSON · riesgo, mitigación y evidencia incluidos.
 
-**No incluye:** portal o cuenta para compradores (recibe los archivos que exporta el proveedor) · no sustituye su propia debida diligencia.
+**Incluye además:** portal del comprador y pasaporte QR. **No incluye:** no sustituye su propia debida diligencia · envío a EUDR-IS/TRACES: próximamente.
 
 **Siguiente paso:** revisar un expediente de ejemplo y elegir los proveedores a los que presentarlo. Contacto: {{responsable}} · agtech.ec · Tel. +593 2 515 5524 · Av. de los Shyris N35-174 y Suecia, Quito, Ecuador.
 
@@ -453,7 +453,7 @@ API REST documentada, datos aislados por organización, registro de auditoría y
 
 **Incluye hoy:** API REST versionada (OpenAPI) · aislamiento por organización · registro de auditoría de solo anexado con exportación CSV · expedientes PDF, JSON y GeoJSON.
 
-**No incluye:** SSO: no disponible todavía · conectores preconstruidos con ERP (se diseñan por proyecto) · vista consolidada de varios proveedores en una cuenta: no disponible todavía.
+**No incluye:** SSO: próximamente · conectores preconstruidos con ERP (se diseñan por proyecto) · envío a EUDR-IS/TRACES: próximamente.
 
 **Siguiente paso:** sesión técnica con su equipo para definir el primer caso de integración. Contacto: {{responsable}} · agtech.ec · Tel. +593 2 515 5524 · Av. de los Shyris N35-174 y Suecia, Quito, Ecuador.
 
