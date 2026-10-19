@@ -47,8 +47,8 @@ export const site = {
   },
 
   footer: {
-    tagline: "AG TECH EC · Tecnología para trazabilidad de cadenas agrícolas.",
-    platformLine: "Terra Link es la plataforma de trazabilidad de AG TECH EC.",
+    tagline: "AG TECH EC · Agro fintech: tecnología de vanguardia para el sector agrícola.",
+    platformLine: "Terra Link es la plataforma de trazabilidad, riesgo y debida diligencia de AG TECH EC.",
     contact: "WhatsApp +593 98 778 1303",
     location: "Quito, Ecuador",
     columns: [

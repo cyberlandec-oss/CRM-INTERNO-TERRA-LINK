@@ -350,22 +350,25 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
     path: "/nosotros",
     label: "Nosotros",
     meta: {
-      title: "Nosotros: AG TECH EC, tecnología para trazabilidad agrícola desde Ecuador",
-      description: "AG TECH EC desarrolla Terra Link, la plataforma de trazabilidad para cadenas de cacao. Oficina en Quito, Ecuador.",
+      title: "Nosotros: AG TECH EC, agro fintech ecuatoriana de tecnología para el campo",
+      description: "AG TECH EC es una agro fintech ecuatoriana que desarrolla tecnología de vanguardia para el sector agrícola. Su plataforma Terra Link lleva la trazabilidad del cacao de la finca al comprador europeo.",
     },
     hero: {
       eyebrow: "Nosotros",
-      title: "Tecnología para trazabilidad de cadenas agrícolas, diseñada desde Ecuador.",
-      subtitle: "AG TECH EC desarrolla Terra Link para que exportadores, cooperativas y compradores puedan demostrar el origen de su cacao con datos ordenados y verificables.",
+      title: "Agro fintech ecuatoriana: tecnología de vanguardia para el campo y sus mercados.",
+      subtitle: "En AG TECH EC desarrollamos soluciones tecnológicas para el sector agrícola, con innovación en cada eslabón: del productor y la parcela a la planta, el puerto, el comprador internacional y la información comercial y financiera de la cadena.",
       ctas: [{ label: "Hablar con el equipo", href: "/contacto", ctaId: "nos_hero_contacto", event: "CTA_CLICKED", variant: "primary" }, demo("nos_hero", "Solicitar una demostración", "secondary")],
     },
     blocks: [
       {
         kind: "cards", id: "que-hacemos", tone: "blanco", title: "Qué hacemos",
         items: [
+          { icon: "scale", title: "Agro + fintech", text: "Unimos trazabilidad, datos y finanzas del agro: precios, primas y pagos registrados por entrega, junto al origen y el riesgo de cada lote, para que la cadena tome mejores decisiones." },
+          { icon: "globe", title: "Tecnología de vanguardia", text: "Apps que funcionan sin señal, geolocalización validada, análisis satelital, extracción asistida de documentos y APIs abiertas, diseñadas para la realidad del campo." },
           { icon: "layers", title: "Construimos Terra Link", text: "La plataforma que conecta la finca, la planta, el puerto y el comprador europeo: productores, parcelas, entregas, lotes, evidencia, riesgo y debida diligencia en un solo registro." },
           { icon: "route", title: "Empezamos por el cacao", text: "Trabajamos primero con la cadena del cacao de Ecuador, donde la presión de los mercados internacionales por demostrar el origen es inmediata." },
           { icon: "user", title: "Acompañamos la adopción", text: "Ayudamos a cada organización a ordenar su información desde la recepción hasta el embarque." },
+          { icon: "process", title: "Innovación para otras cadenas", text: "Lo que construimos para el cacao se extiende a otros cultivos e industrias que necesitan demostrar origen, calidad y sostenibilidad." },
         ],
       },
       {
@@ -380,8 +383,8 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
       {
         kind: "facts", id: "marcas", tone: "blanco", title: "AG TECH EC y Terra Link",
         rows: [
-          { label: "AG TECH EC", value: "La empresa: tecnología para la trazabilidad de cadenas agrícolas." },
-          { label: "Terra Link", value: "La plataforma de trazabilidad de AG TECH EC, hoy enfocada en el cacao." },
+          { label: "AG TECH EC", value: "La empresa: agro fintech ecuatoriana que desarrolla soluciones tecnológicas de vanguardia para el sector agrícola." },
+          { label: "Terra Link", value: "Su plataforma de trazabilidad, riesgo y debida diligencia, hoy enfocada en el cacao y su comprador europeo." },
         ],
       },
       { kind: "office", id: "oficina", title: "Visítenos o llámenos", text: "Atendemos a organizaciones de todo el Ecuador y a compradores internacionales." },

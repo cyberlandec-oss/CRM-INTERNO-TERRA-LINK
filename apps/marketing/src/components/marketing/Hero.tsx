@@ -9,7 +9,7 @@ export function Hero({ content }: { content: HomeContent["hero"] }) {
       <div className="container hero__grid">
         <div className="hero__copy">
           <p className="eyebrow">{content.eyebrow}</p>
-          <h1 id="hero-title">{content.title}</h1>
+          <h1 id="hero-title">{content.title.split(/(?<=\.)\s+/).map((part, i) => <span key={i} className={`hero__line${i > 0 ? " hero__line--accent" : ""}`}>{part}</span>)}</h1>
           <p className="hero__subtitle">{content.subtitle}</p>
           <div className="cta-row">
             <CtaLink href={content.primary.href} ctaId={content.primary.id} section="hero" event={content.primary.event}>

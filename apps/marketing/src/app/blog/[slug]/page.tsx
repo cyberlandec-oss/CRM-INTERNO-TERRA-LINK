@@ -61,8 +61,14 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
       <div className="section section--blanco">
         <div className="container blog-post__inner blog-post__body">
           <p className="blog-post__intro">{post.intro}</p>
+          {post.sections.length > 2 && (
+            <nav className="post-toc" aria-label="En este artículo">
+              <p className="post-toc__title">En este artículo</p>
+              <ol>{post.sections.map((s, i) => <li key={s.heading}><a href={`#s-${i + 1}`}>{s.heading}</a></li>)}</ol>
+            </nav>
+          )}
           {post.sections.map((s, i) => (
-            <section key={s.heading} aria-label={s.heading}>
+            <section key={s.heading} id={`s-${i + 1}`} aria-label={s.heading}>
               <h2>{s.heading}</h2>
               {s.paragraphs.map((p) => <p key={p}>{p}</p>)}
               {s.bullets && (s.numbered

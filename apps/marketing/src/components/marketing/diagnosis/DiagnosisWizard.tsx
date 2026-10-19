@@ -40,7 +40,14 @@ export function DiagnosisWizard() {
     try { window.sessionStorage.setItem(DRAFT_KEY, JSON.stringify(answers)); } catch { /* sin almacenamiento */ }
   }, [answers]);
 
-  useEffect(() => { if (step > 0) headingRef.current?.focus(); }, [step]);
+  // Cada paso (y el resultado) empieza arriba: el usuario pulsa «Siguiente» al final del bloque.
+  useEffect(() => {
+    if (step === 0 && !result) return;
+    const h = headingRef.current;
+    if (!h) return;
+    h.scrollIntoView({ block: "start", behavior: "instant" });
+    h.focus({ preventScroll: true });
+  }, [step, result]);
 
   const block = step >= 1 && step <= BLOCKS.length ? BLOCKS[step - 1] : null;
 

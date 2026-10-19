@@ -40,6 +40,13 @@ const SUCCESS: Record<LeadType, { title: string; text: string }> = {
 export function LeadForm({ type, submitLabel, resourceId, showMessage }: { type: LeadType; submitLabel: string; resourceId?: string; showMessage?: boolean }) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
+  const successRef = useRef<HTMLDivElement>(null);
+  // Al confirmar, el mensaje de éxito queda arriba y visible (el botón de envío está al final del formulario).
+  useEffect(() => {
+    if (status !== "success") return;
+    successRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    successRef.current?.focus({ preventScroll: true });
+  }, [status]);
   const [requestId, setRequestId] = useState<string | null>(null);
   const [lead, setLead] = useState<{ firstName: string; company: string; segment?: string; refCta: string } | null>(null);
   const [pending, setPending] = useState<{ pendingId: string; email: string; testLink?: string } | null>(null);
@@ -109,7 +116,7 @@ export function LeadForm({ type, submitLabel, resourceId, showMessage }: { type:
     const file = resourceId ? resourceFiles[resourceId] : undefined;
     const onWhatsApp = () => track("WHATSAPP_CLICKED", { section: `${type}_success`, cta_id: `${type}_success_whatsapp`, destination: "whatsapp", resource_id: resourceId });
     return (
-      <div className="form-success" role="status">
+      <div className="form-success" role="status" ref={successRef} tabIndex={-1}>
         <h2>{SUCCESS[type].title}</h2>
         <p>{SUCCESS[type].text}</p>
         <div className="cta-row">

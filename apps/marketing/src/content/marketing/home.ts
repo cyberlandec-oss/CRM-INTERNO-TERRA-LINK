@@ -12,18 +12,18 @@ export const home: HomeContent = {
     title: "Terra Link · Trazabilidad, riesgo y debida diligencia del cacao, de la finca a Europa · AG TECH EC",
     description:
       "Productores, parcelas georreferenciadas, entregas, lotes, balance de masa, evidencia, riesgo y expedientes de debida diligencia en una plataforma web y móvil sin conexión, hecha en Ecuador para la cadena del cacao.",
-    ogTitle: "De la finca a Europa: cada kilogramo de cacao con origen, evidencia y riesgo",
-    ogDescription: "AG TECH EC presenta Terra Link: la capa operativa que conecta al productor ecuatoriano con el comprador europeo.",
+    ogTitle: "Cada grano con su historia. Cada lote, listo para su comprador en Europa",
+    ogDescription: "AG TECH EC, agro fintech ecuatoriana, presenta Terra Link: trazabilidad, riesgo y debida diligencia del cacao, de la finca al comprador europeo.",
   },
 
   hero: {
-    eyebrow: "Terra Link · Cacao de Ecuador",
-    title: "De la finca a Europa, cada kilogramo de cacao con origen, evidencia y riesgo.",
+    eyebrow: "Terra Link · Trazabilidad EUDR para el cacao ecuatoriano",
+    title: "Cada grano con su historia. Cada lote, listo para su comprador en Europa.",
     subtitle:
-      "Terra Link conecta productor, parcela, entrega, recepción, procesamiento, lote, embarque y comprador. Cada vínculo queda respaldado con evidencia, historial y una evaluación de riesgo, y se convierte en el expediente de debida diligencia que pide su comprador europeo.",
+      "Origen geolocalizado, riesgo explicado y expediente de debida diligencia en una sola plataforma: de la finca al portal de su comprador, incluso sin señal en el campo.",
     primary: { id: "hero_demo", label: "Solicitar una demostración", href: "/demo", variant: "primary", event: "DEMO_CTA_CLICKED" },
     secondary: { id: "hero_diagnosis", label: "Evaluar mi trazabilidad", href: "/diagnostico", variant: "secondary", event: "DIAGNOSIS_CTA_CLICKED" },
-    trustLine: "Web por rol y captura móvil que funciona sin señal en el campo. Hecha en Ecuador, en español.",
+    trustLine: "Hecha en Ecuador por AG TECH EC, agro fintech · App de campo sin señal · Portal del comprador con pasaporte QR.",
     visualAlt: "Esquema que conecta productor, parcela, entrega y lote.",
   },
 
@@ -44,7 +44,7 @@ export const home: HomeContent = {
   },
 
   solution: {
-    eyebrow: "Terra Link · Plataforma de AG TECH EC",
+    eyebrow: "Terra Link · La plataforma de AG TECH EC, agro fintech",
     title: "Una sola cadena digital, del productor al comprador en Europa.",
     subtitle: "Cada registro queda vinculado al siguiente. La evidencia y el riesgo acompañan a cada eslabón, no se agregan al final.",
     flow: [
