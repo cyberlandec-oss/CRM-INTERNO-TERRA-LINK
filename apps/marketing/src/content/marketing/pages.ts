@@ -42,7 +42,7 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
     label: "Plataforma",
     meta: {
       title: "Plataforma Terra Link: trazabilidad del cacao de la parcela al embarque",
-      description: "Captura en campo sin conexión, parcelas georreferenciadas, lotes con balance de masa, evidencia, riesgo explicable, expediente de debida diligencia y portal del comprador europeo.",
+      description: "Aplicaciones web offline-first, parcelas georreferenciadas, lotes con balance de masa, evidencia, riesgo explicable, expediente de debida diligencia y portal del comprador europeo.",
     },
     hero: {
       eyebrow: "Plataforma Terra Link",
@@ -56,7 +56,7 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
         subtitle: "Cinco pilares: identidad, origen, cadena, evidencia y mercado. Dieciocho módulos en una sola plataforma.",
         items: [
           { icon: "users", title: "Productores y organizaciones", text: "Productores, cooperativas, centros de acopio y proveedores con código único, consentimiento y estado de verificación.", detail: "Importación desde Excel con vista previa y errores por fila antes de guardar." },
-          { icon: "offline", title: "Captura en campo sin conexión", text: "El técnico registra productores, parcelas, entregas y fotos en el móvil sin señal; al reconectar se sincroniza sin duplicados.", detail: "Cada operación tiene un identificador único y los conflictos se muestran para resolverlos, nunca se sobrescriben en silencio." },
+          { icon: "offline", title: "Aplicaciones web offline-first", text: "Sin instalar nada y en cualquier dispositivo, el técnico registra productores, parcelas, entregas y fotos sin conexión; al reconectar se sincroniza sin duplicados. Ninguna otra solución del mercado lo ofrece así.", detail: "Cada operación tiene un identificador único y los conflictos se muestran para resolverlos, nunca se sobrescriben en silencio." },
           { icon: "pin", title: "Parcelas georreferenciadas", text: "Punto o polígono en WGS 84, validado por regla configurable de superficie, con versiones de geometría y precisión GPS real.", detail: "Estados VÁLIDA, ADVERTENCIA, INVÁLIDA o REVISIÓN REQUERIDA: superposiciones, polígonos abiertos o coordenadas imposibles se detectan." },
           { icon: "truck", title: "Recepción y calidad", text: "Cada entrega queda con productor, parcela, peso, humedad, calidad y fecha, registrada por quien la recibió." },
           { icon: "box", title: "Lotes y balance de masa", text: "Mezclas, divisiones, fermentación, secado y mermas con saldo actualizado en cada evento.", detail: "El sistema bloquea el doble consumo y el stock negativo: un kilo no puede salir dos veces." },
@@ -125,7 +125,7 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
       {
         kind: "scope", id: "alcance", title: "Lo que incluye y lo que viene",
         included: [
-          "Captura en campo sin conexión e importación desde Excel con validación.",
+          "Aplicaciones web offline-first e importación desde Excel con validación.",
           "Parcelas georreferenciadas con validación, versiones y mapa.",
           "Recepción, lotes, procesos y embarques con balance de masa.",
           "Centro de evidencia, centro de riesgo y casos de debida diligencia.",
@@ -364,7 +364,7 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
         kind: "cards", id: "que-hacemos", tone: "blanco", title: "Qué hacemos",
         items: [
           { icon: "scale", title: "Agro + fintech", text: "Unimos trazabilidad, datos y finanzas del agro: precios, primas y pagos registrados por entrega, junto al origen y el riesgo de cada lote, para que la cadena tome mejores decisiones." },
-          { icon: "globe", title: "Tecnología de vanguardia", text: "Apps que funcionan sin señal, geolocalización validada, análisis satelital, extracción asistida de documentos y APIs abiertas, diseñadas para la realidad del campo." },
+          { icon: "globe", title: "Tecnología de vanguardia", text: "Aplicaciones web offline-first, geolocalización validada, análisis satelital, extracción asistida de documentos y APIs abiertas, diseñadas para la realidad del campo." },
           { icon: "layers", title: "Construimos Terra Link", text: "La plataforma que conecta la finca, la planta, el puerto y el comprador europeo: productores, parcelas, entregas, lotes, evidencia, riesgo y debida diligencia en un solo registro." },
           { icon: "route", title: "Empezamos por el cacao", text: "Trabajamos primero con la cadena del cacao de Ecuador, donde la presión de los mercados internacionales por demostrar el origen es inmediata." },
           { icon: "user", title: "Acompañamos la adopción", text: "Ayudamos a cada organización a ordenar su información desde la recepción hasta el embarque." },
@@ -376,7 +376,7 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
         items: [
           { icon: "check", title: "Decimos lo que hacemos y lo que no", text: "Cada página indica qué está disponible y qué llega próximamente. No prometemos funciones que no existen." },
           { icon: "shield", title: "Datos que se pueden verificar", text: "Cada dato se vincula con el evento que lo respalda: quién lo registró y cuándo." },
-          { icon: "offline", title: "Cerca del origen", text: "Diseñamos para la realidad del campo y de la planta en Ecuador: captura sin señal, muchos pequeños productores y parcelas sin coordenadas previas." },
+          { icon: "offline", title: "Cerca del origen", text: "Diseñamos para la realidad del campo y de la planta en Ecuador: aplicaciones web offline-first, muchos pequeños productores y parcelas sin coordenadas previas." },
           { icon: "file", title: "Sin lenguaje de certificación", text: "Organizamos la información para la debida diligencia; la evaluación y la declaración corresponden al operador." },
         ],
       },

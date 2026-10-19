@@ -3,7 +3,7 @@
  * entregados por la empresa el 5-10-2026 (ver MKT-13). Reglas:
  *  - Precios en USD, sin impuestos. No publicar COGS, pisos ni política de descuentos.
  *  - Disponible = funciones cerradas en el repositorio de Terra Link (P0 y P1-001 a P1-015, oct-2026).
- *    Próximamente: envío a EUDR-IS/TRACES (P1-007) y SSO. Por proyecto: conectores ERP (P1-008).
+ *    EUDR-IS/TRACES y SSO no se muestran en la página de precios (decisión 18-10-2026). Por proyecto: ERP.
  *  - La comparativa es por tipo de solución, sin nombrar competidores.
  */
 
@@ -40,7 +40,7 @@ export const plans: Plan[] = [
       { label: "Usuarios", value: "5" },
     ],
     features: [
-      { text: "App de campo sin conexión e importación desde Excel" },
+      { text: "Aplicaciones web offline-first e importación desde Excel" },
       { text: "Parcelas con punto o polígono, validación y mapa" },
       { text: "Recepción, lotes y procesos con balance de masa" },
       { text: "Centro de evidencia y evaluación de riesgo" },
@@ -116,8 +116,6 @@ export const plans: Plan[] = [
       { text: "Portal del comprador con varios proveedores" },
       { text: "Integraciones y volumen a medida", status: "proyecto" },
       { text: "Acuerdo de nivel de servicio (SLA)" },
-      { text: "Envío al sistema europeo EUDR-IS/TRACES", status: "proximamente" },
-      { text: "Inicio de sesión único (SSO)", status: "proximamente" },
     ],
     cta: { label: "Hablar con el equipo", href: "/demo?segmento=enterprise" },
   },
@@ -139,7 +137,6 @@ export const pilot = {
 
 export const matrixLegend: { status: Availability; label: string }[] = [
   { status: "hoy", label: "Disponible hoy" },
-  { status: "proximamente", label: "Próximamente" },
   { status: "proyecto", label: "Se diseña por proyecto" },
 ];
 
@@ -153,7 +150,7 @@ export const matrix: MatrixRow[] = [
   { label: "Usuarios", cells: [{ value: "5" }, { value: "15" }, { value: "Ilimitados" }, { value: "Ilimitados" }] },
   { label: "Doce roles con permisos por organización", cells: ["si", "si", "si", "si"] },
   { group: "Origen y campo", label: "Productores, organizaciones y consentimiento", cells: ["si", "si", "si", "si"] },
-  { label: "App de campo sin conexión", cells: ["si", "si", "si", "si"] },
+  { label: "Aplicaciones web offline-first (sin instalar, sin conexión)", cells: ["si", "si", "si", "si"] },
   { label: "Importación desde Excel con validación", cells: ["si", "si", "si", "si"] },
   { label: "Parcelas con punto o polígono, validación y versiones", cells: ["si", "si", "si", "si"] },
   { label: "Puesta en marcha guiada y diagnóstico de madurez", cells: ["si", "si", "si", "si"] },
@@ -176,11 +173,9 @@ export const matrix: MatrixRow[] = [
   { label: "Simulador de preparación del lote", cells: ["no", "si", "si", "si"] },
   { label: "Presupuesto de preparación por productor y tonelada", cells: ["no", "no", "si", "si"] },
   { label: "Indicadores comerciales de proveedores", cells: ["no", "no", "si", "si"] },
-  { label: "Envío al sistema europeo EUDR-IS/TRACES", cells: ["no", "no", "no", P("proximamente")] },
   { group: "Integración", label: "API REST documentada (OpenAPI)", cells: [{ value: "Complemento" }, { value: "Básica", status: "hoy" }, { value: "Completa", status: "hoy" }, { value: "A medida", status: "hoy" }] },
   { label: "Intercambio con GUIA/Agrocalidad por archivo", cells: ["no", "si", "si", "si"] },
   { label: "Integración con ERP", cells: ["no", "no", P("proyecto"), P("proyecto")] },
-  { label: "Inicio de sesión único (SSO)", cells: ["no", "no", "no", P("proximamente")] },
   { group: "Servicio", label: "Soporte", cells: [{ value: "Correo" }, { value: "Estándar" }, { value: "Prioritario" }, { value: "SLA a medida" }] },
 ];
 
@@ -203,7 +198,7 @@ export const versusLegend = [
   { cell: "no" as const, label: "No suele incluirlo" },
 ];
 export const versus: { group?: string; label: string; cells: [VsCell, VsCell, VsCell, VsCell, VsCell] }[] = [
-  { group: "Primer eslabón", label: "App de campo que funciona sin señal", cells: ["si", "no", "si", "no", "parcial"] },
+  { group: "Primer eslabón", label: "Aplicaciones web offline-first: sin instalar nada y sin conexión", cells: ["si", "no", "parcial", "no", "no"] },
   { label: "Registro de productores y parcelas con validación de geometría", cells: ["si", "parcial", "si", "parcial", "parcial"] },
   { label: "Importación desde Excel con errores por fila", cells: ["si", "parcial", "parcial", "parcial", "si"] },
   { group: "Cadena", label: "Recepción con peso, humedad y calidad", cells: ["si", "no", "si", "no", "parcial"] },
@@ -217,7 +212,6 @@ export const versus: { group?: string; label: string; cells: [VsCell, VsCell, Vs
   { group: "Comprador europeo", label: "Expediente por lote con manifiesto y huellas", cells: ["si", "no", "no", "parcial", "si"] },
   { label: "Portal del comprador con acceso concedido y revocable", cells: ["si", "no", "parcial", "parcial", "si"] },
   { label: "Pasaporte de lote con QR", cells: ["si", "no", "parcial", "no", "parcial"] },
-  { label: "Envío de la declaración al sistema europeo", cells: [{ value: "Próximamente" }, "no", "no", "no", "si"] },
   { group: "Condiciones", label: "Precio publicado", cells: ["si", "si", "no", "no", "no"] },
   { label: "En español, con equipo y soporte en Ecuador", cells: ["si", "no", "parcial", "no", "no"] },
   { label: "Precio de referencia", cells: [{ value: "$299–1.499 / mes" }, { value: "≈ $350–1.300 / mes" }, { value: "Cotización" }, { value: "Cotización" }, { value: "≈ $6.000 a +$30.000 / año" }] },
@@ -231,7 +225,7 @@ export const versusSummary = {
 
 export const why = [
   { title: "De la finca al comprador, en un solo registro", text: "Campo, recepción, planta, embarque y comprador europeo comparten el mismo origen, la misma evidencia y el mismo riesgo." },
-  { title: "Hecha para el cacao ecuatoriano", text: "Muchos pequeños productores, parcelas sin coordenadas previas, captura sin señal, perfil jurídico de Ecuador e intercambio con GUIA/Agrocalidad." },
+  { title: "Hecha para el cacao ecuatoriano", text: "Muchos pequeños productores, parcelas sin coordenadas previas, aplicaciones web offline-first, perfil jurídico de Ecuador e intercambio con GUIA/Agrocalidad." },
   { title: "El comprador entra a ver su lote", text: "Portal con acceso concedido, con vencimiento y revocable, y pasaporte con QR: sin enviar archivos sueltos por correo." },
   { title: "Precio publicado y menor costo total", text: "Sabe cuánto cuesta antes de la primera reunión y evita pagar tres herramientas distintas." },
   { title: "Interoperable", text: "API REST, PDF, JSON y GeoJSON; proveedor satelital sustituible. Sus datos no quedan atrapados." },

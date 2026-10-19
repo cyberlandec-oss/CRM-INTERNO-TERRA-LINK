@@ -11,7 +11,7 @@ export const home: HomeContent = {
   meta: {
     title: "Terra Link · Trazabilidad, riesgo y debida diligencia del cacao, de la finca a Europa · AG TECH EC",
     description:
-      "Productores, parcelas georreferenciadas, entregas, lotes, balance de masa, evidencia, riesgo y expedientes de debida diligencia en una plataforma web y móvil sin conexión, hecha en Ecuador para la cadena del cacao.",
+      "Productores, parcelas georreferenciadas, entregas, lotes, balance de masa, evidencia, riesgo y expedientes de debida diligencia en aplicaciones web offline-first, hechas en Ecuador para la cadena del cacao.",
     ogTitle: "Cada grano con su historia. Cada lote, listo para su comprador en Europa",
     ogDescription: "AG TECH EC, agro fintech ecuatoriana, presenta Terra Link: trazabilidad, riesgo y debida diligencia del cacao, de la finca al comprador europeo.",
   },
@@ -20,10 +20,10 @@ export const home: HomeContent = {
     eyebrow: "Terra Link · Trazabilidad EUDR para el cacao ecuatoriano",
     title: "Cada grano con su historia. Cada lote, listo para su comprador en Europa.",
     subtitle:
-      "Origen geolocalizado, riesgo explicado y expediente de debida diligencia en una sola plataforma: de la finca al portal de su comprador, incluso sin señal en el campo.",
+      "Origen geolocalizado, riesgo explicado y expediente de debida diligencia en una sola plataforma: de la finca al portal de su comprador, incluso sin conexión gracias a sus aplicaciones web offline-first.",
     primary: { id: "hero_demo", label: "Solicitar una demostración", href: "/demo", variant: "primary", event: "DEMO_CTA_CLICKED" },
     secondary: { id: "hero_diagnosis", label: "Evaluar mi trazabilidad", href: "/diagnostico", variant: "secondary", event: "DIAGNOSIS_CTA_CLICKED" },
-    trustLine: "Hecha en Ecuador por AG TECH EC, agro fintech · App de campo sin señal · Portal del comprador con pasaporte QR.",
+    trustLine: "Hecha en Ecuador por AG TECH EC, agro fintech · offline first web applications · Portal del comprador con pasaporte QR.",
     visualAlt: "Esquema que conecta productor, parcela, entrega y lote.",
   },
 
@@ -63,7 +63,7 @@ export const home: HomeContent = {
     subtitle: "Cinco pilares que convierten la cadena del cacao en información verificable.",
     steps: [
       { step: "01", title: "Identidad", description: "Organización, productores con código único y fincas. Importe su Excel con vista previa, errores y deduplicación." },
-      { step: "02", title: "Origen", description: "Parcelas con punto o polígono GPS, precisión de cada muestra, validación de la geometría y versiones. Captura en campo sin señal." },
+      { step: "02", title: "Origen", description: "Parcelas con punto o polígono GPS, precisión de cada muestra, validación de la geometría y versiones. Aplicaciones web offline-first: se captura en campo sin conexión." },
       { step: "03", title: "Cadena", description: "Entregas, recepción con peso real, procesamiento con merma, lotes y balance de masa que bloquea el doble consumo." },
       { step: "04", title: "Evidencia y riesgo", description: "Documentos vinculados a lo que prueban, análisis de deforestación con su procedencia, riesgo explicable y mitigaciones verificadas." },
       { step: "05", title: "Mercado", description: "Expediente de debida diligencia por lote, embarque con controles previos y paquete en PDF, JSON y GeoJSON para su comprador." },
@@ -79,8 +79,8 @@ export const home: HomeContent = {
         description: "Registro de productores y organizaciones con código único, deduplicación asistida e importación desde Excel con vista previa y errores por fila." },
       { id: "cap-geolocalizacion", title: "Parcelas y geolocalización", icon: "plot", href: "/blog/geolocalizacion-y-parcelas", linkLabel: "Ver más",
         description: "Punto o polígono en WGS 84, validación de geometría, superficie, solapes y duplicados, con versiones que conservan cada cambio." },
-      { id: "cap-offline", title: "Captura móvil sin conexión", icon: "offline", href: "/blog/captura-movil-sin-conexion", linkLabel: "Ver más",
-        description: "El técnico registra productores, parcelas, fotos y entregas sin señal. Al volver la conexión, sincroniza sin duplicar y muestra los conflictos." },
+      { id: "cap-offline", title: "Aplicaciones web offline-first", icon: "offline", href: "/blog/captura-movil-sin-conexion", linkLabel: "Ver más",
+        description: "Sin instalar nada y en cualquier dispositivo: el técnico registra productores, parcelas, fotos y entregas sin conexión y, al reconectar, sincroniza sin duplicar y muestra los conflictos. Una ventaja que las demás soluciones del mercado no ofrecen." },
       { id: "cap-lotes", title: "Recepción, lotes y balance de masa", icon: "scale", href: "/blog/gestion-de-lotes", linkLabel: "Ver más",
         description: "Peso real en recepción, calidad básica, procesamiento con merma, inventario y reservas. El saldo nunca queda negativo ni se consume dos veces." },
       { id: "cap-grafo", title: "Trazabilidad en ambas direcciones", icon: "route", href: "/blog/trazabilidad-de-extremo-a-extremo", linkLabel: "Ver más",
@@ -103,8 +103,8 @@ export const home: HomeContent = {
       { id: "exportadores", label: "Exportadores y procesadores", pitch: "Exporte cada lote con su origen, su riesgo y su expediente.",
         bullets: ["Reconstruya cualquier embarque hasta sus parcelas en minutos.", "Procesamiento con merma y balance de masa sin doble consumo.", "Embarques con controles previos y paquete listo para su comprador."],
         cta: { id: "segment_cta_exportadores", label: "Ver solución para exportadores", href: "/soluciones/exportadores", variant: "primary", event: "CTA_CLICKED" } },
-      { id: "cooperativas", label: "Acopio, cooperativas y asociaciones", pitch: "Ordene a sus productores y su recepción, también sin señal.",
-        bullets: ["Importe su padrón de productores desde Excel y depure duplicados.", "Levante parcelas en campo con la app móvil sin conexión.", "Recepción con peso real y lotes que conservan su origen."],
+      { id: "cooperativas", label: "Acopio, cooperativas y asociaciones", pitch: "Ordene a sus productores y su recepción, también sin conexión.",
+        bullets: ["Importe su padrón de productores desde Excel y depure duplicados.", "Levante parcelas en campo con aplicaciones web offline-first.", "Recepción con peso real y lotes que conservan su origen."],
         cta: { id: "segment_cta_cooperativas", label: "Ver solución para acopio y cooperativas", href: "/soluciones/cooperativas", variant: "primary", event: "CTA_CLICKED" } },
       { id: "compradores", label: "Compradores e importadores en Europa", pitch: "Reciba el origen, el riesgo y la evidencia del cacao que compra.",
         bullets: ["Expediente por lote con parcelas, mapa y GeoJSON.", "Factores de riesgo explicados y mitigaciones verificadas.", "Portal del comprador: acceso a sus lotes, con vencimiento y revocable."],
@@ -121,7 +121,7 @@ export const home: HomeContent = {
     subtitle: "El menú se arma con los permisos de cada usuario. El lote es el centro de la navegación y cada alerta dice qué pasa, por qué y quién debe actuar.",
     groups: [
       { id: "campo", label: "Campo y finca", icon: "pin", roles: [
-        { name: "Técnico de campo", does: "Captura productores, parcelas, GPS, fotos y entregas, con o sin señal." },
+        { name: "Técnico de campo", does: "Captura productores, parcelas, GPS, fotos y entregas, con o sin conexión." },
         { name: "Productor", does: "Consulta su finca, sus parcelas y sus entregas, y confirma sus datos." },
       ] },
       { id: "acopio", label: "Acopio y planta", icon: "truck", roles: [
@@ -224,7 +224,7 @@ export const home: HomeContent = {
     subtitle: "No competimos por ser la plataforma más grande: conectamos lo que la cadena ecuatoriana necesita y lo hacemos utilizable.",
     items: [
       { id: "dif-ecuador", title: "Hecha en Ecuador, para el cacao", icon: "pin", description: "Términos locales, español primero y el recorrido real de la finca, el acopio y la planta ecuatorianos." },
-      { id: "dif-offline", title: "Offline de verdad", icon: "offline", description: "Las capturas se guardan en el teléfono, sobreviven a un reinicio y se sincronizan sin duplicar pesos ni stock." },
+      { id: "dif-offline", title: "Offline-first, sin instalar nada", icon: "offline", description: "Aplicaciones web offline-first: funcionan en el navegador de cualquier dispositivo, sin conexión, y sincronizan sin duplicar pesos ni stock. Las demás soluciones dependen de la señal o de apps que hay que instalar." },
       { id: "dif-explicable", title: "Riesgo que se explica", icon: "eye", description: "Cada alerta dice qué pasa, por qué, qué evidencia falta y quién debe actuar. Nada de puntajes de caja negra." },
       { id: "dif-integra", title: "Interoperable", icon: "link", description: "API documentada, GeoJSON y formatos abiertos, e intercambio con GUIA/Agrocalidad. Sus datos no quedan atrapados." },
       { id: "dif-honesta", title: "Sin atajos", icon: "check", description: "Un origen desconocido sigue siendo desconocido y «sin alertas» no significa «sin deforestación». Lo que falta se convierte en tarea." },

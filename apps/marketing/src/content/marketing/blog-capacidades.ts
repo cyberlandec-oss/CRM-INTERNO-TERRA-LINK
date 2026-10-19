@@ -112,21 +112,21 @@ export const capabilityPosts: BlogPost[] = [
     ],
     midCta: "guia",
     endCta: "demo",
-    related: [{ label: "Punto o polígono: guía práctica", href: "/blog/georreferenciacion-fincas-cacao-punto-o-poligono" }, { label: "Captura móvil sin conexión", href: "/blog/captura-movil-sin-conexion" }],
+    related: [{ label: "Punto o polígono: guía práctica", href: "/blog/georreferenciacion-fincas-cacao-punto-o-poligono" }, { label: "Aplicaciones web offline-first", href: "/blog/captura-movil-sin-conexion" }],
     sources: [EURLEX, EU_IS],
   },
   {
     slug: "captura-movil-sin-conexion",
-    title: "Captura móvil sin conexión: el campo no espera a la señal",
-    description: "Cómo trabaja el técnico de campo con la app de Terra Link sin internet: qué se guarda en el teléfono, cómo sincroniza sin duplicar y cómo se resuelven los conflictos.",
+    title: "Aplicaciones web offline-first: el campo no espera a la conexión",
+    description: "Cómo trabaja el técnico de campo con las aplicaciones web offline-first de Terra Link sin internet: qué se guarda en el teléfono, cómo sincroniza sin duplicar y cómo se resuelven los conflictos.",
     date: "2026-10-18",
     minutes: 5,
     category: "Capacidades",
-    keywords: ["app trazabilidad cacao offline", "captura de parcelas sin internet", "georreferenciación móvil cacao"],
-    intro: "Las fincas de cacao rara vez tienen buena señal. Una herramienta que solo funciona en línea obliga a anotar en papel y transcribir después, y ahí nacen los errores. La app de Terra Link está pensada para trabajar sin conexión.",
+    keywords: ["aplicaciones web offline-first trazabilidad", "app trazabilidad cacao offline", "captura de parcelas sin internet", "georreferenciación móvil cacao"],
+    intro: "Las fincas de cacao rara vez tienen buena señal. Una herramienta que solo funciona en línea obliga a anotar en papel y transcribir después, y ahí nacen los errores. Terra Link usa aplicaciones web offline-first: se abren en el navegador de cualquier teléfono, tableta o computadora, sin instalar nada, y siguen funcionando sin conexión. Las demás soluciones del mercado dependen de la señal o de apps nativas que hay que instalar y actualizar.",
     sections: [
       {
-        heading: "Qué puede hacer el técnico sin señal",
+        heading: "Qué puede hacer el técnico sin conexión",
         paragraphs: [],
         bullets: [
           "Descargar sus asignaciones: solo los productores y parcelas que le tocan.",

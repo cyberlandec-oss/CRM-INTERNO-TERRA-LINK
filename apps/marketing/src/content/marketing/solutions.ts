@@ -132,7 +132,7 @@ export const solutions: Record<SegmentId, SolutionPage> = {
       title: "Ordene el origen de sus productores desde la recepción.",
       subtitle:
         "Centralice productores, parcelas y entregas en un solo registro, georreferencie cada parcela y conforme lotes que conservan la relación con su origen.",
-      proof: "Captura sin conexión · punto o polígono validado · lotes con origen",
+      proof: "Aplicaciones web offline-first · punto o polígono validado · lotes con origen",
     },
     challenges: {
       title: "Lo que hoy cuesta ordenar",
@@ -147,7 +147,7 @@ export const solutions: Record<SegmentId, SolutionPage> = {
       subtitle: "Capacidades disponibles en la plataforma.",
       items: [
         { icon: "user", title: "Registro de productores", text: "Un registro por productor, con sus parcelas, su consentimiento y un código único dentro de su organización.", detail: "Importe sus listas desde Excel: vista previa y errores por fila antes de guardar." },
-        { icon: "offline", title: "Captura en campo sin conexión", text: "Sus técnicos registran productores, parcelas y fotos en el móvil sin señal; al reconectar se sincroniza sin duplicados." },
+        { icon: "offline", title: "Aplicaciones web offline-first", text: "Sin instalar nada, sus técnicos registran productores, parcelas y fotos sin conexión; al reconectar se sincroniza sin duplicados." },
         { icon: "plot", title: "Parcelas georreferenciadas", text: "Punto o polígono en WGS 84, validado por una regla de superficie configurable, con versiones y mapa.", detail: "Se detectan superposiciones, polígonos abiertos y el mismo punto repetido para varias fincas." },
         { icon: "truck", title: "Recepción vinculada", text: "Cada entrega queda asociada a un productor y a una parcela, con peso, humedad, calidad y fecha." },
         { icon: "box", title: "Lotes de acopio", text: "Agrupe entregas en lotes sin perder el vínculo con cada productor y parcela." },
@@ -179,7 +179,7 @@ export const solutions: Record<SegmentId, SolutionPage> = {
       title: "Alcance de la solución",
       included: [
         "Registro de productores, parcelas y entregas por organización.",
-        "Captura en campo sin conexión e importación desde Excel.",
+        "Aplicaciones web offline-first e importación desde Excel.",
         "Validación de geometría, versiones y mapa de parcelas.",
         "Intercambio con GUIA/Agrocalidad por archivo.",
         "Acceso del exportador o comprador a sus lotes mediante el portal.",
@@ -196,7 +196,7 @@ export const solutions: Record<SegmentId, SolutionPage> = {
       { q: "¿Cómo se registra una parcela?", a: "Con su superficie y su geometría: punto o polígono según la regla de superficie configurada (el reglamento europeo usa 4 hectáreas como umbral). El sistema valida la geometría y guarda la precisión del GPS." },
       { q: "¿Un productor puede tener varias parcelas?", a: "Sí. Cada parcela queda vinculada a su productor y cada entrega indica de qué parcela proviene." },
       { q: "¿Cómo comparto la información con el exportador?", a: "Le concede acceso a los lotes que le vende en el portal, con fecha de vencimiento y revocable, o le envía el expediente en PDF, JSON o GeoJSON." },
-      { q: "¿Necesito internet en el campo?", a: "No. El técnico trabaja sin señal en el móvil y los datos se sincronizan al reconectar, sin duplicados y con los conflictos visibles para resolverlos." },
+      { q: "¿Necesito internet en el campo?", a: "No. Terra Link usa aplicaciones web offline-first: el técnico trabaja sin conexión en cualquier dispositivo y los datos se sincronizan al reconectar, sin duplicados y con los conflictos visibles para resolverlos." },
     ],
     finalCta: {
       title: "Vea cómo quedaría el registro de sus productores",

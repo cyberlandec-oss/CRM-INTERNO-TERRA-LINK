@@ -85,7 +85,7 @@ export default function PreciosPage() {
               </li>
             ))}
           </ul>
-          <p className="plans__note">Implementación aparte, desde $1.500. Las funciones marcadas «Próximamente» no se cobran hasta que estén disponibles.</p>
+          <p className="plans__note">Implementación aparte, desde $1.500. Todas las funciones listadas están disponibles.</p>
         </div>
       </section>
 
@@ -113,7 +113,7 @@ export default function PreciosPage() {
         <div className="container">
           <header className="section__header">
             <h2 id="comparar-title">Compare los planes</h2>
-            <p className="section__subtitle">Le indicamos qué está disponible y qué llega próximamente.</p>
+            <p className="section__subtitle">Todo lo que incluye cada plan, función por función.</p>
           </header>
           <ul className="legend">
             {matrixLegend.map((l) => <li key={l.status}>{l.status === "hoy" ? <Icon name="check" size={16} /> : <Badge status={l.status} />} {l.status === "hoy" ? l.label : null}</li>)}
