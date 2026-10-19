@@ -61,7 +61,7 @@ function lead(i: number, type: LeadPayload["type"], extra: Partial<LeadPayload> 
     requestId: randomUUID(),
     type,
     firstName: first,
-    lastName: last,
+    lastName: `${last} (demo)`,
     company,
     jobTitle: pick(TITLES),
     email: `${first.toLowerCase().normalize("NFD").replace(/[^a-z]/g, "")}.${i}@${domain}`,
@@ -110,6 +110,11 @@ async function shiftContact(id: string, days: number) {
 }
 
 async function main() {
+  // Nunca en producción: los datos ficticios (p. ej. «Luis Salazar (demo)») aparecerían como leads reales.
+  const dbName = (process.env.DATABASE_URL ?? "").split("/").pop()?.split("?")[0] ?? "";
+  if (process.env.NODE_ENV === "production" || !/demo|test|prueba/i.test(dbName)) {
+    throw new Error(`Los datos de demostración solo se cargan en una base de prueba cuyo nombre contenga «demo», «test» o «prueba» (actual: «${dbName || "sin nombre"}») y nunca con NODE_ENV=production.`);
+  }
   if (PASSWORD.length < 12) throw new Error("Defina DEMO_PASSWORD (12+ caracteres, letras y números)");
   const [{ n }] = await db.select({ n: count() }).from(contacts);
   if (n > 0 && !process.argv.includes("--force")) throw new Error("La base ya tiene contactos. Use una base vacía y aparte para la demostración.");
