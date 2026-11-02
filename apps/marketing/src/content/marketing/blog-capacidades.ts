@@ -207,7 +207,7 @@ export const capabilityPosts: BlogPost[] = [
     ],
     midCta: "guia",
     endCta: "demo",
-    related: [{ label: "Solución para exportadores y procesadores", href: "/soluciones/exportadores" }, { label: "Trazabilidad de extremo a extremo", href: "/blog/trazabilidad-de-extremo-a-extremo" }],
+    related: [{ label: "Todas las soluciones", href: "/soluciones" }, { label: "Trazabilidad de extremo a extremo", href: "/blog/trazabilidad-de-extremo-a-extremo" }],
     sources: [],
   },
   {

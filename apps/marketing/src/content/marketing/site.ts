@@ -13,7 +13,6 @@ export const site = {
       label: "Soluciones",
       href: "/soluciones",
       children: [
-        { id: "exportadores", label: "Exportadores y procesadores", href: "/soluciones/exportadores" },
         { id: "cooperativas", label: "Acopio y cooperativas", href: "/soluciones/cooperativas" },
         { id: "compradores", label: "Compradores internacionales", href: "/soluciones/compradores" },
         { id: "enterprise", label: "Empresas multinacionales", href: "/soluciones/enterprise" },
@@ -56,7 +55,7 @@ export const site = {
         { label: "Cómo funciona", href: "/#como-funciona" }, { label: "Módulos", href: "/plataforma#modulos" }, { label: "Roles", href: "/#roles" },
         { label: "Integraciones", href: "/integraciones" }, { label: "EUDR", href: "/eudr" }, { label: "Precios", href: "/precios" } ] },
       { title: "Soluciones", links: [
-        { label: "Exportadores y procesadores", href: "/soluciones/exportadores" }, { label: "Acopio y cooperativas", href: "/soluciones/cooperativas" },
+        { label: "Todas las soluciones", href: "/soluciones" }, { label: "Acopio y cooperativas", href: "/soluciones/cooperativas" },
         { label: "Compradores internacionales", href: "/soluciones/compradores" }, { label: "Empresas multinacionales", href: "/soluciones/enterprise" } ] },
       { title: "Recursos", links: [
         { label: "Checklist de preparación EUDR", href: "/recursos/checklist-eudr" }, { label: "Guía práctica de trazabilidad", href: "/recursos/guia-trazabilidad" },

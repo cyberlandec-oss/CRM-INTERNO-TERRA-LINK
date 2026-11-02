@@ -19,7 +19,8 @@ export default async function NewAccount({ searchParams }: PageProps<"/cuentas/n
         <div className="field"><label htmlFor="domain">Dominio del correo corporativo</label><input id="domain" name="domain" type="text" placeholder="empresa.com.ec" /><span className="hint">Asocia automáticamente a los leads con ese dominio.</span></div>
         <div className="field"><label htmlFor="website">Sitio web</label><input id="website" name="website" type="text" /></div>
         <div className="field"><label htmlFor="country">País</label><input id="country" name="country" type="text" defaultValue="Ecuador" /></div>
-        <div className="field"><label htmlFor="segment">Segmento</label><select id="segment" name="segment">{ACCOUNT_SEGMENTS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</select></div>
+        <div className="field"><label htmlFor="segment">Tipo de empresa</label><select id="segment" name="segment">{ACCOUNT_SEGMENTS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</select></div>
+        <div className="field"><label htmlFor="industry">Rubro</label><select id="industry" name="industry"><option value="">Sin clasificar</option><option value="cacao">Cacao</option><option value="cafe">Café</option><option value="palma">Aceite de palma</option></select></div>
         <div className="full"><SubmitButton>Crear cuenta</SubmitButton></div>
       </form>
     </>

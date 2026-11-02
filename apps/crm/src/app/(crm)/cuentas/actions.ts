@@ -19,7 +19,7 @@ export async function createAccountAction(fd: FormData) {
   const name = s(fd, "name", 200);
   if (name.length < 2) back("/cuentas/nueva", { error: "Indique el nombre." });
   const domain = opt(fd, "domain", 200)?.toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "") ?? null;
-  const [a] = await db.insert(accounts).values({ name, domain, website: opt(fd, "website"), segment: opt(fd, "segment"), country: opt(fd, "country"), source: "abm", ownerId: user.id }).onConflictDoNothing().returning();
+  const [a] = await db.insert(accounts).values({ name, domain, website: opt(fd, "website"), segment: opt(fd, "segment"), industry: opt(fd, "industry"), country: opt(fd, "country"), source: "abm", ownerId: user.id }).onConflictDoNothing().returning();
   if (!a) back("/cuentas/nueva", { error: "Ya existe una cuenta con ese dominio." });
   await audit("account.create", { userId: user.id, entityType: "account", entityId: a.id });
   back(path(a.id), { ok: "Cuenta creada. Complete los 12 criterios del Account Score." });
@@ -44,6 +44,7 @@ export async function updateAccountAction(id: string, fd: FormData) {
       name: s(fd, "name", 200) || before.name,
       website: opt(fd, "website"),
       segment: opt(fd, "segment"),
+      industry: opt(fd, "industry"),
       country: opt(fd, "country"),
       isEnterprise: bool(fd, "isEnterprise"),
       criteria,

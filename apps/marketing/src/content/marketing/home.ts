@@ -102,7 +102,7 @@ export const home: HomeContent = {
     items: [
       { id: "exportadores", label: "Exportadores y procesadores", pitch: "Exporte cada lote con su origen, su riesgo y su expediente.",
         bullets: ["Reconstruya cualquier embarque hasta sus parcelas en minutos.", "Procesamiento con merma y balance de masa sin doble consumo.", "Embarques con controles previos y paquete listo para su comprador."],
-        cta: { id: "segment_cta_exportadores", label: "Ver solución para exportadores", href: "/soluciones/exportadores", variant: "primary", event: "CTA_CLICKED" } },
+        cta: { id: "segment_cta_exportadores", label: "Ver todas las soluciones", href: "/soluciones", variant: "primary", event: "CTA_CLICKED" } },
       { id: "cooperativas", label: "Acopio, cooperativas y asociaciones", pitch: "Ordene a sus productores y su recepción, también sin conexión.",
         bullets: ["Importe su padrón de productores desde Excel y depure duplicados.", "Levante parcelas en campo con aplicaciones web offline-first.", "Recepción con peso real y lotes que conservan su origen."],
         cta: { id: "segment_cta_cooperativas", label: "Ver solución para acopio y cooperativas", href: "/soluciones/cooperativas", variant: "primary", event: "CTA_CLICKED" } },

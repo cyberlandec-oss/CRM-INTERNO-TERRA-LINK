@@ -31,94 +31,9 @@ export const solutionsIndex = {
   subtitle: "Cada organización necesita una parte distinta del recorrido. Vea qué registra, qué entrega y qué puede revisar en una demostración.",
 };
 
-export const solutions: Record<SegmentId, SolutionPage> = {
-  exportadores: {
-    id: "exportadores",
-    label: "Exportadores y procesadores",
-    navLabel: "Exportadores",
-    meta: {
-      title: "Trazabilidad para exportadores y procesadores de cacao",
-      description: "Relacione cada lote con sus entregas, productores y parcelas, registre el procesamiento y prepare expedientes de debida diligencia en PDF, JSON y GeoJSON.",
-    },
-    hero: {
-      eyebrow: "Exportadores y procesadores",
-      title: "Exporte cacao con su origen documentado, lote por lote.",
-      subtitle:
-        "Relacione cada lote con las entregas, productores y parcelas que lo componen, registre su procesamiento y prepare expedientes de debida diligencia para sus compradores.",
-      proof: "Recepción · fermentación · secado · almacenamiento · empaque · embarque",
-    },
-    challenges: {
-      title: "Lo que hoy cuesta responder",
-      items: [
-        { icon: "clipboard", title: "Solicitudes de compradores", text: "Cada comprador pide origen y evidencia por lote, y reunir esa información lleva días de búsqueda." },
-        { icon: "process", title: "Origen que se pierde en planta", text: "Al fermentar, secar y almacenar, se diluye la relación entre el lote que sale y las entregas que entraron." },
-        { icon: "layers", title: "Cantidades que no cuadran", text: "Kilos recibidos, pérdidas por etapa y kilos despachados viven en registros distintos." },
-      ],
-    },
-    capabilities: {
-      title: "Cómo le ayuda Terra Link",
-      subtitle: "Capacidades disponibles en la plataforma.",
-      items: [
-        { icon: "box", title: "Lotes con origen", text: "Conforme un lote a partir de varias entregas identificadas; cada una conserva su productor, parcela, fecha y kilos." },
-        { icon: "process", title: "Procesos y balance de masa", text: "Mezclas, divisiones, fermentación, secado y mermas con el saldo actualizado en cada evento.", detail: "El sistema bloquea el doble consumo y el stock negativo. Ejemplo: 500 + 300 kg forman un lote de 800 kg; tras el secado quedan 750 kg y 50 kg de merma; al despachar 300 kg, el saldo es 450 kg." },
-        { icon: "route", title: "Grafo de trazabilidad", text: "Desde el embarque hasta cada parcela, y desde una parcela hasta cada lote y comprador." },
-        { icon: "ship", title: "Embarques con control previo", text: "Antes de despachar, el sistema revisa que cada lote tenga origen, geometría válida, evidencia y caso de debida diligencia." },
-        { icon: "shield", title: "Riesgo y mitigación", text: "Diez categorías de riesgo con factores explicables, mitigaciones asignadas y verificaciones revisadas." },
-        { icon: "clipboard", title: "Expediente de debida diligencia", text: "Avance el caso por estados, de borrador a listo, y expórtelo en PDF, JSON o GeoJSON.", detail: "Incluye entregas, productores, parcelas, etapas, riesgo, evidencia y registro de eventos." },
-      ],
-    },
-    flow: {
-      title: "El recorrido que queda registrado",
-      steps: [
-        { label: "Entregas", hint: "Productor, parcela, kilos y fecha" },
-        { label: "Lote", hint: "Varias entregas, un origen trazable" },
-        { label: "Procesamiento", hint: "Etapas con pérdidas" },
-        { label: "Embarque", hint: "Destino y cantidad" },
-        { label: "Expediente", hint: "PDF · JSON · GeoJSON" },
-      ],
-    },
-    demo: {
-      title: "Lo que verá en la demostración",
-      intro: "Usamos datos de ejemplo identificados o, si lo prefiere, un recorrido con su propia operación.",
-      steps: [
-        "Partimos de un embarque y bajamos al lote que lo compone.",
-        "Revisamos las entregas, productores y parcelas de ese lote.",
-        "Vemos las etapas de procesamiento y el balance de cantidades.",
-        "Abrimos la evaluación de riesgo, sus factores y la evidencia vinculada.",
-        "Simulamos el despacho, exportamos el expediente y lo compartimos en el portal del comprador.",
-      ],
-    },
-    scope: {
-      title: "Alcance de la solución",
-      included: [
-        "Recepción con peso, humedad y calidad; lotes, procesos y embarques.",
-        "Balance de masa que bloquea el doble consumo y el stock negativo.",
-        "Importación desde Excel con vista previa y errores por fila.",
-        "Evaluación de riesgo explicable, mitigación y verificación.",
-        "Expediente exportable en PDF, JSON y GeoJSON.",
-        "Portal del comprador y pasaporte de lote con QR para cada cliente.",
-        "Simulador de preparación antes de cada despacho.",
-      ],
-      notIncluded: [
-        "Próximamente: envío de la declaración al sistema europeo EUDR-IS/TRACES.",
-        "Conectores con su ERP: por proyecto.",
-        "No certifica cumplimiento EUDR: un expediente «listo» o «exportado» no es una declaración presentada.",
-      ],
-      note: "La evaluación final y la declaración de debida diligencia corresponden al operador.",
-    },
-    faq: [
-      { q: "¿Puedo formar un lote con entregas de varios productores?", a: "Sí. Un lote puede recibir varias entregas, y cada una conserva su productor, su parcela, su fecha y sus kilos." },
-      { q: "¿Se registran las pérdidas del procesamiento?", a: "Sí. Cada evento guarda la cantidad que entra, la que sale y la merma. El sistema rechaza mermas mayores al saldo y no permite despachar dos veces el mismo kilo." },
-      { q: "¿Qué pasa si una entrega no tiene parcela validada?", a: "El lote lo muestra como origen desconocido. No se completa con supuestos, y el control previo al embarque lo señala." },
-      { q: "¿En qué formatos sale el expediente?", a: "En PDF para lectura, en JSON para sistemas y en GeoJSON para revisar las parcelas en una herramienta de mapas." },
-      { q: "¿Terra Link certifica el cumplimiento EUDR?", a: "No. Organiza la información que su equipo necesita para la debida diligencia; la evaluación y la declaración siguen siendo responsabilidad del operador." },
-    ],
-    finalCta: {
-      title: "Siga uno de sus lotes desde el embarque hasta la parcela",
-      subtitle: "En la demostración recorremos su caso y le mostramos qué información ya tiene y cuál falta.",
-    },
-  },
+type PublishedSolutionId = Exclude<SegmentId, "exportadores">;
 
+export const solutions: Record<PublishedSolutionId, SolutionPage> = {
   cooperativas: {
     id: "cooperativas",
     label: "Acopiadores, cooperativas y asociaciones",

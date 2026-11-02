@@ -18,6 +18,7 @@ export default async function AccountsPage({ searchParams }: PageProps<"/cuentas
   const conds: SQL[] = [];
   if (get("q")) conds.push(ilike(accounts.name, `%${get("q").replace(/[%_]/g, "\\$&")}%`));
   if (get("tier")) conds.push(eq(accounts.tier, get("tier") as "TIER_1"));
+  if (get("rubro")) conds.push(eq(accounts.industry, get("rubro")));
   if (get("min")) conds.push(gte(accounts.accountScore, Number(get("min")) || 0));
   const rows = await db
     .select({ a: accounts, owner: users.name })
@@ -37,6 +38,7 @@ export default async function AccountsPage({ searchParams }: PageProps<"/cuentas
       <form className="filters card" method="get">
         <div className="field grow"><label htmlFor="q">Buscar</label><input id="q" name="q" type="search" defaultValue={get("q")} /></div>
         <div className="field"><label htmlFor="tier">Tier</label><select id="tier" name="tier" defaultValue={get("tier")}><option value="">Todos</option>{Object.entries(TIER_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+        <div className="field"><label htmlFor="rubro">Rubro</label><select id="rubro" name="rubro" defaultValue={get("rubro")}><option value="">Todos</option><option value="cacao">Cacao</option><option value="cafe">Café</option><option value="palma">Aceite de palma</option></select></div>
         <div className="field"><label htmlFor="min">Score mínimo</label><input id="min" name="min" type="number" min={0} max={100} defaultValue={get("min")} /></div>
         <button className="btn btn-secondary" type="submit">Filtrar</button>
       </form>
@@ -47,7 +49,7 @@ export default async function AccountsPage({ searchParams }: PageProps<"/cuentas
             {rows.map(({ a, owner }) => (
               <tr key={a.id}>
                 <td><Link className="rowlink" href={`/cuentas/${a.id}`}>{a.name}</Link><div className="small muted">{a.domain ?? a.country ?? ""}</div></td>
-                <td className="small">{labelOf(ACCOUNT_SEGMENTS, a.segment)}</td>
+                <td className="small">{labelOf(ACCOUNT_SEGMENTS, a.segment)}<div className="small muted">{a.industry === "cafe" ? "Café" : a.industry === "palma" ? "Aceite de palma" : a.industry === "cacao" ? "Cacao" : "Sin rubro"}</div></td>
                 <td className="num"><strong>{a.accountScore}</strong><div className="small muted mono">{a.scoreRelevance}·{a.scoreScale}·{a.scoreExposure}·{a.scoreStrategic}</div></td>
                 <td><Badge tone={a.accountScore >= 80 ? "ok" : a.accountScore >= 60 ? "info" : undefined}>{accountBand(a.accountScore)}</Badge></td>
                 <td className="num">{a.missingCriteria > 0 ? <span style={{ color: "var(--grave)", fontWeight: 700 }}>{a.missingCriteria}</span> : 0}</td>

@@ -23,6 +23,7 @@ export default async function ContactsPage({ searchParams }: PageProps<"/contact
   }
   if (get("ciclo")) conds.push(eq(contacts.lifecycle, get("ciclo") as "LEAD"));
   if (get("segmento")) conds.push(eq(contacts.segment, get("segmento")));
+  if (get("rubro")) conds.push(eq(accounts.industry, get("rubro")));
   if (get("workflow")) conds.push(eq(contacts.activeWorkflow, get("workflow")));
   if (get("estado")) conds.push(eq(contacts.engagementStatus, get("estado") as "ACTIVE"));
   if (get("min")) conds.push(gte(contacts.leadScore, Number(get("min")) || 0));
@@ -60,13 +61,14 @@ export default async function ContactsPage({ searchParams }: PageProps<"/contact
       <PageHead
         title="Contactos (leads)"
         sub="Cada persona registrada por los formularios del sitio o cargada a mano. Lead Score = Fit (≤ 40) + Engagement (≤ 40) + Señales comerciales (≤ 20)."
-        actions={can(user, ["MARKETING", "COMERCIAL"]) ? <Link className="btn btn-primary" href="/contactos/nuevo">Nuevo contacto</Link> : null}
+        actions={can(user, ["MARKETING", "COMERCIAL"]) ? <><Link className="btn btn-secondary" href="/contactos/importar">Importar CSV</Link><Link className="btn btn-primary" href="/contactos/nuevo">Nuevo contacto</Link></> : null}
       />
       <Flash sp={sp} />
       <form className="filters card" method="get">
         <div className="field grow"><label htmlFor="q">Buscar</label><input id="q" name="q" type="search" defaultValue={qText} placeholder="Nombre, correo o empresa" /></div>
         <div className="field"><label htmlFor="ciclo">Ciclo de vida</label><select id="ciclo" name="ciclo" defaultValue={get("ciclo")}><option value="">Todos</option>{Object.entries(LIFECYCLE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
         <div className="field"><label htmlFor="segmento">Segmento</label><select id="segmento" name="segmento" defaultValue={get("segmento")}><option value="">Todos</option>{SEGMENTS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</select></div>
+        <div className="field"><label htmlFor="rubro">Rubro</label><select id="rubro" name="rubro" defaultValue={get("rubro")}><option value="">Todos</option><option value="cacao">Cacao</option><option value="cafe">Café</option><option value="palma">Aceite de palma</option></select></div>
         <div className="field"><label htmlFor="workflow">Workflow</label><select id="workflow" name="workflow" defaultValue={get("workflow")}><option value="">Todos</option>{Object.entries(WORKFLOW_LABEL).filter(([k]) => k !== "WF-01").map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
         <div className="field"><label htmlFor="estado">Engagement</label><select id="estado" name="estado" defaultValue={get("estado")}><option value="">Todos</option>{Object.entries(ENGAGEMENT_STATUS_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
         <div className="field" style={{ minWidth: 90 }}><label htmlFor="min">Score mín.</label><input id="min" name="min" type="number" min={0} max={100} defaultValue={get("min")} /></div>

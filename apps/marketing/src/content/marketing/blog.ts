@@ -221,7 +221,7 @@ const guidePosts: BlogPost[] = [
     ],
     midCta: "checklist",
     endCta: "demo",
-    related: [{ label: "Solución para exportadores", href: "/soluciones/exportadores" }, { label: "EUDR: lo esencial", href: "/eudr" }],
+    related: [{ label: "Todas las soluciones", href: "/soluciones" }, { label: "EUDR: lo esencial", href: "/eudr" }],
     sources: [
       { label: "Reglamento (UE) 2023/1115 (EUR-Lex)", href: "https://eur-lex.europa.eu/eli/reg/2023/1115/oj" },
       { label: "Comisión Europea, COM(2026) 191", href: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A52026DC0191" },

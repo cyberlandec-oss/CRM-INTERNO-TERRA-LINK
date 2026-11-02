@@ -12,7 +12,8 @@ export function generateStaticParams() {
 export const dynamicParams = false;
 
 function getPage(segmento: string) {
-  return solutions[segmento as SegmentId];
+  if (segmento === "exportadores") return undefined;
+  return solutions[segmento as Exclude<SegmentId, "exportadores">];
 }
 
 export async function generateMetadata(props: PageProps<"/soluciones/[segmento]">): Promise<Metadata> {

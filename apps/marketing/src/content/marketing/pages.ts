@@ -143,7 +143,7 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
       {
         kind: "links", id: "por-organizacion", title: "Terra Link según su tipo de organización",
         items: [
-          { label: "Exportadores y procesadores", text: "Lotes con origen, procesamiento y expediente por embarque.", href: "/soluciones/exportadores" },
+          { label: "Todas las soluciones", text: "Explore las soluciones disponibles para la cadena del cacao.", href: "/soluciones" },
           { label: "Acopio y cooperativas", text: "Productores, parcelas y entregas ordenados desde la recepción.", href: "/soluciones/cooperativas" },
           { label: "Compradores internacionales", text: "Expedientes estructurados por lote de sus proveedores.", href: "/soluciones/compradores" },
           { label: "Empresas multinacionales", text: "API, aislamiento de datos y registro de auditoría.", href: "/soluciones/enterprise" },

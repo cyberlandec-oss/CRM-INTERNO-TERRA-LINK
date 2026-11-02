@@ -2,6 +2,7 @@ import { and, count, eq, inArray, isNull } from "drizzle-orm";
 import { db } from "@/db";
 import { handoffs, notifications } from "@/db/schema";
 import { Nav, type NavItem } from "@/components/Nav";
+import { MobileNav } from "@/components/MobileNav";
 import { logoutAction } from "@/app/login/actions";
 import { requireUser } from "@/lib/auth/session";
 import { smtpConfigured } from "@/lib/email/transport";
@@ -47,6 +48,18 @@ export default async function CrmLayout({ children }: { children: React.ReactNod
           </form>
         </div>
       </aside>
+      <MobileNav items={items}>
+        <div className="sidebar-foot">
+          <strong>{user.name}</strong>
+          {ROLE_LABEL[user.role]}
+          <div>
+            <a href="/cambiar-clave" style={{ color: "var(--hoja)" }}>Cambiar contraseña</a>
+          </div>
+          <form action={logoutAction}>
+            <button className="linklike" type="submit">Cerrar sesión</button>
+          </form>
+        </div>
+      </MobileNav>
       <main className="main" id="contenido">
         {!smtpConfigured() && (
           <div className="mode-banner" role="status">

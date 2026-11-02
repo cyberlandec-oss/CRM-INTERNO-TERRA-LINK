@@ -85,6 +85,7 @@ export const accounts = pgTable("accounts", {
   name: text("name").notNull(),
   domain: text("domain").unique(),
   segment: text("segment"),
+  industry: text("industry"),
   country: text("country"),
   website: text("website"),
   source: text("source"),

@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 
 export type NavItem = { href: string; label: string; count?: number; group?: string };
 
-export function Nav({ items }: { items: NavItem[] }) {
+export function Nav({ items, onNavigate }: { items: NavItem[]; onNavigate?: () => void }) {
   const path = usePathname();
   let lastGroup: string | undefined;
   return (
@@ -16,7 +16,7 @@ export function Nav({ items }: { items: NavItem[] }) {
         return (
           <div key={item.href}>
             {header}
-            <Link className="nav-link" href={item.href} aria-current={active ? "page" : undefined}>
+            <Link className="nav-link" href={item.href} aria-current={active ? "page" : undefined} onClick={onNavigate}>
               <span>{item.label}</span>
               {item.count ? <span className="nav-count" aria-label={`${item.count} pendientes`}>{item.count}</span> : null}
             </Link>
