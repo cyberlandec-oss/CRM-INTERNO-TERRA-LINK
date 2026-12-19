@@ -8,6 +8,11 @@ export function Hero({ content }: { content: HomeContent["hero"] }) {
     <section id="hero" aria-labelledby="hero-title" className="hero section--marfil">
       <div className="container hero__grid">
         <div className="hero__copy">
+          {content.announcement && (
+            <a className="hero__announce" href={content.announcement.href}>
+              <span className="tag">Nuevo</span> {content.announcement.text} <span aria-hidden="true">→</span>
+            </a>
+          )}
           <p className="eyebrow">{content.eyebrow}</p>
           <h1 id="hero-title">{content.title.split(/(?<=\.)\s+/).map((part, i) => <span key={i} className={`hero__line${i > 0 ? " hero__line--accent" : ""}`}>{part}</span>)}</h1>
           <p className="hero__subtitle">{content.subtitle}</p>

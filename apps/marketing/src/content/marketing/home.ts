@@ -16,7 +16,26 @@ export const home: HomeContent = {
     ogDescription: "AGRODEVEC, agro fintech ecuatoriana, presenta Terra Link: trazabilidad, riesgo y debida diligencia del cacao, de la finca al comprador europeo.",
   },
 
+  whatsNew: {
+    eyebrow: "Nuevo en Terra Link",
+    title: "Tres ventajas que van más allá de un registro de trazabilidad",
+    subtitle: "Consulte su trazabilidad desde su asistente de IA, contraste dos fuentes satelitales y transfiera el origen con consentimiento. Disponibles hoy en Terra Link.",
+    itemIds: ["dif-ia", "dif-satelite", "dif-custodia"],
+    download: {
+      title: "Conector de Terra Link para Claude Desktop",
+      text: "Descárguelo, ábralo con Claude Desktop y pegue su token personal de solo lectura (Mi cuenta → Asistentes de IA). Al instalar, indique la dirección de Terra Link que recibió con su cuenta.",
+      label: "Descargar conector (.mcpb)",
+      href: "/descargas/terra-link.mcpb",
+      fileName: "terra-link.mcpb",
+      meta: "Versión 0.2.0 · 275 KB · 14 consultas de solo lectura",
+      checksum: "SHA-256 a32aa7fcc2169d5c6f864da9a09fab2ddb0aad431081acddf1c59a310016c160",
+      more: { id: "novedades-como-funciona", label: "Cómo funciona", href: "/integraciones#asistentes-ia", variant: "secondary", event: "INTEGRATION_CTA_CLICKED" },
+      note: "Requiere una cuenta de Terra Link. Conexión desde Claude.ai y ChatGPT en la web: en piloto, se habilita por organización.",
+    },
+  },
+
   hero: {
+    announcement: { text: "Conecte Claude o ChatGPT a su trazabilidad · descargue el conector", href: "#novedades" },
     eyebrow: "Terra Link · Trazabilidad EUDR para el cacao ecuatoriano",
     title: "Cada grano con su historia. Cada lote, listo para su comprador en Europa.",
     subtitle:

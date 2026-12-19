@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { home } from "@/content/marketing/home";
 import { site } from "@/content/marketing/site";
 import { Hero } from "@/components/marketing/Hero";
+import { WhatsNew } from "@/components/marketing/WhatsNew";
 import { ProblemSection } from "@/components/marketing/ProblemSection";
 import { SolutionOverview } from "@/components/marketing/SolutionOverview";
 import { HowItWorks } from "@/components/marketing/HowItWorks";
@@ -57,6 +58,7 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageViewEvent event="HOME_VIEWED" section="home" />
       <Hero content={home.hero} />
+      <WhatsNew content={home.whatsNew} differentiators={home.differentiators} />
       <ProblemSection content={home.problems} />
       <SolutionOverview content={home.solution} />
       <HowItWorks content={home.howItWorks} />

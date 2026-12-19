@@ -37,7 +37,11 @@ export type Resource = Card & { tag: string; cta: Cta };
 
 export type HomeContent = {
   meta: { title: string; description: string; ogTitle: string; ogDescription: string };
-  hero: { eyebrow: string; title: string; subtitle: string; primary: Cta; secondary: Cta; trustLine: string; visualAlt: string };
+  whatsNew: {
+    eyebrow: string; title: string; subtitle: string; itemIds: string[];
+    download: { title: string; text: string; label: string; href: string; fileName: string; meta: string; checksum: string; more: Cta; note: string };
+  };
+  hero: { announcement?: { text: string; href: string }; eyebrow: string; title: string; subtitle: string; primary: Cta; secondary: Cta; trustLine: string; visualAlt: string };
   problems: { title: string; intro: string; linkLabel: string; items: Card[] };
   solution: { eyebrow: string; title: string; subtitle: string; flow: FlowStep[] };
   howItWorks: { title: string; subtitle: string; steps: Step[]; cta: Cta };
