@@ -1,5 +1,5 @@
 /**
- * CRM interno AG TECH EC — modelo de datos (MKT-00 §10: Contact, Account, Attribution, Workflow, Diagnosis, Sales, Consent).
+ * CRM interno AGRODEVEC — modelo de datos (MKT-00 §10: Contact, Account, Attribution, Workflow, Diagnosis, Sales, Consent).
  * Reglas: Lead y Account son unidades distintas; Lead Score, Account Score, Engagement Status, Lifecycle y estados de demo
  * son campos separados; MARKETING_SUPPRESSED tiene prioridad sobre cualquier workflow de marketing.
  */
@@ -181,7 +181,7 @@ export const contacts = pgTable("contacts", {
   bounced: boolean("bounced").notNull().default(false),
   /** Primera vez que la persona confirmó su correo con el enlace enviado (formularios del sitio). */
   emailVerifiedAt: ts("email_verified_at"),
-  /** Actividad en el sitio (cookie agtech_vid, solo con consentimiento de analítica). Resumen de web_events. */
+  /** Actividad en el sitio (cookie agrodevec_vid, solo con consentimiento de analítica). Resumen de web_events. */
   webFirstSeenAt: ts("web_first_seen_at"),
   webLastSeenAt: ts("web_last_seen_at"),
   webSessions: integer("web_sessions").notNull().default(0),
@@ -232,12 +232,12 @@ export const events = pgTable("events", {
 // ---------------------------------------------------------------- Actividad en el sitio (MKT-15)
 
 /**
- * Visitante del sitio identificado por la cookie propia agtech_vid (aleatoria, sin datos personales).
+ * Visitante del sitio identificado por la cookie propia agrodevec_vid (aleatoria, sin datos personales).
  * Solo existe si la persona aceptó las cookies analíticas. Cuando confirma un formulario se une a su contacto
  * y su recorrido previo pasa a la ficha. Sin contacto: se borra a los 13 meses sin visitas (y sus páginas a los 90 días).
  */
 export const visitors = pgTable("visitors", {
-  id: text("id").primaryKey(), // valor de la cookie agtech_vid
+  id: text("id").primaryKey(), // valor de la cookie agrodevec_vid
   contactId: text("contact_id").references(() => contacts.id, { onDelete: "cascade" }),
   firstSeenAt: ts("first_seen_at").notNull().defaultNow(),
   lastSeenAt: ts("last_seen_at").notNull().defaultNow(),

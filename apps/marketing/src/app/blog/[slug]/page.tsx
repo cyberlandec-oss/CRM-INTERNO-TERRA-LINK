@@ -20,7 +20,7 @@ export async function generateMetadata(props: PageProps<"/blog/[slug]">): Promis
   if (!post) return {};
   const url = `/blog/${post.slug}`;
   return {
-    title: { absolute: `${post.title} · AG TECH EC` },
+    title: { absolute: `${post.title} · AGRODEVEC` },
     description: post.description,
     keywords: post.keywords,
     alternates: { canonical: url },
@@ -55,7 +55,7 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
           </nav>
           <p className="eyebrow">{post.category}</p>
           <h1 id="post-title">{post.title}</h1>
-          <p className="blog-card__meta">Publicado el {fmt(post.date)}{post.updated ? ` · actualizado el ${fmt(post.updated)}` : ""} · {post.minutes} min de lectura · AG TECH EC</p>
+          <p className="blog-card__meta">Publicado el {fmt(post.date)}{post.updated ? ` · actualizado el ${fmt(post.updated)}` : ""} · {post.minutes} min de lectura · AGRODEVEC</p>
         </div>
       </header>
       <div className="section section--blanco">

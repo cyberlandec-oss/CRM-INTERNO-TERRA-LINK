@@ -1,7 +1,7 @@
-# H01-BACKLOG-DETAIL — Home AG TECH EC
+# H01-BACKLOG-DETAIL — Home AGRODEVEC
 
 **Fase:** Marketing Web / Funnel V1
-**Documento padre:** H01 — Home AG TECH EC
+**Documento padre:** H01 — Home AGRODEVEC
 **Estado:** Borrador para validación
 **Ruta:** `/`
 **Siguiente documento:** H01-WIREFRAME
@@ -172,7 +172,7 @@ Segmentos actualizados según DEC-11 (brand book §08).
 - **H01-T040 — Revisión de claims** (XS, recurrente): checklist legal/comercial del copy.
 
 **Aviso de alcance (texto base):**
-> AG TECH EC ayuda a organizar la información necesaria para procesos de debida diligencia. No sustituye la evaluación del operador ni constituye una certificación.
+> AGRODEVEC ayuda a organizar la información necesaria para procesos de debida diligencia. No sustituye la evaluación del operador ni constituye una certificación.
 
 **Criterios**
 > **Given** S09 **When** el usuario interactúa con un bloque o pulsa el CTA **Then** se emite `EUDR_CONTENT_EXPLORED` (bloque) o `DIAGNOSIS_CTA_CLICKED` con `section=eudr` (CTA)

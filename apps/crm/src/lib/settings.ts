@@ -34,7 +34,7 @@ export const DEFAULT_GENERAL: GeneralSettings = {
   companyLegalName: "[Razón social]",
   siteUrl: process.env.SITE_URL ?? "https://agtech.ec",
   senderName: "[Nombre]",
-  senderTitle: "Equipo AG TECH EC",
+  senderTitle: "Equipo AGRODEVEC",
   replyTo: process.env.SMTP_REPLY_TO ?? "",
   slaBusinessHours: 4,
   reassignBusinessHours: 8,

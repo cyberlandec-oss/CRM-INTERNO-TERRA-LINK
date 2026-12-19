@@ -31,7 +31,7 @@ Se envía por correo (plantilla de email de la marca) y puede adjuntarse como PD
 >
 > Si quiere revisarlo con nosotros, responda a este correo o escríbanos por WhatsApp al +593 98 778 1303.
 >
-> {{responsable}} · AG TECH EC · Av. de los Shyris N35-174 y Suecia, Quito · Tel. +593 2 515 5524
+> {{responsable}} · AGRODEVEC · Av. de los Shyris N35-174 y Suecia, Quito · Tel. +593 2 515 5524
 
 ## 1.2 Estructura del informe
 
@@ -119,7 +119,7 @@ Se envía después de la demo, solo cuando hay oportunidad (necesidad + encaje +
 
 **5. Plan de trabajo**
 
-| Semana | Actividad | Responsable AG TECH EC | Responsable {{empresa}} |
+| Semana | Actividad | Responsable AGRODEVEC | Responsable {{empresa}} |
 |---|---|---|---|
 | 1 | Arranque, configuración y entrega de datos iniciales | {{responsable}} | {{contraparte}} |
 | 2 | Carga de productores y parcelas; validación de geometrías | | |
@@ -149,7 +149,7 @@ Se envía después de la demo, solo cuando hay oportunidad (necesidad + encaje +
 
 **8. Protección de datos**
 
-> AG TECH EC trata los datos como encargado por cuenta de {{empresa}} conforme a la LOPDP. Los datos de cada organización están aislados y cada evento queda en un registro de solo anexado. [Adjuntar acuerdo de tratamiento de datos].
+> AGRODEVEC trata los datos como encargado por cuenta de {{empresa}} conforme a la LOPDP. Los datos de cada organización están aislados y cada evento queda en un registro de solo anexado. [Adjuntar acuerdo de tratamiento de datos].
 
 **9. Próximo paso**
 
@@ -181,7 +181,7 @@ Se envía después de la demo, solo cuando hay oportunidad (necesidad + encaje +
 
 **Frases de apertura:**
 
-> Buenos días. Soy {{responsable}}, de AG TECH EC. En 30 minutos vamos a ver qué pide el reglamento europeo de productos libres de deforestación, los errores que más vemos en las cadenas de cacao y, con datos de ejemplo, cómo se reconstruye un embarque hasta sus parcelas. Esta sesión es informativa y no es asesoría legal.
+> Buenos días. Soy {{responsable}}, de AGRODEVEC. En 30 minutos vamos a ver qué pide el reglamento europeo de productos libres de deforestación, los errores que más vemos en las cadenas de cacao y, con datos de ejemplo, cómo se reconstruye un embarque hasta sus parcelas. Esta sesión es informativa y no es asesoría legal.
 
 **Frases de cierre:**
 

@@ -1,7 +1,7 @@
 # H01-BRAND-ALIGNMENT — Alineación de H01 con los manuales de marca
 
 **Fecha:** 2026-10-04
-**Fuentes:** *AG TECH EC Brand Book V1.1* (28-09-2026) · *Terra Link Manual de Identidad V1.0* (26-09-2026)
+**Fuentes:** *AGRODEVEC Brand Book V1.1* (28-09-2026) · *Terra Link Manual de Identidad V1.0* (26-09-2026)
 **Afecta a:** H01-WIREFRAME · H01-COPY · H01-REPO-AUDIT · futura H01-TECH-SPEC
 **Estado de las fuentes:** ambos manuales son versiones de trabajo. Tienen puntos pendientes de cierre (ver §8).
 
@@ -11,7 +11,7 @@
 
 | ID | Pregunta | Respuesta según los manuales | Fuente |
 |---|---|---|---|
-| **DEC-09** Marca | ¿AG TECH EC o Terra Link? | **AG TECH EC firma el sitio y la comunicación institucional; Terra Link es la plataforma.** El lockup de producto es exactamente `TERRA LINK`, sin lema. Fórmula recomendada: *“AG TECH EC presenta Terra Link, su plataforma de trazabilidad”*. No fusionar ambos logos. | BB §11 |
+| **DEC-09** Marca | ¿AGRODEVEC o Terra Link? | **AGRODEVEC firma el sitio y la comunicación institucional; Terra Link es la plataforma.** El lockup de producto es exactamente `TERRA LINK`, sin lema. Fórmula recomendada: *“AGRODEVEC presenta Terra Link, su plataforma de trazabilidad”*. No fusionar ambos logos. | BB §11 |
 | **DEC-10** Dominio | ¿Dominio público? | El brand book usa **`agtech.ec`** en papelería y firma; el manual Terra Link usa `correo@terralink.ec` como ejemplo. Propuesta: `agtech.ec` para el sitio público y un subdominio para la plataforma (ej. `app.agtech.ec`). El registro de dominio sigue en *por verificar*. | BB §31-32 · TL p. 26 |
 | H1 del hero | ¿Hipótesis o aprobado? | **Aprobado:** “Trazabilidad y evidencia para cadenas de cacao preparadas para nuevos mercados.” | BB §07, §33 |
 | CTAs | ¿Textos definitivos? | **Aprobados:** “Solicitar una demostración” (principal) y “Evaluar mi trazabilidad” (diagnóstico). | BB §09, §33 |
@@ -26,11 +26,11 @@
 
 | Lugar | Qué marca aparece | Regla |
 |---|---|---|
-| Header (logo, inicio) | **AG TECH EC** (wordmark corporativo) | Firma del sitio |
-| Footer, © y metadatos de organización | **AG TECH EC** | Entidad pública |
+| Header (logo, inicio) | **AGRODEVEC** (wordmark corporativo) | Firma del sitio |
+| Footer, © y metadatos de organización | **AGRODEVEC** | Entidad pública |
 | S04 Solución, nav “Plataforma”, página `/plataforma` | **Terra Link** como nombre de la plataforma | Introducir con la fórmula de BB §11 |
-| Visuales de producto, capturas, diagramas de flujo | Logo **TERRA LINK** (lockup o isotipo) | Nunca junto al wordmark AG TECH EC formando un logo nuevo |
-| Favicon | Isotipo Terra Link *o* monograma AG TECH EC | ⏳ Decisión pendiente (ver §8). Propuesta: isotipo Terra Link, el único con versión de favicon especificada |
+| Visuales de producto, capturas, diagramas de flujo | Logo **TERRA LINK** (lockup o isotipo) | Nunca junto al wordmark AGRODEVEC formando un logo nuevo |
+| Favicon | Isotipo Terra Link *o* monograma AGRODEVEC | ⏳ Decisión pendiente (ver §8). Propuesta: isotipo Terra Link, el único con versión de favicon especificada |
 | Textos corrientes | “Terra Link” con mayúsculas iniciales | `TERRA LINK` solo en el logo (TL p. 6) |
 | Descriptor | “Plataforma de trazabilidad para cadenas agrícolas” | Cuando aporte contexto (BB §11) |
 
@@ -97,15 +97,15 @@ Base de 8 px (BB §23). Escala sugerida: 4 · 8 · 12 · 16 · 24 · 32 · 48 ·
 
 | Uso | Especificación |
 |---|---|
-| Header desktop | Wordmark AG TECH EC; si se usa el lockup TERRA LINK: 148–192 px de ancho |
+| Header desktop | Wordmark AGRODEVEC; si se usa el lockup TERRA LINK: 148–192 px de ancho |
 | Header móvil | Wordmark compacto o isotipo 32–40 px; no comprimir el nombre |
 | Mínimos | Isotipo 24 px · lockup 120 px de ancho |
-| Zona libre | 0,25 U alrededor (U = altura del isotipo); AG TECH EC: altura de la “A” |
+| Zona libre | 0,25 U alrededor (U = altura del isotipo); AGRODEVEC: altura de la “A” |
 | Favicon | 16, 32, 48 px (isotipo simplificado) · Apple touch 180 px · PWA 192/512 px |
 | Archivos | **Solo SVG maestros.** No redibujar ni recomponer con Inter |
 | Prohibido en el logo | Añadir “EUDR”, lema o URL; sombras, contornos, rotación, recolor |
 
-**Alerta de fidelidad:** el isotipo dibujado en el brand book AG TECH EC (p. 15) y el del manual Terra Link (p. 7) **no son iguales** (orden de franjas, color y posición de los nodos). Ambos manuales dicen que el vectorial actual es una reconstrucción pendiente de cotejo con el arte original. No se publica un logo hasta tener el SVG maestro aprobado.
+**Alerta de fidelidad:** el isotipo dibujado en el brand book AGRODEVEC (p. 15) y el del manual Terra Link (p. 7) **no son iguales** (orden de franjas, color y posición de los nodos). Ambos manuales dicen que el vectorial actual es una reconstrucción pendiente de cotejo con el arte original. No se publica un logo hasta tener el SVG maestro aprobado.
 
 ---
 
@@ -114,12 +114,12 @@ Base de 8 px (BB §23). Escala sugerida: 4 · 8 · 12 · 16 · 24 · 32 · 48 ·
 | Sección | Cambio |
 |---|---|
 | §1 Reglas globales | H1 40–48 px (antes 48–56); base de espaciado 8 px; fondo principal marfil |
-| S01 Header | Logo = wordmark AG TECH EC (`[LOGO AG TECH EC]`); favicon pendiente |
+| S01 Header | Logo = wordmark AGRODEVEC (`[LOGO AGRODEVEC]`); favicon pendiente |
 | S02 Hero | Fondo marfil; visual = esquema plano rotulado; H1 marcado como **aprobado** |
 | S04 Solución | El flujo se presenta como **Terra Link**; aquí puede aparecer el lockup TERRA LINK |
 | S08 | Etiqueta “Ejemplo ilustrativo” obligatoria (coincide con TL p. 20) |
 | S09 | Fondo bosque; eyebrow y datos en hoja (contraste 7,0) |
-| Footer | © AG TECH EC; línea “Terra Link es la plataforma de trazabilidad de AG TECH EC” |
+| Footer | © AGRODEVEC; línea “Terra Link es la plataforma de trazabilidad de AGRODEVEC” |
 | §5 Assets | Se añaden: SVG maestros de ambos logos, kit de iconos SVG del brand book, favicons |
 
 ---
@@ -128,12 +128,12 @@ Base de 8 px (BB §23). Escala sugerida: 4 · 8 · 12 · 16 · 24 · 32 · 48 ·
 
 | Clave | Antes | Ahora |
 |---|---|---|
-| `meta.title` | Trazabilidad de cacao y preparación EUDR · AG TECH EC | Trazabilidad y evidencia para cadenas de cacao · AG TECH EC |
+| `meta.title` | Trazabilidad de cacao y preparación EUDR · AGRODEVEC | Trazabilidad y evidencia para cadenas de cacao · AGRODEVEC |
 | `hero.title` | Hipótesis | ✅ Aprobado (BB §07) |
-| `hero.trustLine` | Diseñado para exportadores, acopiadores, cooperativas y compradores de cacao. | AG TECH EC presenta Terra Link, su plataforma de trazabilidad para la cadena del cacao. |
-| `solution.title` | AG TECH EC conecta la información desde el origen hasta la exportación. | Terra Link conecta la información desde el origen hasta la exportación. |
-| `solution.eyebrow` (nuevo) | — | Terra Link · Plataforma de AG TECH EC |
-| `footer.tagline` | Trazabilidad y evidencia para la cadena del cacao. | AG TECH EC · Tecnología para trazabilidad de cadenas agrícolas. Terra Link es nuestra plataforma de trazabilidad. |
+| `hero.trustLine` | Diseñado para exportadores, acopiadores, cooperativas y compradores de cacao. | AGRODEVEC presenta Terra Link, su plataforma de trazabilidad para la cadena del cacao. |
+| `solution.title` | AGRODEVEC conecta la información desde el origen hasta la exportación. | Terra Link conecta la información desde el origen hasta la exportación. |
+| `solution.eyebrow` (nuevo) | — | Terra Link · Plataforma de AGRODEVEC |
+| `footer.tagline` | Trazabilidad y evidencia para la cadena del cacao. | AGRODEVEC · Tecnología para trazabilidad de cadenas agrícolas. Terra Link es nuestra plataforma de trazabilidad. |
 | §1 Voz | — | Se añaden los verbos de marca (registrar, relacionar, revisar, compartir, verificar), la regla de indicar si una capacidad está *activa, en desarrollo o planificada*, y los ejemplos “preferir / evitar” de los manuales |
 
 ---
@@ -156,10 +156,10 @@ Base de 8 px (BB §23). Escala sugerida: 4 · 8 · 12 · 16 · 24 · 32 · 48 ·
 
 | Pendiente | Responsable (gobernanza BB §34) | Bloquea |
 |---|---|---|
-| SVG maestros aprobados (wordmark AG TECH EC, lockup e isotipo TERRA LINK) | Marketing | Publicación (no el desarrollo) |
+| SVG maestros aprobados (wordmark AGRODEVEC, lockup e isotipo TERRA LINK) | Marketing | Publicación (no el desarrollo) |
 | Cotejo del isotipo con el arte original | Marketing / titular de marca | Publicación |
-| Confirmación legal/comercial de la arquitectura AG TECH EC → Terra Link | Legal / Comercial | Publicación |
-| Favicon: ¿isotipo Terra Link o monograma AG TECH EC? | Marketing | Sprint 3 |
+| Confirmación legal/comercial de la arquitectura AGRODEVEC → Terra Link | Legal / Comercial | Publicación |
+| Favicon: ¿isotipo Terra Link o monograma AGRODEVEC? | Marketing | Sprint 3 |
 | Claims aprobados (incluido el aviso EUDR) | Legal / Compliance | Publicación |
 | Registro de dominio `agtech.ec` | Comercial / IT | Despliegue |
 

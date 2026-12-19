@@ -7,7 +7,7 @@ import { SubmitButton } from "@/components/SubmitButton";
 import { applyPreference } from "@/lib/engine/ingest";
 import { getSetting } from "@/lib/settings";
 
-export const metadata: Metadata = { title: "Preferencias de correo · AG TECH EC", robots: { index: false } };
+export const metadata: Metadata = { title: "Preferencias de correo · AGRODEVEC", robots: { index: false } };
 
 async function save(fd: FormData) {
   "use server";
@@ -28,14 +28,14 @@ export default async function PreferencesPage({ searchParams }: PageProps<"/pref
   const done = typeof sp.listo === "string" ? sp.listo : null;
   const preselect = typeof sp.accion === "string" ? sp.accion : c?.suppressed ? "baja" : c?.pref ?? "todo";
   const MSG: Record<string, string> = {
-    baja: "Listo. No volverá a recibir correos de marketing de AG TECH EC. Si tiene una solicitud en curso (por ejemplo, una demostración), le seguiremos escribiendo solo sobre ella.",
+    baja: "Listo. No volverá a recibir correos de marketing de AGRODEVEC. Si tiene una solicitud en curso (por ejemplo, una demostración), le seguiremos escribiendo solo sobre ella.",
     solo_recursos: "Listo. Solo le escribiremos cuando publiquemos un recurso nuevo.",
     todo: "Listo. Seguirá recibiendo nuestros correos sobre trazabilidad y EUDR.",
   };
   return (
     <main className="auth">
       <div className="auth-card" style={{ maxWidth: 480 }}>
-        <div className="brand-dark">AG TECH EC</div>
+        <div className="brand-dark">AGRODEVEC</div>
         <div className="brand-sub">Preferencias de correo</div>
         {!c ? (
           <p>El enlace no es válido o ya caducó. Escríbanos a {general.replyTo || "nuestro correo"} o por WhatsApp al +593 98 778 1303 y lo atendemos.</p>

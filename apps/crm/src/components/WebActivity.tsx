@@ -4,7 +4,7 @@ import { Badge } from "./ui";
 
 type Summary = NonNullable<Awaited<ReturnType<typeof contactWebSummary>>>;
 
-/** MKT-15 · Actividad en el sitio de un contacto (cookie agtech_vid con consentimiento). */
+/** MKT-15 · Actividad en el sitio de un contacto (cookie agrodevec_vid con consentimiento). */
 export function WebActivity({ data, compact = false }: { data: Summary | null; compact?: boolean }) {
   if (!data) {
     return (
@@ -34,7 +34,7 @@ export function WebActivity({ data, compact = false }: { data: Summary | null; c
             <>
               <p className="small mt"><strong>Leyó</strong></p>
               <ul className="small" style={{ margin: "4px 0 0", paddingLeft: 18 }}>
-                {data.reads.map((r) => <li key={r.path + r.at.toISOString()}>{(r.title || r.path).replace(/ · AG TECH EC$/, "")} <span className="muted">· {r.seconds ?? 0} s · {r.scroll ?? 0} %</span></li>)}
+                {data.reads.map((r) => <li key={r.path + r.at.toISOString()}>{(r.title || r.path).replace(/ · AGRODEVEC$/, "")} <span className="muted">· {r.seconds ?? 0} s · {r.scroll ?? 0} %</span></li>)}
               </ul>
             </>
           )}

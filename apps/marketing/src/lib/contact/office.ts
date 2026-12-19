@@ -1,4 +1,4 @@
-/** Oficina principal de AG TECH EC (dato aportado por la empresa, 2026-10-04). */
+/** Oficina principal de AGRODEVEC (dato aportado por la empresa, 2026-10-04). */
 export const OFFICE = {
   street: "Av. de los Shyris N35-174 y Suecia",
   city: "Quito",

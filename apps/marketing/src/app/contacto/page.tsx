@@ -5,7 +5,7 @@ import { OFFICE } from "@/lib/contact/office";
 
 export const metadata: Metadata = {
   title: "Contacto",
-  description: "Hable con el equipo de AG TECH EC. Oficina en Av. de los Shyris N35-174 y Suecia, Quito. Teléfono +593 2 515 5524.",
+  description: "Hable con el equipo de AGRODEVEC. Oficina en Av. de los Shyris N35-174 y Suecia, Quito. Teléfono +593 2 515 5524.",
   alternates: { canonical: "/contacto" },
 };
 

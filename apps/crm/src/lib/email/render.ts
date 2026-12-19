@@ -146,16 +146,16 @@ export function renderEmail(tpl: RenderInput, opts: RenderOptions): Rendered {
 
   const footer =
     opts.kind === "interno"
-      ? `Aviso interno del CRM de AG TECH EC. No reenviar fuera del equipo: contiene datos personales (LOPDP).`
+      ? `Aviso interno del CRM de AGRODEVEC. No reenviar fuera del equipo: contiene datos personales (LOPDP).`
       : `${
           opts.kind === "marketing"
-            ? "Recibe este correo porque aceptó recibir recursos de AG TECH EC al completar un formulario en agtech.ec."
+            ? "Recibe este correo porque aceptó recibir recursos de AGRODEVEC al completar un formulario en agtech.ec."
             : "Recibe este correo porque lo solicitó al completar un formulario en agtech.ec."
         }<br>${
           prefUrl
             ? `<a href="${esc(prefUrl)}" style="color:#2B6650;">Elegir qué recibo</a> · <a href="${esc(prefUrl + (prefUrl.includes("?") ? "&" : "?") + "accion=baja")}" style="color:#2B6650;">Darme de baja</a> · `
             : ""
-        }<a href="${esc(opts.siteUrl.replace(/\/$/, ""))}/privacidad" style="color:#2B6650;">Política de privacidad</a><br>${esc(opts.companyLegalName)} · Av. de los Shyris N35-174 y Suecia, Quito, Ecuador · Tel. <a href="tel:+59325155524" style="color:#2B6650;">+593 2 515 5524</a><br>Terra Link es la plataforma de trazabilidad de AG TECH EC.`;
+        }<a href="${esc(opts.siteUrl.replace(/\/$/, ""))}/privacidad" style="color:#2B6650;">Política de privacidad</a><br>${esc(opts.companyLegalName)} · Av. de los Shyris N35-174 y Suecia, Quito, Ecuador · Tel. <a href="tel:+59325155524" style="color:#2B6650;">+593 2 515 5524</a><br>Terra Link es la plataforma de trazabilidad de AGRODEVEC.`;
 
   const greeting = opts.greeting === false || isInternal ? "" : `<p style="margin:0 0 16px;">Hola, ${esc(String(opts.vars.nombre ?? ""))}:</p>`;
 
@@ -166,13 +166,13 @@ export function renderEmail(tpl: RenderInput, opts: RenderOptions): Rendered {
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#F5F2E9;">${esc(preheader)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F2E9;"><tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#FFFFFF;border-radius:12px;overflow:hidden;">
-<tr><td class="px" style="background:#173D35;padding:22px 32px;"><span style="font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;letter-spacing:1px;color:#F5F2E9;">AG TECH EC${isInternal ? " · CRM" : ""}</span></td></tr>
+<tr><td class="px" style="background:#173D35;padding:22px 32px;"><span style="font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;letter-spacing:1px;color:#F5F2E9;">AGRODEVEC${isInternal ? " · CRM" : ""}</span></td></tr>
 <tr><td class="px" style="padding:32px 32px 8px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#172B29;">${greeting}${html.join("\n")}</td></tr>
 ${ctaHtml}
 ${
   isInternal
     ? ""
-    : `<tr><td class="px" style="padding:24px 32px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#172B29;"><p style="margin:0;">${esc(opts.senderName)}<br><span style="color:#4A5A57;">${esc(opts.senderTitle)} · AG TECH EC</span></p><p style="margin:12px 0 0;color:#4A5A57;font-size:14px;">Puede responder directamente a este correo. Oficina: +593 2 515 5524 · WhatsApp: +593 98 778 1303</p></td></tr>`
+    : `<tr><td class="px" style="padding:24px 32px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#172B29;"><p style="margin:0;">${esc(opts.senderName)}<br><span style="color:#4A5A57;">${esc(opts.senderTitle)} · AGRODEVEC</span></p><p style="margin:12px 0 0;color:#4A5A57;font-size:14px;">Puede responder directamente a este correo. Oficina: +593 2 515 5524 · WhatsApp: +593 98 778 1303</p></td></tr>`
 }
 <tr><td class="px" style="background:#F5F2E9;padding:20px 32px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#4A5A57;">${footer}</td></tr>
 </table></td></tr></table></body></html>`;
@@ -184,11 +184,11 @@ ${
     plain(bodyText),
     ctaLabel && ctaHref ? `${ctaLabel}: ${ctaHref}` : "",
     cta2Label && cta2Href ? `${cta2Label}: ${cta2Href}` : "",
-    isInternal ? "" : `${opts.senderName}\n${opts.senderTitle} · AG TECH EC\nOficina: +593 2 515 5524 · WhatsApp: +593 98 778 1303`,
+    isInternal ? "" : `${opts.senderName}\n${opts.senderTitle} · AGRODEVEC\nOficina: +593 2 515 5524 · WhatsApp: +593 98 778 1303`,
     "—",
     opts.kind === "interno"
-      ? "Aviso interno del CRM de AG TECH EC."
-      : `${opts.kind === "marketing" ? "Recibe este correo porque aceptó recibir recursos de AG TECH EC." : "Recibe este correo porque lo solicitó en agtech.ec."}${prefUrl ? `\nElegir qué recibo o darse de baja: ${prefUrl}` : ""}\n${opts.companyLegalName} · Av. de los Shyris N35-174 y Suecia, Quito, Ecuador · +593 2 515 5524`,
+      ? "Aviso interno del CRM de AGRODEVEC."
+      : `${opts.kind === "marketing" ? "Recibe este correo porque aceptó recibir recursos de AGRODEVEC." : "Recibe este correo porque lo solicitó en agtech.ec."}${prefUrl ? `\nElegir qué recibo o darse de baja: ${prefUrl}` : ""}\n${opts.companyLegalName} · Av. de los Shyris N35-174 y Suecia, Quito, Ecuador · +593 2 515 5524`,
   ].filter(Boolean);
 
   return { subject, html: doc, text: textParts.join("\n\n"), links };

@@ -9,7 +9,7 @@ export function PrivacyNotice() {
     <aside className="privacy-notice" aria-label="Información básica sobre protección de datos">
       <p className="privacy-notice__title">Información básica sobre protección de datos</p>
       <dl>
-        <div><dt>Responsable</dt><dd>AG TECH EC · Av. de los Shyris N35-174 y Suecia, Quito, Ecuador · +593 2 515 5524.</dd></div>
+        <div><dt>Responsable</dt><dd>AGRODEVEC · Av. de los Shyris N35-174 y Suecia, Quito, Ecuador · +593 2 515 5524.</dd></div>
         <div><dt>Finalidad</dt><dd>Responder a su solicitud y, solo si lo autoriza, enviarle recursos por correo.</dd></div>
         <div><dt>Base legal</dt><dd>Su consentimiento, que puede retirar en cualquier momento.</dd></div>
         <div><dt>Destinatarios</dt><dd>Proveedores que nos prestan servicios (alojamiento web, gestión de contactos y correo). No vendemos sus datos.</dd></div>

@@ -165,7 +165,7 @@ export async function scheduleDemo(handoffId: string, when: Date, meetingUrl: st
   if (sendEmail) {
     const [c] = await db.select().from(contacts).where(eq(contacts.id, h.contactId));
     const [u] = await db.select().from(users).where(eq(users.id, userId));
-    const ics = buildIcs({ uid: handoffId, start: when, minutes: 30, title: "Demostración de Terra Link · AG TECH EC", description: `Enlace de la reunión: ${meetingUrl}`, url: meetingUrl, organizerEmail: u?.email, attendeeEmail: c.email });
+    const ics = buildIcs({ uid: handoffId, start: when, minutes: 30, title: "Demostración de Terra Link · AGRODEVEC", description: `Enlace de la reunión: ${meetingUrl}`, url: meetingUrl, organizerEmail: u?.email, attendeeEmail: c.email });
     return sendTemplateToContact(c, "d2", {
       workflow: "WF-04",
       userId,

@@ -2,7 +2,7 @@
 import type { SegmentId } from "@/lib/marketing/types";
 
 export const site = {
-  name: "AG TECH EC",
+  name: "AGRODEVEC",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://agtech.ec",
   platformName: "Terra Link",
 
@@ -46,8 +46,8 @@ export const site = {
   },
 
   footer: {
-    tagline: "AG TECH EC · Agro fintech: tecnología de vanguardia para el sector agrícola.",
-    platformLine: "Terra Link es la plataforma de trazabilidad, riesgo y debida diligencia de AG TECH EC.",
+    tagline: "AGRODEVEC · Agro fintech: tecnología de vanguardia para el sector agrícola.",
+    platformLine: "Terra Link es la plataforma de trazabilidad, riesgo y debida diligencia de AGRODEVEC.",
     contact: "WhatsApp +593 98 778 1303",
     location: "Quito, Ecuador",
     columns: [
@@ -100,8 +100,8 @@ export const segmentPages: Record<SegmentId, string> = {
 
 /** PDF de cada recurso, servidos desde /public/recursos/archivos. */
 export const resourceFiles: Record<string, { href: string; size: string }> = {
-  "checklist-eudr": { href: "/recursos/archivos/checklist-preparacion-eudr-agtech-ec.pdf", size: "5 páginas · 430 KB" },
-  "guia-trazabilidad": { href: "/recursos/archivos/guia-practica-trazabilidad-agtech-ec.pdf", size: "6 páginas · 400 KB" },
+  "checklist-eudr": { href: "/recursos/archivos/checklist-preparacion-eudr-agrodevec.pdf", size: "5 páginas · 340 KB" },
+  "guia-trazabilidad": { href: "/recursos/archivos/guia-practica-trazabilidad-agrodevec.pdf", size: "6 páginas · 320 KB" },
 };
 
 export const resourcePages: Record<string, string> = {

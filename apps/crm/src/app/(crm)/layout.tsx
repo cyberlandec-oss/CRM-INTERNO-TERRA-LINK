@@ -33,7 +33,7 @@ export default async function CrmLayout({ children }: { children: React.ReactNod
     <div className="shell">
       <aside className="sidebar">
         <div className="brand">
-          <strong>AG TECH EC</strong>
+          <strong>AGRODEVEC</strong>
           <span>CRM · Terra Link</span>
         </div>
         <Nav items={items} />

@@ -145,7 +145,7 @@ export async function sendTemplateToContact(contactOrId: Contact | string, key: 
   try {
     const res = await deliver({
       to: contact.email,
-      fromName: `${senderName} · AG TECH EC`,
+      fromName: `${senderName} · AGRODEVEC`,
       replyTo,
       subject: rendered.subject,
       html: rendered.html,
@@ -187,7 +187,7 @@ export async function sendInternal(toEmail: string, key: string, vars: Record<st
     .values({ token, toEmail, templateKey: key, workflow: "INTERNO", transactional: true, subject: rendered.subject, html: rendered.html, text: rendered.text, status: "QUEUED" })
     .returning({ id: emailMessages.id });
   try {
-    const res = await deliver({ to: toEmail, fromName: "CRM AG TECH EC", subject: rendered.subject, html: rendered.html, text: rendered.text });
+    const res = await deliver({ to: toEmail, fromName: "CRM AGRODEVEC", subject: rendered.subject, html: rendered.html, text: rendered.text });
     await db.update(emailMessages).set({ status: res.status, sentAt: new Date(), providerId: res.providerId }).where(eq(emailMessages.id, msg.id));
     return { status: res.status };
   } catch (e) {

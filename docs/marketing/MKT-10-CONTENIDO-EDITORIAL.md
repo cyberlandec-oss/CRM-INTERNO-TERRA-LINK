@@ -4,7 +4,7 @@
 ## Cómo usar este documento
 
 - Cada post trae fecha, pilar, formato, texto listo para copiar (en el recuadro) y el enlace con UTM para el primer comentario o el texto.
-- Publicar desde la página de empresa de AG TECH EC y compartir desde los perfiles del equipo.
+- Publicar desde la página de empresa de AGRODEVEC y compartir desde los perfiles del equipo.
 - Revisar las fechas del EUDR la semana de publicación. No usar «certifica», «garantiza cumplimiento» ni «100 % libre de deforestación».
 - Los posts en inglés van dirigidos a compradores europeos.
 - Imágenes y carruseles: usar las plantillas de redes del brand book (no se entregan aquí como imágenes).

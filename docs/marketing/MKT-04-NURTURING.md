@@ -16,7 +16,7 @@
 | Segmentación | Núcleo común + módulos por segmento en los correos 2 y 6 (6 variantes, §4) |
 | Interrupción | Cualquier condición superior pausa WF-02 de inmediato: demo, diagnóstico con intención, contacto comercial, ABM Tier 1 con estrategia activa, baja |
 | Salida a los 30 días | Re-scoring: MQL → invitación a diagnóstico/BOFU; sin engagement significativo → WF-06; resto → contenido mensual |
-| Remitente | Persona real del equipo: “[Nombre] · AG TECH EC”, con respuesta directa habilitada |
+| Remitente | Persona real del equipo: “[Nombre] · AGRODEVEC”, con respuesta directa habilitada |
 | UTM | `utm_source=email&utm_medium=email&utm_campaign=in_nurturing_2026q4&utm_content=email_nXX` |
 
 ### Scoring de comportamiento (con topes anti-inflado)
@@ -182,7 +182,7 @@ Variables: `{{nombre}}`, `{{empresa}}`, `{{recurso}}`, `{{segmento_bloque}}`, `{
 
 ## 3. Pie común de todos los correos
 
-> Recibe este correo porque aceptó recibir recursos de AG TECH EC al completar un formulario en agtech.ec.
+> Recibe este correo porque aceptó recibir recursos de AGRODEVEC al completar un formulario en agtech.ec.
 > [Elegir qué recibo]({{url_preferencias}}) · [Darme de baja]({{url_preferencias}}&accion=baja)
 > [Razón social] · Av. de los Shyris N35-174 y Suecia, Quito, Ecuador · Tel. +593 2 515 5524 · [Política de privacidad](https://agtech.ec/privacidad)
 

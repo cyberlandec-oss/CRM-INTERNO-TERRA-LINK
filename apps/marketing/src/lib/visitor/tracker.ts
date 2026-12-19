@@ -6,7 +6,7 @@
 import { CONSENT_EVENT, getConsent } from "@/lib/consent/consent";
 import { utmsFromSearch } from "@/lib/attribution/utm";
 
-const SESSION_KEY = "agtech.visit_session";
+const SESSION_KEY = "agrodevec.visit_session";
 const SESSION_IDLE_MS = 30 * 60_000;
 
 declare global {
@@ -21,7 +21,7 @@ export function trackingAllowed(): boolean {
 
 /** Cabeceras para los formularios: indican al servidor si puede guardar la cookie de seguimiento del contacto. */
 export function consentHeaders(): Record<string, string> {
-  return trackingAllowed() ? { "x-agtech-analytics": "1" } : {};
+  return trackingAllowed() ? { "x-agrodevec-analytics": "1" } : {};
 }
 
 /** Sesión de visita: 30 minutos de inactividad, compartida entre pestañas (almacenamiento local, solo con permiso). */

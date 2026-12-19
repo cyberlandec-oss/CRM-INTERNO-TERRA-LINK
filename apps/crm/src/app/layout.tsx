@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "CRM · AG TECH EC", template: "%s · CRM AG TECH EC" },
-  description: "Sistema interno de control comercial y marketing de AG TECH EC.",
+  title: { default: "CRM · AGRODEVEC", template: "%s · CRM AGRODEVEC" },
+  description: "Sistema interno de control comercial y marketing de AGRODEVEC.",
   robots: { index: false, follow: false },
 };
 

@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { CRM_COOKIE, crmConfigured, sendToCrm } from "@/lib/crm/client";
-import { readVisitorId, VID_COOKIE } from "@/lib/visitor/server";
+import { CRM_COOKIE, crmConfigured, LEGACY_CRM_COOKIE, sendToCrm } from "@/lib/crm/client";
+import { LEGACY_VID_COOKIE, readVisitorId, VID_COOKIE } from "@/lib/visitor/server";
 
 /**
  * Decisión del banner de cookies (MKT-15).
  * - Siempre: conteo anónimo de la decisión en el CRM (todas / rechazo / personalizado / revocado), sin identificadores.
- * - Sin analítica: se borran las cookies agtech_vid y agtech_cid y, si existía visitante, su recorrido en el CRM.
+ * - Sin analítica: se borran las cookies agrodevec_vid y agrodevec_cid (y sus nombres anteriores agtech_vid y agtech_cid) y, si existía visitante, su recorrido en el CRM.
  */
 const DECISIONS = new Set(["todas", "rechazo", "personalizado", "revocado"]);
 
@@ -25,6 +25,8 @@ export async function POST(request: Request) {
     if (vid && crmConfigured()) await sendToCrm("/api/ingest/web/forget", { visitorId: vid }).catch(() => null);
     res.cookies.set(VID_COOKIE, "", { path: "/", maxAge: 0 });
     res.cookies.set(CRM_COOKIE, "", { path: "/", maxAge: 0 });
+    res.cookies.set(LEGACY_VID_COOKIE, "", { path: "/", maxAge: 0 });
+    res.cookies.set(LEGACY_CRM_COOKIE, "", { path: "/", maxAge: 0 });
   }
   return res;
 }

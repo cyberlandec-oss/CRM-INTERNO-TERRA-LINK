@@ -13,7 +13,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <main className="auth">
       <div className="auth-card">
-        <div className="brand-dark">AG TECH EC</div>
+        <div className="brand-dark">AGRODEVEC</div>
         <div className="brand-sub">CRM interno · solo personal autorizado</div>
         <LoginForm next={next} />
         <p className="small muted mt">

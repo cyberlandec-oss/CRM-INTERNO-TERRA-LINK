@@ -40,7 +40,7 @@ export function whatsappMessage(intent: WhatsAppIntent, { segmentId, resourceId,
       lines.push("Hola, quiero conocer las opciones de integración de Terra Link con nuestros sistemas.");
       break;
     case "contact":
-      lines.push("Hola, quiero hablar con el equipo de AG TECH EC.");
+      lines.push("Hola, quiero hablar con el equipo de AGRODEVEC.");
       break;
   }
   if (firstName && lines.length > 1) lines[1] = lines[1].replace(/^Hola, /, "").replace(/^./, (c) => c.toUpperCase());

@@ -51,8 +51,8 @@ export function MobileNav({ items, children }: MobileNavProps) {
   return (
     <>
       <header className="mobile-crm-header">
-        <div className="mobile-crm-brand" aria-label="AG TECH EC, CRM Terra Link">
-          <strong>AG TECH EC</strong>
+        <div className="mobile-crm-brand" aria-label="AGRODEVEC, CRM Terra Link">
+          <strong>AGRODEVEC</strong>
           <span>CRM · Terra Link</span>
         </div>
         <button
@@ -75,7 +75,7 @@ export function MobileNav({ items, children }: MobileNavProps) {
           <section id="crm-mobile-navigation" ref={panelRef} className="mobile-nav-panel" role="dialog" aria-modal="true" aria-label="Navegación del CRM">
             <div className="mobile-nav-panel__head">
               <div className="mobile-crm-brand" aria-hidden="true">
-                <strong>AG TECH EC</strong>
+                <strong>AGRODEVEC</strong>
                 <span>CRM · Terra Link</span>
               </div>
               <button type="button" className="mobile-crm-menu-button mobile-crm-menu-button--close" aria-label="Cerrar menú" onClick={closeMenu}>

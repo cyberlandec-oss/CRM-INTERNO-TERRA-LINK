@@ -4,7 +4,7 @@
 
 ## Resumen
 
-El banner de cookies ya está en todas las páginas. Con el permiso de analítica, el sitio usa una cookie propia (`agtech_vid`) para registrar qué páginas visita cada persona. Antes del formulario el visitante es anónimo. Cuando confirma un formulario, su recorrido previo se une a su ficha en el CRM. Desde ese momento, cada visita alimenta las señales del plan: interés en producto, vuelta al sitio, lectura de contenido y avisos al comercial.
+El banner de cookies ya está en todas las páginas. Con el permiso de analítica, el sitio usa una cookie propia (`agrodevec_vid`) para registrar qué páginas visita cada persona. Antes del formulario el visitante es anónimo. Cuando confirma un formulario, su recorrido previo se une a su ficha en el CRM. Desde ese momento, cada visita alimenta las señales del plan: interés en producto, vuelta al sitio, lectura de contenido y avisos al comercial.
 
 | Antes (sin MKT-15) | Ahora |
 |---|---|
@@ -18,10 +18,10 @@ El banner de cookies ya está en todas las páginas. Con el permiso de analític
 
 | Situación | Qué hace el sitio |
 |---|---|
-| Sin decisión o rechaza | No crea `agtech_vid` ni `agtech_cid` y no envía visitas. El lead que llena un formulario entra igual al CRM, sin recorrido web |
-| Acepta analítica | Crea `agtech_vid` (12 meses desde la última visita) y registra las visitas. Al confirmar un formulario guarda `agtech_cid` (180 días) |
+| Sin decisión o rechaza | No crea `agrodevec_vid` ni `agrodevec_cid` y no envía visitas. El lead que llena un formulario entra igual al CRM, sin recorrido web |
+| Acepta analítica | Crea `agrodevec_vid` (12 meses desde la última visita) y registra las visitas. Al confirmar un formulario guarda `agrodevec_cid` (180 días) |
 | Global Privacy Control activo en el navegador | No registra nada aunque haya aceptado |
-| Retira el permiso | Borra `agtech_vid` y `agtech_cid` y el CRM elimina el visitante y todas sus páginas |
+| Retira el permiso | Borra `agrodevec_vid` y `agrodevec_cid` y el CRM elimina el visitante y todas sus páginas |
 | Cualquier decisión | Se cuenta de forma anónima (todas / rechazo / personalizado / revocado) para el indicador de aceptación |
 
 Se actualizaron el banner (la categoría Analítica explica que las visitas se relacionan con la solicitud), la política de cookies y la de privacidad (finalidad, base legal y plazos). **Pendiente:** revisión legal de los textos.
@@ -38,7 +38,7 @@ No se registran el texto de los formularios, la IP ni el navegador completo. La 
 
 ## 3. Unión con el contacto
 
-1. Al enviar un formulario (diagnóstico, demo, contacto o recurso), el sitio adjunta el `agtech_vid`.
+1. Al enviar un formulario (diagnóstico, demo, contacto o recurso), el sitio adjunta el `agrodevec_vid`.
 2. Al confirmar el correo, el CRM une el visitante al contacto: sus páginas pasan a la ficha y se registra **«Recorrido previo en el sitio unido»** con el número de sesiones, las páginas, los días hasta convertir, el canal y lo que más vio.
 3. Si el formulario llegó sin UTM pero la primera visita sí los tenía (o venía de un buscador o de LinkedIn), se completa el **primer toque** del contacto.
 4. Si vio páginas de producto en los 7 días previos, se registra un `PRODUCT_VIEWED` (+3, con el tope del plan).
@@ -81,7 +81,7 @@ Los números del sitio son una muestra: solo cubren a quienes aceptaron la anal�
 
 | Pieza | Dónde |
 |---|---|
-| Sitio | `src/lib/visitor/tracker.ts` (cliente), `src/lib/visitor/server.ts`, `/api/track`, `/api/consent`; los formularios envían la cabecera `x-agtech-analytics` para que `agtech_cid` solo se guarde con permiso |
+| Sitio | `src/lib/visitor/tracker.ts` (cliente), `src/lib/visitor/server.ts`, `/api/track`, `/api/consent`; los formularios envían la cabecera `x-agrodevec-analytics` para que `agrodevec_cid` solo se guarde con permiso |
 | CRM | Tablas `visitors`, `web_events` y `consent_stats` (migración `0002_web_tracking`) y resumen en `contacts.web_*`; motor `src/lib/engine/web.ts`; reglas en `src/lib/web/config.ts`; endpoints firmados `/api/ingest/web`, `/api/ingest/web/forget` y `/api/ingest/consent` |
 | Pruebas | `tests/web.test.ts` (clasificación, canal, alta intención). E2E del 18-10-2026: 26 de 26 comprobaciones (aceptar, rechazar, GPC, revocar, unión al contacto, avisos y vistas del CRM) |
 

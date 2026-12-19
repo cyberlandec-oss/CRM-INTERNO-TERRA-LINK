@@ -100,7 +100,7 @@ Variables: `{{nombre}}`, `{{empresa}}`, `{{fecha_demo}}`, `{{hora_demo}}`, `{{en
 >
 > {{responsable}}
 >
-> AG TECH EC · Av. de los Shyris N35-174 y Suecia, Quito · Tel. +593 2 515 5524
+> AGRODEVEC · Av. de los Shyris N35-174 y Suecia, Quito · Tel. +593 2 515 5524
 
 ## D3 · Recordatorio · automático, 24 horas antes
 
@@ -163,7 +163,7 @@ Regla: un solo correo de reprogramación más un intento de llamada a los 3 día
 >
 > {{responsable}}
 >
-> AG TECH EC · Av. de los Shyris N35-174 y Suecia, Quito · Tel. +593 2 515 5524
+> AGRODEVEC · Av. de los Shyris N35-174 y Suecia, Quito · Tel. +593 2 515 5524
 
 ## Correo de cierre por falta de respuesta (tras 3 intentos)
 
@@ -357,17 +357,17 @@ Método: **escuchar → reconocer → preguntar → responder con un hecho → p
 
 | ref del mensaje | Respuesta sugerida |
 |---|---|
-| demo / sol_*_demo / final_cta_demo | Hola, {{nombre}}, gracias por escribir. Soy {{responsable}}, de AG TECH EC. Para preparar la demostración, ¿me cuenta en una línea qué hace {{empresa}} en la cadena del cacao y si sus compradores ya les piden información de origen? Le propongo dos horarios: [opción 1] o [opción 2]. |
+| demo / sol_*_demo / final_cta_demo | Hola, {{nombre}}, gracias por escribir. Soy {{responsable}}, de AGRODEVEC. Para preparar la demostración, ¿me cuenta en una línea qué hace {{empresa}} en la cadena del cacao y si sus compradores ya les piden información de origen? Le propongo dos horarios: [opción 1] o [opción 2]. |
 | diagnosis_result_* | Hola, {{nombre}}. Vi su resultado del diagnóstico: [bloque más débil] es donde más le conviene empezar. ¿Le parece si lo revisamos en una llamada de 20 minutos? Puedo [opción 1] o [opción 2]. |
 | resource_* (checklist o guía) | Hola, {{nombre}}, gracias por descargar el [recurso]. Si al revisarlo le surge alguna duda, escríbame por aquí. ¿Qué punto del [recurso] le preocupa más hoy? |
-| contact / whatsapp_float | Hola, {{nombre}}, gracias por escribir a AG TECH EC. ¿En qué le puedo ayudar? |
-| Sin ref (escribió directo) | Hola, gracias por escribir a AG TECH EC. Soy {{responsable}}. ¿Me dice su nombre, su empresa y en qué podemos ayudarle? |
+| contact / whatsapp_float | Hola, {{nombre}}, gracias por escribir a AGRODEVEC. ¿En qué le puedo ayudar? |
+| Sin ref (escribió directo) | Hola, gracias por escribir a AGRODEVEC. Soy {{responsable}}. ¿Me dice su nombre, su empresa y en qué podemos ayudarle? |
 
 ## 7.3 Mensajes frecuentes
 
 **Fuera de horario (automático):**
 
-> Gracias por escribir a AG TECH EC. Nuestro horario es de lunes a viernes, 08:30 a 17:30 (hora de Ecuador). Le responderemos el siguiente día hábil a primera hora. Oficina en Quito: +593 2 515 5524.
+> Gracias por escribir a AGRODEVEC. Nuestro horario es de lunes a viernes, 08:30 a 17:30 (hora de Ecuador). Le responderemos el siguiente día hábil a primera hora. Oficina en Quito: +593 2 515 5524.
 
 **Preguntan el precio por WhatsApp:**
 

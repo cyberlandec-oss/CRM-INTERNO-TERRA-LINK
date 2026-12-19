@@ -7,7 +7,7 @@ import { PRIVACY_POLICY_VERSION } from "@/lib/legal/privacy";
 export const metadata: Metadata = {
   title: "Política de privacidad",
   description:
-    "Cómo AG TECH EC trata los datos personales que recoge en su sitio web y en sus formularios, conforme a la Ley Orgánica de Protección de Datos Personales del Ecuador (LOPDP).",
+    "Cómo AGRODEVEC trata los datos personales que recoge en su sitio web y en sus formularios, conforme a la Ley Orgánica de Protección de Datos Personales del Ecuador (LOPDP).",
   alternates: { canonical: "/privacidad" },
 };
 
@@ -37,7 +37,7 @@ export default function PrivacidadPage() {
   return (
     <LegalPage title="Política de privacidad" updated={`4 de octubre de 2026 · versión ${PRIVACY_POLICY_VERSION}`}>
       <p>
-        En AG TECH EC cuidamos los datos que nos confía. Esta política explica, en lenguaje claro, qué datos personales recogemos a través de
+        En AGRODEVEC cuidamos los datos que nos confía. Esta política explica, en lenguaje claro, qué datos personales recogemos a través de
         este sitio web y de sus formularios, para qué los usamos, con quién los compartimos y cómo puede ejercer sus derechos, conforme a la
         Ley Orgánica de Protección de Datos Personales del Ecuador (LOPDP) y su Reglamento.
       </p>
@@ -55,7 +55,7 @@ export default function PrivacidadPage() {
         <h2 id="h-resumen">Resumen</h2>
         <table>
           <tbody>
-            <tr><th scope="row">Responsable</th><td>AG TECH EC ([Razón social], RUC [número]) · {OFFICE.street}, {OFFICE.city}, {OFFICE.country} · {OFFICE.phoneDisplay}</td></tr>
+            <tr><th scope="row">Responsable</th><td>AGRODEVEC ([Razón social], RUC [número]) · {OFFICE.street}, {OFFICE.city}, {OFFICE.country} · {OFFICE.phoneDisplay}</td></tr>
             <tr><th scope="row">Qué datos</th><td>Los que usted escribe en los formularios (nombre, empresa, cargo, correo, tipo de empresa, mercado, estado de su trazabilidad y, si lo completa, el diagnóstico), el origen de su visita y, solo si las acepta, cookies de analítica.</td></tr>
             <tr><th scope="row">Para qué</th><td>Responder a su solicitud (demostración, diagnóstico, recurso o contacto) y, solo si lo autoriza aparte, enviarle recursos por correo.</td></tr>
             <tr><th scope="row">Base legal</th><td>Su consentimiento y la atención de su solicitud previa a un posible contrato.</td></tr>
@@ -68,7 +68,7 @@ export default function PrivacidadPage() {
 
       <h2 id="responsable">1. Quién es el responsable</h2>
       <ul>
-        <li><strong>Responsable del tratamiento:</strong> [Razón social], que opera con el nombre comercial AG TECH EC. Terra Link es la plataforma de trazabilidad de AG TECH EC.</li>
+        <li><strong>Responsable del tratamiento:</strong> [Razón social], que opera con el nombre comercial AGRODEVEC. Terra Link es la plataforma de trazabilidad de AGRODEVEC.</li>
         <li><strong>RUC:</strong> [número].</li>
         <li><strong>Domicilio:</strong> {OFFICE.street}, {OFFICE.city}, {OFFICE.country}.</li>
         <li><strong>Teléfono:</strong> <a href={OFFICE.phoneHref}>{OFFICE.phoneDisplay}</a>.</li>
@@ -111,7 +111,7 @@ export default function PrivacidadPage() {
           <tr><td>Hacer seguimiento comercial de su solicitud (coordinar la demostración, enviarle el resumen y la propuesta).</td><td>Ejecución de medidas precontractuales a petición suya.</td></tr>
           <tr><td>Enviarle por correo recursos, guías y novedades sobre trazabilidad.</td><td>Su consentimiento específico, solo si marca la casilla opcional. Puede retirarlo en cualquier momento.</td></tr>
           <tr><td>Medir el uso del sitio para mejorarlo y, si nos envió una solicitud, conocer qué páginas y contenidos le interesaron para atenderle mejor (no se toman decisiones automáticas con efectos jurídicos: un miembro del equipo revisa cada caso).</td><td>Su consentimiento a las cookies de analítica, que puede retirar en cualquier momento.</td></tr>
-          <tr><td>Proteger el sitio y los formularios frente a abusos, fraudes y envíos automatizados.</td><td>Interés legítimo de AG TECH EC en la seguridad de sus sistemas.</td></tr>
+          <tr><td>Proteger el sitio y los formularios frente a abusos, fraudes y envíos automatizados.</td><td>Interés legítimo de AGRODEVEC en la seguridad de sus sistemas.</td></tr>
           <tr><td>Conservar la prueba de su consentimiento y atender reclamos o requerimientos de autoridades.</td><td>Cumplimiento de obligaciones legales.</td></tr>
         </tbody>
       </table>
@@ -147,7 +147,7 @@ export default function PrivacidadPage() {
       <p>No vendemos ni alquilamos sus datos. Solo los comparten con nosotros proveedores que nos prestan servicios, actúan por nuestra cuenta como encargados del tratamiento y están obligados por contrato a protegerlos:</p>
       <ul>
         <li><strong>Alojamiento del sitio web:</strong> Vercel Inc.</li>
-        <li><strong>Gestión de contactos:</strong> sistema propio de AG TECH EC (CRM interno), con acceso restringido al personal autorizado. <strong>Servidor de base de datos y envío de correos:</strong> [proveedor de alojamiento y de correo elegidos].</li>
+        <li><strong>Gestión de contactos:</strong> sistema propio de AGRODEVEC (CRM interno), con acceso restringido al personal autorizado. <strong>Servidor de base de datos y envío de correos:</strong> [proveedor de alojamiento y de correo elegidos].</li>
         <li><strong>Analítica web</strong>, solo si acepta esas cookies: [proveedor].</li>
         <li><strong>Mensajería</strong>, solo si usted decide escribirnos por WhatsApp: WhatsApp (Meta Platforms), según sus propias condiciones.</li>
       </ul>

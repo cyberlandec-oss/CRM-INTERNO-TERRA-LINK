@@ -50,7 +50,7 @@ const jsonLd = {
   ],
 };
 
-/** H01 — Home AG TECH EC. Orden y contenido según H01-WIREFRAME y H01-COPY. */
+/** H01 — Home AGRODEVEC. Orden y contenido según H01-WIREFRAME y H01-COPY. */
 export default function HomePage() {
   return (
     <>

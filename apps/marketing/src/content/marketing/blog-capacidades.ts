@@ -3,7 +3,8 @@ import type { BlogPost } from "./blog";
 /**
  * Serie «Capacidades de Terra Link», enlazada desde la sección Capacidades de la Home.
  * Actualizada el 18-10-2026 con la documentación raíz de Terra Link (docs 05, 07, 08, 10, 11, 12, 13, 14).
- * Reglas: describir lo que hace la plataforma; «próximamente» solo para EUDR-IS/TRACES y SSO;
+ * Actualizada el 19-12-2026: asistentes de IA (MCP) y doble lectura satelital.
+ * Reglas: describir lo que hace la plataforma; «próximamente» solo para EUDR-IS/TRACES y SSO; «en piloto» para la conexión web de IA;
  * nunca «certifica» ni «garantiza cumplimiento»; paquete listo/exportado ≠ declaración oficial.
  */
 const EURLEX = { label: "Reglamento (UE) 2023/1115 (EUR-Lex)", href: "https://eur-lex.europa.eu/eli/reg/2023/1115/oj" };
@@ -470,5 +471,99 @@ export const capabilityPosts: BlogPost[] = [
     endCta: "demo",
     related: [{ label: "Plataforma Terra Link", href: "/plataforma" }, { label: "Solución para empresas", href: "/soluciones/enterprise" }],
     sources: [],
+  },  {
+    slug: "asistentes-de-ia-claude-chatgpt-trazabilidad",
+    title: "Claude y ChatGPT conectados a Terra Link: pregunte qué le falta a cada lote",
+    description: "Cómo funciona el conector MCP de solo lectura de Terra Link, qué puede responder su asistente de IA y qué controles protegen sus datos y los de sus productores.",
+    date: "2026-12-19",
+    minutes: 5,
+    category: "Capacidades",
+    keywords: ["asistente de IA trazabilidad", "MCP Claude ChatGPT", "inteligencia artificial cacao EUDR", "conector MCP Terra Link"],
+    intro: "Revisar decenas de lotes, parcelas y expedientes para saber qué falta lleva tiempo. Ahora puede preguntárselo a su asistente de IA: Terra Link se conecta a Claude y ChatGPT mediante el Model Context Protocol (MCP), el estándar abierto con el que los asistentes usan herramientas externas.",
+    sections: [
+      {
+        heading: "Qué le puede preguntar",
+        paragraphs: ["El asistente consulta la información de su organización y responde en lenguaje natural. Algunos ejemplos:"],
+        bullets: [
+          "«¿Qué lotes de este mes no pueden pasar a listo y por qué?»",
+          "«¿Qué parcelas no tienen análisis satelital o tienen la evidencia vencida?»",
+          "«¿Qué documentos de la organización faltan para exportar?»",
+          "«Prepárame un resumen de pendientes por responsable para la reunión del lunes.»",
+        ],
+      },
+      {
+        heading: "Controles que vienen de serie",
+        paragraphs: [],
+        bullets: [
+          "Solo lectura: el asistente no crea, modifica, aprueba ni descarga archivos.",
+          "Mismo alcance que su usuario: ve solo lo que usted ya puede ver; la autorización se comprueba en el servidor en cada consulta.",
+          "Datos personales minimizados: productores por código, sin nombre, cédula, teléfono ni coordenadas exactas de la finca.",
+          "Revocable: retire el acceso cuando quiera desde Cuenta → Asistentes de IA.",
+        ],
+      },
+      {
+        heading: "Cómo se conecta",
+        paragraphs: [
+          "En Claude Desktop se instala una extensión en un paso y se pega un token personal de solo lectura creado en su cuenta. Para Claude.ai y ChatGPT en la web, la conexión usa autorización en el navegador (OAuth 2.1): usted inicia sesión en Terra Link y aprueba el acceso, sin compartir su contraseña con nadie. La conexión web se habilita por organización durante el piloto.",
+        ],
+      },
+      {
+        heading: "La IA ayuda, la decisión es de su equipo",
+        paragraphs: [
+          "El asistente ordena información y señala faltantes; no evalúa el riesgo por usted ni concluye sobre el cumplimiento. Un expediente «listo» sigue necesitando la evidencia, las reglas vigentes y la revisión de una persona autorizada. Lo que comparta con el asistente se rige por las condiciones del proveedor de IA que usted elija.",
+        ],
+      },
+    ],
+    midCta: "diagnostico",
+    endCta: "demo",
+    related: [{ label: "Integraciones de Terra Link", href: "/integraciones#asistentes-ia" }, { label: "Roles y permisos", href: "/blog/roles-y-permisos-cadena-cacao" }],
+    sources: [{ label: "Model Context Protocol: especificación", href: "https://modelcontextprotocol.io" }],
+  },
+  {
+    slug: "doble-lectura-satelital-parcelas",
+    title: "Doble lectura satelital: dos fuentes para cada parcela y una alerta cuando no coinciden",
+    description: "Cómo Terra Link contrasta el análisis del proveedor principal con un análisis propio sobre datos abiertos de bosque, y por qué la cobertura «parcial» se dice en voz alta.",
+    date: "2026-12-19",
+    minutes: 5,
+    category: "Capacidades",
+    keywords: ["análisis satelital parcelas cacao", "deforestación EUDR satélite", "Whisp Hansen JRC", "cobertura satelital"],
+    intro: "Un solo análisis satelital puede equivocarse: por la resolución, por la fecha de los datos o por cómo se dibujó la parcela. Por eso Terra Link lee cada parcela con dos fuentes y avisa cuando no coinciden.",
+    sections: [
+      {
+        heading: "Dos lecturas de la misma parcela",
+        paragraphs: [
+          "La primera viene del proveedor principal, Whisp, la herramienta abierta de evaluación de riesgo de deforestación. La segunda es un análisis propio de Terra Link sobre datos abiertos de cobertura y pérdida de bosque: Hansen Global Forest Change y el mapa de bosque 2020 del Centro Común de Investigación de la Comisión Europea (JRC GFC2020).",
+        ],
+      },
+      {
+        heading: "Cuando no coinciden, revisa una persona",
+        paragraphs: [
+          "Si una fuente ve pérdida de bosque después de 2020 y la otra no, la parcela pasa a revisión. No se promedian resultados ni se elige el más favorable. Si las lecturas no son comparables (por ejemplo, una parcela registrada solo como punto), también se dice.",
+        ],
+      },
+      {
+        heading: "Cobertura calculada, no supuesta",
+        paragraphs: ["Cada análisis guarda el conjunto de datos, su versión, la fecha, el método y la regla de borde. La cobertura se calcula con un criterio versionado:"],
+        bullets: [
+          "Si los datos de cambio no llegan a la fecha del análisis, el resultado es «parcial».",
+          "Sin datos o sin criterio, el resultado es «no calculable», nunca «cubierto».",
+          "Una persona con permiso evalúa si la evidencia es suficiente; quien encargó el análisis no la evalúa.",
+        ],
+      },
+      {
+        heading: "Lo que no dice el satélite",
+        paragraphs: [
+          "Ninguna lectura satelital prueba por sí sola la ausencia de deforestación ni el cumplimiento legal. Es evidencia que acompaña al expediente, junto con la geolocalización, los documentos y la evaluación de riesgo.",
+        ],
+      },
+    ],
+    midCta: "checklist",
+    endCta: "demo",
+    related: [{ label: "Integraciones de Terra Link", href: "/integraciones#satelite" }, { label: "Evaluación de riesgo", href: "/blog/evaluacion-de-riesgo" }],
+    sources: [
+      { label: "Whisp (Open Foris, FAO)", href: "https://openforis.org/solutions/whisp/" },
+      { label: "Hansen Global Forest Change", href: "https://glad.earthengine.app/view/global-forest-change" },
+      { label: "JRC: mapa global de bosques 2020", href: "https://forest-observatory.ec.europa.eu/" },
+    ],
   },
 ];

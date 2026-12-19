@@ -56,7 +56,7 @@ async function testSend(key: string) {
   const [t] = await db.select().from(emailTemplates).where(eq(emailTemplates.key, key));
   const [u] = await db.select().from(users).where(eq(users.id, user.id));
   const r = await previewHtml(t);
-  const res = await deliver({ to: u.email, fromName: "Prueba · AG TECH EC", subject: `[PRUEBA] ${r.subject}`, html: r.html, text: r.text });
+  const res = await deliver({ to: u.email, fromName: "Prueba · AGRODEVEC", subject: `[PRUEBA] ${r.subject}`, html: r.html, text: r.text });
   back(`/correos/plantillas/${key}`, { ok: res.status === "SENT" ? `Prueba enviada a ${u.email}.` : "Modo prueba: no hay SMTP. Revise la vista previa." });
 }
 

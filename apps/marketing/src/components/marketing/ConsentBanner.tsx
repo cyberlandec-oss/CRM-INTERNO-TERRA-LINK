@@ -38,8 +38,8 @@ export function ConsentBanner() {
     const before = getConsent();
     const decision = a && m ? "todas" : before?.analytics && !a ? "revocado" : !a && !m ? "rechazo" : "personalizado";
     saveConsent(a, m);
-    // MKT-15: conteo anónimo de la decisión; sin analítica se borran agtech_vid, agtech_cid y el recorrido en el CRM
-    if (!a) { try { window.localStorage.removeItem("agtech.visit_session"); } catch { /* */ } }
+    // MKT-15: conteo anónimo de la decisión; sin analítica se borran agrodevec_vid, agrodevec_cid y el recorrido en el CRM
+    if (!a) { try { window.localStorage.removeItem("agrodevec.visit_session"); window.localStorage.removeItem("agtech.visit_session"); } catch { /* */ } }
     void fetch("/api/consent", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ analytics: a, marketing: m, decision }), keepalive: true }).catch(() => undefined);
     setVisible(false);
     setConfiguring(false);

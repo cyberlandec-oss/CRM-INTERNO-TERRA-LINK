@@ -1,4 +1,4 @@
-# Sitio de marketing AG TECH EC
+# Sitio de marketing AGRODEVEC
 
 Sitio público con páginas informativas, captación de contactos, consentimiento y analítica.
 
@@ -15,7 +15,7 @@ Producción local:
 
 ```bash
 npm run build:marketing
-npm run start --workspace=@agtech/marketing
+npm run start --workspace=@agrodevec/marketing
 ```
 
 El sitio puede ejecutarse sin el CRM. Para enviar formularios al CRM, configura las variables descritas en `.env.example`.

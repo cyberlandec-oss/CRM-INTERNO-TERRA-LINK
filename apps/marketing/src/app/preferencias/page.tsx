@@ -3,7 +3,7 @@ import { PreferencesForm } from "./PreferencesForm";
 
 export const metadata: Metadata = {
   title: "Preferencias de correo",
-  description: "Elija qué correos quiere recibir de AG TECH EC o dese de baja.",
+  description: "Elija qué correos quiere recibir de AGRODEVEC o dese de baja.",
   robots: { index: false, follow: false },
   alternates: { canonical: "/preferencias" },
 };

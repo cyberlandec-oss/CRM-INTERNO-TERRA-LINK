@@ -1,4 +1,4 @@
-# H01-COPY — Home AG TECH EC
+# H01-COPY — Home AGRODEVEC
 
 **Fase:** Marketing Web / Funnel V1
 **Documentos padre:** H01 · H01-BACKLOG-DETAIL · H01-WIREFRAME
@@ -31,7 +31,7 @@
 | Estado de cada capacidad | indicar si está *activa*, *en desarrollo* o *planificada* | presentar roadmap como disponible |
 | Sin dramatismo regulatorio | “Revise alcance y evidencia” | urgencias, multas, plazos alarmistas |
 
-**Arquitectura de marca (BB §11):** AG TECH EC firma el sitio; Terra Link es la plataforma. Escribir “Terra Link” en texto corriente y `TERRA LINK` solo en el logo. Fórmula de presentación: *“AG TECH EC presenta Terra Link, su plataforma de trazabilidad”*. Descriptor opcional: *“Plataforma de trazabilidad para cadenas agrícolas”*.
+**Arquitectura de marca (BB §11):** AGRODEVEC firma el sitio; Terra Link es la plataforma. Escribir “Terra Link” en texto corriente y `TERRA LINK` solo en el logo. Fórmula de presentación: *“AGRODEVEC presenta Terra Link, su plataforma de trazabilidad”*. Descriptor opcional: *“Plataforma de trazabilidad para cadenas agrícolas”*.
 | Sin anglicismos innecesarios | trazabilidad hacia atrás / hacia adelante | se acepta *backward / forward* solo como término técnico secundario |
 
 ### Glosario fijo
@@ -58,10 +58,10 @@
 
 | Campo | Texto | Long. |
 |---|---|---|
-| `title` | Trazabilidad y evidencia para cadenas de cacao · AG TECH EC | 59 car. |
+| `title` | Trazabilidad y evidencia para cadenas de cacao · AGRODEVEC | 59 car. |
 | `description` | Organice productores, parcelas, entregas y lotes con geolocalización, evidencia y evaluación de riesgo. Trazabilidad de extremo a extremo para cacao. | 150 car. |
 | `og.title` | Trazabilidad y evidencia para cadenas de cacao | — |
-| `og.description` | AG TECH EC presenta Terra Link: del productor a la exportación, origen, evidencia y riesgo conectados. | — |
+| `og.description` | AGRODEVEC presenta Terra Link: del productor a la exportación, origen, evidencia y riesgo conectados. | — |
 | `og.imageAlt` | Diagrama del flujo de trazabilidad de cacao desde el productor hasta la exportación | — |
 
 ---
@@ -84,7 +84,7 @@
 | `a11y.openMenu` | Abrir menú |
 | `a11y.closeMenu` | Cerrar menú |
 | `a11y.skipLink` | Saltar al contenido |
-| `a11y.logoAlt` | AG TECH EC — Inicio |
+| `a11y.logoAlt` | AGRODEVEC — Inicio |
 
 ---
 
@@ -109,7 +109,7 @@
 | `cta.secondary` | Evaluar mi trazabilidad |
 
 **Línea de marca** · `trustLine`
-> AG TECH EC presenta Terra Link, su plataforma de trazabilidad para la cadena del cacao.
+> AGRODEVEC presenta Terra Link, su plataforma de trazabilidad para la cadena del cacao.
 
 **Alt del visual** · `visualAlt`
 > Esquema que conecta productor, parcela, entrega y lote.
@@ -138,7 +138,7 @@
 ## 6. S04 — Solución · `home.solution`
 
 **Eyebrow** · `eyebrow`
-> Terra Link · Plataforma de AG TECH EC
+> Terra Link · Plataforma de AGRODEVEC
 
 **H2** · `title`
 > Terra Link conecta la información desde el origen hasta la exportación.
@@ -206,7 +206,7 @@
 > Una plataforma, adaptada a su papel en la cadena
 
 **Soporte** · `subtitle`
-> Elija su tipo de organización para ver cómo AG TECH EC se aplica a su operación.
+> Elija su tipo de organización para ver cómo AGRODEVEC se aplica a su operación.
 
 Segmentos según el brand book §08 (DEC-11 aprobada, 2026-10-04).
 
@@ -285,7 +285,7 @@ Segmentos según el brand book §08 (DEC-11 aprobada, 2026-10-04).
 > Organice la información que exige la debida diligencia
 
 **Contexto** · `intro`
-> El Reglamento de la Unión Europea sobre productos libres de deforestación (EUDR) exige a los operadores reunir información de origen y evaluar el riesgo de lo que comercializan. AG TECH EC le ayuda a tener esa información ordenada.
+> El Reglamento de la Unión Europea sobre productos libres de deforestación (EUDR) exige a los operadores reunir información de origen y evaluar el riesgo de lo que comercializan. AGRODEVEC le ayuda a tener esa información ordenada.
 
 ⚠ VALIDAR legal: no mencionar fechas de aplicación ni umbrales; cambian y quedarían desactualizados.
 
@@ -298,7 +298,7 @@ Segmentos según el brand book §08 (DEC-11 aprobada, 2026-10-04).
 `cta.label`: Evaluar mi preparación
 
 **Aviso de alcance** · `disclaimer` (obligatorio, visible)
-> AG TECH EC ayuda a organizar la información necesaria para procesos de debida diligencia. No sustituye la evaluación del operador ni constituye una certificación.
+> AGRODEVEC ayuda a organizar la información necesaria para procesos de debida diligencia. No sustituye la evaluación del operador ni constituye una certificación.
 
 ---
 
@@ -363,14 +363,14 @@ Regla: S10 se publica con estas tres filas. El acceso a la API se ofrece bajo ac
 
 | Clave | Texto |
 |---|---|
-| `tagline` | AG TECH EC · Tecnología para trazabilidad de cadenas agrícolas. |
-| `platformLine` | Terra Link es la plataforma de trazabilidad de AG TECH EC. |
+| `tagline` | AGRODEVEC · Tecnología para trazabilidad de cadenas agrícolas. |
+| `platformLine` | Terra Link es la plataforma de trazabilidad de AGRODEVEC. |
 | `col.plataforma` | Plataforma · Cómo funciona · Capacidades · Integraciones |
 | `col.soluciones` | Exportadores y procesadores · Acopio y cooperativas · Compradores internacionales · Empresas multinacionales |
 | `col.recursos` | Checklist de preparación EUDR · Guía práctica de trazabilidad · Todos los recursos |
 | `col.empresa` | Nosotros · Contacto |
 | `contact` | `[email de contacto]` · `[Ciudad], Ecuador` |
-| `legal` | © 2026 AG TECH EC · Privacidad · Cookies · Preferencias de cookies |
+| `legal` | © 2026 AGRODEVEC · Privacidad · Cookies · Preferencias de cookies |
 
 ---
 
@@ -397,7 +397,7 @@ Texto genérico para rutas aún no construidas (`/plataforma`, `/soluciones/*`, 
 | Clave | Texto |
 |---|---|
 | `title` | `[Nombre de la página]` |
-| `body` | Estamos preparando esta sección. Mientras tanto, podemos mostrarle cómo AG TECH EC se aplica a su operación. |
+| `body` | Estamos preparando esta sección. Mientras tanto, podemos mostrarle cómo AGRODEVEC se aplica a su operación. |
 | `cta.primary` | Solicitar una demostración |
 | `cta.secondary` | Evaluar mi trazabilidad |
 
@@ -432,5 +432,5 @@ Para `/recursos/*`, sustituir `body` por: “Este recurso estará disponible muy
 | 6 | API, exportación, interoperabilidad | S10 | ✅ Ajustado: API documentada (no pública), PDF/JSON/GeoJSON, KDE/CTE |
 | 7 | Qué entrega el diagnóstico | S12 | ⏳ Pendiente — Comercial (DEC-04) |
 | 8 | Redacción del contexto EUDR y del aviso | S09 | ⏳ Pendiente — Legal |
-| 9 | Nombre de marca: AG TECH EC vs Terra Link | Todo | ✅ Resuelto por BB §11 (pendiente ratificación legal) |
+| 9 | Nombre de marca: AGRODEVEC vs Terra Link | Todo | ✅ Resuelto por BB §11 (pendiente ratificación legal) |
 | 10 | Segmentos de S07 | S07 | ✅ Resuelto — DEC-11: segmentos del brand book |

@@ -9,7 +9,7 @@ import { afterChange } from "./lifecycle";
 import { notify } from "./notify";
 
 /**
- * MKT-15 · Actividad en el sitio a partir de la cookie agtech_vid (solo con consentimiento de analítica).
+ * MKT-15 · Actividad en el sitio a partir de la cookie agrodevec_vid (solo con consentimiento de analítica).
  * Antes del formulario: visitante anónimo (sin datos personales). Al confirmar un formulario el visitante se une
  * al contacto y su recorrido previo queda en la ficha. Después, cada visita alimenta las señales del plan:
  * producto → PRODUCT_VIEWED (+3 cada 7 días, MKT-04), vuelta al sitio → engagement significativo (reactiva WF-06),
@@ -66,7 +66,7 @@ export async function ingestWeb(input: WebInput): Promise<{ ok: boolean; error?:
   let [visitor] = await db.select().from(visitors).where(eq(visitors.id, input.visitorId));
   if (!visitor) return { ok: false, error: "visitor" };
 
-  // La cookie del formulario (agtech_cid) manda: une el visitante si aún no lo estaba, o lo reasigna (equipo compartido).
+  // La cookie del formulario (agrodevec_cid) manda: une el visitante si aún no lo estaba, o lo reasigna (equipo compartido).
   if (input.contactId && visitor.contactId !== input.contactId) {
     const [exists] = await db.select({ id: contacts.id }).from(contacts).where(eq(contacts.id, input.contactId));
     if (exists) {
@@ -151,7 +151,7 @@ export async function ingestWeb(input: WebInput): Promise<{ ok: boolean; error?:
 }
 
 /**
- * Une un visitante a su contacto al confirmar un formulario (o al leer la cookie agtech_cid).
+ * Une un visitante a su contacto al confirmar un formulario (o al leer la cookie agrodevec_cid).
  * - Pasa sus páginas al contacto y recalcula el resumen web.
  * - Completa el primer toque si el formulario llegó sin UTM pero la primera visita sí los tenía (atribución entre sesiones).
  * - Si vio páginas de producto en los 7 días previos, registra un PRODUCT_VIEWED (respeta el tope del plan).

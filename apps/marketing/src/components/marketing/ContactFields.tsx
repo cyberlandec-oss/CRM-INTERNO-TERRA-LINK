@@ -59,7 +59,7 @@ export function ContactFields({ errors, withMessage, messageLabel }: { errors: F
         <label className="check">
           <input type="checkbox" name="consent" aria-invalid={!!errors.consent} aria-describedby={describedBy("consent")} />
           <span>
-            He leído la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad<span className="visually-hidden"> (se abre en una pestaña nueva)</span></a> y autorizo a AG TECH EC a tratar estos datos para responder a mi solicitud.
+            He leído la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad<span className="visually-hidden"> (se abre en una pestaña nueva)</span></a> y autorizo a AGRODEVEC a tratar estos datos para responder a mi solicitud.
           </span>
         </label>
         {error("consent")}

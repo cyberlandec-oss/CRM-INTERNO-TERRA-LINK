@@ -20,7 +20,7 @@ export function confirmedResponse(body: CrmConfirmed, allowTracking = false) {
     downloadToken: body.kind === "diagnosis" ? body.contactToken : undefined,
   };
   const res = NextResponse.json(data);
-  // agtech_cid solo con consentimiento de analítica (MKT-15)
+  // agrodevec_cid solo con consentimiento de analítica (MKT-15)
   if (body.contactToken && allowTracking) res.cookies.set(CRM_COOKIE, body.contactToken, crmCookieOptions);
   return res;
 }

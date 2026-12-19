@@ -9,11 +9,11 @@ import type { HomeContent } from "@/lib/marketing/types";
 
 export const home: HomeContent = {
   meta: {
-    title: "Terra Link · Trazabilidad, riesgo y debida diligencia del cacao, de la finca a Europa · AG TECH EC",
+    title: "Terra Link · Trazabilidad, riesgo y debida diligencia del cacao, de la finca a Europa · AGRODEVEC",
     description:
       "Productores, parcelas georreferenciadas, entregas, lotes, balance de masa, evidencia, riesgo y expedientes de debida diligencia en aplicaciones web offline-first, hechas en Ecuador para la cadena del cacao.",
     ogTitle: "Cada grano con su historia. Cada lote, listo para su comprador en Europa",
-    ogDescription: "AG TECH EC, agro fintech ecuatoriana, presenta Terra Link: trazabilidad, riesgo y debida diligencia del cacao, de la finca al comprador europeo.",
+    ogDescription: "AGRODEVEC, agro fintech ecuatoriana, presenta Terra Link: trazabilidad, riesgo y debida diligencia del cacao, de la finca al comprador europeo.",
   },
 
   hero: {
@@ -23,7 +23,7 @@ export const home: HomeContent = {
       "Origen geolocalizado, riesgo explicado y expediente de debida diligencia en una sola plataforma: de la finca al portal de su comprador, incluso sin conexión gracias a sus aplicaciones web offline-first.",
     primary: { id: "hero_demo", label: "Solicitar una demostración", href: "/demo", variant: "primary", event: "DEMO_CTA_CLICKED" },
     secondary: { id: "hero_diagnosis", label: "Evaluar mi trazabilidad", href: "/diagnostico", variant: "secondary", event: "DIAGNOSIS_CTA_CLICKED" },
-    trustLine: "Hecha en Ecuador por AG TECH EC, agro fintech · offline first web applications · Portal del comprador con pasaporte QR.",
+    trustLine: "Hecha en Ecuador por AGRODEVEC, agro fintech · offline first web applications · Portal del comprador con pasaporte QR.",
     visualAlt: "Esquema que conecta productor, parcela, entrega y lote.",
   },
 
@@ -44,7 +44,7 @@ export const home: HomeContent = {
   },
 
   solution: {
-    eyebrow: "Terra Link · La plataforma de AG TECH EC, agro fintech",
+    eyebrow: "Terra Link · La plataforma de AGRODEVEC, agro fintech",
     title: "Una sola cadena digital, del productor al comprador en Europa.",
     subtitle: "Cada registro queda vinculado al siguiente. La evidencia y el riesgo acompañan a cada eslabón, no se agregan al final.",
     flow: [
@@ -78,7 +78,7 @@ export const home: HomeContent = {
       { id: "cap-campo", title: "Productores e importación", icon: "users", href: "/plataforma#modulos", linkLabel: "Ver más",
         description: "Registro de productores y organizaciones con código único, deduplicación asistida e importación desde Excel con vista previa y errores por fila." },
       { id: "cap-geolocalizacion", title: "Parcelas y geolocalización", icon: "plot", href: "/blog/geolocalizacion-y-parcelas", linkLabel: "Ver más",
-        description: "Punto o polígono en WGS 84, validación de geometría, superficie, solapes y duplicados, con versiones que conservan cada cambio." },
+        description: "Punto o polígono en WGS 84, validación de geometría, superficie, solapes y duplicados, con versiones que conservan cada cambio. Importe sus levantamientos en GeoJSON, KML/KMZ, Shapefile, GeoPackage o Excel/CSV con coordenadas X/Y, con vista previa antes de guardar." },
       { id: "cap-offline", title: "Aplicaciones web offline-first", icon: "offline", href: "/blog/captura-movil-sin-conexion", linkLabel: "Ver más",
         description: "Sin instalar nada y en cualquier dispositivo: el técnico registra productores, parcelas, fotos y entregas sin conexión y, al reconectar, sincroniza sin duplicar y muestra los conflictos. Una ventaja que las demás soluciones del mercado no ofrecen." },
       { id: "cap-lotes", title: "Recepción, lotes y balance de masa", icon: "scale", href: "/blog/gestion-de-lotes", linkLabel: "Ver más",
@@ -93,6 +93,12 @@ export const home: HomeContent = {
         description: "De borrador a listo con bloqueos visibles. Se genera desde una foto inmutable del lote y se exporta en PDF, JSON y GeoJSON." },
       { id: "cap-portal", title: "Portal del comprador y pasaporte QR", icon: "globe", href: "/blog/expediente-para-el-comprador-europeo", linkLabel: "Ver más",
         description: "Su comprador europeo entra a ver los lotes y embarques que usted le concede, con vencimiento y revocables, y cada lote tiene su pasaporte con código QR." },
+      { id: "cap-satelite", title: "Doble lectura satelital", icon: "globe", href: "/integraciones#satelite", linkLabel: "Ver más",
+        description: "El análisis del proveedor principal (Whisp) se contrasta con un análisis propio de cada parcela sobre datos abiertos (Hansen GFC y JRC GFC2020). Si uno ve pérdida de bosque y el otro no, la parcela pasa a revisión." },
+      { id: "cap-custodia", title: "Traspasos entre organizaciones", icon: "truck", href: "/plataforma#alcance", linkLabel: "Ver más",
+        description: "De la cooperativa a la exportadora con oferta, aceptación, salida y recepción. El origen solo llega completo si la emisora lo consiente y la receptora lo reconoce; lo incompleto sigue incompleto." },
+      { id: "cap-ia", title: "Asistentes de IA conectados", icon: "link", href: "/integraciones#asistentes-ia", linkLabel: "Ver más",
+        description: "Pregunte a Claude o ChatGPT qué lotes tienen bloqueos, qué evidencia falta o qué parcelas no tienen análisis. Conexión de solo lectura, con los mismos permisos de su usuario y revocable cuando quiera." },
     ],
   },
 
@@ -229,6 +235,9 @@ export const home: HomeContent = {
       { id: "dif-integra", title: "Interoperable", icon: "link", description: "API documentada, GeoJSON y formatos abiertos, e intercambio con GUIA/Agrocalidad. Sus datos no quedan atrapados." },
       { id: "dif-honesta", title: "Sin atajos", icon: "check", description: "Un origen desconocido sigue siendo desconocido y «sin alertas» no significa «sin deforestación». Lo que falta se convierte en tarea." },
       { id: "dif-precio", title: "Precio publicado", icon: "scale", description: "Planes según productores, parcelas y usuarios, accesibles para cooperativas y exportadores medianos." },
+      { id: "dif-ia", title: "Su trazabilidad, en su asistente de IA", icon: "link", description: "Conecte Claude o ChatGPT a Terra Link con el protocolo abierto MCP: consulte faltantes, bloqueos y pendientes en lenguaje natural. Solo lectura, con su mismo alcance, datos personales minimizados y acceso revocable. La IA ayuda a ordenar; la decisión sigue siendo de su equipo." },
+      { id: "dif-satelite", title: "Dos fuentes satelitales, sin «cubierto» inventado", icon: "globe", description: "Proveedor principal más análisis propio sobre datos abiertos, con alerta cuando no coinciden. La cobertura se calcula con un criterio versionado: si los datos no alcanzan la fecha del análisis, queda parcial." },
+      { id: "dif-custodia", title: "El origen viaja con consentimiento", icon: "route", description: "Cuando un lote pasa de una organización a otra, el origen completo solo se transfiere con el consentimiento de quien entrega y el reconocimiento de quien recibe, con huella verificable." },
     ],
   },
 
@@ -239,6 +248,7 @@ export const home: HomeContent = {
       { id: "api", text: "API REST documentada (OpenAPI) para integrar datos de trazabilidad", icon: "code" },
       { id: "excel", text: "Importación desde Excel con mapeo, vista previa y errores por fila", icon: "layers" },
       { id: "exportacion", text: "Expedientes en PDF, JSON y GeoJSON con manifiesto de versiones", icon: "download" },
+      { id: "ia", text: "Asistentes de IA (Claude y ChatGPT) conectados por MCP, de solo lectura y revocables", icon: "eye" },
       { id: "oficial", text: "Intercambio con GUIA/Agrocalidad por archivo; ERP por proyecto y envío a EUDR-IS próximamente", icon: "link" },
     ],
     cta: { id: "integrations_cta", label: "Conocer integraciones", href: "/integraciones", variant: "link", event: "INTEGRATION_CTA_CLICKED" },

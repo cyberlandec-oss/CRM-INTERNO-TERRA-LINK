@@ -1,6 +1,6 @@
 # Documentación
 
-Este repositorio contiene el sitio de marketing y el CRM interno de AG TECH EC.
+Este repositorio contiene el sitio de marketing y el CRM interno de AGRODEVEC.
 
 ## Guías maestras
 

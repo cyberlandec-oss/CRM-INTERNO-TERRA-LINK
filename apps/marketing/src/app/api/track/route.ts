@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { CRM_COOKIE, crmConfigured, sendToCrm } from "@/lib/crm/client";
-import { gpcOn, readCookie, readVisitorId, VID_COOKIE, vidCookieOptions } from "@/lib/visitor/server";
+import { CRM_COOKIE, crmConfigured, crmCookieOptions, LEGACY_CRM_COOKIE, sendToCrm } from "@/lib/crm/client";
+import { gpcOn, LEGACY_VID_COOKIE, readCookie, readVisitorId, VID_COOKIE, vidCookieOptions } from "@/lib/visitor/server";
 
 /**
  * MKT-15 · Actividad del sitio hacia el CRM. El navegador solo llama aquí con consentimiento de analítica.
- * Crea la cookie agtech_vid la primera vez y reenvía la visita firmada; si hay cookie de contacto (agtech_cid),
+ * Crea la cookie agrodevec_vid la primera vez y reenvía la visita firmada; si hay cookie de contacto (agrodevec_cid),
  * la visita queda en su ficha. Sin CRM configurado o con Global Privacy Control no se registra nada.
  */
 const TYPES = new Set(["page_view", "page_engaged", "cta"]);
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
   let visitorId = readVisitorId(request);
   const created = !visitorId;
   if (!visitorId) visitorId = crypto.randomUUID();
-  const contactToken = readCookie(request, CRM_COOKIE);
+  const contactToken = readCookie(request, CRM_COOKIE) ?? readCookie(request, LEGACY_CRM_COOKIE);
   const s = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : undefined);
   await sendToCrm("/api/ingest/web", {
     visitorId,
@@ -55,6 +55,12 @@ export async function POST(request: Request) {
   const res = new NextResponse(null, { status: 204 });
   // Se renueva en cada visita para que caduque a los 12 meses sin visitas
   res.cookies.set(VID_COOKIE, visitorId, vidCookieOptions);
+  // Migración a la marca AGRODEVEC: el identificador se conserva con el nombre nuevo y se retira el anterior
+  if (readCookie(request, LEGACY_VID_COOKIE)) res.cookies.set(LEGACY_VID_COOKIE, "", { path: "/", maxAge: 0 });
+  if (contactToken && !readCookie(request, CRM_COOKIE)) {
+    res.cookies.set(CRM_COOKIE, contactToken, crmCookieOptions);
+    res.cookies.set(LEGACY_CRM_COOKIE, "", { path: "/", maxAge: 0 });
+  }
   void created;
   return res;
 }

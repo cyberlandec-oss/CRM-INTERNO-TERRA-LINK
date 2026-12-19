@@ -78,7 +78,7 @@ export const EXTRA_TEMPLATES: DefaultTemplate[] = [
     subject: "Le damos la bienvenida: el resultado de su diagnóstico de trazabilidad",
     preheader: "Su nivel por bloque, el camino que le proponemos y el plan que mejor se ajusta a {{empresa}}.",
     body:
-      "Le damos la bienvenida a AG TECH EC. Gracias por confirmar su correo y completar el diagnóstico de trazabilidad. Este es el nivel de {{empresa}} en cada bloque:\n\n" +
+      "Le damos la bienvenida a AGRODEVEC. Gracias por confirmar su correo y completar el diagnóstico de trazabilidad. Este es el nivel de {{empresa}} en cada bloque:\n\n" +
       "{{resumen_madurez}}\n\n" +
       "**Por dónde empezar:** {{recomendacion}}\n\n" +
       "**El camino que le proponemos para incorporar Terra Link:**\n" +

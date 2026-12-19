@@ -1,4 +1,4 @@
-# AG TECH EC — Resumen maestro del proyecto de Marketing Automation y Ventas
+# AGRODEVEC — Resumen maestro del proyecto de Marketing Automation y Ventas
 
 **Estado:** diseño estratégico y funcional V1.0  
 **Fase actual:** inicio de Fase 5 — selección de herramientas  
@@ -11,7 +11,7 @@
 
 ## 1. Contexto del producto
 
-AG TECH EC se plantea como una plataforma tecnológica para cadenas agrícolas, inicialmente cacao en Ecuador, con capacidades relacionadas con:
+AGRODEVEC se plantea como una plataforma tecnológica para cadenas agrícolas, inicialmente cacao en Ecuador, con capacidades relacionadas con:
 
 - Trazabilidad.
 - Productores y proveedores.
@@ -631,7 +631,7 @@ DESPUÉS
 
 Continuar directamente con:
 
-> «Continuemos con Fase 5. Investiga y compara las herramientas actuales contra los 14 requisitos de AG TECH EC, considerando los escenarios Lean/MVP, Growth y Enterprise-ready. No selecciones por popularidad: identifica capacidades reales, restricciones, precios, gaps críticos, integraciones necesarias y coste/complexity total. Compara Suite única vs Stack integrado vs Arquitectura híbrida y termina proponiendo la arquitectura tecnológica para V1.0 y su ruta de escalabilidad.»
+> «Continuemos con Fase 5. Investiga y compara las herramientas actuales contra los 14 requisitos de AGRODEVEC, considerando los escenarios Lean/MVP, Growth y Enterprise-ready. No selecciones por popularidad: identifica capacidades reales, restricciones, precios, gaps críticos, integraciones necesarias y coste/complexity total. Compara Suite única vs Stack integrado vs Arquitectura híbrida y termina proponiendo la arquitectura tecnológica para V1.0 y su ruta de escalabilidad.»
 
 ## 45. Checkpoint consolidado
 

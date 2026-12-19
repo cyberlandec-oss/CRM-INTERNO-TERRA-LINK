@@ -25,7 +25,7 @@ export default async function ChangePasswordPage({ searchParams }: PageProps<"/c
   return (
     <main className="auth">
       <div className="auth-card">
-        <div className="brand-dark">AG TECH EC</div>
+        <div className="brand-dark">AGRODEVEC</div>
         <div className="brand-sub">{user.mustChangePassword ? "Antes de continuar, elija una contraseña personal." : "Cambiar contraseña"}</div>
         <form action={changeAction} className="stack">
           <div className="field">

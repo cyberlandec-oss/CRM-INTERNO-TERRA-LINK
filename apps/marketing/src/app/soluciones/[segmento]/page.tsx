@@ -22,7 +22,7 @@ export async function generateMetadata(props: PageProps<"/soluciones/[segmento]"
   if (!page) return {};
   const url = `/soluciones/${page.id}`;
   return {
-    title: { absolute: `${page.meta.title} · AG TECH EC` },
+    title: { absolute: `${page.meta.title} · AGRODEVEC` },
     description: page.meta.description,
     alternates: { canonical: url },
     openGraph: { title: page.meta.title, description: page.meta.description, url },

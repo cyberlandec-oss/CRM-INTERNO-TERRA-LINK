@@ -6,8 +6,8 @@
 
 | Recurso | Archivo | Landing | Etapa |
 |---|---|---|---|
-| Checklist de preparación EUDR | `public/recursos/archivos/checklist-preparacion-eudr-agtech-ec.pdf` (5 págs.) | `/recursos/checklist-eudr` | TOFU → MOFU |
-| Guía práctica de trazabilidad | `public/recursos/archivos/guia-practica-trazabilidad-agtech-ec.pdf` (6 págs.) | `/recursos/guia-trazabilidad` | TOFU |
+| Checklist de preparación EUDR | `public/recursos/archivos/checklist-preparacion-eudr-agrodevec.pdf` (5 págs.) | `/recursos/checklist-eudr` | TOFU → MOFU |
+| Guía práctica de trazabilidad | `public/recursos/archivos/guia-practica-trazabilidad-agrodevec.pdf` (6 págs.) | `/recursos/guia-trazabilidad` | TOFU |
 
 Índice de recursos: `/recursos`. Fuentes HTML de los PDF: `docs/web/recursos-src/` (editar ahí y volver a generar).
 

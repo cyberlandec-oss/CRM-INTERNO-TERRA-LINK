@@ -16,7 +16,7 @@ export default function BlogIndex() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: "Blog de AG TECH EC",
+    name: "Blog de AGRODEVEC",
     url: `${site.url}/blog`,
     blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${site.url}/blog/${p.slug}`, datePublished: p.date })),
   };

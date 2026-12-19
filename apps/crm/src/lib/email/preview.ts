@@ -16,7 +16,7 @@ export const SAMPLE_VARS: Record<string, string> = {
   solucion: "exportadores",
   recurso: "Checklist de preparación EUDR",
   el_recurso: "el Checklist de preparación EUDR",
-  url_recurso: "/recursos/archivos/checklist-preparacion-eudr-agtech-ec.pdf",
+  url_recurso: "/recursos/archivos/checklist-preparacion-eudr-agrodevec.pdf",
   url_preferencias: `${env.publicUrl}/preferencias?t=EJEMPLO`,
   url_whatsapp: "https://wa.me/593987781303",
   responsable: "[Responsable]",

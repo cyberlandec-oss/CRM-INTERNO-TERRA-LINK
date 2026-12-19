@@ -1,5 +1,5 @@
 % MKT-14 · CRM interno: scoring, workflows de correo y dashboards
-%% Sistema construido el 7-10-2026 en apps/crm · implementa MKT-00 a MKT-08 · uso interno del personal de AG TECH EC
+%% Sistema construido el 7-10-2026 en apps/crm · implementa MKT-00 a MKT-08 · uso interno del personal de AGRODEVEC
 
 ## Resumen
 
@@ -62,7 +62,7 @@ El CRM interno reemplaza la herramienta externa que MKT-09 proponía evaluar. Re
 
 ## 2.2 Actividad en el sitio con cookies (18-10-2026)
 
-Con el permiso de analítica, la cookie propia `agtech_vid` registra las páginas visitadas. Al confirmar un formulario, el recorrido previo se une al contacto, se completa el primer toque y, si vio producto en los 7 días previos, suma `PRODUCT_VIEWED`. Después, cada vuelta al sitio cuenta como engagement significativo (0 puntos) y las lecturas de contenido quedan en la ficha. Las páginas de alta intención en 2 días distintos y las visitas de leads sin atender generan avisos. Hay tarjetas nuevas en las fichas de contacto, de handoff y de cuenta, la pestaña «Sitio y contenido» se rehízo y se agregó Configuración → Sitio web y cookies. Detalle en **MKT-15**.
+Con el permiso de analítica, la cookie propia `agrodevec_vid` registra las páginas visitadas. Al confirmar un formulario, el recorrido previo se une al contacto, se completa el primer toque y, si vio producto en los 7 días previos, suma `PRODUCT_VIEWED`. Después, cada vuelta al sitio cuenta como engagement significativo (0 puntos) y las lecturas de contenido quedan en la ficha. Las páginas de alta intención en 2 días distintos y las visitas de leads sin atender generan avisos. Hay tarjetas nuevas en las fichas de contacto, de handoff y de cuenta, la pestaña «Sitio y contenido» se rehízo y se agregó Configuración → Sitio web y cookies. Detalle en **MKT-15**.
 
 **Motor de prioridad (MKT-00 §7).** En cada cambio el sistema decide el workflow activo: suprimido → STOP · handoff u oportunidad abiertos → WF-04 · cuenta Tier 1 con estrategia ABM activa → WF-05 · MQL → WF-03 · lead con opt-in → WF-02 · re-engagement → WF-06. Una condición superior pausa la inferior; cuando desaparece, la inferior se reanuda.
 
@@ -130,7 +130,7 @@ Con el permiso de analítica, la cookie propia `agtech_vid` registra las página
 | Conversión y SLA | Mediana al primer contacto, cumplimiento del SLA, no asistencia, solicitud → demo, handoffs por estado, oportunidades por etapa, motivos de pérdida, funciones faltantes |
 | ABM | Embudo por cuentas (nunca mezclado con leads), tabla de Tier 1 con alerta de 21 días |
 | Consentimiento y calidad | Opt-in, suprimidos, solicitudes LOPDP, leads sin UTM, duplicados, correos confirmados, errores de envío |
-| Sitio y contenido | Con la cookie agtech_vid (MKT-15): visitante → lead, recorrido hasta el formulario, canal de la primera visita, páginas de entrada, contenido que asiste la conversión, blog y recursos, aceptación de cookies y páginas de producto |
+| Sitio y contenido | Con la cookie agrodevec_vid (MKT-15): visitante → lead, recorrido hasta el formulario, canal de la primera visita, páginas de entrada, contenido que asiste la conversión, blog y recursos, aceptación de cookies y páginas de producto |
 
 Filtros: periodo, segmento, fuente y campaña. Se excluyen los contactos de prueba y, en Inbound, las campañas `abm_%`.
 
@@ -139,7 +139,7 @@ Filtros: periodo, segmento, fuente y campaña. Se excluyen los contactos de prue
 - `MARKETING_SUPPRESSED` detiene todo correo de marketing; los mensajes sobre una solicitud en curso (por ejemplo, la demo pedida) siguen siendo posibles.
 - Con solo escribir su correo en el sitio, una persona puede darse de baja o pedir «solo recursos»; volver a recibir todo exige su enlace personal.
 - Derechos: registro de solicitudes con plazo de 15 días, exportación de datos en JSON (acceso y portabilidad) y eliminación definitiva (solo superusuario, queda en la auditoría).
-- Se actualizaron la política de privacidad (CRM propio y puntuación interna) y la de cookies (`agtech_cid`, usada solo con cookies analíticas).
+- Se actualizaron la política de privacidad (CRM propio y puntuación interna) y la de cookies (`agrodevec_cid`, usada solo con cookies analíticas).
 
 # 8. Lo que el CRM no hace todavía
 

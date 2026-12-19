@@ -1,6 +1,6 @@
 # Marketing y ventas
 
-Monorepo de AG TECH EC para el sitio de marketing y el CRM interno de gestión comercial.
+Monorepo de AGRODEVEC para el sitio de marketing y el CRM interno de gestión comercial.
 
 ## Aplicaciones
 

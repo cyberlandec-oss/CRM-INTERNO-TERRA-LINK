@@ -63,12 +63,12 @@ export const SOLUTION_SLUG: Record<string, string> = {
 export const RESOURCES: Record<string, { title: string; pdf: string; landing: string }> = {
   "checklist-eudr": {
     title: "Checklist de preparación EUDR",
-    pdf: "/recursos/archivos/checklist-preparacion-eudr-agtech-ec.pdf",
+    pdf: "/recursos/archivos/checklist-preparacion-eudr-agrodevec.pdf",
     landing: "/recursos/checklist-eudr",
   },
   "guia-trazabilidad": {
     title: "Guía práctica de trazabilidad",
-    pdf: "/recursos/archivos/guia-practica-trazabilidad-agtech-ec.pdf",
+    pdf: "/recursos/archivos/guia-practica-trazabilidad-agrodevec.pdf",
     landing: "/recursos/guia-trazabilidad",
   },
 };

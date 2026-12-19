@@ -26,7 +26,7 @@ const devAdapter: Adapter = (payload) => {
   if (process.env.NODE_ENV !== "production") console.info("[analytics]", payload.event_name, payload);
 };
 
-/** MKT-15: clics en CTA y señales de interés hacia el CRM (cookie agtech_vid; el sitio ya comprobó el permiso). */
+/** MKT-15: clics en CTA y señales de interés hacia el CRM (cookie agrodevec_vid; el sitio ya comprobó el permiso). */
 const CRM_EVENTS = new Set(["CTA_CLICKED", "DEMO_CTA_CLICKED", "DIAGNOSIS_CTA_CLICKED", "SOLUTION_SELECTED", "RESOURCE_SELECTED", "INTEGRATION_CTA_CLICKED", "WHATSAPP_CLICKED", "DIAGNOSIS_STARTED", "FAQ_OPENED", "PLATFORM_EXPLORED", "EUDR_CONTENT_EXPLORED"]);
 const crmAdapter: Adapter = (payload) => {
   if (CRM_EVENTS.has(payload.event_name)) trackCta(payload.event_name, payload.cta_id);

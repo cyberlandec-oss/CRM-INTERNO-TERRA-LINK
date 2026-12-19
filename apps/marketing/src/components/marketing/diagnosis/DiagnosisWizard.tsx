@@ -11,7 +11,7 @@ import { validateLead, type FieldErrors, type FieldName, type LeadInput } from "
 import { getAttribution } from "@/lib/attribution/utm";
 import { track } from "@/lib/analytics/track";
 
-const DRAFT_KEY = "agtech.diagnosis.draft";
+const DRAFT_KEY = "agrodevec.diagnosis.draft";
 const CONTACT_STEP = BLOCKS.length + 1;
 const FIELD_ORDER: FieldName[] = ["firstName", "lastName", "company", "jobTitle", "email", "companyType", "market", "traceabilityStatus", "consent"];
 

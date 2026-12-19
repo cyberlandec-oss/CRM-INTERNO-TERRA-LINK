@@ -1,4 +1,4 @@
-# CRM interno AG TECH EC
+# CRM interno AGRODEVEC
 
 Aplicación interna para gestionar contactos, cuentas, campañas, oportunidades, tareas comerciales, consentimiento y métricas.
 

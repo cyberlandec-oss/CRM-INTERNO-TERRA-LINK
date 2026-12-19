@@ -1,7 +1,7 @@
 import { capabilityPosts } from "./blog-capacidades";
 
 /**
- * Blog de AG TECH EC. Artículos educativos (TOFU/MOFU) del calendario MKT-10.
+ * Blog de AGRODEVEC. Artículos educativos (TOFU/MOFU) del calendario MKT-10.
  * Reglas: citar fuentes oficiales para fechas y clasificaciones; sin lenguaje de certificación;
  * revisar las fechas del EUDR antes de cada actualización.
  */

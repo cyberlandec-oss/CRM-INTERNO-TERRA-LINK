@@ -120,7 +120,7 @@ export async function confirmPending(token: string): Promise<ConfirmResult> {
     const [c] = await db.select({ id: contacts.id, accountId: contacts.accountId, verified: contacts.emailVerifiedAt }).from(contacts).where(eq(contacts.id, result.contactId));
     if (c && !c.verified) await db.update(contacts).set({ emailVerifiedAt: now }).where(eq(contacts.id, c.id));
     await recordEvent({ contactId: result.contactId, accountId: c?.accountId ?? null, type: "EMAIL_VERIFIED", source: "site", dedupeKey: `${p.requestId}:verified`, data: { form: row.kind } });
-    // MKT-15: une el recorrido previo en el sitio (cookie agtech_vid, solo si aceptó analítica)
+    // MKT-15: une el recorrido previo en el sitio (cookie agrodevec_vid, solo si aceptó analítica)
     const vid = (p.lead as { visitorId?: string }).visitorId;
     if (vid) await linkVisitor(vid, result.contactId).catch((e) => console.error(JSON.stringify({ level: "error", msg: "link_visitor_failed", error: String(e) })));
     const [done] = await db.update(pendingSubmissions).set({ contactId: result.contactId }).where(eq(pendingSubmissions.id, row.id)).returning();
@@ -179,7 +179,7 @@ async function sendVerification(row: PendingSubmission, token: string): Promise<
   const masked = (s: string) => s.split(token).join("[enlace de un solo uso]");
   const [msg] = await db.insert(emailMessages).values({ toEmail: row.email, templateKey: "vf1", workflow: "WF-01", transactional: true, subject: rendered.subject, html: masked(rendered.html), text: masked(rendered.text), status: "QUEUED" }).returning({ id: emailMessages.id });
   try {
-    const res = await deliver({ to: row.email, fromName: `${general.senderName} · AG TECH EC`, replyTo: general.replyTo, subject: rendered.subject, html: rendered.html, text: rendered.text });
+    const res = await deliver({ to: row.email, fromName: `${general.senderName} · AGRODEVEC`, replyTo: general.replyTo, subject: rendered.subject, html: rendered.html, text: rendered.text });
     await db.update(emailMessages).set({ status: res.status, sentAt: new Date(), providerId: res.providerId }).where(eq(emailMessages.id, msg.id));
     return { status: res.status, testLink: res.status === "OUTBOX" && exposeTestLinks() ? url : null };
   } catch (e) {

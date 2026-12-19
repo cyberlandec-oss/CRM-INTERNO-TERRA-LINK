@@ -1,9 +1,9 @@
 module.exports = {
   apps: [
     {
-      name: 'agtech-crm',
+      name: 'agrodevec-crm',
       script: 'npm',
-      args: 'run start --workspace=@agtech/crm',
+      args: 'run start --workspace=@agrodevec/crm',
       cwd: __dirname,
       instances: 1,
       autorestart: true,
@@ -15,9 +15,9 @@ module.exports = {
       log_date_format: 'YYYY-MM-DD HH:mm:ss',
     },
     {
-      name: 'agtech-marketing',
+      name: 'agrodevec-marketing',
       script: 'npm',
-      args: 'run start --workspace=@agtech/marketing',
+      args: 'run start --workspace=@agrodevec/marketing',
       cwd: __dirname,
       instances: 1,
       autorestart: true,

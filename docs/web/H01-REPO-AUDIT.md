@@ -150,7 +150,7 @@ Flujo comercial de H01 contra el modelo real (`schema.prisma`, `docs/architectur
 | DEC-01 | Supuesto: `web/` separada | ✅ **Aprobada:** `apps/marketing` en el monorepo (opción A) |
 | DEC-06 | Supuesto: Tailwind si no hay nada | **No hay Tailwind.** Propuesta: CSS Modules + tokens CSS del brand book (cero dependencias nuevas). Tailwind sigue siendo opción si el equipo lo prefiere |
 | DEC-07 | Integraciones desconocidas | Verificado: API REST documentada (JWT), export JSON/GeoJSON/PDF, KDE/CTE base. S10 se puede publicar con esos tres puntos |
-| **DEC-09** | — | ✅ **Resuelta por el brand book (§11):** AG TECH EC firma el sitio; Terra Link es la plataforma. Pendiente de ratificación legal |
+| **DEC-09** | — | ✅ **Resuelta por el brand book (§11):** AGRODEVEC firma el sitio; Terra Link es la plataforma. Pendiente de ratificación legal |
 | **DEC-10** | — | **Propuesta:** `agtech.ec` (sitio público, según brand book) y subdominio para la plataforma; falta confirmar registro y destino de “Iniciar sesión” |
 
 ---

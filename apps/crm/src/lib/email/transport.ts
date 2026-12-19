@@ -82,7 +82,7 @@ export function buildIcs(opts: { uid: string; start: Date; minutes: number; titl
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//AG TECH EC//CRM//ES",
+    "PRODID:-//AGRODEVEC//CRM//ES",
     "METHOD:REQUEST",
     "BEGIN:VEVENT",
     `UID:${opts.uid}@agtech.ec`,
@@ -93,7 +93,7 @@ export function buildIcs(opts: { uid: string; start: Date; minutes: number; titl
     `DESCRIPTION:${escIcs(opts.description)}`,
     opts.url ? `LOCATION:${escIcs(opts.url)}` : "",
     opts.url ? `URL:${opts.url}` : "",
-    opts.organizerEmail ? `ORGANIZER;CN=AG TECH EC:mailto:${opts.organizerEmail}` : "",
+    opts.organizerEmail ? `ORGANIZER;CN=AGRODEVEC:mailto:${opts.organizerEmail}` : "",
     `ATTENDEE;ROLE=REQ-PARTICIPANT;RSVP=TRUE:mailto:${opts.attendeeEmail}`,
     "END:VEVENT",
     "END:VCALENDAR",

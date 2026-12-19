@@ -16,14 +16,14 @@ export async function GET(_req: Request, ctx: RouteContext<"/contactos/[id]/expo
   void _t;
   const data = {
     exportado: new Date().toISOString(),
-    responsable: "AG TECH EC",
+    responsable: "AGRODEVEC",
     perfil: profile,
     eventos: await db.select({ tipo: events.type, fecha: events.occurredAt, origen: events.source, datos: events.data }).from(events).where(eq(events.contactId, id)).orderBy(desc(events.occurredAt)),
     diagnosticos: await db.select().from(diagnoses).where(eq(diagnoses.contactId, id)),
     correos: await db.select({ asunto: emailMessages.subject, fecha: emailMessages.createdAt, estado: emailMessages.status, plantilla: emailMessages.templateKey }).from(emailMessages).where(eq(emailMessages.contactId, id)),
     actividades: await db.select({ tipo: activities.type, resultado: activities.outcome, detalle: activities.body, fecha: activities.at }).from(activities).where(eq(activities.contactId, id)),
     navegacion_en_el_sitio: {
-      nota: "Registrada con la cookie agtech_vid solo tras aceptar las cookies analíticas (MKT-15).",
+      nota: "Registrada con la cookie agrodevec_vid solo tras aceptar las cookies analíticas (MKT-15).",
       visitantes: await db.select({ primera_visita: visitors.firstSeenAt, ultima_visita: visitors.lastSeenAt, primer_toque: visitors.firstTouch, dispositivo: visitors.device }).from(visitors).where(eq(visitors.contactId, id)),
       paginas: await db.select({ fecha: webEvents.occurredAt, tipo: webEvents.type, pagina: webEvents.path, segundos: webEvents.seconds, desplazamiento: webEvents.scroll }).from(webEvents).where(eq(webEvents.contactId, id)).orderBy(desc(webEvents.occurredAt)),
     },

@@ -16,7 +16,7 @@ export async function generateMetadata(props: PageProps<"/recursos/[recurso]">):
   const page = resources[recurso];
   if (!page) return {};
   return {
-    title: { absolute: `${page.meta.title} · AG TECH EC` },
+    title: { absolute: `${page.meta.title} · AGRODEVEC` },
     description: page.meta.description,
     alternates: { canonical: `/recursos/${page.id}` },
     openGraph: { title: page.meta.title, description: page.meta.description, url: `/recursos/${page.id}` },

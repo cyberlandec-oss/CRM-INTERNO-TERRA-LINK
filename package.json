@@ -1,18 +1,18 @@
 {
-  "name": "agtech-marketing-sales",
+  "name": "agrodevec-marketing-sales",
   "version": "0.1.0",
   "private": true,
-  "description": "Marketing, ventas y CRM interno para AG TECH EC",
+  "description": "Marketing, ventas y CRM interno para AGRODEVEC",
   "workspaces": [
     "apps/*"
   ],
   "scripts": {
-    "dev:marketing": "npm run dev --workspace=@agtech/marketing",
-    "build:marketing": "npm run build --workspace=@agtech/marketing",
+    "dev:marketing": "npm run dev --workspace=@agrodevec/marketing",
+    "build:marketing": "npm run build --workspace=@agrodevec/marketing",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "dev:crm": "npm run dev --workspace=@agtech/crm",
-    "build:crm": "npm run build --workspace=@agtech/crm",
-    "test:crm": "npm run test --workspace=@agtech/crm"
+    "dev:crm": "npm run dev --workspace=@agrodevec/crm",
+    "build:crm": "npm run build --workspace=@agrodevec/crm",
+    "test:crm": "npm run test --workspace=@agrodevec/crm"
   },
   "engines": {
     "node": ">=22.13.0"

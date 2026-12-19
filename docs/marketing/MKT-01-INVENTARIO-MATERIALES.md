@@ -37,7 +37,7 @@ Además, revisando el plan contra el sitio aparecen **6 inconsistencias** que co
 
 | Material | Estado | Dónde |
 |---|---|---|
-| Brand book AG TECH EC + manual Terra Link | ✅ | Pendiente: SVG maestros y cotejo del isotipo |
+| Brand book AGRODEVEC + manual Terra Link | ✅ | Pendiente: SVG maestros y cotejo del isotipo |
 | Home H01 y landings de solución (4 + índice) | ✅ | Sitio y vista previa |
 | Páginas Plataforma, EUDR, Integraciones, Nosotros | ✅ | `/plataforma`, `/eudr`, `/integraciones`, `/nosotros` (Nosotros sin nombres ni cifras hasta recibir datos) |
 | Política de privacidad (LOPDP) + aviso en todos los formularios | ✅ borrador | `/privacidad` · pendiente razón social, RUC, correo de privacidad y revisión legal |

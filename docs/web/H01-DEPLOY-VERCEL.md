@@ -1,6 +1,6 @@
 # Despliegue de `apps/marketing` en Vercel
 
-**Sitio:** AG TECH EC (Home H01) · **Dominio:** `agtech.ec`
+**Sitio:** AGRODEVEC (Home H01) · **Dominio:** `agtech.ec`
 **Repositorio:** `github.com/cyberlandec-oss/TERRA-LINK-EUDR` · **Carpeta de la app:** `apps/marketing`
 
 La configuración de build ya está en `apps/marketing/vercel.json`: instala solo las dependencias de la app de marketing (42 paquetes, unos 10 s) y ejecuta `next build`. Esto se probó en una copia del monorepo con el `package-lock.json` actualizado.
@@ -15,7 +15,7 @@ Desde la raíz del repositorio:
 git checkout -b feat/h01-marketing-home
 git add apps/marketing package.json package-lock.json docs/web
 git status          # revisar que no entren .env, node_modules ni .next
-git commit -m "feat(marketing): Home H01 de AG TECH EC en apps/marketing"
+git commit -m "feat(marketing): Home H01 de AGRODEVEC en apps/marketing"
 git push -u origin feat/h01-marketing-home
 ```
 
@@ -43,7 +43,7 @@ Abrir un Pull Request hacia `main` y fusionarlo cuando el CI pase. El job `typec
 
 ## 3. Verificar en la URL `.vercel.app`
 
-- [ ] La Home carga y el título es “Trazabilidad y evidencia para cadenas de cacao · AG TECH EC”.
+- [ ] La Home carga y el título es “Trazabilidad y evidencia para cadenas de cacao · AGRODEVEC”.
 - [ ] El menú móvil abre y cierra; las pestañas de segmentos cambian.
 - [ ] “Solicitar una demostración” lleva a `/demo` conservando `?utm_source=...`.
 - [ ] Enviar el formulario de demo muestra “Gracias. Recibimos su solicitud.”

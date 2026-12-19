@@ -1,4 +1,4 @@
-# H01-WIREFRAME — Home AG TECH EC
+# H01-WIREFRAME — Home AGRODEVEC
 
 **Fase:** Marketing Web / Funnel V1
 **Documentos padre:** H01 · H01-BACKLOG-DETAIL
@@ -105,13 +105,13 @@ Los textos que aparecen aquí son **provisionales** y sirven para dimensionar es
 **Desktop (lg+)**
 ```
 ┌──────────────────────────────────────────────────────────────────┐
-│ [WORDMARK AG TECH EC] Plataforma Soluciones▾ EUDR Recursos▾      │
+│ [WORDMARK AGRODEVEC] Plataforma Soluciones▾ EUDR Recursos▾      │
 │                     Nosotros  Contacto           [ Solicitar demo ]│
 └──────────────────────────────────────────────────────────────────┘
  alto 72 px · sticky · sombra suave al hacer scroll > 8 px
 ```
 
-**Logo:** wordmark corporativo AG TECH EC (SVG maestro), enlaza a `/`. El lockup TERRA LINK no va en el header.
+**Logo:** wordmark corporativo AGRODEVEC (SVG maestro), enlaza a `/`. El lockup TERRA LINK no va en el header.
 
 **Desplegables (lg+)**
 - `Soluciones▾` → Exportadores y procesadores · Acopio y cooperativas · Compradores internacionales · Empresas multinacionales
@@ -166,7 +166,7 @@ Menú abierto (pantalla completa):
 │                                                              │
 │  [ Solicitar una demostración ]  ( Evaluar mi trazabilidad ) │
 │                                                              │
-│  Línea de marca: [AG TECH EC presenta Terra Link,            │
+│  Línea de marca: [AGRODEVEC presenta Terra Link,            │
 │  su plataforma de trazabilidad…]                             │
 └──────────────────────────────────────────────────────────────┘
  columnas 7/5 · texto alineado a la izquierda
@@ -227,7 +227,7 @@ Menú abierto (pantalla completa):
 **Desktop**
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│   [LOCKUP TERRA LINK] · Plataforma de AG TECH EC  (eyebrow)  │
+│   [LOCKUP TERRA LINK] · Plataforma de AGRODEVEC  (eyebrow)  │
 │          H2 (centrado)                                       │
 │   Terra Link conecta la información desde el origen          │
 │                hasta la exportación.                         │
@@ -242,7 +242,7 @@ Menú abierto (pantalla completa):
 **Móvil:** flujo vertical (nodos apilados con conector ↓), sin scroll horizontal.
 
 **Reglas**
-- Primera mención de **Terra Link** en la página; el lockup puede aparecer aquí, separado del wordmark AG TECH EC (no fusionar).
+- Primera mención de **Terra Link** en la página; el lockup puede aparecer aquí, separado del wordmark AGRODEVEC (no fusionar).
 - Sin interacción; es una vista conceptual. La interacción se reserva para S08 (evitar duplicar).
 - Nodo “Evidencia/Riesgo” diferenciado visualmente (capa transversal, no un paso físico).
 - Bloqueante: cada nodo debe validarse contra el modelo Terra Link (T014) antes de publicar.
@@ -396,7 +396,7 @@ Estructura semántica: `<ol>` con 4 `<li>`; el número es decorativo (`aria-hidd
 │                                                              │
 │              [ Evaluar mi preparación ]                      │
 │                                                              │
-│ ⓘ AG TECH EC ayuda a organizar la información necesaria      │
+│ ⓘ AGRODEVEC ayuda a organizar la información necesaria      │
 │   para procesos de debida diligencia. No sustituye la        │
 │   evaluación del operador ni constituye una certificación.   │
 └──────────────────────────────────────────────────────────────┘
@@ -501,15 +501,15 @@ Estructura semántica: `<ol>` con 4 `<li>`; el número es decorativo (`aria-hidd
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│ [WORDMARK AG TECH EC]  Plataforma     Soluciones   Recursos  │
+│ [WORDMARK AGRODEVEC]  Plataforma     Soluciones   Recursos  │
 │ [1 línea descriptiva]  Cómo funciona  Exportadores Checklist │
 │                        Capacidades    Acopiadores  Guía      │
 │ [Contacto: email]      Integraciones  Cooperativas Todos     │
 │ [Ciudad, Ecuador]                     Compradores            │
 │                                                              │
 │ ──────────────────────────────────────────────────────────── │
-│ Terra Link es la plataforma de trazabilidad de AG TECH EC.   │
-│ © 2026 AG TECH EC · Privacidad · Cookies · Preferencias de   │
+│ Terra Link es la plataforma de trazabilidad de AGRODEVEC.   │
+│ © 2026 AGRODEVEC · Privacidad · Cookies · Preferencias de   │
 │ cookies · [redes sociales verificadas]                       │
 └──────────────────────────────────────────────────────────────┘
  4 col (lg) · 2 col (md) · acordeón o lista (sm)
@@ -563,7 +563,7 @@ Todos los clics emiten además `CTA_CLICKED`. `HOME_VIEWED` se emite una vez al 
 
 | Asset | Sección | Tipo | Responsable | Bloquea |
 |---|---|---|---|---|
-| Wordmark AG TECH EC (SVG maestro) | header, footer | SVG | Marketing | S1 (placeholder) / publicación |
+| Wordmark AGRODEVEC (SVG maestro) | header, footer | SVG | Marketing | S1 (placeholder) / publicación |
 | Lockup e isotipo TERRA LINK (SVG maestros, cotejados) | S04, visuales | SVG | Marketing | S1 (placeholder) / publicación |
 | Favicons 16/32/48, Apple 180, PWA 192/512 | global | PNG/ICO/SVG | Marketing | S3 |
 | Mini-diagrama hero | S02 | SVG | Diseño | S1 |

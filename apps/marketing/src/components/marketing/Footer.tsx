@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/content/marketing/site";
-import { AgTechWordmark } from "@/components/ui/BrandMarks";
+import { AgrodevecWordmark } from "@/components/ui/BrandMarks";
 import { ConsentPreferencesButton } from "./ConsentBanner";
 import { WHATSAPP, whatsappHref } from "@/lib/contact/whatsapp";
 import { OFFICE } from "@/lib/contact/office";
@@ -13,7 +13,7 @@ export function Footer() {
       <div className="container">
         <div className="site-footer__grid">
           <div className="site-footer__brand">
-            <AgTechWordmark inverse />
+            <AgrodevecWordmark inverse />
             <p>{site.footer.tagline}</p>
             <p>{site.footer.platformLine}</p>
             <address className="site-footer__contact">
@@ -41,7 +41,7 @@ export function Footer() {
           ))}
         </div>
         <div className="site-footer__legal">
-          <span>© {year} AG TECH EC</span>
+          <span>© {year} AGRODEVEC</span>
           {site.footer.legal.map((link) => (
             <Link key={link.href} href={link.href}>
               {link.label}

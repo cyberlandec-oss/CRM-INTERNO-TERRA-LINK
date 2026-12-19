@@ -47,7 +47,7 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
     hero: {
       eyebrow: "Plataforma Terra Link",
       title: "Toda la cadena del cacao en un solo registro, de la parcela al embarque.",
-      subtitle: "Terra Link es la plataforma de trazabilidad de AG TECH EC. Conecta al técnico de campo, la báscula, la planta, el equipo de cumplimiento y el comprador en Europa sobre un mismo registro de origen, evidencia y riesgo.",
+      subtitle: "Terra Link es la plataforma de trazabilidad de AGRODEVEC. Conecta al técnico de campo, la báscula, la planta, el equipo de cumplimiento y el comprador en Europa sobre un mismo registro de origen, evidencia y riesgo.",
       ctas: [demo("plat_hero"), diag("plat_hero")],
     },
     blocks: [
@@ -132,6 +132,9 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
           "Expediente en PDF, JSON y GeoJSON, portal del comprador y pasaporte QR.",
           "Simulador, histórico y alertas, perfil jurídico de Ecuador e intercambio con GUIA/Agrocalidad.",
           "Precio, prima y pagos por entrega, indicadores de proveedores, API REST v1 y auditoría.",
+          "Importación de parcelas desde GeoJSON, KML/KMZ, Shapefile, GeoPackage y Excel/CSV con coordenadas X/Y.",
+          "Traspasos de lotes entre organizaciones con origen consentido y reconocido.",
+          "Doble lectura satelital con alerta de discrepancia y asistentes de IA conectados en solo lectura.",
         ],
         notIncluded: [
           "Próximamente: envío directo de la declaración al sistema europeo EUDR-IS/TRACES.",
@@ -276,8 +279,8 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
     path: "/integraciones",
     label: "Integraciones",
     meta: {
-      title: "Integraciones de Terra Link: API REST, exportación y auditoría",
-      description: "API REST v1 documentada en OpenAPI, exportación en PDF, JSON y GeoJSON, datos aislados por organización y registro de auditoría.",
+      title: "Integraciones de Terra Link: API REST, asistentes de IA, satélite y exportación",
+      description: "API REST v1 documentada en OpenAPI, asistentes de IA conectados por MCP en solo lectura, doble lectura satelital, exportación en PDF, JSON y GeoJSON y registro de auditoría.",
     },
     hero: {
       eyebrow: "Integraciones",
@@ -298,7 +301,39 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
           { icon: "users", title: "Portal del comprador", text: "Acceso del comprador a lotes y embarques concedidos, con vencimiento, revocación y descarga identificada." },
           { icon: "pin", title: "GUIA/Agrocalidad", text: "Intercambio por archivo con mapeo, conciliación y registro de cada intercambio, sin sobrescribir evidencia validada." },
           { icon: "globe", title: "Proveedor satelital sustituible", text: "El análisis de cobertura guarda proveedor, conjunto de datos, fecha y método; si el proveedor falla, el caso queda pendiente, no aprobado." },
+          { icon: "eye", title: "Asistentes de IA (MCP)", text: "Claude y ChatGPT consultan su información de Terra Link en solo lectura, con los permisos de su usuario y acceso revocable." },
+          { icon: "plot", title: "Archivos de mapas", text: "Parcelas desde GeoJSON, KML/KMZ, Shapefile, GeoPackage o Excel/CSV con coordenadas X/Y, con vista previa y errores antes de guardar." },
+          { icon: "route", title: "Traspasos entre organizaciones", text: "Lotes que pasan de la cooperativa a la exportadora con oferta, aceptación y recepción; el origen viaja solo con consentimiento y reconocimiento." },
         ],
+      },
+      {
+        kind: "detail", id: "asistentes-ia", tone: "marfil", icon: "eye", eyebrow: "Nuevo · Asistentes de IA", title: "Pregúntele a su asistente de IA qué le falta a cada lote",
+        paragraphs: [
+          "Terra Link incluye un conector basado en el Model Context Protocol (MCP), el estándar abierto con el que Claude, ChatGPT y otros asistentes se conectan a herramientas externas. Con él, su asistente consulta productores, parcelas, lotes, embarques, evidencia, riesgo y expedientes, y le responde en lenguaje natural.",
+          "Sirve para preguntas como «¿qué lotes de este mes no pueden pasar a listo y por qué?», «¿qué parcelas no tienen análisis satelital?» o «prepárame un resumen de pendientes para la reunión con el comprador».",
+        ],
+        bullets: [
+          "Solo lectura: el asistente no crea, modifica ni aprueba nada.",
+          "Mismo alcance que su usuario: ve solo lo que usted ya puede ver en su organización.",
+          "Datos personales minimizados: los productores se identifican por código, sin nombre, cédula, teléfono ni coordenadas exactas de la finca.",
+          "Revocable en cualquier momento desde Cuenta → Asistentes de IA; la autorización y su retiro quedan en la auditoría.",
+          "Claude Desktop: extensión que se instala en un paso con un token personal de solo lectura.",
+          "Claude.ai y ChatGPT en la web: conexión con autorización en su navegador (OAuth 2.1), sin compartir contraseñas.",
+        ],
+        terraLink: "La IA ayuda a ordenar y encontrar faltantes; no decide. Un riesgo, un expediente «listo» o una conclusión regulatoria siguen requiriendo la evidencia, las reglas vigentes y la revisión de una persona autorizada.",
+      },
+      {
+        kind: "detail", id: "satelite", tone: "blanco", icon: "globe", eyebrow: "Nuevo · Satélite", title: "Dos lecturas satelitales de cada parcela, y una alerta cuando no coinciden",
+        paragraphs: [
+          "El proveedor principal (Whisp, la herramienta abierta de evaluación de riesgo de deforestación) entrega su resultado para cada parcela. Terra Link añade un análisis propio sobre datos abiertos de cobertura y pérdida de bosque (Hansen Global Forest Change y JRC GFC2020) y compara ambos.",
+        ],
+        bullets: [
+          "Si uno ve pérdida de bosque después de 2020 y el otro no, la parcela pasa a revisión humana.",
+          "Cada análisis guarda conjunto de datos, versión, fecha, método y regla de borde aplicada.",
+          "La cobertura se calcula con un criterio versionado: si los datos no llegan a la fecha del análisis, el resultado queda «parcial», nunca «cubierto».",
+          "Una persona con permiso evalúa si la evidencia satelital es suficiente; quien encargó el análisis no lo evalúa.",
+        ],
+        terraLink: "Ninguna lectura satelital prueba por sí sola la ausencia de deforestación ni el cumplimiento: es evidencia que acompaña al expediente.",
       },
       {
         kind: "steps", id: "proceso", tone: "marfil", title: "Cómo trabajamos una integración",
@@ -319,8 +354,11 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
           "Exportación en PDF, JSON y GeoJSON.",
           "Importación desde Excel con validación por fila.",
           "Portal del comprador e intercambio con GUIA/Agrocalidad por archivo.",
+          "Conector MCP de solo lectura para asistentes de IA y extensión para Claude Desktop.",
+          "Análisis satelital del proveedor principal y análisis propio sobre datos abiertos, con alerta de discrepancia.",
         ],
         notIncluded: [
+          "En piloto: conexión desde Claude.ai y ChatGPT en la web; se habilita por organización.",
           "Próximamente: envío al sistema europeo EUDR-IS/TRACES, con las credenciales y el rol del operador.",
           "Próximamente: inicio de sesión único (SSO).",
           "Conectores con ERP: se diseñan según cada proyecto.",
@@ -335,6 +373,8 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
           { q: "¿Terra Link envía la declaración al sistema europeo?", a: "El envío directo llega próximamente y requiere las credenciales y el rol del operador. Hoy el operador recibe el expediente completo, o lo revisa en el portal del comprador, para presentar su declaración." },
           { q: "¿Cómo se separan los datos de cada organización?", a: "Cada entidad pertenece a una organización y la API filtra por la organización del usuario autenticado, nunca por un identificador enviado por el cliente." },
           { q: "¿Se puede auditar quién hizo cada cambio?", a: "Sí. Los eventos se guardan en un registro de auditoría de solo anexado." },
+          { q: "¿El asistente de IA puede cambiar mis datos?", a: "No. El conector es de solo lectura y usa los permisos del usuario que lo autorizó. Puede revocarlo en cualquier momento desde su cuenta." },
+          { q: "¿Qué datos ve el asistente de IA?", a: "Solo lo que su usuario ya puede ver, con los datos personales de productores minimizados (código en lugar de nombre, cédula o teléfono, y sin coordenadas exactas). La información viaja al asistente que usted eligió y se rige por sus condiciones de uso." },
         ],
       },
     ],
@@ -350,13 +390,13 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
     path: "/nosotros",
     label: "Nosotros",
     meta: {
-      title: "Nosotros: AG TECH EC, agro fintech ecuatoriana de tecnología para el campo",
-      description: "AG TECH EC es una agro fintech ecuatoriana que desarrolla tecnología de vanguardia para el sector agrícola. Su plataforma Terra Link lleva la trazabilidad del cacao de la finca al comprador europeo.",
+      title: "Nosotros: AGRODEVEC, agro fintech ecuatoriana de tecnología para el campo",
+      description: "AGRODEVEC es una agro fintech ecuatoriana que desarrolla tecnología de vanguardia para el sector agrícola. Su plataforma Terra Link lleva la trazabilidad del cacao de la finca al comprador europeo.",
     },
     hero: {
       eyebrow: "Nosotros",
       title: "Agro fintech ecuatoriana: tecnología de vanguardia para el campo y sus mercados.",
-      subtitle: "En AG TECH EC desarrollamos soluciones tecnológicas para el sector agrícola, con innovación en cada eslabón: del productor y la parcela a la planta, el puerto, el comprador internacional y la información comercial y financiera de la cadena.",
+      subtitle: "En AGRODEVEC desarrollamos soluciones tecnológicas para el sector agrícola, con innovación en cada eslabón: del productor y la parcela a la planta, el puerto, el comprador internacional y la información comercial y financiera de la cadena.",
       ctas: [{ label: "Hablar con el equipo", href: "/contacto", ctaId: "nos_hero_contacto", event: "CTA_CLICKED", variant: "primary" }, demo("nos_hero", "Solicitar una demostración", "secondary")],
     },
     blocks: [
@@ -381,9 +421,9 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
         ],
       },
       {
-        kind: "facts", id: "marcas", tone: "blanco", title: "AG TECH EC y Terra Link",
+        kind: "facts", id: "marcas", tone: "blanco", title: "AGRODEVEC y Terra Link",
         rows: [
-          { label: "AG TECH EC", value: "La empresa: agro fintech ecuatoriana que desarrolla soluciones tecnológicas de vanguardia para el sector agrícola." },
+          { label: "AGRODEVEC", value: "La empresa: agro fintech ecuatoriana que desarrolla soluciones tecnológicas de vanguardia para el sector agrícola." },
           { label: "Terra Link", value: "Su plataforma de trazabilidad, riesgo y debida diligencia, hoy enfocada en el cacao y su comprador europeo." },
         ],
       },

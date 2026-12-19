@@ -227,7 +227,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/configu
             <div className="field"><label htmlFor="anonymousEventsDays">Páginas de visitantes anónimos (días)</label><input id="anonymousEventsDays" name="anonymousEventsDays" type="number" defaultValue={web.anonymousEventsDays} /></div>
             <div className="field"><label htmlFor="anonymousVisitorDays">Visitante anónimo sin visitas (días)</label><input id="anonymousVisitorDays" name="anonymousVisitorDays" type="number" defaultValue={web.anonymousVisitorDays} /></div>
             <div className="field"><label htmlFor="contactEventsDays">Páginas de contactos (días)</label><input id="contactEventsDays" name="contactEventsDays" type="number" defaultValue={web.contactEventsDays} /></div>
-            <p className="small full muted">Sin consentimiento de analítica, o con «Global Privacy Control» activo en el navegador, el sitio no crea la cookie agtech_vid ni envía visitas. Si la persona retira el consentimiento se borran su visitante y sus páginas. Detalle en MKT-15.</p>
+            <p className="small full muted">Sin consentimiento de analítica, o con «Global Privacy Control» activo en el navegador, el sitio no crea la cookie agrodevec_vid ni envía visitas. Si la persona retira el consentimiento se borran su visitante y sus páginas. Detalle en MKT-15.</p>
             <div className="full"><SubmitButton>Guardar</SubmitButton></div>
           </section>
         </form>

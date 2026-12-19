@@ -134,7 +134,7 @@ async function main() {
   const general = await getSetting("general");
   const today = new Date(Date.now() - 5 * 3_600_000).toISOString().slice(0, 10);
   const start = new Date(Date.now() - 40 * 86_400_000 - 5 * 3_600_000).toISOString().slice(0, 10);
-  await saveSetting("general", { ...general, senderName: "Carlos Comercial (demo)", senderTitle: "Ejecutivo comercial", companyLegalName: "AG TECH EC (demo)", campaignStart: start, sendWindowStart: 0, sendWindowEnd: 24 });
+  await saveSetting("general", { ...general, senderName: "Carlos Comercial (demo)", senderTitle: "Ejecutivo comercial", companyLegalName: "AGRODEVEC (demo)", campaignStart: start, sendWindowStart: 0, sendWindowEnd: 24 });
   void today;
 
   // Cuentas ficticias con criterios ABM
@@ -193,9 +193,9 @@ async function main() {
     await logActivity({ contactId: h.contactId, handoffId: h.id, type: "llamada", outcome: i % 3 ? "contesto" : "sin_respuesta", userId: team.COMERCIAL, at: new Date(h.requestedAt.getTime() + (i % 2 ? 2 : 6) * 3_600_000) });
     if (i % 3 === 0) continue;
     const when = new Date(Date.now() + (i % 2 ? 2 : -3) * 86_400_000);
-    if (when > new Date()) await scheduleDemo(h.id, when, "https://meet.google.com/demo-agtech", team.COMERCIAL, true);
+    if (when > new Date()) await scheduleDemo(h.id, when, "https://meet.google.com/demo-agrodevec", team.COMERCIAL, true);
     else {
-      await db.update(handoffs).set({ status: "AGENDADA", scheduledFor: when, meetingUrl: "https://meet.google.com/demo-agtech" }).where(eq(handoffs.id, h.id));
+      await db.update(handoffs).set({ status: "AGENDADA", scheduledFor: when, meetingUrl: "https://meet.google.com/demo-agrodevec" }).where(eq(handoffs.id, h.id));
       await recordEvent({ contactId: h.contactId, type: "DEMO_SCHEDULED", source: "user", userId: team.COMERCIAL });
       await setHandoffStatus(h.id, i % 5 === 0 ? "NO_ASISTIO" : "REALIZADA", team.COMERCIAL);
     }
@@ -227,14 +227,14 @@ async function main() {
   console.log(`Demo lista: ${all.length} contactos, ${hs.length} handoffs, ${done.length} oportunidades. Usuarios: admin@, marketing@, comercial@, lectura@demo.agtech.ec`);
   await getPool().end();
 }
-/** MKT-15 · Visitas ficticias con la cookie agtech_vid: anónimas y de contactos (recorrido previo unido). */
+/** MKT-15 · Visitas ficticias con la cookie agrodevec_vid: anónimas y de contactos (recorrido previo unido). */
 async function seedWeb(list: { id: string; firstConversionAt: Date | null }[]) {
   const PAGES: [string, string, string, string][] = [
-    ["/", "Inicio", "institucional", "AG TECH EC · Trazabilidad del cacao"], ["/plataforma", "Plataforma", "producto", "Plataforma Terra Link · AG TECH EC"],
-    ["/soluciones/exportadores", "Solución por segmento", "producto", "Exportadores y procesadores · AG TECH EC"], ["/precios", "Precios", "producto", "Precios · AG TECH EC"],
-    ["/eudr", "EUDR", "producto", "EUDR y cacao · AG TECH EC"], ["/blog/geolocalizacion-y-parcelas", "Artículo del blog", "contenido", "Geolocalización y parcelas · AG TECH EC"],
-    ["/blog/expediente-para-el-comprador-europeo", "Artículo del blog", "contenido", "Expediente para el comprador europeo · AG TECH EC"], ["/recursos/checklist-eudr", "Recurso descargable", "contenido", "Checklist EUDR · AG TECH EC"],
-    ["/contacto", "Contacto", "conversion", "Contacto · AG TECH EC"], ["/soluciones/cooperativas", "Solución por segmento", "producto", "Acopio y cooperativas · AG TECH EC"],
+    ["/", "Inicio", "institucional", "AGRODEVEC · Trazabilidad del cacao"], ["/plataforma", "Plataforma", "producto", "Plataforma Terra Link · AGRODEVEC"],
+    ["/soluciones/exportadores", "Solución por segmento", "producto", "Exportadores y procesadores · AGRODEVEC"], ["/precios", "Precios", "producto", "Precios · AGRODEVEC"],
+    ["/eudr", "EUDR", "producto", "EUDR y cacao · AGRODEVEC"], ["/blog/geolocalizacion-y-parcelas", "Artículo del blog", "contenido", "Geolocalización y parcelas · AGRODEVEC"],
+    ["/blog/expediente-para-el-comprador-europeo", "Artículo del blog", "contenido", "Expediente para el comprador europeo · AGRODEVEC"], ["/recursos/checklist-eudr", "Recurso descargable", "contenido", "Checklist EUDR · AGRODEVEC"],
+    ["/contacto", "Contacto", "conversion", "Contacto · AGRODEVEC"], ["/soluciones/cooperativas", "Solución por segmento", "producto", "Acopio y cooperativas · AGRODEVEC"],
   ];
   const SOURCES: ({ utms?: Record<string, string>; referrerHost?: string } | null)[] = [
     { utms: { utm_source: "linkedin", utm_medium: "organic", utm_campaign: "in_contenido_2026q4" } }, { referrerHost: "google.com" }, null,

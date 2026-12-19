@@ -3,7 +3,7 @@ import { fillVars, missingVars, renderEmail } from "@/lib/email/render";
 import { PLAN_TEMPLATES } from "@/lib/email/templates-plan";
 import { EXTRA_TEMPLATES } from "@/lib/email/templates-extra";
 
-const opts = { token: "tok", publicUrl: "https://crm.agtech.ec", siteUrl: "https://agtech.ec", senderName: "Ana", senderTitle: "Comercial", companyLegalName: "AG TECH EC S.A.", preferencesUrl: "https://crm.agtech.ec/preferencias?t=abc" };
+const opts = { token: "tok", publicUrl: "https://crm.agtech.ec", siteUrl: "https://agtech.ec", senderName: "Ana", senderTitle: "Comercial", companyLegalName: "AGRODEVEC S.A.", preferencesUrl: "https://crm.agtech.ec/preferencias?t=abc" };
 
 describe("Render de correos", () => {
   it("añade UTM a enlaces del sitio y los pasa por el seguimiento", () => {

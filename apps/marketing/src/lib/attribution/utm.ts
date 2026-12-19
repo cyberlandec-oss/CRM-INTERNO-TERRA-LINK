@@ -16,9 +16,9 @@ export type Touch = {
   at: string;
 };
 
-const FIRST = "agtech.first_touch";
-const LAST = "agtech.last_touch";
-const SESSION = "agtech.session_id";
+const FIRST = "agrodevec.first_touch";
+const LAST = "agrodevec.last_touch";
+const SESSION = "agrodevec.session_id";
 
 function read<T>(key: string): T | null {
   try {

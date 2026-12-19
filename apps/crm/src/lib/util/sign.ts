@@ -14,7 +14,7 @@ export function verifyBody(secret: string, body: string, timestamp: string | nul
   return given.length === expected.length && timingSafeEqual(given, expected);
 }
 
-/** Token de contacto para el sitio (cookie agtech_cid): id + firma. No revela datos personales. */
+/** Token de contacto para el sitio (cookie agrodevec_cid): id + firma. No revela datos personales. */
 export function contactToken(secret: string, contactId: string) {
   const sig = createHmac("sha256", secret).update(`cid.${contactId}`).digest("base64url").slice(0, 32);
   return `${contactId}.${sig}`;

@@ -117,7 +117,7 @@ Copie esta sección para cada cuenta Tier 1. Tiempo estimado: 60–90 minutos po
 
 # 4. Secuencias de contacto por rol
 
-**Firma de todos los mensajes:** nombre, cargo, AG TECH EC, Av. de los Shyris N35-174 y Suecia, Quito, Ecuador, Tel. +593 2 515 5524, agtech.ec.
+**Firma de todos los mensajes:** nombre, cargo, AGRODEVEC, Av. de los Shyris N35-174 y Suecia, Quito, Ecuador, Tel. +593 2 515 5524, agtech.ec.
 
 **Reglas:** 3 a 4 toques en 3 semanas por persona. Máximo 2 personas de la misma cuenta por semana. Todo mensaje frío por correo incluye identificación clara y una forma sencilla de no recibir más mensajes. LinkedIn: solicitud de conexión sin nota de venta; el mensaje va después de aceptar. Registrar cada toque en «Buying committee». Base de tratamiento a confirmar con Legal (interés legítimo B2B, LOPDP Art. 7).
 
@@ -133,7 +133,7 @@ Variables: `{{nombre}}`, `{{empresa}}`, `{{dato_personalizado}}` (algo concreto 
 
 > Estimado {{nombre}}:
 >
-> Soy {{responsable}}, de AG TECH EC. Trabajamos con organizaciones de cacao de Ecuador en la trazabilidad que piden los compradores europeos.
+> Soy {{responsable}}, de AGRODEVEC. Trabajamos con organizaciones de cacao de Ecuador en la trazabilidad que piden los compradores europeos.
 >
 > Vi que {{dato_personalizado}}. Con las fechas del EUDR (30 de diciembre de 2026 para compradores grandes y medianos), la pregunta “¿de qué parcelas viene este embarque?” va a llegar a cada exportación.
 >
@@ -141,7 +141,7 @@ Variables: `{{nombre}}`, `{{empresa}}`, `{{dato_personalizado}}` (algo concreto 
 >
 > Si prefiere que no le escriba más, basta con responder “no, gracias”.
 >
-> {{responsable}} · AG TECH EC · Av. de los Shyris N35-174 y Suecia, Quito, Ecuador · Tel. +593 2 515 5524
+> {{responsable}} · AGRODEVEC · Av. de los Shyris N35-174 y Suecia, Quito, Ecuador · Tel. +593 2 515 5524
 
 **Toque 2 · día 4 · LinkedIn** (solicitud de conexión, sin nota o con esta):
 
@@ -179,7 +179,7 @@ Variables: `{{nombre}}`, `{{empresa}}`, `{{dato_personalizado}}` (algo concreto 
 
 > Estimada/o {{nombre}}:
 >
-> Soy {{responsable}}, de AG TECH EC. Vi que {{empresa}} {{dato_personalizado}}.
+> Soy {{responsable}}, de AGRODEVEC. Vi que {{empresa}} {{dato_personalizado}}.
 >
 > En muchas organizaciones la evidencia existe pero está suelta: coordenadas en una hoja, documentos en carpetas, verificaciones en correos. Terra Link liga cada documento con la parcela, la entrega o el lote que respalda, y lo exporta en un expediente PDF, JSON y GeoJSON.
 >
@@ -233,7 +233,7 @@ Solo después de que el decisor o el campeón lo presenten, o si la cuenta es En
 
 > Dear {{nombre}},
 >
-> I am {{responsable}} from AG TECH EC, Ecuador. We work with cocoa exporters and cooperatives on the traceability data that EU buyers need for due diligence.
+> I am {{responsable}} from AGRODEVEC, Ecuador. We work with cocoa exporters and cooperatives on the traceability data that EU buyers need for due diligence.
 >
 > Suppliers using Terra Link can send you one structured file per lot: deliveries, producers, plots in GeoJSON, risk assessment and linked evidence, in PDF, JSON and GeoJSON. It does not replace your own due diligence; it makes the supplier information easier to review.
 >
@@ -241,7 +241,7 @@ Solo después de que el decisor o el campeón lo presenten, o si la cuenta es En
 >
 > If you prefer not to hear from us again, just reply “no thanks”.
 >
-> {{responsable}} · AG TECH EC · Av. de los Shyris N35-174 y Suecia, Quito, Ecuador · Phone +593 2 515 5524
+> {{responsable}} · AGRODEVEC · Av. de los Shyris N35-174 y Suecia, Quito, Ecuador · Phone +593 2 515 5524
 
 # 5. Jugadas por Tier
 

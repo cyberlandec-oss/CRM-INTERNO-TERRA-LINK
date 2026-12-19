@@ -4,7 +4,9 @@ import { createHmac } from "node:crypto";
  * Cliente del CRM interno (apps/crm). Firma cada envío con HMAC-SHA256 (CRM_INGEST_SECRET).
  * Sin CRM_URL configurada el sitio sigue funcionando y solo registra el lead en el log (comportamiento anterior).
  */
-export const CRM_COOKIE = "agtech_cid";
+export const CRM_COOKIE = "agrodevec_cid";
+/** Nombre anterior a la marca AGRODEVEC: se sigue leyendo y se borra al retirar el permiso. */
+export const LEGACY_CRM_COOKIE = "agtech_cid";
 
 export function crmConfigured(): boolean {
   return Boolean(process.env.CRM_URL && (process.env.CRM_INGEST_SECRET ?? "").length >= 32);

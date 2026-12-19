@@ -318,7 +318,7 @@ async function Site({ f }: { f: Filters }) {
   const decided = (cons.todas ?? 0) + (cons.rechazo ?? 0) + (cons.personalizado ?? 0);
   return (
     <div className="stack" style={{ gap: 16 }}>
-      <p className="small muted">Datos del sitio con la cookie propia agtech_vid: solo personas que aceptaron cookies analíticas (una muestra, no el total del tráfico). Los formularios del CRM sí son completos; no se dividen unos entre otros sin advertirlo (MKT-08 §2).</p>
+      <p className="small muted">Datos del sitio con la cookie propia agrodevec_vid: solo personas que aceptaron cookies analíticas (una muestra, no el total del tráfico). Los formularios del CRM sí son completos; no se dividen unos entre otros sin advertirlo (MKT-08 §2).</p>
       <div className="grid grid-4">
         <Stat label="Visitantes con consentimiento" value={w.totals?.visitors ?? 0} sub={`${w.totals?.sessions ?? 0} sesiones · ${w.totals?.pageviews ?? 0} páginas`} />
         <Stat label="Visitante → lead" value={pct(w.converted, w.fresh)} sub={`${w.converted} se unieron a un contacto · ${w.fresh} visitantes nuevos`} />
@@ -339,7 +339,7 @@ async function Site({ f }: { f: Filters }) {
           <div className="card-head"><h2>Blog y recursos</h2><p>Lectura = {webCfg.readSeconds} s visibles o {webCfg.readScroll} % de desplazamiento</p></div>
           {w.content.length ? (
             <table className="t mt"><thead><tr><th>Página</th><th className="num">Vistas</th><th className="num">Lecturas</th><th className="num">Leads</th></tr></thead>
-              <tbody>{w.content.map((r) => <tr key={r.k}><td className="small">{r.title ? <>{r.title.replace(/ · AG TECH EC$/, "")}<div className="mono muted">{r.k}</div></> : <span className="mono">{r.k}</span>}</td><td className="num">{r.views}</td><td className="num">{r.reads}</td><td className="num">{r.leads}</td></tr>)}</tbody>
+              <tbody>{w.content.map((r) => <tr key={r.k}><td className="small">{r.title ? <>{r.title.replace(/ · AGRODEVEC$/, "")}<div className="mono muted">{r.k}</div></> : <span className="mono">{r.k}</span>}</td><td className="num">{r.views}</td><td className="num">{r.reads}</td><td className="num">{r.leads}</td></tr>)}</tbody>
             </table>
           ) : <p className="muted small">Sin datos en el periodo.</p>}
         </section>
