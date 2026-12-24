@@ -10,7 +10,9 @@ export async function POST(request: Request) {
   const read = await readSigned(request);
   if (read instanceof NextResponse) return read;
   try {
-    const result = await ingestDiagnosis(read.body as DiagnosisPayload);
+    const body = read.body as DiagnosisPayload;
+    if (body?.contact) delete body.contact.emailVerified; // solo lo marca el CRM al confirmar el correo
+    const result = await ingestDiagnosis(body);
     const vid = (read.body as { visitorId?: string; contact?: { visitorId?: string } }).visitorId ?? (read.body as { contact?: { visitorId?: string } }).contact?.visitorId;
     if (result.ok && vid) await linkVisitor(vid, result.contactId).catch(() => undefined);
     if (!result.ok) return NextResponse.json(result, { status: 422 });

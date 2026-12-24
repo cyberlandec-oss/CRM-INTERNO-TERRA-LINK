@@ -1,6 +1,6 @@
 # MKT-16 — Demo de autoservicio de 3 a 5 días (diagnóstico + rol + scoring)
 
-**Estado:** PROPUESTA para aprobación del propietario (2026-12-24) · **No implementado**
+**Estado:** APROBADA por el propietario (2026-12-24, recomendaciones de §11) · **E1 (Terra Link) y E2 (CRM) implementados y probados en local** · E3 (sitio) y E4 (entorno de demo) pendientes. Ver §12.
 **Repositorios:** sitio y CRM (`apps/marketing`, `apps/crm`) + plataforma Terra Link (decisión técnica en Terra Link: ADR-0010 / D-57)
 **Se apoya en:** MKT-00 (embudo, scoring, prioridad), MKT-04 (nurturing), MKT-05 (diagnóstico), MKT-06 (conversión), MKT-07 (Account Score), MKT-14 (CRM)
 
@@ -228,3 +228,31 @@ E1 y E2 se pueden avanzar en paralelo y en local. Solo E4 necesita el servidor.
 | 6 | Retención | Borrar a los 30 días · conservar | **30 días** | Cumple LOPDP y limita costo |
 | 7 | Excepción a «sin cuentas DEMO/ENSAYO» de Terra Link | Autorizar solo para el entorno de demo · no | **Autorizar solo allí** | Sin esto no se puede crear ninguna demo |
 | 8 | Condiciones de la demo | Redactar texto propio · revisión legal | Texto propio + **revisión legal** antes de E4 | Necesario para aceptar al registrarse |
+
+## 12. Implementación E2 en el CRM (2026-12-24)
+
+**Qué hay:**
+- **Tabla `trials`** (migración `0005_trials`): una demo por solicitud, con regla aplicada y motivos, perfil, bloques de enfoque, estado (§7), referencia `trial_ref`, vencimiento, días con uso, hitos, extensiones, quién decidió y qué correos de WF-04T salieron (`sent`).
+- **Regla** (`src/lib/trial/evaluate.ts`, pura y probada): exactamente §3 y §4. Los umbrales viven en *Configuración → general → trial* (`DEFAULT_TRIAL_RULES`): MQL 70, mínimo automático 40, Fit para intención 20, ABM 80, enfriamiento 90 días, cupo 20/día, dominios competidores, interruptor general.
+- **Motor** (`src/lib/trial/engine.ts`): con el diagnóstico completo **y** una solicitud de demo abierta (formulario de demo o f3 = demo/piloto), evalúa una sola vez. A/B y Terra Link configurado → provisión firmada → **T0** con el enlace. ABM/C → cola *Demos de autoservicio* y aviso (bandeja + correo) al responsable del handoff. Si se pidió la demo sin diagnóstico, sale **D1b** con el enlace a `/diagnostico?objetivo=demo`.
+- **Correo confirmado:** el CRM marca el correo como confirmado antes de evaluar (al abrir el enlace de vf1). Las rutas de ingreso directo descartan ese indicador si llegara en el cuerpo.
+- **Cola** `/demos/autoservicio`: aprobar (3 o 5 días) o reintentar, demo guiada, rechazar con motivo, extender 2 días (una vez), suspender (solo superusuario). Cada acción se audita.
+- **Eventos de Terra Link** `POST /api/ingest/trial` (firma propia, segundos, `TERRA_LINK_DEMO_SECRET`): cambian el estado y puntúan según §6 (`TRIAL_STARTED` +5 una vez, `TRIAL_ACTIVE_DAY` +2/día máx. 8, `TRIAL_MILESTONE` +3/hito máx. 9, `TRIAL_EXTENSION_REQUESTED` +6 comercial con intención). Los eventos de registro no puntúan.
+- **WF-04T** en cada pasada del motor: T1 (recorrido o recordatorio según haya entrado) a las 24 h, T2 a mitad (marketing: solo con consentimiento), T3 24 h antes del vencimiento, T4 al vencer, y aviso interno «sin ingreso a las 48 h». Además, reintento de provisión (máx. 3).
+- **Enlace de acceso:** T0 se envía sin seguimiento de clics y el enlace **no** se guarda en la tabla de enlaces. Cuando sale por SMTP (`SENT`) se borra del correo guardado. En modo prueba (`OUTBOX`) se conserva: es la única copia y el equipo la reenvía a mano.
+- **Plantillas nuevas** (marcadas *Revisar* hasta que Marketing las apruebe): `d1_diagnostico`, `t0_demo_acceso`, `t1_demo_recorrido`, `t1_demo_recordatorio`, `t2_demo_caso`, `t3_demo_vence`, `t4_demo_fin` e `int_demo` (interna).
+- **Variables:** `TERRA_LINK_API_URL` y `TERRA_LINK_DEMO_SECRET` (igual al `DEMO_PROVISIONING_SECRET` de Terra Link, ≥ 32 caracteres, distinto de `CRM_INGEST_SECRET`). Sin ellas, las demos aprobadas quedan en revisión y la cola lo avisa.
+
+**Pruebas:** `tests/trial.test.ts` (16 casos de regla, perfil, enfoque y firma); suite del CRM 55/55; typecheck verde.
+
+**Prueba de punta a punta en local (2026-12-24):** CRM en `localhost:3002` y API de Terra Link con demos habilitadas.
+- *Exportadora* (correo corporativo, score 76) → A, 5 días → demo creada, T0 con el enlace → la persona crea su contraseña y entra → `TRIAL_STARTED`, `TRIAL_ACTIVE_DAY` y `TRIAL_MILESTONE AI_CONNECTED` llegan firmados → Lead Score 76 → 86.
+- *Cooperativa* → A, 5 días, perfil COOP.
+- *Productor* → C, «demo guiada» → marcada guiada desde la cola.
+- *Importador* con correo gratuito → C («bloqueo: correo gratuito») → aprobado a mano por 3 días → demo comprador → al entrar, recibe el lote del proveedor de ejemplo (lectura y descarga).
+- *WF-04T*, con el reloj adelantado: T1, T3, T4 y aviso «sin ingreso» una sola vez. T2 se omitió por falta de consentimiento de marketing.
+
+**Pendiente:**
+- **E3 (sitio):** botón «Probar Terra Link 5 días», `/diagnostico?objetivo=demo` y `/condiciones-demo`. El texto de las condiciones necesita revisión legal.
+- **E4:** entorno de demo en el VPS y prueba de punta a punta con SMTP real.
+- **Hoy, sin implementar:** la solicitud de extensión por parte del prospecto (`TRIAL_EXTENSION_REQUESTED`): la puntuación está lista, falta el botón o la respuesta que la dispare. Tampoco se marca todavía «convertida» al ganar la oportunidad.

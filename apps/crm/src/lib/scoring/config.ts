@@ -63,6 +63,18 @@ export const DEFAULT_SCORING: ScoringConfig = {
     CONTENT_READ: { meaningful: true, label: "Leyó un artículo o recurso del sitio", decision: "Interés por tema para nurturing; no puntúa para no inflar el score (MKT-15)" },
     HIGH_INTENT_PAGES: { meaningful: true, label: "Visitas repetidas a páginas de alta intención", decision: "Aviso al responsable; la intención comercial la confirma una persona (MKT-15)" },
     WHATSAPP_CLICKED: { meaningful: true, label: "Continuó por WhatsApp", decision: "Atributo para el comercial; no puntúa" },
+    // Demo de autoservicio (MKT-16 §6): solo eventos agregados de Terra Link, sin datos de la operación del prospecto.
+    TRIAL_EVALUATED: { label: "Demo evaluada (A/B/ABM/C)", decision: "Registro de la regla aplicada; no puntúa" },
+    TRIAL_GRANTED: { label: "Demo otorgada", decision: "Demo solicitada ≠ otorgada ≠ iniciada; no puntúa" },
+    TRIAL_STARTED: { engagement: 5, limit: "once", meaningful: true, label: "Entró a su demo", decision: "Inicio real de la evaluación (MKT-16 §6)" },
+    TRIAL_ACTIVE_DAY: { engagement: 2, limit: "per_key", weeklyMax: 8, meaningful: true, label: "Día con uso de la demo", decision: "Uso sostenido; 1 por día, máx. +8 (MKT-16 §6)" },
+    TRIAL_MILESTONE: { engagement: 3, limit: "per_key", weeklyMax: 9, meaningful: true, label: "Hito en la demo (parcela, documento, expediente, IA…)", decision: "Uso con valor; 1 por hito, máx. +9 (MKT-16 §6)" },
+    TRIAL_EXTENSION_REQUESTED: { commercial: 6, limit: "once", meaningful: true, intent: true, label: "Pidió extender la demo", decision: "Intención comercial: puede llevar a SQL (MKT-16 §6)" },
+    TRIAL_EXTENDED: { label: "Demo extendida", decision: "Registro; no puntúa" },
+    TRIAL_EXPIRED: { label: "Demo vencida", decision: "Aviso al comercial; no puntúa" },
+    TRIAL_SUSPENDED: { label: "Demo suspendida", decision: "Registro; no puntúa" },
+    TRIAL_REACTIVATED: { label: "Demo reactivada", decision: "Registro; no puntúa" },
+    TRIAL_PURGED: { label: "Demo cerrada (datos de contacto borrados en Terra Link)", decision: "Registro; no puntúa" },
     WEBINAR_ATTENDED: { engagement: 8, limit: "per_key", meaningful: true, label: "Asistió a un webinar", decision: "Interés MOFU; registro manual" },
   },
 };

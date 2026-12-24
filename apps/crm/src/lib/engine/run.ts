@@ -9,6 +9,7 @@ import { sendTemplateToContact } from "./mailer";
 import { notify } from "./notify";
 import { pickOwner } from "./handoff";
 import { runDueSteps, scanReengagement } from "./workflows";
+import { runTrialSteps } from "@/lib/trial/engine";
 
 const LOCK_ID = 74012026; // pg_advisory_lock: una sola ejecución del motor a la vez
 
@@ -28,6 +29,9 @@ export async function runEngine(trigger: "cron" | "manual" | "autorun" | "script
 
     // 1. Pasos de WF-02 / WF-03 / WF-06
     Object.assign(summary, await runDueSteps());
+
+    // 1b. Demo de autoservicio: reintentos de provisión y serie WF-04T (MKT-16 §5)
+    Object.assign(summary, await runTrialSteps(now));
 
     // 2. Entrada a WF-06
     summary.reengagementEntered = await scanReengagement();

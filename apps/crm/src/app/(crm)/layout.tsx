@@ -1,6 +1,6 @@
 import { and, count, eq, inArray, isNull } from "drizzle-orm";
 import { db } from "@/db";
-import { handoffs, notifications } from "@/db/schema";
+import { handoffs, notifications, trials } from "@/db/schema";
 import { Nav, type NavItem } from "@/components/Nav";
 import { MobileNav } from "@/components/MobileNav";
 import { logoutAction } from "@/app/login/actions";
@@ -11,15 +11,17 @@ const ROLE_LABEL = { SUPERADMIN: "Superusuario", MARKETING: "Marketing", COMERCI
 
 export default async function CrmLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
-  const [[open], [unread]] = await Promise.all([
+  const [[open], [unread], [review]] = await Promise.all([
     db.select({ n: count() }).from(handoffs).where(inArray(handoffs.status, ["SOLICITADA", "CONTACTADA", "AGENDADA"])),
     db.select({ n: count() }).from(notifications).where(and(eq(notifications.userId, user.id), isNull(notifications.readAt))),
+    db.select({ n: count() }).from(trials).where(inArray(trials.status, ["EN_REVISION", "ERROR_PROVISION"])),
   ]);
   const items: NavItem[] = [
     { href: "/", label: "Dashboard", group: "Control" },
     { href: "/avisos", label: "Avisos", count: unread?.n, group: "Control" },
     { href: "/contactos", label: "Contactos (leads)", group: "Embudo" },
     { href: "/demos", label: "Demos y handoff", count: open?.n, group: "Embudo" },
+    { href: "/demos/autoservicio", label: "Demos de autoservicio", count: review?.n, group: "Embudo" },
     { href: "/oportunidades", label: "Oportunidades", group: "Embudo" },
     { href: "/cuentas", label: "Cuentas ABM", group: "Embudo" },
     { href: "/workflows", label: "Workflows", group: "Automatización" },

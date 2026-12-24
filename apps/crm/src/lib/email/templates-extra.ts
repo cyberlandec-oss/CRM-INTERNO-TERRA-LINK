@@ -185,4 +185,157 @@ export const EXTRA_TEMPLATES: DefaultTemplate[] = [
     utmContent: null,
     needsReview: false,
   },
+  {
+    ...base,
+    key: "d1_diagnostico",
+    workflow: "WF-04",
+    name: "D1b · demo: complete el diagnóstico",
+    kind: "auto",
+    transactional: true,
+    dayOffset: null,
+    subject: "Un paso más para su demo de Terra Link",
+    preheader: "Con el diagnóstico preparamos la demo para su tipo de operación.",
+    body:
+      "Para preparar su demo de Terra Link necesitamos conocer cómo trabaja hoy **{{empresa}}**. El diagnóstico toma unos 6 minutos y al terminar verá el nivel de cada bloque.\n\n" +
+      "Con sus respuestas elegimos el tipo de espacio de demostración (exportador, acopio o comprador) y por dónde conviene empezar. Si todo está en orden, recibirá el acceso por correo.",
+    ctaLabel: "Completar el diagnóstico",
+    ctaUrl: "/diagnostico?objetivo=demo",
+    utmCampaign: "in_demo_2026q4",
+    utmContent: "email_d1b",
+  },
+  // ---------------------------------------------------------------- WF-04T · demo de autoservicio (MKT-16 §5)
+  // El enlace de acceso es de un solo uso (72 h): T0 se envía sin seguimiento de clics y el enlace se borra del correo
+  // guardado una vez enviado. Usuario = su correo; la contraseña la crea la persona. Sin promesas de cumplimiento.
+  {
+    ...base,
+    key: "t0_demo_acceso",
+    workflow: "WF-04T",
+    name: "Demo · T0 acceso",
+    kind: "auto",
+    transactional: true,
+    dayOffset: 0,
+    subject: "{{nombre}}, su demo de Terra Link está lista ({{duracion}} días)",
+    preheader: "Cree su contraseña con el enlace: vale 72 horas.",
+    body:
+      "Preparamos un espacio de demostración para **{{empresa}}** con datos de ejemplo de un **{{perfil}}**. Es solo suyo: nadie más lo ve.\n\n" +
+      "**Usuario:** {{email}}\n\n**Contraseña:** la crea usted con el botón de abajo. El enlace es personal, de un solo uso y vence en 72 horas.\n\n" +
+      "La demo está disponible hasta el **{{fecha_fin}}**. Le sugerimos empezar por: {{recorrido}}\n\n" +
+      "Los datos son sintéticos y la demo no certifica nada ni presenta declaraciones oficiales. Condiciones: {{url_condiciones}}",
+    ctaLabel: "Crear mi contraseña",
+    ctaUrl: "{{enlace_acceso}}",
+    utmCampaign: null,
+    utmContent: null,
+  },
+  {
+    ...base,
+    key: "t1_demo_recorrido",
+    workflow: "WF-04T",
+    name: "Demo · T1 recorrido (ya entró)",
+    kind: "auto",
+    transactional: true,
+    dayOffset: 1,
+    subject: "Tres pasos para aprovechar su demo, {{nombre}}",
+    preheader: "Empiece por {{bloque_enfoque}}.",
+    body:
+      "Gracias por entrar a su demo. Según su diagnóstico, el punto con más margen de mejora es **{{bloque_enfoque}}**.\n\n" +
+      "Recorrido sugerido para un {{perfil}}: {{recorrido}}\n\n" +
+      "Si quiere, {{responsable}} puede acompañarle 20 minutos con su propio caso.",
+    ctaLabel: "Agendar 20 minutos",
+    ctaUrl: "{{enlace_reservas}}",
+    utmCampaign: null,
+    utmContent: null,
+  },
+  {
+    ...base,
+    key: "t1_demo_recordatorio",
+    workflow: "WF-04T",
+    name: "Demo · T1 recordatorio (aún no entra)",
+    kind: "auto",
+    transactional: true,
+    dayOffset: 1,
+    subject: "{{nombre}}, su demo le espera hasta el {{fecha_fin}}",
+    preheader: "Si el enlace venció, respóndanos y le enviamos otro.",
+    body:
+      "Aún no ha entrado a su demo de Terra Link. Está lista con datos de ejemplo de un {{perfil}}.\n\n" +
+      "Use el enlace del correo anterior para crear su contraseña. Si venció o no lo encuentra, responda a este correo y le enviamos uno nuevo.",
+    ctaLabel: "Hablar con {{responsable}}",
+    ctaUrl: "{{enlace_reservas}}",
+    utmCampaign: null,
+    utmContent: null,
+  },
+  {
+    ...base,
+    key: "t2_demo_caso",
+    workflow: "WF-04T",
+    name: "Demo · T2 caso de uso (mitad)",
+    kind: "auto",
+    transactional: false,
+    dayOffset: null,
+    subject: "Cómo lo resuelve un {{perfil}} con Terra Link",
+    preheader: "Un caso de su segmento y el asistente de IA conectado a sus datos.",
+    body:
+      "Va por la mitad de su demo. Hasta ahora: {{hitos}}.\n\n" +
+      "Un {{perfil}} suele empezar por el lote: qué entregas lo componen, de qué parcelas vienen y qué evidencia falta. Pruebe además el conector con su asistente de IA: puede preguntarle qué le falta a un lote.\n\n" +
+      "Si quiere verlo con su propio caso, agende con {{responsable}}.",
+    ctaLabel: "Agendar una conversación",
+    ctaUrl: "{{enlace_reservas}}",
+    utmCampaign: "in_demo_2026q4",
+    utmContent: "email_t2",
+  },
+  {
+    ...base,
+    key: "t3_demo_vence",
+    workflow: "WF-04T",
+    name: "Demo · T3 vence mañana",
+    kind: "auto",
+    transactional: true,
+    dayOffset: null,
+    subject: "Su demo vence mañana, {{nombre}}",
+    preheader: "Puede pedir una extensión o agendar una reunión.",
+    body:
+      "Su demo de Terra Link vence el **{{fecha_fin}}**. Días con uso: {{dias_activos}}. Lo que hizo: {{hitos}}.\n\n" +
+      "Si necesita más tiempo, responda a este correo y la extendemos una vez. Si prefiere ver los siguientes pasos con su operación, agende con {{responsable}}.",
+    ctaLabel: "Agendar una reunión",
+    ctaUrl: "{{enlace_reservas}}",
+    utmCampaign: null,
+    utmContent: null,
+  },
+  {
+    ...base,
+    key: "t4_demo_fin",
+    workflow: "WF-04T",
+    name: "Demo · T4 fin",
+    kind: "auto",
+    transactional: true,
+    dayOffset: null,
+    subject: "Terminó su demo de Terra Link",
+    preheader: "Cómo seguir: piloto con su operación o propuesta.",
+    body:
+      "Su demo terminó. Durante 30 días puede volver a entrar en modo de solo lectura; después se cierra y borramos sus datos de contacto de ese espacio.\n\n" +
+      "Para seguir, lo habitual es un piloto con una parte real de su operación. {{responsable}} puede preparar la propuesta.",
+    ctaLabel: "Hablar de un piloto",
+    ctaUrl: "{{enlace_reservas}}",
+    utmCampaign: null,
+    utmContent: null,
+  },
+  {
+    ...base,
+    key: "int_demo",
+    workflow: "INTERNO",
+    name: "Aviso interno · demo de autoservicio",
+    kind: "interno",
+    transactional: true,
+    dayOffset: null,
+    subject: "Demo · {{empresa}} · {{novedad}}",
+    preheader: "Perfil {{perfil}} · regla {{decision}} · vence {{vence}}.",
+    body:
+      "**{{nombre}} {{apellido}}** · {{empresa}} · perfil {{perfil}} · regla {{decision}} · estado {{estado}}\n\n" +
+      "Vence: {{vence}} · días con uso: {{dias_activos}} · hitos: {{hitos}} · Lead Score {{lead_score}}\n\n**{{novedad}}**",
+    ctaLabel: "Abrir la demo en el CRM",
+    ctaUrl: "{{url_crm}}",
+    utmCampaign: null,
+    utmContent: null,
+    needsReview: false,
+    source: "MKT-16 §5",
+  },
 ];

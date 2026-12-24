@@ -113,8 +113,8 @@ export async function confirmPending(token: string): Promise<ConfirmResult> {
   const p = row.payload as { requestId: string; lead: LeadPayload; answers?: unknown };
   try {
     const result = row.kind === "diagnosis"
-      ? await ingestDiagnosis({ requestId: p.requestId, contact: p.lead, answers: p.answers })
-      : await ingestLead({ ...p.lead, requestId: p.requestId, type: row.kind as "demo" | "contact" });
+      ? await ingestDiagnosis({ requestId: p.requestId, contact: { ...p.lead, emailVerified: true }, answers: p.answers })
+      : await ingestLead({ ...p.lead, requestId: p.requestId, type: row.kind as "demo" | "contact", emailVerified: true });
     if (!result.ok) throw new Error(result.error);
     const now = new Date();
     const [c] = await db.select({ id: contacts.id, accountId: contacts.accountId, verified: contacts.emailVerifiedAt }).from(contacts).where(eq(contacts.id, result.contactId));

@@ -10,7 +10,9 @@ export function Nav({ items, onNavigate }: { items: NavItem[]; onNavigate?: () =
   return (
     <nav aria-label="Secciones del CRM" className="stack" style={{ gap: 2 }}>
       {items.map((item) => {
-        const active = item.href === "/" ? path === "/" : path === item.href || path.startsWith(item.href + "/");
+        // La entrada más específica gana (p. ej. /demos/autoservicio no marca también /demos).
+        const longer = items.some((o) => o.href !== item.href && o.href.startsWith(item.href + "/") && (path === o.href || path.startsWith(o.href + "/")));
+        const active = item.href === "/" ? path === "/" : !longer && (path === item.href || path.startsWith(item.href + "/"));
         const header = item.group && item.group !== lastGroup ? <div className="nav-group">{item.group}</div> : null;
         lastGroup = item.group;
         return (

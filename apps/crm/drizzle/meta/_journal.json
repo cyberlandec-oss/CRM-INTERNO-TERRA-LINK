@@ -36,6 +36,13 @@
       "when": 1793491200000,
       "tag": "0004_account_industry",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798148378582,
+      "tag": "0005_trials",
+      "breakpoints": true
     }
   ]
 }

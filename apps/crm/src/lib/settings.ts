@@ -3,6 +3,7 @@ import { db } from "@/db";
 import { settings } from "@/db/schema";
 import { DEFAULT_SCORING, type ScoringConfig } from "@/lib/scoring/config";
 import { DEFAULT_WEB, type WebSettings } from "@/lib/web/config";
+import { DEFAULT_TRIAL_RULES, type TrialRules } from "@/lib/trial/evaluate";
 
 /** Ajustes operativos. Valores por defecto según MKT-04 §1, MKT-06 §1.3, MKT-07 y MKT-08. Editables por el superusuario. */
 export type GeneralSettings = {
@@ -28,6 +29,8 @@ export type GeneralSettings = {
   goalMql: number;
   goalDemos: number;
   campaignStart: string; // inicio del periodo de 90 días (aaaa-mm-dd)
+  /** Demo de autoservicio (MKT-16 §4): umbrales propuestos, a calibrar con las primeras 30 demos. */
+  trial: TrialRules;
 };
 
 export const DEFAULT_GENERAL: GeneralSettings = {
@@ -53,6 +56,7 @@ export const DEFAULT_GENERAL: GeneralSettings = {
   goalMql: 20,
   goalDemos: 10,
   campaignStart: "2026-10-01",
+  trial: DEFAULT_TRIAL_RULES,
 };
 
 type SettingMap = { general: GeneralSettings; scoring: ScoringConfig; web: WebSettings };

@@ -72,6 +72,10 @@ type SendOptions = {
   campaignId?: string;
   /** Para campañas a contactos con preferencia "solo recursos". */
   allowSoloRecursos?: boolean;
+  /** false = sin seguimiento de clics (enlaces de un solo uso: no se guardan en la tabla de enlaces). */
+  track?: boolean;
+  /** Textos secretos (p. ej. el enlace de acceso a la demo) que se borran del correo guardado una vez enviado. */
+  redact?: string[];
 };
 
 /** Reglas de consentimiento: un correo de marketing exige opt-in y no estar suprimido (MKT-00 §9). */
@@ -121,6 +125,7 @@ export async function sendTemplateToContact(contactOrId: Contact | string, key: 
     senderTitle,
     companyLegalName: general.companyLegalName,
     preferencesUrl: preferencesUrl(contact),
+    track: opts.track,
   });
   const [msg] = await db
     .insert(emailMessages)
@@ -153,7 +158,11 @@ export async function sendTemplateToContact(contactOrId: Contact | string, key: 
       headers: marketing ? { "List-Unsubscribe": `<${unsubscribe}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : undefined,
       attachments: opts.attachments,
     });
-    await db.update(emailMessages).set({ status: res.status, sentAt: new Date(), providerId: res.providerId }).where(eq(emailMessages.id, msg.id));
+    // Un enlace de un solo uso no se conserva en el correo guardado cuando ya salió por SMTP. En modo prueba (OUTBOX)
+    // se conserva: es la única copia y el equipo la reenvía a mano.
+    const redactions = res.status === "SENT" ? (opts.redact ?? []).filter((x) => x.length >= 16) : [];
+    const scrub = (t: string) => redactions.reduce((acc, x) => acc.split(x).join("[enlace de un solo uso, ya enviado]"), t);
+    await db.update(emailMessages).set({ status: res.status, sentAt: new Date(), providerId: res.providerId, ...(redactions.length ? { html: scrub(rendered.html), text: scrub(rendered.text) } : {}) }).where(eq(emailMessages.id, msg.id));
     return { status: res.status, messageId: msg.id };
   } catch (e) {
     const error = e instanceof Error ? e.message : String(e);

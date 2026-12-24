@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { db } from "@/db";
 import { accounts, contacts, diagnoses, type Contact, type Touch } from "@/db/schema";
 import { PILOT_SUMMARY, recommendPlan } from "@/lib/diagnosis/plan";
@@ -11,6 +11,7 @@ import { createHandoff } from "./handoff";
 import { afterChange } from "./lifecycle";
 import { sendTemplateToContact } from "./mailer";
 import { syncWorkflows } from "./workflows";
+import { considerTrial } from "@/lib/trial/engine";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const FREE_EMAIL = /@(gmail|hotmail|outlook|yahoo|live|icloud|protonmail)\./i;
@@ -36,7 +37,15 @@ export type LeadPayload = {
   marketingOptIn?: boolean;
   attribution?: { first_touch?: Touch; last_touch?: Touch } | null;
   receivedAt?: string;
+  /** Solo lo pone el CRM al confirmar el correo (verification.ts): el correo ya está verificado al ingresar. */
+  emailVerified?: boolean;
 };
+
+/** Marca el correo como confirmado ANTES de evaluar la demo (MKT-16: un correo sin confirmar va a revisión). */
+async function markVerified(contactId: string, verified: boolean | undefined) {
+  if (!verified) return;
+  await db.update(contacts).set({ emailVerifiedAt: new Date() }).where(and(eq(contacts.id, contactId), isNull(contacts.emailVerifiedAt)));
+}
 
 export type IngestResult = { ok: true; contactId: string; created: boolean } | { ok: false; error: string; fields?: Record<string, string> };
 
@@ -176,6 +185,13 @@ export async function ingestLead(p: LeadPayload): Promise<IngestResult> {
     await createHandoff(c, p.type === "demo" ? "demo" : "contacto");
     await syncWorkflows(c.id); // WF-04 pausa nurturing
   }
+  // MKT-16: la demo de autoservicio exige el diagnóstico. Si ya lo tiene, se evalúa ahora; si no, se le invita a completarlo.
+  if (p.type === "demo") {
+    await markVerified(c.id, p.emailVerified);
+    const trial = await considerTrial(c.id);
+    const [diag] = await db.select({ id: diagnoses.id }).from(diagnoses).where(eq(diagnoses.contactId, c.id)).limit(1);
+    if (!trial && !diag) await sendTemplateToContact(c, "d1_diagnostico", { workflow: "WF-04" });
+  }
   return { ok: true, contactId: c.id, created };
 }
 
@@ -253,6 +269,9 @@ export async function ingestDiagnosis(p: DiagnosisPayload): Promise<IngestResult
   if (wantsDemo) await createHandoff(c, nextStep === "pilot" ? "diagnostico_piloto" : "diagnostico_demo");
   else if (result.intent.flags.includes("conversation")) await createHandoff(c, "intencion_comercial", { sendConfirmation: false });
   await syncWorkflows(c.id);
+  // MKT-16: con el diagnóstico completo y una solicitud de demo abierta (del formulario o de f3), se evalúa la demo.
+  await markVerified(c.id, p.contact.emailVerified);
+  await considerTrial(c.id);
   return { ok: true, contactId: c.id, created, result };
 }
 

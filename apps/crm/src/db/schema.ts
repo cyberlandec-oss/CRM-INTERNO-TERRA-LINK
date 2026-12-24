@@ -452,6 +452,48 @@ export const handoffs = pgTable("handoffs", {
   updatedAt: updatedAt(),
 }, (t) => [index("handoffs_status_idx").on(t.status), index("handoffs_requested_idx").on(t.requestedAt)]);
 
+// ---------------------------------------------------------------- Demo de autoservicio (MKT-16 / ADR-0010 de Terra Link)
+
+/**
+ * Una demo de autoservicio por solicitud. Estados (MKT-16 §7): SOLICITADA → EN_REVISION → APROBADA → PROVISIONADA →
+ * ACTIVA → POR_VENCER → VENCIDA → (CONVERTIDA | CERRADA); además RECHAZADA, GUIADA (se ofreció demo guiada) y
+ * ERROR_PROVISION. «Demo solicitada ≠ otorgada ≠ iniciada ≠ oportunidad»: cada fecha se guarda por separado.
+ * El enlace de acceso de Terra Link NO se guarda: llega una sola vez y se envía en T0.
+ */
+export const trials = pgTable("trials", {
+  id: id(),
+  /** Referencia enviada a Terra Link (clave de idempotencia). */
+  trialRef: text("trial_ref").notNull().unique(),
+  contactId: text("contact_id").notNull().references(() => contacts.id, { onDelete: "cascade" }),
+  handoffId: text("handoff_id").references(() => handoffs.id, { onDelete: "set null" }),
+  accountId: text("account_id").references(() => accounts.id, { onDelete: "set null" }),
+  /** A · B · ABM · C (MKT-16 §4) y sus motivos, congelados al evaluar. */
+  decision: text("decision").notNull(),
+  reasons: jsonb("reasons").notNull().$type<string[]>(),
+  profile: text("profile"), // EXPORTER | COOP | BUYER | null (productor u otro)
+  focusBlocks: jsonb("focus_blocks").notNull().$type<string[]>().default([]),
+  durationDays: integer("duration_days"),
+  status: text("status").notNull(),
+  leadScoreAtDecision: integer("lead_score_at_decision").notNull().default(0),
+  tlOrganizationId: text("tl_organization_id"),
+  expiresAt: ts("expires_at"),
+  provisionedAt: ts("provisioned_at"),
+  startedAt: ts("started_at"),
+  activeDays: integer("active_days").notNull().default(0),
+  milestones: jsonb("milestones").notNull().$type<string[]>().default([]),
+  extensions: integer("extensions").notNull().default(0),
+  lastEventAt: ts("last_event_at"),
+  error: text("error"),
+  attempts: integer("attempts").notNull().default(0),
+  decidedById: text("decided_by_id").references(() => users.id, { onDelete: "set null" }),
+  rejectReason: text("reject_reason"),
+  /** Envíos de la serie WF-04T (uno por paso). */
+  sent: jsonb("sent").notNull().$type<Record<string, string>>().default({}),
+  closedAt: ts("closed_at"),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+}, (t) => [index("trials_status_idx").on(t.status), index("trials_contact_idx").on(t.contactId), index("trials_created_idx").on(t.createdAt)]);
+
 export const stageEnum = pgEnum("opportunity_stage", ["DESCUBRIMIENTO", "PROPUESTA", "SESION_TECNICA", "PILOTO", "NEGOCIACION", "GANADA", "PERDIDA"]);
 export type OpportunityStage = (typeof stageEnum.enumValues)[number];
 
@@ -570,3 +612,4 @@ export type Handoff = typeof handoffs.$inferSelect;
 export type EmailTemplate = typeof emailTemplates.$inferSelect;
 export type Enrollment = typeof enrollments.$inferSelect;
 export type Event = typeof events.$inferSelect;
+export type Trial = typeof trials.$inferSelect;
