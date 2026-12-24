@@ -48,17 +48,23 @@ Botón «Probar Terra Link 5 días» (Home, /demo, precios, soluciones)
 
 El tipo de empresa viene del formulario. El diagnóstico lo **confirma o corrige** con b1 (etapas que maneja). Si no coinciden, gana b1 y queda anotado en la ficha.
 
-| Perfil (formulario + b1) | Organización de demo (tipo en Terra Link) | Roles de la persona | Datos de ejemplo | Qué ve primero |
+| Perfil (formulario + b1) | Organización de demo (tipo en Terra Link) | Rol de la persona | Datos de ejemplo | Qué ve primero |
 |---|---|---|---|---|
-| **Exportador / procesador** (b1 incluye exportación o procesamiento) | `EXPORTER` | `ORG_ADMIN` + `EXPORT_MANAGER` + `EUDR_MANAGER` | Proveedores, lotes con mezcla y procesamiento, embarques, expediente de debida diligencia, una transferencia de custodia recibida de un acopio sintético | Lote → «qué le falta» → expediente |
-| **Acopiador / cooperativa** (b1 acopio o fermentación, sin exportación) | `COOPERATIVE` o `COLLECTOR` | `ORG_ADMIN` + `TRACEABILITY_MANAGER` + `MANAGER` | Productores, parcelas (punto y polígono), entregas, lotes, documentos; captura sin conexión | Productores y parcelas → entregas → lote |
-| **Comprador / importador / fabricante** (b1 importación) | `IMPORTER` **más** un proveedor sintético propio (`DEMO · Exportadora proveedora`) que le **comparte** lotes con una concesión revocable | `ORG_ADMIN` + `BUYER` | Lotes compartidos, pasaporte QR, expediente recibido, evidencia y riesgo de solo lectura | Portal del comprador |
+| **Exportador / procesador** (b1 incluye exportación o procesamiento) | `EXPORTER` | `ORG_ADMIN` | Proveedores, lotes con mezcla y procesamiento, embarques, expediente de debida diligencia, una transferencia de custodia recibida de un acopio sintético | Lote → «qué le falta» → expediente |
+| **Acopiador / cooperativa** (b1 acopio o fermentación, sin exportación) | `COOPERATIVE` o `COLLECTOR` | `ORG_ADMIN` | Productores, parcelas (punto y polígono), entregas, lotes, documentos; captura sin conexión | Productores y parcelas → entregas → lote |
+| **Comprador / importador / fabricante** (b1 importación) | `IMPORTER` **más** un proveedor sintético propio (`DEMO · Exportadora proveedora`) que le **comparte** lotes con una concesión externa a su correo, con vencimiento igual al de la demo | `ORG_ADMIN` de su organización + la concesión | Lotes compartidos, pasaporte QR, expediente recibido, evidencia y riesgo de solo lectura | Portal del comprador |
 | **Productor** individual | — (ver decisión 5) | — | — | Demo guiada o la de su cooperativa |
 | **Otro / sin dato** | — | — | — | Revisión comercial |
 
 Notas:
 
-- El rol `BUYER` no tiene permisos propios: el comprador ve lo que un proveedor le comparte. Por eso su demo lleva un proveedor sintético y **una concesión real, revocable**, del flujo que ya existe. No se crea un atajo.
+- **Por qué siempre `ORG_ADMIN`** (análisis del súper administrador en Terra Link, ADR-0010):
+  - es el único rol que la plataforma puede invitar en una organización donde no es miembro;
+  - la persona no puede cambiarse sus propios roles;
+  - `ORG_ADMIN` cubre toda la operación de su organización, salvo concluir el riesgo.
+
+  El perfil se nota en el **tipo de organización, los datos de ejemplo y el recorrido guiado**.
+- **Comprador:** el rol `BUYER` no tiene permisos propios; el comprador ve lo que un proveedor le comparte. Por eso su demo lleva un proveedor sintético que le emite **una concesión externa real**, con vencimiento, del flujo que ya existe. No se crea un atajo.
 - Cada organización se llama `DEMO · <Empresa del prospecto>`. Todos los datos de ejemplo van rotulados «DEMO» y son sintéticos.
 - **Recorrido guiado según el diagnóstico:** los 1–2 bloques más débiles (MKT-05 §6) eligen las primeras tareas sugeridas dentro de Terra Link. Por ejemplo, con «Geolocalización inicial», la primera tarea es «importe un KML a una parcela».
 
@@ -169,7 +175,7 @@ Estados en el CRM: `SOLICITADA → EN_REVISION → APROBADA → PROVISIONADA →
 - **Correos:** plantillas T0–T4 e int_demo, la serie WF-04T y el cron para T1–T4.
 - **Dashboard de Conversión:** solicitadas → otorgadas → iniciadas → activas ≥ 2 días → reunión → oportunidad, más el tiempo hasta el primer ingreso.
 
-**Terra Link:** ver ADR-0010. En resumen:
+**Terra Link:** ver ADR-0010, que incluye el análisis completo del rol súper administrador. El CRM **no** guarda la contraseña de un súper administrador: usa una **cuenta de servicio de plataforma** (`DEMO_PROVISIONER`) con un subconjunto de sus permisos, limitado a organizaciones de demo. El súper administrador gobierna todas las demos desde un **nuevo apartado «Demos» en `/plataforma`**, donde también puede otorgarlas a mano. En resumen:
 
 - entorno de demo propio;
 - endpoint de provisión firmado;
@@ -186,7 +192,7 @@ POST {TL_DEMO_API}/provisioning/demo-trials
   Headers: X-TL-Timestamp, X-TL-Signature (HMAC-SHA256 de timestamp + body), Idempotency-Key: <trial_id>
   Body: { trial_id, company, contact: { email, first_name, last_name }, profile: "EXPORTER"|"COOP"|"BUYER",
           duration_days: 3|5, focus_blocks: ["C","D"], locale: "es-EC" }
-  201/200: { organization_id, expires_at, invitation_status: "SENT" }
+  201/200: { organization_id, expires_at, invitation_link (solo en la primera respuesta), invitation_expires_at }
   409: ya existe una demo activa para ese correo · 422: perfil no admitido · 429: cupo
 
 POST {TL_DEMO_API}/provisioning/demo-trials/{trial_id}/extend   { days: 2 }
@@ -196,7 +202,7 @@ Terra Link → CRM: POST {CRM}/api/ingest/trial (misma firma)
   { trial_id, event: "TRIAL_STARTED"|"TRIAL_ACTIVE_DAY"|"TRIAL_MILESTONE"|"TRIAL_EXPIRED", milestone?, at }
 ```
 
-- La persona recibe la invitación de Terra Link: **la contraseña la crea ella**, como en las invitaciones de hoy. El CRM manda T0 con el mismo enlace o con el aviso de que llegó la invitación (decisión 4).
+- **Terra Link no envía correos de invitación**: su API devuelve el enlace de un solo uso, una sola vez (72 h). Por eso la respuesta de provisión incluye `invitation_link`. **El CRM lo envía en T0** con su SMTP y lo guarda enmascarado en su bandeja, como hace con vf1. **La contraseña la crea la persona** al aceptar.
 - Ninguna contraseña viaja por correo ni pasa por el CRM.
 
 ## 10. Entregas
