@@ -1,0 +1,224 @@
+# MKT-16 — Demo de autoservicio de 3 a 5 días (diagnóstico + rol + scoring)
+
+**Estado:** PROPUESTA para aprobación del propietario (2026-12-24) · **No implementado**
+**Repositorios:** sitio y CRM (`apps/marketing`, `apps/crm`) + plataforma Terra Link (decisión técnica en Terra Link: ADR-0010 / D-57)
+**Se apoya en:** MKT-00 (embudo, scoring, prioridad), MKT-04 (nurturing), MKT-05 (diagnóstico), MKT-06 (conversión), MKT-07 (Account Score), MKT-14 (CRM)
+
+> Una demo de autoservicio es una organización de prueba en Terra Link, con datos de ejemplo y con el rol que
+> corresponde al tipo de empresa. **No certifica cumplimiento EUDR** y **no es una presentación oficial (DDS)**.
+> El diagnóstico mide la situación; el scoring decide la prioridad (MKT-05 §1). Eso no cambia.
+
+## 1. Qué cambia en el embudo
+
+MKT-00 §4: Contenido → Landing → Formulario → CRM → Scoring → Nurturing → Diagnóstico → Re-scoring → **Demo** → Ventas.
+
+Lo nuevo: **la demo de autoservicio exige el diagnóstico.** Quien pide una demo completa el diagnóstico (20
+preguntas, 6–8 min). Así se sabe en qué punto de trazabilidad está la empresa y qué rol pide (exportador,
+procesador, acopiador o cooperativa, comprador o productor). Con esos datos, el CRM:
+
+- calcula el puntaje;
+- decide si la demo se otorga sola, con qué duración y con qué rol;
+- o la pasa a un comercial.
+
+El progressive profiling de MKT-00 §4 sigue valiendo para el resto del sitio. Recursos y contacto **no** exigen el diagnóstico.
+
+## 2. Recorrido del prospecto
+
+```text
+Botón «Probar Terra Link 5 días» (Home, /demo, precios, soluciones)
+  → /diagnostico?objetivo=demo        (bloques A–F; f3 llega marcado «Ver una demostración»)
+  → Contacto (8 campos MKT-00 §5 + consentimiento + aceptación de condiciones de la demo)
+  → Confirmación del correo (vf1, ya existe)
+  → CRM: WF-01 → WF-03 (re-scoring) → evaluación de demo (§4)
+       ├─ Aprobada automática → Terra Link crea la organización de demo (§6) → correo de acceso
+       ├─ Revisión comercial   → un clic del comercial (aprobar / guiada / rechazar con motivo)
+       └─ No elegible          → demo guiada con comercial (WF-04) o nurturing (WF-02/WF-03)
+  → Resultado en pantalla: madurez B–E + plan sugerido + estado de su demo
+```
+
+**Quien ya envió el formulario corto de demo** (hoy `LeadForm type="demo"`) no se pierde:
+
+- el handoff WF-04 se crea igual, con su SLA de 4 h hábiles;
+- el correo D1 incluye un enlace personal para completar el diagnóstico, con nombre, empresa y correo ya llenos;
+- al completarlo se evalúa la demo.
+
+**Quien ya hizo el diagnóstico antes** (menos de 90 días): no lo repite; se evalúa con el que tiene.
+
+## 3. Del diagnóstico al rol de la demo
+
+El tipo de empresa viene del formulario. El diagnóstico lo **confirma o corrige** con b1 (etapas que maneja). Si no coinciden, gana b1 y queda anotado en la ficha.
+
+| Perfil (formulario + b1) | Organización de demo (tipo en Terra Link) | Roles de la persona | Datos de ejemplo | Qué ve primero |
+|---|---|---|---|---|
+| **Exportador / procesador** (b1 incluye exportación o procesamiento) | `EXPORTER` | `ORG_ADMIN` + `EXPORT_MANAGER` + `EUDR_MANAGER` | Proveedores, lotes con mezcla y procesamiento, embarques, expediente de debida diligencia, una transferencia de custodia recibida de un acopio sintético | Lote → «qué le falta» → expediente |
+| **Acopiador / cooperativa** (b1 acopio o fermentación, sin exportación) | `COOPERATIVE` o `COLLECTOR` | `ORG_ADMIN` + `TRACEABILITY_MANAGER` + `MANAGER` | Productores, parcelas (punto y polígono), entregas, lotes, documentos; captura sin conexión | Productores y parcelas → entregas → lote |
+| **Comprador / importador / fabricante** (b1 importación) | `IMPORTER` **más** un proveedor sintético propio (`DEMO · Exportadora proveedora`) que le **comparte** lotes con una concesión revocable | `ORG_ADMIN` + `BUYER` | Lotes compartidos, pasaporte QR, expediente recibido, evidencia y riesgo de solo lectura | Portal del comprador |
+| **Productor** individual | — (ver decisión 5) | — | — | Demo guiada o la de su cooperativa |
+| **Otro / sin dato** | — | — | — | Revisión comercial |
+
+Notas:
+
+- El rol `BUYER` no tiene permisos propios: el comprador ve lo que un proveedor le comparte. Por eso su demo lleva un proveedor sintético y **una concesión real, revocable**, del flujo que ya existe. No se crea un atajo.
+- Cada organización se llama `DEMO · <Empresa del prospecto>`. Todos los datos de ejemplo van rotulados «DEMO» y son sintéticos.
+- **Recorrido guiado según el diagnóstico:** los 1–2 bloques más débiles (MKT-05 §6) eligen las primeras tareas sugeridas dentro de Terra Link. Por ejemplo, con «Geolocalización inicial», la primera tarea es «importe un KML a una parcela».
+
+## 4. Regla de otorgamiento (motor del CRM)
+
+Se evalúa **después** del re-scoring con el diagnóstico (MKT-14 §3). Lead Score = Fit ≤ 40 + Engagement ≤ 40 + Comercial ≤ 20. Con el diagnóstico completado, el engagement ya suma +5 (iniciado) y +15 (completado).
+
+**Bloqueos (siempre van primero):**
+
+- `MARKETING_SUPPRESSED` **no** bloquea la demo: es un servicio que la persona pidió. Sí bloquea los correos de marketing.
+- **Bloquean:**
+  - correo no confirmado;
+  - correo gratuito (gmail, hotmail…);
+  - dominio de competidor (lista en Configuración);
+  - ya hay una demo activa o vencida hace menos de 90 días para el **mismo dominio o cuenta**;
+  - se superó el cupo diario de demos.
+  - Cualquiera de estos manda el caso a **revisión comercial**, nunca a un rechazo automático.
+
+| Resultado | Condición (todas) | Duración | Qué pasa |
+|---|---|---|---|
+| **A · Automática 5 días** | ICP válido · Lead Score ≥ 70 (MQL) **o** f3 = demo/piloto con Fit ≥ 20 · perfil con rol definido (§3) | 5 días | Se crea sola. El comercial recibe el aviso con la ficha |
+| **B · Automática 3 días** | ICP válido · Lead Score 40–69 · f3 = demo/piloto | 3 días | Se crea sola; la extensión requiere actividad (§7) |
+| **ABM** | Account Score ≥ 80 o cuenta Tier 1 | 5 días | **Un clic del responsable ABM** (la demo va acompañada). WF-05 convive con WF-04 |
+| **C · Revisión comercial** | Cualquier bloqueo · Lead Score < 40 · tipo «otro» · productor | — | Aprobar (3 o 5 días) / demo guiada / rechazar con motivo. Cuenta para el SLA de 4 h hábiles |
+
+- Los umbrales son **propuestas** y se calibran con las primeras 30 demos, igual que los pesos (MKT-14 §9). Se editan en Configuración y cada cambio queda en la auditoría.
+- **Gap ≠ oportunidad:** muchas brechas de madurez **no** suben de categoría. Solo orientan el recorrido guiado.
+
+## 5. Correos según el nivel del embudo
+
+La demo vive dentro de **WF-04** (hay handoff abierto, así que el nurturing queda en pausa, MKT-00 §7). La serie nueva **WF-04T**:
+
+| Código | Cuándo | Tipo | Contenido (según rol y bloque más débil) |
+|---|---|---|---|
+| **T0** | Al crearse la demo | Transaccional | Acceso: dirección, **usuario = su correo**, botón «Crear mi contraseña» (enlace de un solo uso, 72 h), duración y fecha de fin, condiciones de la demo |
+| **T1** | Día 1 (si ya entró) / Día 1 recordatorio (si no entró) | Transaccional | Recorrido de 3 pasos de su rol; su bloque más débil y dónde probarlo |
+| **T2** | Mitad de la demo | Marketing (respeta opt-in y el tope de 1 cada 3 días) | Caso de uso de su segmento (MKT-04, n02/n06 por segmento) + conector de IA |
+| **T3** | 24 h antes de vencer | Transaccional | «Su demo vence mañana»: resumen de lo que hizo, pedir extensión, agendar reunión (.ics) |
+| **T4** | Al vencer | Transaccional | Fin de la demo; plan sugerido (MKT-14 §2.1, `plan.ts`); cómo seguir: piloto o propuesta |
+| **int_demo** | Creada / primer ingreso / sin ingreso a las 48 h / vence | Interno | Aviso al comercial con la ficha y la actividad |
+
+Después de T4, sin oportunidad: a los 7 días se cierra el handoff y el motor lo devuelve a **WF-03** si es MQL, o a **WF-02** si no. Con oportunidad: sigue en ventas.
+
+Todas las plantillas nuevas entran marcadas «Revisar» hasta que Marketing las apruebe (como hoy).
+
+## 6. Puntaje durante la demo
+
+Terra Link envía al CRM **eventos de uso agregados**. Son solo conteos y hitos: nunca datos de la operación del prospecto ni sus datos personales.
+
+| Evento (nuevo) | Engagement | Comercial | Tope |
+|---|---|---|---|
+| `TRIAL_STARTED` (creó su contraseña y entró) | +5 | — | 1 vez |
+| `TRIAL_ACTIVE_DAY` (día con uso significativo) | +2 | — | 1 por día, máx. +8 |
+| `TRIAL_MILESTONE` (cargó parcela o documento propio, abrió un expediente, conectó el asistente de IA) | +3 | — | 1 por hito, máx. +9 |
+| `TRIAL_EXTENSION_REQUESTED` | — | +6 | 1 vez |
+| `TRIAL_EXPIRED` sin uso | 0 | 0 | Aviso al comercial |
+
+- Respetan los topes del plan: Engagement ≤ 40, Comercial ≤ 20, sin decay.
+- Un hito con intención (pedir extensión, agendar reunión) es `COMMERCIAL_INTENT_DETECTED` y puede llevar a **SQL**.
+- Eventos MKT-00 §10 que se agregan: `TRIAL_GRANTED`, `TRIAL_STARTED`, `TRIAL_EXTENDED`, `TRIAL_EXPIRED`, `TRIAL_CONVERTED`.
+- **Demo solicitada ≠ demo otorgada ≠ demo iniciada ≠ oportunidad**: cada estado se cuenta por separado en los dashboards.
+
+## 7. Ciclo de vida de la demo
+
+Estados en el CRM: `SOLICITADA → EN_REVISION → APROBADA → PROVISIONADA → ACTIVA → POR_VENCER → VENCIDA → (CONVERTIDA | CERRADA)`. También: `RECHAZADA` (con motivo) y `ERROR_PROVISION` (reintento automático y aviso).
+
+| Regla | Valor propuesto |
+|---|---|
+| Duración | 5 días (A, ABM) o 3 días (B), corridos, desde la creación |
+| Extensión | 1 vez, +2 días: el prospecto la pide en T3, o el comercial la da con un clic. B exige al menos 1 día activo |
+| Al vencer | Terra Link **suspende** la organización (flujo de suspensión que ya existe, con motivo «Demo vencida»). El ingreso muestra «Su demo terminó» con contacto |
+| Datos | Se conservan **30 días** después de vencer (para convertir o reactivar). Luego se **eliminan**: solo organizaciones marcadas como demo y solo en el entorno de demo. Queda el registro en la auditoría |
+| Conversión | Se crea una organización real **nueva** en producción. Los datos de ejemplo no se migran. Lo que el prospecto cargó se le entrega como exportación, si lo pide |
+
+## 8. Cambios por repositorio
+
+**Sitio (`apps/marketing`)**
+
+- **Botón «Probar Terra Link 5 días»:** en Hero, la franja «Nuevo», /demo, precios y soluciones. Lleva a `/diagnostico?objetivo=demo`.
+- **Diagnóstico con `objetivo=demo`:**
+  - f3 llega marcado «Ver una demostración»;
+  - el paso de contacto agrega la aceptación de las **Condiciones de la demo** (nueva página `/condiciones-demo`);
+  - el resultado muestra el estado de la demo («Revise su correo para entrar» / «Un especialista le escribirá»).
+- **Enlace personal desde D1 para completar el diagnóstico:** token firmado y de un solo uso; los datos de contacto llegan llenos y se pueden editar.
+
+**CRM (`apps/crm`)**
+
+- **Tabla `trials`:**
+  - contacto, cuenta, handoff;
+  - perfil y rol, categoría (A/B/ABM/C), duración;
+  - estado y fechas;
+  - id de la organización en Terra Link;
+  - extensiones, motivo de rechazo;
+  - clave de idempotencia.
+- **Motor:**
+  - `evaluateTrial(contact)` corre al final del ingreso del diagnóstico y del enlace personal;
+  - regla de §4 en Configuración → Demos, con umbrales, cupo diario, lista de competidores y duración.
+- **Cliente de provisión hacia Terra Link (§9):**
+  - petición firmada con HMAC y marca de tiempo;
+  - reintentos con la misma clave de idempotencia (el id del trial).
+- **Receptor de eventos `/api/ingest/trial`:**
+  - firmado igual que `/api/ingest/*`;
+  - aplica §6.
+- **Pantalla:**
+  - pestaña «Demos de autoservicio» en Demos, con la cola de revisión y el botón aprobar / guiada / rechazar;
+  - tarjeta de la demo en la ficha del contacto y del handoff, con la actividad;
+  - botón «Extender 2 días».
+- **Correos:** plantillas T0–T4 e int_demo, la serie WF-04T y el cron para T1–T4.
+- **Dashboard de Conversión:** solicitadas → otorgadas → iniciadas → activas ≥ 2 días → reunión → oportunidad, más el tiempo hasta el primer ingreso.
+
+**Terra Link:** ver ADR-0010. En resumen:
+
+- entorno de demo propio;
+- endpoint de provisión firmado;
+- marca de demo y vencimiento en la organización;
+- datos de ejemplo por perfil;
+- suspensión y eliminación automáticas;
+- eventos de uso agregados;
+- restricciones de la demo.
+
+## 9. Contrato CRM ↔ Terra Link (propuesto)
+
+```text
+POST {TL_DEMO_API}/provisioning/demo-trials
+  Headers: X-TL-Timestamp, X-TL-Signature (HMAC-SHA256 de timestamp + body), Idempotency-Key: <trial_id>
+  Body: { trial_id, company, contact: { email, first_name, last_name }, profile: "EXPORTER"|"COOP"|"BUYER",
+          duration_days: 3|5, focus_blocks: ["C","D"], locale: "es-EC" }
+  201/200: { organization_id, expires_at, invitation_status: "SENT" }
+  409: ya existe una demo activa para ese correo · 422: perfil no admitido · 429: cupo
+
+POST {TL_DEMO_API}/provisioning/demo-trials/{trial_id}/extend   { days: 2 }
+POST {TL_DEMO_API}/provisioning/demo-trials/{trial_id}/suspend  { reason }
+
+Terra Link → CRM: POST {CRM}/api/ingest/trial (misma firma)
+  { trial_id, event: "TRIAL_STARTED"|"TRIAL_ACTIVE_DAY"|"TRIAL_MILESTONE"|"TRIAL_EXPIRED", milestone?, at }
+```
+
+- La persona recibe la invitación de Terra Link: **la contraseña la crea ella**, como en las invitaciones de hoy. El CRM manda T0 con el mismo enlace o con el aviso de que llegó la invitación (decisión 4).
+- Ninguna contraseña viaja por correo ni pasa por el CRM.
+
+## 10. Entregas
+
+| # | Entrega | Repositorio | Resultado verificable |
+|---|---|---|---|
+| E1 | Plataforma: provisión de demos | Terra Link | Una petición firmada crea la organización de demo con el rol y los datos del perfil; vence y se suspende sola; pruebas de autorización y aislamiento entre demos |
+| E2 | CRM: evaluación, estados, revisión y correos | CRM | Diagnóstico de prueba → regla A/B/ABM/C → trial con estado y correos T0–T4 en modo prueba; 39 + nuevas pruebas en verde |
+| E3 | Sitio: botón, diagnóstico con objetivo demo, condiciones | CRM (`apps/marketing`) | Recorrido completo en local con correo de prueba |
+| E4 | Entorno de demo desplegado y prueba de punta a punta | Ambos + servidor | Prospecto de prueba: formulario → demo → ingreso → eventos → vencimiento |
+
+E1 y E2 se pueden avanzar en paralelo y en local. Solo E4 necesita el servidor.
+
+## 11. Decisiones del propietario (todas juntas)
+
+| # | Decisión | Opciones | Recomendación | Consecuencia |
+|---|---|---|---|---|
+| 1 | Dónde corre el entorno de demo | VPS propio con Docker Compose (perfil `app` ya existe) · nube administrada · tu equipo con túnel | **VPS propio**, separado de producción; subdominio cuando haya dominio | Bloquea solo E4. Costo mensual bajo; necesita copias y monitoreo mínimos |
+| 2 | Diagnóstico obligatorio para la demo | Obligatorio · opcional con menos días | **Obligatorio** (tu pedido), sin perder el lead del formulario corto | Algunos abandonarán: el formulario corto sigue creando el handoff |
+| 3 | Umbrales y duración | §4 tal cual · todo con revisión comercial | **§4**, calibrar con 30 demos | Con todo manual se pierde el «automático» |
+| 4 | Acceso | Enlace para crear contraseña · contraseña temporal | **Enlace** (ya existe en Terra Link) | Más seguro; la persona entra en 1 paso más |
+| 5 | Productor individual | Demo guiada · demo dentro de una cooperativa sintética con rol `PRODUCER` · nada | **Demo guiada** por ahora | El productor tiene Fit bajo (4); su valor está en la app de campo de su cooperativa |
+| 6 | Retención | Borrar a los 30 días · conservar | **30 días** | Cumple LOPDP y limita costo |
+| 7 | Excepción a «sin cuentas DEMO/ENSAYO» de Terra Link | Autorizar solo para el entorno de demo · no | **Autorizar solo allí** | Sin esto no se puede crear ninguna demo |
+| 8 | Condiciones de la demo | Redactar texto propio · revisión legal | Texto propio + **revisión legal** antes de E4 | Necesario para aceptar al registrarse |
