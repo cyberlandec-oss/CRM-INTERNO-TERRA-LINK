@@ -6,6 +6,8 @@ import { MobileNav } from "@/components/MobileNav";
 import { logoutAction } from "@/app/login/actions";
 import { requireUser } from "@/lib/auth/session";
 import { smtpConfigured } from "@/lib/email/transport";
+import { getSetting } from "@/lib/settings";
+import { addDays, fmtDate } from "@/lib/time/business";
 
 const ROLE_LABEL = { SUPERADMIN: "Superusuario", MARKETING: "Marketing", COMERCIAL: "Comercial", LECTURA: "Solo lectura" } as const;
 
@@ -16,6 +18,15 @@ export default async function CrmLayout({ children }: { children: React.ReactNod
     db.select({ n: count() }).from(notifications).where(and(eq(notifications.userId, user.id), isNull(notifications.readAt))),
     db.select({ n: count() }).from(trials).where(inArray(trials.status, ["EN_REVISION", "ERROR_PROVISION"])),
   ]);
+  // Datos que salen en cada correo al cliente: sin ellos la firma o el pie muestran «[Nombre]» / «[Razón social]».
+  const general = await getSetting("general");
+  const missing = [
+    general.senderName.includes("[") && "nombre de quien firma",
+    general.companyLegalName.includes("[") && "razón social del pie legal",
+    !general.replyTo && "correo de respuesta",
+  ].filter(Boolean) as string[];
+  const campaignEnd = addDays(new Date(`${general.campaignStart}T12:00:00-05:00`), 90);
+  const campaignOver = campaignEnd < new Date();
   const items: NavItem[] = [
     { href: "/", label: "Dashboard", group: "Control" },
     { href: "/avisos", label: "Avisos", count: unread?.n, group: "Control" },
@@ -66,6 +77,13 @@ export default async function CrmLayout({ children }: { children: React.ReactNod
         {!smtpConfigured() && (
           <div className="mode-banner" role="status">
             <strong>Modo prueba de correo:</strong> no hay servidor SMTP configurado. Los correos se generan y quedan en Correos → Bandeja, pero no salen.
+          </div>
+        )}
+        {user.role === "SUPERADMIN" && (missing.length > 0 || campaignOver) && (
+          <div className="mode-banner" role="status">
+            {missing.length > 0 && <><strong>Configuración incompleta:</strong> falta {missing.join(", ")}; aparece así en los correos a clientes. </>}
+            {campaignOver && <><strong>Plan de 90 días vencido</strong> el {fmtDate(campaignEnd)}: actualice el inicio del periodo para medir el nuevo ciclo. </>}
+            <a href="/configuracion">Ir a Configuración</a>
           </div>
         )}
         {children}

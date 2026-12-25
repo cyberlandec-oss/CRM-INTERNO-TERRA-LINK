@@ -7,12 +7,13 @@ import { DiagnosisResult } from "@/components/marketing/diagnosis/DiagnosisResul
 import type { PublicResult } from "@/lib/diagnosis/present";
 import { track } from "@/lib/analytics/track";
 import { WHATSAPP, whatsappHref } from "@/lib/contact/whatsapp";
+import { resourceFiles } from "@/content/marketing/site";
 
-type Confirmed = { kind: "diagnosis" | "demo" | "contact"; firstName: string; company: string; alreadyConfirmed: boolean; result?: PublicResult; downloadToken?: string };
+type Confirmed = { kind: "diagnosis" | "demo" | "contact" | "resource"; firstName: string; company: string; alreadyConfirmed: boolean; result?: PublicResult; downloadToken?: string; resourceId?: string };
 type State = { phase: "loading" } | { phase: "done"; data: Confirmed } | { phase: "error"; error: string };
 
 const LEAD_COPY = {
-  demo: { title: "Su solicitud de demostración está confirmada", text: "Gracias por confirmar su correo. Nuestro equipo le contactará en menos de 4 horas hábiles para coordinar una demostración con un lote real de su operación. Le enviamos un correo con los detalles." },
+  demo: { title: "Su solicitud de demostración está confirmada", text: "Gracias por confirmar su correo. Le enviamos un correo de bienvenida con los siguientes pasos. Si aún no completó el diagnóstico de trazabilidad, hágalo ahora: con él preparamos una demo de autoservicio de 3 a 5 días o una demostración guiada." },
   contact: { title: "Su mensaje está confirmado", text: "Gracias por confirmar su correo. El equipo de Terra Link le responderá en menos de 4 horas hábiles." },
 };
 
@@ -69,6 +70,24 @@ export function ConfirmView() {
   if (data.kind === "diagnosis" && data.result) {
     return <DiagnosisResult result={data.result} firstName={data.firstName} company={data.company} headingRef={headingRef} downloadToken={data.downloadToken} />;
   }
+  if (data.kind === "resource") {
+    const file = data.resourceId ? resourceFiles[data.resourceId] : undefined;
+    return (
+      <div className="form-success" role="status">
+        <p className="eyebrow">Correo confirmado</p>
+        <h1 ref={headingRef} tabIndex={-1} className="verify__title">Su recurso está listo</h1>
+        <p>Gracias por confirmar su correo, {data.firstName}. También le enviamos el recurso y un correo de bienvenida.</p>
+        <div className="cta-row">
+          {file && (
+            <a className="btn btn--primary" href={file.href} download onClick={() => track("RESOURCE_SELECTED", { section: "confirmar", cta_id: `download_${data.resourceId}`, resource_id: data.resourceId })}>
+              Descargar PDF ({file.size})
+            </a>
+          )}
+          <Link className="btn btn--secondary" href="/diagnostico">Evaluar mi trazabilidad (6 minutos)</Link>
+        </div>
+      </div>
+    );
+  }
   const copy = LEAD_COPY[data.kind === "contact" ? "contact" : "demo"];
   const waHref = whatsappHref(data.kind === "contact" ? "contact" : "demo", { firstName: data.firstName, company: data.company, ctaId: `${data.kind}_confirmed` });
   return (
@@ -80,7 +99,7 @@ export function ConfirmView() {
         <a className="btn btn--primary" href={waHref} target="_blank" rel="noopener noreferrer" onClick={() => track("WHATSAPP_CLICKED", { section: "confirmar", cta_id: `${data.kind}_confirmed_whatsapp`, destination: "whatsapp" })}>
           Continuar por WhatsApp<span className="visually-hidden"> (abre WhatsApp)</span>
         </a>
-        {data.kind === "demo" && <Link className="btn btn--secondary" href="/diagnostico">Mientras tanto, evaluar mi trazabilidad</Link>}
+        {data.kind === "demo" && <Link className="btn btn--secondary" href="/diagnostico?objetivo=demo">Completar el diagnóstico para mi demo</Link>}
       </div>
       <p className="field__hint">WhatsApp {WHATSAPP.display}</p>
     </div>

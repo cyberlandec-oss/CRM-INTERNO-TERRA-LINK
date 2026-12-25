@@ -98,6 +98,7 @@ export default function PreciosPage() {
             <p className="section__subtitle">{pilot.text}</p>
             <div className="cta-row">
               <CtaLink href="/demo?plan=piloto" ctaId="pricing_pilot" section="precios_piloto" event="DEMO_CTA_CLICKED" variant="inverse">Proponer un piloto</CtaLink>
+              <CtaLink href="/diagnostico?objetivo=demo" ctaId="pricing_trial" section="precios_piloto" event="DEMO_CTA_CLICKED" variant="inverse">Probar Terra Link 5 días</CtaLink>
             </div>
           </div>
           <div>

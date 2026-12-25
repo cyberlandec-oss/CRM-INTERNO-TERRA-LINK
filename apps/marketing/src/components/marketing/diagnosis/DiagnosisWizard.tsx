@@ -7,6 +7,7 @@ import type { PublicResult } from "@/lib/diagnosis/present";
 import { DiagnosisResult } from "./DiagnosisResult";
 import { VerifyPending, type VerifiedData } from "@/components/marketing/VerifyPending";
 import { ContactFields, readContact } from "@/components/marketing/ContactFields";
+import { DEMO_TERMS_VERSION } from "@/lib/legal/demo-terms";
 import { validateLead, type FieldErrors, type FieldName, type LeadInput } from "@/lib/leads/validation";
 import { getAttribution } from "@/lib/attribution/utm";
 import { track } from "@/lib/analytics/track";
@@ -16,11 +17,14 @@ const CONTACT_STEP = BLOCKS.length + 1;
 const FIELD_ORDER: FieldName[] = ["firstName", "lastName", "company", "jobTitle", "email", "companyType", "market", "traceabilityStatus", "consent"];
 
 /** WF-03 — Diagnóstico en pasos: introducción → bloques A–F → contacto → confirmar correo → resultado. */
-export function DiagnosisWizard() {
+export function DiagnosisWizard({ objetivo }: { objetivo?: "demo" } = {}) {
+  const forDemo = objetivo === "demo";
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
+  // Pedir demo o piloto en f3 abre la demo de autoservicio (MKT-16): exige aceptar sus condiciones.
+  const wantsDemo = answers.f3_siguiente === "demo" || answers.f3_siguiente === "piloto";
   const [blockError, setBlockError] = useState<string[]>([]);
-  const [errors, setErrors] = useState<FieldErrors>({});
+  const [errors, setErrors] = useState<FieldErrors & { demoTerms?: string }>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
   const [errorCode, setErrorCode] = useState<string | null>(null);
   const [result, setResult] = useState<PublicResult | null>(null);
@@ -34,9 +38,11 @@ export function DiagnosisWizard() {
   useEffect(() => {
     try {
       const raw = window.sessionStorage.getItem(DRAFT_KEY);
-      if (raw) setAnswers(JSON.parse(raw) as Answers);
-    } catch { /* sin almacenamiento */ }
-  }, []);
+      const draft = raw ? (JSON.parse(raw) as Answers) : {};
+      // MKT-16: desde «Probar Terra Link 5 días» la pregunta f3 llega marcada («Ver una demostración»); se puede cambiar.
+      setAnswers(forDemo && !draft.f3_siguiente ? { ...draft, f3_siguiente: "demo" } : draft);
+    } catch { if (forDemo) setAnswers({ f3_siguiente: "demo" }); }
+  }, [forDemo]);
   useEffect(() => {
     try { window.sessionStorage.setItem(DRAFT_KEY, JSON.stringify(answers)); } catch { /* sin almacenamiento */ }
   }, [answers]);
@@ -88,10 +94,12 @@ export function DiagnosisWizard() {
     event.preventDefault();
     const contact = readContact(new FormData(event.currentTarget));
     const payloadContact: Partial<LeadInput> = { ...contact, type: "diagnosis" };
-    const clientErrors = validateLead(payloadContact);
+    const clientErrors: FieldErrors & { demoTerms?: string } = validateLead(payloadContact);
+    const terms = new FormData(event.currentTarget).get("demoTerms") === "on";
+    if (wantsDemo && !terms) clientErrors.demoTerms = "Acepte las condiciones de la demo para continuar, o cambie su respuesta a «¿Qué le gustaría hacer ahora?».";
     setErrors(clientErrors);
     if (Object.keys(clientErrors).length) {
-      const first = FIELD_ORDER.find((key) => clientErrors[key]);
+      const first = FIELD_ORDER.find((key) => clientErrors[key]) ?? (clientErrors.demoTerms ? "demoTerms" : undefined);
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
@@ -100,7 +108,7 @@ export function DiagnosisWizard() {
       const response = await fetch("/api/diagnosis", {
         method: "POST",
         headers: { "content-type": "application/json" , ...consentHeaders() },
-        body: JSON.stringify({ contact, answers, attribution: getAttribution() }),
+        body: JSON.stringify({ contact: { ...contact, demoTerms: wantsDemo && terms ? DEMO_TERMS_VERSION : undefined }, answers, attribution: getAttribution() }),
       });
       const data = (await response.json()) as Partial<PublicResult> & { ok: boolean; fields?: FieldErrors; error?: string; pending?: boolean; pendingId?: string; email?: string; testLink?: string };
       setErrorCode(data.error ?? null);
@@ -213,6 +221,17 @@ export function DiagnosisWizard() {
           <h2 ref={headingRef} tabIndex={-1}>¿A quién le enviamos el resultado?</h2>
           <p className="field__hint">Le enviaremos un enlace para confirmar su correo; al abrirlo verá su resultado en pantalla y lo recibirá por correo. Todos los campos son obligatorios salvo que se indique lo contrario.</p>
           <ContactFields errors={errors} />
+          {wantsDemo && (
+            <div className="field">
+              <label className="check">
+                <input type="checkbox" name="demoTerms" aria-invalid={!!errors.demoTerms} aria-describedby={errors.demoTerms ? "err-demoTerms" : undefined} />
+                <span>
+                  Acepto las <a href="/condiciones-demo" target="_blank" rel="noopener">condiciones de la demo<span className="visually-hidden"> (se abre en una pestaña nueva)</span></a>: datos de ejemplo, uso de evaluación por 3 a 5 días y cierre a los 30 días.
+                </span>
+              </label>
+              {errors.demoTerms && <span id="err-demoTerms" className="field__error">{errors.demoTerms}</span>}
+            </div>
+          )}
           {status === "error" && <div className="alert alert--error" role="alert">{errorCode === "too_many" ? "Ya enviamos varios enlaces a este correo hoy. Revise su bandeja (y spam) o escríbanos por WhatsApp." : errorCode === "email_failed" ? "No pudimos enviar el correo de confirmación. Revise la dirección o inténtelo en unos minutos." : "No pudimos procesar el diagnóstico. Revise los campos marcados o inténtelo de nuevo."}</div>}
           <div className="diag__nav">
             <button type="button" className="btn btn--secondary" onClick={() => setStep(step - 1)}>Atrás</button>

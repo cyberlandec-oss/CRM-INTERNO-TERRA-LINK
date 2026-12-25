@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { DEMO_TERMS_VERSION } from "@/lib/legal/demo-terms";
 import { readVisitorId } from "@/lib/visitor/server";
 import { isFreeEmail, SEGMENT_BY_COMPANY_TYPE, validateLead, type LeadInput } from "@/lib/leads/validation";
 import { computeDiagnosis, validateAnswers } from "@/lib/diagnosis/score";
@@ -69,6 +70,8 @@ export async function POST(request: Request) {
     privacyPolicyVersion: PRIVACY_POLICY_VERSION,
     marketingOptIn: contact.marketingOptIn === true,
     attribution: body.attribution ?? null,
+    // MKT-16: versión de las condiciones de la demo aceptadas (solo la vigente).
+    demoTermsVersion: (contact as { demoTerms?: unknown }).demoTerms === DEMO_TERMS_VERSION ? DEMO_TERMS_VERSION : undefined,
   };
 
   if (crmConfigured()) {

@@ -18,8 +18,8 @@ const CRM_EVENTS: Record<LeadType, string[]> = {
 
 /**
  * Endpoint público de leads (H01-T033).
- * - Demo y contacto: el CRM envía un enlace de confirmación; el lead entra al CRM (WF-01 → WF-04, aviso al equipo)
- *   cuando la persona confirma su correo en /confirmar. Recursos: entrega inmediata (no cambia).
+ * - Demo, contacto y recursos: el CRM envía un enlace de confirmación; el lead entra al CRM (bienvenida WF-01, luego
+ *   WF-04 o WF-02 según MKT-00 §7) cuando la persona confirma su correo en /confirmar. El recurso se entrega al confirmar.
  * - Validación server-side, honeypot y límite de frecuencia por IP.
  * - Con CRM_URL y CRM_INGEST_SECRET: se envía firmado al CRM interno (apps/crm, WF-01) y el sitio guarda la
  *   cookie del contacto para registrar después sus visitas a soluciones y plataforma (solo con consentimiento).
@@ -114,8 +114,9 @@ export async function POST(request: Request) {
     attribution: body.attribution ?? null,
   };
 
-  // Demo y contacto: confirmar el correo antes de ingresar al CRM.
-  if ((body.type === "demo" || body.type === "contact") && crmConfigured()) {
+  // Demo, contacto y recursos: confirmar el correo antes de ingresar al CRM (solo correos que existen y funcionan;
+  // el recurso se entrega al confirmar). Sin CRM configurado, el recurso se sigue entregando de inmediato.
+  if ((body.type === "demo" || body.type === "contact" || body.type === "resource") && crmConfigured()) {
     try {
       const res = await sendToCrm<{ ok: boolean; pendingId?: string; status?: string; testLink?: string | null; fields?: Record<string, string> }>("/api/ingest/pending", { kind: body.type, requestId, contact: lead });
       if (res.status === 429) return NextResponse.json({ ok: false, error: "too_many", requestId }, { status: 429 });

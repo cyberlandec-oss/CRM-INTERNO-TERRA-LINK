@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...Object.keys(segmentPages).map((s) => `/soluciones/${s}`),
     ...Object.keys(resourcePages).map((r) => `/recursos/${r}`),
     "/blog", ...publishedPosts().map((p) => `/blog/${p.slug}`),
-    "/precios", "/privacidad", "/cookies",
+    "/precios", "/privacidad", "/cookies", "/condiciones-demo",
   ];
   return paths.map((path) => ({ url: `${site.url}${path}`, changeFrequency: "monthly", priority: path === "/" ? 1 : 0.6 }));
 }

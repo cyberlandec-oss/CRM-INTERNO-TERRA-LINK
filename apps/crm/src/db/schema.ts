@@ -287,7 +287,7 @@ export const consentStats = pgTable("consent_stats", {
  */
 export const pendingSubmissions = pgTable("pending_submissions", {
   id: id(),
-  kind: text("kind").notNull(), // diagnosis | demo | contact
+  kind: text("kind").notNull(), // diagnosis | demo | contact | resource
   email: text("email").notNull(),
   payload: jsonb("payload").$type<Record<string, unknown>>().notNull(),
   tokenHash: text("token_hash").notNull().unique(),

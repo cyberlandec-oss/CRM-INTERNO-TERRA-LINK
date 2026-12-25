@@ -51,6 +51,8 @@ export type TrialInput = {
   /** Demos del mismo dominio o cuenta, vivas o vencidas dentro de la ventana de enfriamiento. */
   recentTrialsSameDomainOrAccount: number;
   trialsLast24h: number;
+  /** Aceptó las condiciones de la demo en el sitio (false = no las aceptó; undefined = no aplica). */
+  demoTermsAccepted?: boolean;
 };
 
 export type TrialEvaluation = {
@@ -100,6 +102,7 @@ export function evaluateTrial(input: TrialInput, rules: TrialRules = DEFAULT_TRI
   if (!input.answers) blocks.push("sin diagnóstico completado");
   if (!input.emailVerified) blocks.push("correo no confirmado");
   if (input.freeEmail) blocks.push("correo gratuito");
+  if (input.demoTermsAccepted === false) blocks.push("sin aceptar las condiciones de la demo (confirmarlas por teléfono o correo antes de aprobar)");
   if (domain && rules.competitorDomains.map((d) => d.toLowerCase().trim()).filter(Boolean).some((d) => domain === d || domain.endsWith(`.${d}`))) blocks.push("dominio de competidor");
   if (input.recentTrialsSameDomainOrAccount > 0) blocks.push(`demo del mismo dominio o cuenta en los últimos ${rules.cooldownDays} días`);
   if (input.trialsLast24h >= rules.dailyQuota) blocks.push("cupo diario de demos alcanzado");

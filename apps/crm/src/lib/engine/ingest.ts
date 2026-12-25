@@ -12,6 +12,7 @@ import { afterChange } from "./lifecycle";
 import { sendTemplateToContact } from "./mailer";
 import { syncWorkflows } from "./workflows";
 import { considerTrial } from "@/lib/trial/engine";
+import { markWelcomed, sendWelcome } from "./welcome";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const FREE_EMAIL = /@(gmail|hotmail|outlook|yahoo|live|icloud|protonmail)\./i;
@@ -37,6 +38,8 @@ export type LeadPayload = {
   marketingOptIn?: boolean;
   attribution?: { first_touch?: Touch; last_touch?: Touch } | null;
   receivedAt?: string;
+  /** Versión de las condiciones de la demo aceptadas en el sitio (MKT-16). */
+  demoTermsVersion?: string;
   /** Solo lo pone el CRM al confirmar el correo (verification.ts): el correo ya está verificado al ingresar. */
   emailVerified?: boolean;
 };
@@ -177,6 +180,14 @@ export async function ingestLead(p: LeadPayload): Promise<IngestResult> {
   const updated = await afterChange(contact.id, { meaningful: true });
   const c = updated ?? contact;
 
+  // Correo confirmado: primero la bienvenida (una vez por contacto), luego lo propio de cada formulario.
+  let welcomedNow = false;
+  if (p.emailVerified && p.type !== "diagnosis") {
+    await markVerified(c.id, true);
+    const w = await sendWelcome(c, p.type, { resourceId: p.resourceId });
+    welcomedNow = w?.status === "SENT" || w?.status === "OUTBOX";
+  }
+
   // Acciones inmediatas por tipo de formulario
   if (p.type === "resource" && p.resourceId) {
     await sendTemplateToContact(c, "n00", { workflow: "WF-02", vars: { resource_id: p.resourceId } }); // entrega transaccional (con o sin opt-in)
@@ -190,7 +201,8 @@ export async function ingestLead(p: LeadPayload): Promise<IngestResult> {
     await markVerified(c.id, p.emailVerified);
     const trial = await considerTrial(c.id);
     const [diag] = await db.select({ id: diagnoses.id }).from(diagnoses).where(eq(diagnoses.contactId, c.id)).limit(1);
-    if (!trial && !diag) await sendTemplateToContact(c, "d1_diagnostico", { workflow: "WF-04" });
+    // La bienvenida ya invita al diagnóstico: D1b solo si no salió en este mismo envío.
+    if (!trial && !diag && !welcomedNow) await sendTemplateToContact(c, "d1_diagnostico", { workflow: "WF-04" });
   }
   return { ok: true, contactId: c.id, created };
 }
@@ -241,7 +253,7 @@ export async function ingestDiagnosis(p: DiagnosisPayload): Promise<IngestResult
   // Los puntos comerciales del diagnóstico ya están en el delta: estos eventos marcan la intención sin sumar dos veces.
   if (result.intent.commercial) await recordEvent({ contactId: contact.id, accountId: contact.accountId, type: "COMMERCIAL_INTENT_DETECTED", source: "site", dedupeKey: `${rid}:intent`, noPoints: true, data: { via: "diagnostico" } });
   const wantsDemo = result.intent.flags.includes("demo") || result.intent.flags.includes("pilot");
-  if (wantsDemo) await recordEvent({ contactId: contact.id, accountId: contact.accountId, type: "DEMO_REQUESTED", source: "site", dedupeKey: `${rid}:demo`, noPoints: true, data: { via: "diagnostico", nextStep } });
+  if (wantsDemo) await recordEvent({ contactId: contact.id, accountId: contact.accountId, type: "DEMO_REQUESTED", source: "site", dedupeKey: `${rid}:demo`, noPoints: true, data: { via: "diagnostico", nextStep, demoTermsVersion: typeof p.contact.demoTermsVersion === "string" ? p.contact.demoTermsVersion.slice(0, 40) : null } });
 
   const c = (await afterChange(contact.id, { meaningful: true })) ?? contact;
 
@@ -249,7 +261,7 @@ export async function ingestDiagnosis(p: DiagnosisPayload): Promise<IngestResult
   const weakest = [...result.maturity].filter((b) => b.level !== "avanzado").sort((a, b) => a.ratio - b.ratio);
   const rec = RECOMMENDATIONS[weakest[0]?.blockId ?? "B"];
   const level = { inicial: "Inicial", en_desarrollo: "En desarrollo", avanzado: "Avanzado" } as const;
-  await sendTemplateToContact(c, "dg1", {
+  const dg1 = await sendTemplateToContact(c, "dg1", {
     workflow: "WF-03",
     vars: {
       resumen_madurez: result.maturity.map((m) => `- **${m.label}:** ${level[m.level]}`).join("\n"),
@@ -264,6 +276,8 @@ export async function ingestDiagnosis(p: DiagnosisPayload): Promise<IngestResult
       plan_demo_url: plan.demoHref,
     },
   });
+  // dg1 es la bienvenida del diagnóstico: cuenta como tal (no se envía también w0).
+  if (dg1.status === "SENT" || dg1.status === "OUTBOX") await markWelcomed(c, "dg1");
 
   // Salidas (MKT-05 §5): intención crítica → WF-04; conversación → revisión comercial (handoff sin demo)
   if (wantsDemo) await createHandoff(c, nextStep === "pilot" ? "diagnostico_piloto" : "diagnostico_demo");

@@ -27,9 +27,9 @@ const FIELD_ORDER: FieldName[] = ["firstName", "lastName", "company", "jobTitle"
 const INTENT: Record<LeadType, WhatsAppIntent> = { demo: "demo", diagnosis: "diagnosis", resource: "resource", contact: "contact" };
 
 const SUCCESS: Record<LeadType, { title: string; text: string }> = {
-  demo: { title: "Gracias. Su solicitud de demostración está confirmada.", text: "Nuestro equipo le contactará en menos de 4 horas hábiles para coordinar una demostración adaptada a su operación. Si prefiere avanzar ahora, escríbanos por WhatsApp." },
+  demo: { title: "Gracias. Su solicitud de demostración está confirmada.", text: "Le enviamos un correo de bienvenida. Para preparar su demo según su operación, complete el diagnóstico de trazabilidad (6 minutos): con él le ofrecemos una demo de autoservicio de 3 a 5 días o una demostración guiada." },
   diagnosis: { title: "Gracias. Recibimos su interés en el diagnóstico.", text: "Le contactaremos con los siguientes pasos para evaluar la trazabilidad de su operación. También puede escribirnos por WhatsApp." },
-  resource: { title: "Listo. Su recurso está disponible.", text: "Descárguelo ahora. Si quiere comentarlo con nuestro equipo, escríbanos por WhatsApp." },
+  resource: { title: "Correo confirmado: su recurso está disponible.", text: "Descárguelo ahora; también se lo enviamos por correo junto con la bienvenida. Si quiere comentarlo con nuestro equipo, escríbanos por WhatsApp." },
   contact: { title: "Gracias. Su mensaje está confirmado.", text: "El equipo de Terra Link le responderá en menos de 4 horas hábiles. Si prefiere, continúe la conversación por WhatsApp." },
 };
 
@@ -130,6 +130,13 @@ export function LeadForm({ type, submitLabel, resourceId, showMessage }: { type:
           </a>
         </div>
         <p className="field__hint">WhatsApp {WHATSAPP.display}</p>
+        {type === "demo" && (
+          <p className="form-success__next">
+            <a className="text-link" href="/diagnostico?objetivo=demo" onClick={() => track("DIAGNOSIS_CTA_CLICKED", { section: "demo_success", cta_id: "demo_success_diagnosis", destination: "/diagnostico?objetivo=demo" })}>
+              Completar el diagnóstico para mi demo (6 minutos)
+            </a>
+          </p>
+        )}
         {type === "resource" && (
           <p className="form-success__next">
             ¿Quiere saber en qué punto está su operación?{" "}
@@ -148,7 +155,7 @@ export function LeadForm({ type, submitLabel, resourceId, showMessage }: { type:
       <VerifyPending
         pendingId={pending.pendingId}
         email={pending.email}
-        kind={type === "contact" ? "contact" : "demo"}
+        kind={type === "contact" ? "contact" : type === "resource" ? "resource" : "demo"}
         testLink={pending.testLink}
         onVerified={() => setStatus("success")}
         onEdit={() => { setStatus("idle"); setPending(null); setTimeout(() => formRef.current?.querySelector<HTMLElement>('[name="email"]')?.focus(), 0); }}

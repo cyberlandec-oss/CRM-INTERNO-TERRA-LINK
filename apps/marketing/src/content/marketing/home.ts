@@ -40,8 +40,9 @@ export const home: HomeContent = {
     title: "Cada grano con su historia. Cada lote, listo para su comprador en Europa.",
     subtitle:
       "Origen geolocalizado, riesgo explicado y expediente de debida diligencia en una sola plataforma: de la finca al portal de su comprador, incluso sin conexión gracias a sus aplicaciones web offline-first.",
-    primary: { id: "hero_demo", label: "Solicitar una demostración", href: "/demo", variant: "primary", event: "DEMO_CTA_CLICKED" },
-    secondary: { id: "hero_diagnosis", label: "Evaluar mi trazabilidad", href: "/diagnostico", variant: "secondary", event: "DIAGNOSIS_CTA_CLICKED" },
+    // MKT-16: la demo de autoservicio empieza por el diagnóstico (f3 llega marcado «Ver una demostración»).
+    primary: { id: "hero_trial", label: "Probar Terra Link 5 días", href: "/diagnostico?objetivo=demo", variant: "primary", event: "DEMO_CTA_CLICKED" },
+    secondary: { id: "hero_demo", label: "Solicitar una demostración guiada", href: "/demo", variant: "secondary", event: "DEMO_CTA_CLICKED" },
     trustLine: "Hecha en Ecuador por AGRODEVEC, agro fintech · offline first web applications · Portal del comprador con pasaporte QR.",
     visualAlt: "Esquema que conecta productor, parcela, entrega y lote.",
   },

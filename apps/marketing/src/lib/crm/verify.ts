@@ -2,9 +2,10 @@ import { NextResponse } from "next/server";
 import { publicResult } from "@/lib/diagnosis/present";
 import type { Answers } from "@/lib/diagnosis/questions";
 import { CRM_COOKIE, crmCookieOptions } from "./client";
+import { resourceFiles } from "@/content/marketing/site";
 
 /** Respuesta del CRM al confirmar (o al consultar una confirmación ya hecha). */
-export type CrmConfirmed = { ok: true; kind: "diagnosis" | "demo" | "contact"; firstName: string; company: string; companyType: string; answers?: Answers; contactToken?: string; alreadyConfirmed?: boolean };
+export type CrmConfirmed = { ok: true; kind: "diagnosis" | "demo" | "contact" | "resource"; firstName: string; company: string; companyType: string; answers?: Answers; resourceId?: string; contactToken?: string; alreadyConfirmed?: boolean };
 
 /** Arma lo que ve la persona: resultado del diagnóstico o confirmación de demo/contacto. Guarda la cookie del contacto. */
 export function confirmedResponse(body: CrmConfirmed, allowTracking = false) {
@@ -16,6 +17,8 @@ export function confirmedResponse(body: CrmConfirmed, allowTracking = false) {
     company: body.company,
     alreadyConfirmed: Boolean(body.alreadyConfirmed),
     result: body.kind === "diagnosis" && body.answers ? publicResult(body.answers, body.companyType) : undefined,
+    // Recurso: se entrega al confirmar el correo (solo correos que existen y funcionan reciben el PDF).
+    resourceId: body.kind === "resource" && body.resourceId && resourceFiles[body.resourceId] ? body.resourceId : undefined,
     // Permite descargar los recursos desde el resultado sin volver a pedir el formulario (el CRM registra la descarga).
     downloadToken: body.kind === "diagnosis" ? body.contactToken : undefined,
   };

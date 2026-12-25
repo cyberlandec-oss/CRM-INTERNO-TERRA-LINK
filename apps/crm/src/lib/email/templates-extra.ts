@@ -203,6 +203,27 @@ export const EXTRA_TEMPLATES: DefaultTemplate[] = [
     utmCampaign: "in_demo_2026q4",
     utmContent: "email_d1b",
   },
+  {
+    ...base,
+    key: "w0_bienvenida",
+    workflow: "WF-01",
+    name: "Bienvenida al confirmar el correo",
+    kind: "auto",
+    transactional: true,
+    dayOffset: 0,
+    subject: "{{nombre}}, le damos la bienvenida a Terra Link",
+    preheader: "Confirmamos su correo. Esto es lo que sigue.",
+    body:
+      "Gracias por confirmar su correo, {{nombre}}. Desde ahora le escribimos a esta dirección, y solo a ella, sobre lo que pidió para **{{empresa}}**.\n\n" +
+      "**Lo que sigue:** {{siguiente_paso}}\n\n" +
+      "Terra Link es la plataforma de trazabilidad del cacao de AGRODEVEC: une productores, parcelas, entregas, lotes y evidencia para preparar la debida diligencia. Le ayuda a ver qué tiene y qué le falta; no certifica cumplimiento ni presenta declaraciones oficiales.\n\n" +
+      "{{suscripcion}}",
+    ctaLabel: "{{cta_label}}",
+    ctaUrl: "{{cta_url}}",
+    utmCampaign: null,
+    utmContent: null,
+    source: "Pedido del propietario 2026-12-25 · MKT-00 §7",
+  },
   // ---------------------------------------------------------------- WF-04T · demo de autoservicio (MKT-16 §5)
   // El enlace de acceso es de un solo uso (72 h): T0 se envía sin seguimiento de clics y el enlace se borra del correo
   // guardado una vez enviado. Usuario = su correo; la contraseña la crea la persona. Sin promesas de cumplimiento.
@@ -294,9 +315,11 @@ export const EXTRA_TEMPLATES: DefaultTemplate[] = [
     preheader: "Puede pedir una extensión o agendar una reunión.",
     body:
       "Su demo de Terra Link vence el **{{fecha_fin}}**. Días con uso: {{dias_activos}}. Lo que hizo: {{hitos}}.\n\n" +
-      "Si necesita más tiempo, responda a este correo y la extendemos una vez. Si prefiere ver los siguientes pasos con su operación, agende con {{responsable}}.",
-    ctaLabel: "Agendar una reunión",
-    ctaUrl: "{{enlace_reservas}}",
+      "Si necesita más tiempo, puede pedir 2 días más con el botón (una vez). Si prefiere ver los siguientes pasos con su operación, agende con {{responsable}}.",
+    ctaLabel: "Pedir 2 días más",
+    ctaUrl: "{{url_extension}}",
+    cta2Label: "Agendar una reunión",
+    cta2Url: "{{enlace_reservas}}",
     utmCampaign: null,
     utmContent: null,
   },
@@ -312,9 +335,11 @@ export const EXTRA_TEMPLATES: DefaultTemplate[] = [
     preheader: "Cómo seguir: piloto con su operación o propuesta.",
     body:
       "Su demo terminó. Durante 30 días puede volver a entrar en modo de solo lectura; después se cierra y borramos sus datos de contacto de ese espacio.\n\n" +
-      "Para seguir, lo habitual es un piloto con una parte real de su operación. {{responsable}} puede preparar la propuesta.",
+      "Para seguir, lo habitual es un piloto con una parte real de su operación. {{responsable}} puede preparar la propuesta. Si no alcanzó a probarla, puede pedir 2 días más.",
     ctaLabel: "Hablar de un piloto",
     ctaUrl: "{{enlace_reservas}}",
+    cta2Label: "Pedir 2 días más",
+    cta2Url: "{{url_extension}}",
     utmCampaign: null,
     utmContent: null,
   },

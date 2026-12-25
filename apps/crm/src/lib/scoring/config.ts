@@ -63,6 +63,7 @@ export const DEFAULT_SCORING: ScoringConfig = {
     CONTENT_READ: { meaningful: true, label: "Leyó un artículo o recurso del sitio", decision: "Interés por tema para nurturing; no puntúa para no inflar el score (MKT-15)" },
     HIGH_INTENT_PAGES: { meaningful: true, label: "Visitas repetidas a páginas de alta intención", decision: "Aviso al responsable; la intención comercial la confirma una persona (MKT-15)" },
     WHATSAPP_CLICKED: { meaningful: true, label: "Continuó por WhatsApp", decision: "Atributo para el comercial; no puntúa" },
+    WELCOME_SENT: { label: "Bienvenida enviada (correo confirmado)", decision: "Registro de la bienvenida (w0 o dg1), una vez por contacto; no puntúa" },
     // Demo de autoservicio (MKT-16 §6): solo eventos agregados de Terra Link, sin datos de la operación del prospecto.
     TRIAL_EVALUATED: { label: "Demo evaluada (A/B/ABM/C)", decision: "Registro de la regla aplicada; no puntúa" },
     TRIAL_GRANTED: { label: "Demo otorgada", decision: "Demo solicitada ≠ otorgada ≠ iniciada; no puntúa" },

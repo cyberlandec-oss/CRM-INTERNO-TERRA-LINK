@@ -1,7 +1,7 @@
-import { randomBytes } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { and, desc, eq, gte, inArray, ne, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { accounts, contacts, diagnoses, handoffs, trials, users, type Contact, type Trial } from "@/db/schema";
+import { accounts, contacts, diagnoses, events, handoffs, trials, users, type Contact, type Trial } from "@/db/schema";
 import { afterChange } from "@/lib/engine/lifecycle";
 import { recordEvent } from "@/lib/engine/events";
 import { sendInternal, sendTemplateToContact } from "@/lib/engine/mailer";
@@ -63,11 +63,13 @@ export async function considerTrial(contactId: string): Promise<Trial | null> {
       contact.accountId ? sql`(${contacts.accountId} = ${contact.accountId} OR split_part(${contacts.email}, '@', 2) = ${domain})` : sql`split_part(${contacts.email}, '@', 2) = ${domain}`));
   const [{ n }] = await db.select({ n: sql<number>`count(*)::int` }).from(trials).where(and(gte(trials.provisionedAt, new Date(Date.now() - DAY))));
 
+  const [terms] = await db.select({ v: sql<string | null>`${events.data}->>'demoTermsVersion'` }).from(events)
+    .where(and(eq(events.contactId, contactId), eq(events.type, "DEMO_REQUESTED"), sql`${events.data}->>'demoTermsVersion' is not null`)).limit(1);
   const ev = evaluateTrial({
     email: contact.email, emailVerified: Boolean(contact.emailVerifiedAt), freeEmail: contact.freeEmail, companyType: contact.companyType,
     icpValid: contact.icpValid, leadScore: contact.leadScore, scoreFit: contact.scoreFit, answers: diag.answers,
     maturity: diag.maturity.map((m) => ({ blockId: m.blockId, ratio: m.ratio })), accountScore: acc?.accountScore ?? null, accountTier: acc?.tier ?? null,
-    recentTrialsSameDomainOrAccount: contact.freeEmail ? 0 : recent.length, trialsLast24h: n,
+    recentTrialsSameDomainOrAccount: contact.freeEmail ? 0 : recent.length, trialsLast24h: n, demoTermsAccepted: Boolean(terms?.v),
   }, rules);
 
   const [trial] = await db.insert(trials).values({
@@ -162,7 +164,7 @@ async function sendStep(trialId: string, step: string, vars: Record<string, stri
       duracion: String(t.durationDays ?? ""), fecha_fin: t.expiresAt ? fmtLongDate(t.expiresAt) : "", perfil: profile ? PROFILE_LABEL[profile] : "",
       recorrido: profile ? RECORRIDO[profile] : "", bloque_enfoque: t.focusBlocks.map((b) => BLOCK_LABEL[b] ?? b).join(" y ") || "el que prefiera",
       hitos: t.milestones.map((m) => MILESTONE_LABEL[m] ?? m).join(", ") || "aún no registramos actividad", dias_activos: String(t.activeDays),
-      url_condiciones: `${general.siteUrl.replace(/\/$/, "")}/condiciones-demo`, ...vars,
+      url_condiciones: `${general.siteUrl.replace(/\/$/, "")}/condiciones-demo`, url_extension: `${env.publicUrl}/demo-extension?t=${encodeURIComponent(trialExtensionToken(t.id))}`, ...vars,
     },
   });
   if (res.status === "SENT" || res.status === "OUTBOX" || res.status === "SKIPPED") {
@@ -254,6 +256,44 @@ export async function runTrialSteps(now = new Date()): Promise<Record<string, nu
     out.trialEmails += Object.keys(after.sent).length - before;
   }
   return out;
+}
+
+// ---------------------------------------------------------------- extensión pedida por el prospecto
+
+/** Enlace personal para pedir más días (T3/T4). Firmado con CRM_INGEST_SECRET; solo identifica la demo. */
+export function trialExtensionToken(trialId: string) {
+  return `${trialId}.${createHmac("sha256", env.ingestSecret).update(`trial-ext.${trialId}`).digest("base64url").slice(0, 32)}`;
+}
+export function readTrialExtensionToken(token: string | null | undefined): string | null {
+  if (!token || !env.ingestSecret) return null;
+  const i = token.lastIndexOf(".");
+  if (i < 1) return null;
+  const a = Buffer.from(trialExtensionToken(token.slice(0, i)));
+  const b = Buffer.from(token);
+  return a.length === b.length && timingSafeEqual(a, b) ? token.slice(0, i) : null;
+}
+
+/**
+ * La persona pide más días desde el correo (MKT-16 §6: +6 comercial, intención). Si aún no se extendió y Terra Link
+ * está configurado, se extiende 2 días al instante; si no, avisa al responsable para que decida.
+ */
+export async function requestExtension(trialId: string): Promise<{ status: "EXTENDED" | "REQUESTED" | "CLOSED"; expiresAt?: Date | null }> {
+  const [t] = await db.select().from(trials).where(eq(trials.id, trialId));
+  if (!t || !["PROVISIONADA", "ACTIVA", "POR_VENCER", "VENCIDA"].includes(t.status)) return { status: "CLOSED" };
+  const [c] = await db.select().from(contacts).where(eq(contacts.id, t.contactId));
+  const ev = await recordEvent({ contactId: c.id, accountId: c.accountId, type: "TRIAL_EXTENSION_REQUESTED", source: "site", dedupeKey: `trial_ext_req:${t.id}`, data: { trialRef: t.trialRef } });
+  if (!ev.duplicate) await afterChange(c.id, { meaningful: true });
+  let status: "EXTENDED" | "REQUESTED" = "REQUESTED";
+  // Una extensión automática como máximo (igual que DEMO_MAX_EXTENSIONS de Terra Link); más días, solo el comercial.
+  if (t.extensions < 1 && terraLinkConfigured()) {
+    try { await extendTrial(t.id, 2, null); status = "EXTENDED"; } catch { status = "REQUESTED"; }
+  }
+  const [after] = await db.select().from(trials).where(eq(trials.id, t.id));
+  const [owner] = t.handoffId ? await db.select({ id: users.id, email: users.email }).from(handoffs).innerJoin(users, eq(users.id, handoffs.ownerId)).where(eq(handoffs.id, t.handoffId)) : [];
+  if (!ev.duplicate) {
+    await notify({ kind: "demo", title: `${status === "EXTENDED" ? "Demo extendida 2 días a pedido" : "Pide extender su demo"} · ${c.company ?? c.email}`, body: `${c.firstName} ${c.lastName} pidió más días. ${status === "EXTENDED" ? "Se extendió automáticamente (única vez)." : "Decida desde la cola de demos."} Buen momento para llamar.`, href: `/demos/autoservicio?abrir=${t.id}`, userIds: owner ? [owner.id] : undefined, dedupeKey: `trial_ext:${t.id}`, email: true });
+  }
+  return { status, expiresAt: after.expiresAt };
 }
 
 export function crmTrialUrl(trialId: string) {

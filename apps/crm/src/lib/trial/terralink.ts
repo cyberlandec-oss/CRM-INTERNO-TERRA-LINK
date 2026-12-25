@@ -67,7 +67,7 @@ async function call<T>(path: string, body: unknown, fetchImpl: typeof fetch = fe
       method: "POST",
       headers: { "content-type": "application/json", "x-tl-timestamp": timestamp, "x-tl-signature": signature },
       body: raw,
-      signal: AbortSignal.timeout(60_000),
+      signal: AbortSignal.timeout(20_000), // la confirmación del correo espera esta respuesta; si tarda, ERROR_PROVISION y el motor reintenta (idempotente por trial_ref)
     });
   } catch (e) {
     throw new TerraLinkError(0, "UNREACHABLE", `Terra Link no responde: ${e instanceof Error ? e.message : String(e)}`);

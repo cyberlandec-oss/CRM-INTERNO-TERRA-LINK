@@ -1,3 +1,4 @@
+import { RESOURCES } from "@/lib/options";
 import { createHash } from "node:crypto";
 import { and, desc, eq, gte, isNotNull, isNull, lt, or } from "drizzle-orm";
 import { db } from "@/db";
@@ -18,7 +19,7 @@ import { linkVisitor } from "./web";
  * Al abrirlo (POST desde la página /confirmar del sitio, nunca un GET que un antivirus de correo pueda «hacer clic»)
  * el envío entra al CRM exactamente como antes: contacto, scoring, correos, handoff y aviso al equipo.
  */
-export type PendingKind = "diagnosis" | "demo" | "contact";
+export type PendingKind = "diagnosis" | "demo" | "contact" | "resource";
 export const VERIFY_HOURS = 24;
 const RESEND_COOLDOWN_MS = 60_000;
 const MAX_SENDS_PER_DAY = 5;
@@ -31,6 +32,7 @@ const ACTION: Record<PendingKind, { long: string; short: string }> = {
   diagnosis: { long: "ver el resultado de su diagnóstico de trazabilidad", short: "ver su diagnóstico" },
   demo: { long: "solicitar una demostración de Terra Link", short: "confirmar su demostración" },
   contact: { long: "escribir al equipo de Terra Link", short: "enviar su mensaje" },
+  resource: { long: "descargar el recurso que solicitó", short: "descargar el recurso" },
 };
 
 type CreateInput = { kind: PendingKind; requestId?: string; contact: Partial<LeadPayload>; answers?: unknown };
@@ -38,7 +40,7 @@ export type CreateResult = { ok: true; pendingId: string; email: string; status:
 
 export async function createPending(input: CreateInput): Promise<CreateResult> {
   const kind = input.kind;
-  if (!["diagnosis", "demo", "contact"].includes(kind)) return { ok: false, error: "invalid_kind" };
+  if (!["diagnosis", "demo", "contact", "resource"].includes(kind)) return { ok: false, error: "invalid_kind" };
   const lead = { ...input.contact, type: kind === "diagnosis" ? "diagnosis" : kind } as LeadPayload;
   const fields = validateLeadPayload(lead);
   if (Object.keys(fields).length) return { ok: false, error: "validation", fields };
@@ -84,12 +86,12 @@ export async function resendPending(pendingId: string): Promise<{ ok: boolean; e
 }
 
 export type ConfirmResult =
-  | { ok: true; kind: PendingKind; contactId: string; firstName: string; company: string; companyType: string; answers?: Record<string, unknown>; alreadyConfirmed: boolean }
+  | { ok: true; kind: PendingKind; contactId: string; firstName: string; company: string; companyType: string; answers?: Record<string, unknown>; resourceId?: string; alreadyConfirmed: boolean }
   | { ok: false; error: "invalid" | "expired" | "pending" | "ingest_failed" };
 
 function publicData(row: PendingSubmission, alreadyConfirmed: boolean): ConfirmResult {
   const p = row.payload as { lead: LeadPayload; answers?: Record<string, unknown> };
-  return { ok: true, kind: row.kind as PendingKind, contactId: row.contactId ?? "", firstName: p.lead.firstName, company: p.lead.company, companyType: p.lead.companyType, answers: p.answers, alreadyConfirmed };
+  return { ok: true, kind: row.kind as PendingKind, contactId: row.contactId ?? "", firstName: p.lead.firstName, company: p.lead.company, companyType: p.lead.companyType, answers: p.answers, resourceId: p.lead.resourceId, alreadyConfirmed };
 }
 
 /** Abre el enlace: ingresa el envío al CRM (una sola vez) y devuelve lo necesario para mostrar el resultado. */
@@ -114,7 +116,7 @@ export async function confirmPending(token: string): Promise<ConfirmResult> {
   try {
     const result = row.kind === "diagnosis"
       ? await ingestDiagnosis({ requestId: p.requestId, contact: { ...p.lead, emailVerified: true }, answers: p.answers })
-      : await ingestLead({ ...p.lead, requestId: p.requestId, type: row.kind as "demo" | "contact", emailVerified: true });
+      : await ingestLead({ ...p.lead, requestId: p.requestId, type: row.kind as "demo" | "contact" | "resource", emailVerified: true });
     if (!result.ok) throw new Error(result.error);
     const now = new Date();
     const [c] = await db.select({ id: contacts.id, accountId: contacts.accountId, verified: contacts.emailVerifiedAt }).from(contacts).where(eq(contacts.id, result.contactId));
@@ -165,7 +167,7 @@ async function sendVerification(row: PendingSubmission, token: string): Promise<
   const kind = row.kind as PendingKind;
   const url = `${general.siteUrl.replace(/\/$/, "")}/confirmar?t=${encodeURIComponent(token)}`;
   const rendered = renderEmail(tpl, {
-    vars: { nombre: lead.firstName, empresa: lead.company, accion: ACTION[kind].long, accion_corta: ACTION[kind].short, url_confirmacion: url },
+    vars: { nombre: lead.firstName, empresa: lead.company, accion: kind === "resource" && lead.resourceId && RESOURCES[lead.resourceId] ? `descargar «${RESOURCES[lead.resourceId].title}»` : ACTION[kind].long, accion_corta: ACTION[kind].short, url_confirmacion: url },
     token: newToken(),
     publicUrl: env.publicUrl,
     siteUrl: general.siteUrl,

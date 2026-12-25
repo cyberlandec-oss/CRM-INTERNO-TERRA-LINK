@@ -62,6 +62,11 @@ describe("regla A / B / ABM / C", () => {
     expect(motivos({ answers: null }).reasons.join()).toMatch(/diagnóstico/);
     for (const o of [{ freeEmail: true }, { emailVerified: false }, { trialsLast24h: 99 }]) expect(motivos(o).decision).toBe("C");
   });
+  it("sin aceptar las condiciones de la demo → revisión; sin el dato (no aplica) no bloquea", () => {
+    expect(ev({ demoTermsAccepted: false })).toMatchObject({ decision: "C", automatic: false });
+    expect(ev({ demoTermsAccepted: false }).reasons.join()).toMatch(/condiciones/);
+    expect(ev({ demoTermsAccepted: true }).decision).toBe("A");
+  });
   it("un bloqueo también frena una cuenta ABM (primero los bloqueos)", () => {
     expect(ev({ accountTier: "TIER_1", freeEmail: true }).decision).toBe("C");
   });

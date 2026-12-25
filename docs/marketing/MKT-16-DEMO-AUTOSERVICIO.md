@@ -252,7 +252,65 @@ E1 y E2 se pueden avanzar en paralelo y en local. Solo E4 necesita el servidor.
 - *Importador* con correo gratuito → C («bloqueo: correo gratuito») → aprobado a mano por 3 días → demo comprador → al entrar, recibe el lote del proveedor de ejemplo (lectura y descarga).
 - *WF-04T*, con el reloj adelantado: T1, T3, T4 y aviso «sin ingreso» una sola vez. T2 se omitió por falta de consentimiento de marketing.
 
+**Pendiente:** ver §13.
+
+## 13. Correo verificado, bienvenida, E3 y extensión (2026-12-25)
+
+**Pedido del propietario:** trabajar solo con correos que existen y funcionan; después de confirmar el correo, enviar siempre una bienvenida y ubicar a la persona en el embudo según el plan maestro (MKT-00 §7). Además, que las plantillas cubran todas las operaciones del CRM y se llenen solas con los datos del formulario y del diagnóstico.
+
+**Verificación en todos los formularios.** Diagnóstico, demo, contacto y, desde ahora, **recursos** pasan por `pending_submissions`. El CRM envía `vf1` con el enlace; nada entra al CRM ni se entrega hasta que la persona lo abre desde ese correo. El recurso se descarga en la página de confirmación y no antes. Sin CRM configurado (desarrollo), el sitio entrega en el acto, como antes.
+
+**Bienvenida siempre, una vez por contacto** (`src/lib/engine/welcome.ts`, evento `WELCOME_SENT`):
+- Demo, contacto o recurso → `w0_bienvenida`, con el siguiente paso de cada caso:
+  - demo sin diagnóstico → botón al diagnóstico de la demo;
+  - recurso → descarga;
+  - contacto → WhatsApp.
+- El texto también varía según tenga o no consentimiento de marketing.
+- El diagnóstico cuenta `dg1` (resultado) como bienvenida, para no mandar dos correos.
+- Con `w0`, una demo ya no recibe además `d1_diagnostico` (D1b).
+- Luego `syncWorkflows` ubica a la persona según MKT-00 §7:
+  - sin consentimiento → sin marketing;
+  - handoff → WF-04;
+  - ABM → WF-05;
+  - MQL → WF-03;
+  - con consentimiento → nurturing WF-02 por segmento.
+
+**Plantillas completas y autollenadas.** La prueba `tests/templates.test.ts` comprueba tres cosas:
+- que cada plantilla que el código envía existe;
+- que hay módulos 2 y 6 de nurturing para cada segmento;
+- que **cada `{{variable}}` de cada plantilla tiene quien la rellene**, ya sea con los datos del contacto, del diagnóstico o del proceso.
+
+Si alguien agrega una plantilla con una variable sin origen, la suite falla.
+
+**E3 en el sitio:**
+- *Inicio:* el botón principal es «Probar Terra Link 5 días» → `/diagnostico?objetivo=demo`, con f3 = demo ya marcado; el secundario es la demostración guiada.
+- *Demo y precios:* también llevan el botón.
+- *Condiciones:* `/condiciones-demo` es un borrador para revisión legal, versión `2026-12-25-borrador`. Si la persona pide demo o piloto en el diagnóstico, debe aceptarlas con una casilla obligatoria. El CRM guarda la versión en `DEMO_REQUESTED`.
+- *Sin condiciones aceptadas:* la regla de otorgamiento suma el bloqueo «sin aceptar las condiciones de la demo» y la solicitud pasa a revisión (C).
+
+**Extensión pedida por el prospecto:**
+- T3 y T4 llevan «Pedir 2 días más» → `/demo-extension?t=` en el CRM, una página pública con enlace firmado (HMAC con `CRM_INGEST_SECRET`).
+- La página pide confirmar con un botón, porque los antivirus de correo abren los enlaces.
+- Registra `TRIAL_EXTENSION_REQUESTED` (+6 comercial, una vez) y avisa al responsable.
+- Si la demo no se extendió antes y Terra Link está configurado, se extiende 2 días al instante. Si no, queda pedida para el comercial.
+
+**Otros ajustes:**
+- La espera máxima del CRM a Terra Link al provisionar pasa de 60 a 20 s, porque la confirmación del correo la espera. Si se excede, `ERROR_PROVISION` y el motor reintenta.
+- El superusuario ve un aviso cuando faltan el nombre de quien firma, la razón social o el correo de respuesta, porque saldrían «[Nombre]» o «[Razón social]» en los correos. También lo ve cuando el periodo de 90 días del plan ya venció.
+
+**Prueba de punta a punta en local (2026-12-25):** sitio 3001 → CRM 3002 → Terra Link 4000, con los formularios reales en el navegador.
+
+| Camino | Resultado |
+|---|---|
+| Recurso (checklist) | «Revise su correo» → confirmación → descarga; `w0` + `n00`; WF-02 programado para las 08:00 (ventana de envío) |
+| Contacto sin consentimiento | `w0` + `c1`; sin nurturing; handoff WF-04 |
+| «Probar 5 días» desde el inicio | f3 llega marcado; sin la casilla aparece el aviso; con ella → `dg1` + `d1` + `t0`; decisión A, demo provisionada en Terra Link |
+| «Pedir 2 días más» | extendida hasta el 1-ene-2027 en CRM y Terra Link; +6 comercial; token falso rechazado |
+
+**Pruebas automáticas:** suite del CRM 60/60; typecheck del CRM y del sitio en verde. Terra Link: `mitigations.int-spec.ts` usa ahora un vencimiento relativo (6/6).
+
 **Pendiente:**
-- **E3 (sitio):** botón «Probar Terra Link 5 días», `/diagnostico?objetivo=demo` y `/condiciones-demo`. El texto de las condiciones necesita revisión legal.
-- **E4:** entorno de demo en el VPS y prueba de punta a punta con SMTP real.
-- **Hoy, sin implementar:** la solicitud de extensión por parte del prospecto (`TRIAL_EXTENSION_REQUESTED`): la puntuación está lista, falta el botón o la respuesta que la dispare. Tampoco se marca todavía «convertida» al ganar la oportunidad.
+- Revisión legal de `/condiciones-demo`.
+- Que Marketing apruebe las plantillas marcadas *Revisar*: `w0_bienvenida` y la serie T.
+- **E4:** VPS y SMTP real, que es lo que hace salir los correos.
+- Marcar la demo como «convertida» al ganar la oportunidad.
