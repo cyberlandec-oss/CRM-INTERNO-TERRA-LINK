@@ -7,11 +7,12 @@ import { NextResponse, type NextRequest } from "next/server";
 const PUBLIC = [/^\/login$/, /^\/r\//, /^\/preferencias/, /^\/demo-extension/, /^\/api\/public\//, /^\/api\/ingest\//, /^\/api\/cron$/, /^\/api\/health$/, /^\/_next\//, /^\/favicon/, /^\/robots\.txt$/];
 
 export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl;
   if (PUBLIC.some((r) => r.test(pathname))) return NextResponse.next();
   if (!request.cookies.get("crm_session")?.value) {
     const url = new URL("/login", request.url);
-    if (pathname !== "/") url.searchParams.set("next", pathname);
+    // Conserva la consulta (p. ej. ?abrir=<demo> de los avisos internos) para volver al mismo punto tras iniciar sesión.
+    if (pathname !== "/" || search) url.searchParams.set("next", `${pathname}${search}`);
     return NextResponse.redirect(url);
   }
   return NextResponse.next();

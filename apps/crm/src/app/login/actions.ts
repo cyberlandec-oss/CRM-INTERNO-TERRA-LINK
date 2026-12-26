@@ -11,7 +11,7 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
   if (!email || !password) return { error: "Escriba su usuario y contraseña." };
   const res = await login(email, password);
   if (!res.ok) return { error: res.error };
-  redirect(res.mustChangePassword ? "/cambiar-clave" : next.startsWith("/") && !next.startsWith("//") ? next : "/");
+  redirect(res.mustChangePassword ? "/cambiar-clave" : next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : "/");
 }
 
 export async function logoutAction() {

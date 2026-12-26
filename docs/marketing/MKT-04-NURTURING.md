@@ -250,7 +250,7 @@ Variables: `{{nombre}}`, `{{empresa}}`, `{{recurso}}`, `{{segmento_bloque}}`, `{
 - **Cuerpo:**
   > Hola, {{nombre}}:
   >
-  > Las fechas del EUDR se acercan: 30 de diciembre de 2026 para empresas grandes y medianas. Si la trazabilidad sigue en su lista, el diagnóstico de 6 minutos le dice por dónde empezar.
+  > El EUDR ya se aplica a empresas grandes y medianas desde el 30 de diciembre de 2026, y a micro y pequeñas desde el 30 de junio de 2027. Si la trazabilidad sigue en su lista, el diagnóstico de 6 minutos le dice por dónde empezar.
 - **CTA:** Evaluar mi trazabilidad → `/diagnostico`
 
 ### R3 · día 15 · confirmación

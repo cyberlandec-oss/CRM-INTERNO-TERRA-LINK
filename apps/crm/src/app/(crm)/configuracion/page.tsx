@@ -168,8 +168,8 @@ export default async function SettingsPage({ searchParams }: PageProps<"/configu
             <h2 className="full">Empresa y remitente</h2>
             <div className="field full"><label htmlFor="companyLegalName">Razón social (pie legal de los correos)</label><input id="companyLegalName" name="companyLegalName" type="text" defaultValue={general.companyLegalName} />{general.companyLegalName.startsWith("[") && <span className="hint" style={{ color: "var(--aviso)" }}>Pendiente de la empresa: complételo antes de activar el envío real.</span>}</div>
             <div className="field full"><label htmlFor="siteUrl">Sitio público</label><input id="siteUrl" name="siteUrl" type="url" defaultValue={general.siteUrl} /></div>
-            <div className="field"><label htmlFor="senderName">Remitente de marketing (persona real)</label><input id="senderName" name="senderName" type="text" defaultValue={general.senderName} /></div>
-            <div className="field"><label htmlFor="senderTitle">Cargo del remitente</label><input id="senderTitle" name="senderTitle" type="text" defaultValue={general.senderTitle} /></div>
+            <div className="field"><label htmlFor="senderName">Firma por defecto (si el contacto no tiene responsable)</label><input id="senderName" name="senderName" type="text" defaultValue={general.senderName} /></div>
+            <div className="field"><label htmlFor="senderTitle">Cargo o área de la firma por defecto</label><input id="senderTitle" name="senderTitle" type="text" defaultValue={general.senderTitle} /></div>
             <div className="field"><label htmlFor="replyTo">Responder a</label><input id="replyTo" name="replyTo" type="email" defaultValue={general.replyTo} /></div>
             <div className="field"><label htmlFor="bookingUrl">Calendario de reservas (D4)</label><input id="bookingUrl" name="bookingUrl" type="url" defaultValue={general.bookingUrl} /></div>
             <div className="field full"><label htmlFor="testDomains">Dominios de prueba (excluidos de dashboards)</label><input id="testDomains" name="testDomains" type="text" defaultValue={general.testDomains.join(", ")} /></div>

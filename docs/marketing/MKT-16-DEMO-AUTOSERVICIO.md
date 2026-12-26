@@ -314,3 +314,54 @@ Si alguien agrega una plantilla con una variable sin origen, la suite falla.
 - Que Marketing apruebe las plantillas marcadas *Revisar*: `w0_bienvenida` y la serie T.
 - **E4:** VPS y SMTP real, que es lo que hace salir los correos.
 - Marcar la demo como «convertida» al ganar la oportunidad.
+
+## 14. Decisiones del 2026-12-26 y QA local de todos los correos
+
+**Decisiones del propietario:**
+- **Servidor de correo:** queda para el final. Mientras tanto, todo se desarrolla y prueba en local, con QA de cada correo.
+- **Nombres en los correos:**
+  - *Firma:* si el contacto tiene comercial asignado, firma esa persona. Si no, «Equipo Terra Link · Atención comercial · AGRODEVEC».
+  - *Pie legal:* AGRODEVEC.
+  - *Saludo:* el nombre de la persona que recibe el correo (ya era así).
+- **Plan maestro:** mismos parámetros e intervalos, con las fechas recorridas. Se espera empezar operaciones entre mediados y finales de enero de 2027.
+  - *Inicio del periodo de 90 días:* 2027-01-21.
+  - *Calendario editorial (MKT-10):* recorrido 16 semanas.
+  - *Correo R2:* ya no dice que el 30 de diciembre de 2026 «se acerca».
+- **Condiciones de la demo:** siguen publicadas como borrador, con el aviso visible.
+- **Plantillas:** todas aprobadas para la etapa local de pruebas, sujetas a revisión posterior de Marketing.
+
+**QA de correos (`apps/crm/scripts/qa-correos.ts`):** recorre los formularios reales del sitio con un navegador.
+- *Confirmación:* confirma cada correo desde el enlace del correo recibido.
+- *Reloj:* hace avanzar el tiempo solo para los contactos de la corrida, en dominios `*.qa-<id>.test`.
+- *Revisión de cada correo enviado por SMTP a Mailpit (buzón local):*
+  - que llegó;
+  - que no quedan `{{variables}}` sin llenar ni datos de relleno;
+  - que el marketing trae la baja en un clic;
+  - que sus enlaces responden;
+  - que los avisos internos vuelven al mismo destino tras iniciar sesión.
+
+Informe en `apps/crm/qa-correos/<fecha>/`, carpeta ignorada por git.
+
+| Escenario | Qué cubre |
+|---|---|
+| Recurso con consentimiento | Confirmación, descarga solo tras confirmar, bienvenida, entrega, nurturing n01–n09 del segmento, re-engagement r1–r3 |
+| Contacto sin consentimiento | Bienvenida, c1, aviso al comercial, ningún correo de marketing |
+| Demo guiada sin diagnóstico | Bienvenida con botón al diagnóstico, d1 sin duplicar D1b, agenda d2, recordatorio d3, d4, cierre y d5 del comercial |
+| «Probar Terra Link 5 días» | Condiciones obligatorias, dg1 como bienvenida, demo A provisionada en Terra Link, t0–t4, «Pedir 2 días más» desde el correo T3 |
+| Diagnóstico sin demo | dg1, entrada al embudo y baja desde el enlace del correo, tras la que no sale más marketing |
+| Seguridad | El sexto envío desde una misma IP en 10 minutos se rechaza (429) |
+| Cobertura | Plantillas de acciones manuales o casos poco frecuentes (variantes de segmento, campaña, b1/b2), con el mismo envío del CRM |
+
+**Hallazgos corregidos con el QA:**
+- Los avisos internos perdían el destino al pedir inicio de sesión: `/demos/autoservicio?abrir=<demo>` volvía a la lista. Ahora vuelven a la demo concreta.
+- Se reforzó la redirección tras el inicio de sesión contra rutas `/\…`.
+- La firma por defecto ya no muestra «[Nombre]», ni el pie «[Razón social]».
+
+**Resultado final (2026-12-26):** **58/58** comprobaciones de flujo, **64/64** correos enviados por SMTP y revisados sin problemas, y **47/47** plantillas cubiertas.
+- *Servicios:* sitio 3001, CRM 3002, API de Terra Link 4000 y web de Terra Link 3000, con correos solo hacia Mailpit.
+- *Enlace de acceso de T0:* abre la página de Terra Link para crear la contraseña.
+- *Informe:* [evidencia/QA-CORREOS-LOCAL-2026-12-26.md](evidencia/QA-CORREOS-LOCAL-2026-12-26.md).
+
+**Límites:**
+- Mailpit acredita el envío SMTP y el contenido, no la entrega en bandejas reales (spam, SPF/DKIM). Eso queda para la etapa del servidor de correo.
+- Las variantes de segmento, la campaña y b1/b2 se cubrieron con el mismo envío del CRM y datos de ejemplo, no con un recorrido completo por cada segmento.

@@ -7,7 +7,7 @@ import { DEFAULT_TRIAL_RULES, type TrialRules } from "@/lib/trial/evaluate";
 
 /** Ajustes operativos. Valores por defecto según MKT-04 §1, MKT-06 §1.3, MKT-07 y MKT-08. Editables por el superusuario. */
 export type GeneralSettings = {
-  companyLegalName: string; // [Razón social] del pie legal (pendiente de la empresa)
+  companyLegalName: string; // nombre de la empresa en el pie legal de los correos
   siteUrl: string; // sitio público (enlaces de los correos)
   senderName: string; // remitente de marketing: persona real del equipo (MKT-04 §1)
   senderTitle: string;
@@ -34,10 +34,11 @@ export type GeneralSettings = {
 };
 
 export const DEFAULT_GENERAL: GeneralSettings = {
-  companyLegalName: "[Razón social]",
+  companyLegalName: "AGRODEVEC",
   siteUrl: process.env.SITE_URL ?? "https://agtech.ec",
-  senderName: "[Nombre]",
-  senderTitle: "Equipo AGRODEVEC",
+  // Firma cuando el contacto no tiene comercial asignado; con responsable, firma esa persona (mailer.ts).
+  senderName: "Equipo Terra Link",
+  senderTitle: "Atención comercial",
   replyTo: process.env.SMTP_REPLY_TO ?? "",
   slaBusinessHours: 4,
   reassignBusinessHours: 8,
@@ -55,7 +56,8 @@ export const DEFAULT_GENERAL: GeneralSettings = {
   goalLeads: 100,
   goalMql: 20,
   goalDemos: 10,
-  campaignStart: "2026-10-01",
+  // Inicio previsto de operaciones y del plan maestro: finales de enero de 2027 (propietario, 2026-12-26).
+  campaignStart: "2027-01-21",
   trial: DEFAULT_TRIAL_RULES,
 };
 

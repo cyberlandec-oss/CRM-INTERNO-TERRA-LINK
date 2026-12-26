@@ -567,16 +567,16 @@ Cada línea es una lámina. Formato 1080 × 1350, plantilla de redes del brand b
 
 # Briefs de artículos de blog
 
-Los artículos ya están escritos y publicados en `/blog` (el sexto queda como borrador hasta el 6 de enero de 2027). La fecha de la tabla es la de difusión en LinkedIn.
+Los artículos ya están escritos y publicados en `/blog` (el sexto queda como borrador hasta el 6 de enero de 2027). La fecha de la tabla es la de difusión en LinkedIn. **Fechas recorridas 16 semanas (2026-12-26):** el plan maestro arranca a finales de enero de 2027 (inicio previsto 2027-01-21), con los mismos parámetros e intervalos. Antes de difundir, revisar los textos que hablan del 30 de diciembre de 2026 como fecha futura.
 
 | Fecha | Título | Palabras clave | Enlace interno principal | Enfoque |
 |---|---|---|---|---|
-| 2026-10-19 | EUDR: fechas vigentes 30/12/2026 y 30/06/2027, explicadas | EUDR fecha de aplicación 2026 · prórroga EUDR | /eudr | Aclarar fechas, revisión de mayo de 2026 sin nuevos aplazamientos y qué hace el exportador. Citar EUR-Lex y el Consejo de la UE. |
-| 2026-11-02 | Georreferenciación de fincas de cacao: punto o polígono | georreferenciación de fincas cacao · geolocalización EUDR polígonos 4 hectáreas | /recursos/guia-trazabilidad | Cuándo basta un punto, cuándo hace falta polígono, decimales, errores frecuentes, GeoJSON. |
-| 2026-11-16 | Declaración de diligencia debida: qué datos necesita su comprador europeo | declaración de diligencia debida EUDR · número de referencia EUDR | /soluciones/exportadores | Quién declara, qué información le pide al proveedor, número de referencia, conservación 5 años. |
-| 2026-11-30 | Sistema GUIA de Agrocalidad y EUDR: qué cubre y qué falta al exportador | sistema GUIA Agrocalidad registro cacao · Mi finca, mi huella | /soluciones/cooperativas | Explicar el registro público y lo que el exportador aún debe vincular (entregas, lotes, evidencia). Verificar datos con fuentes oficiales antes de publicar. |
-| 2026-12-14 | Cacao libre de deforestación en Ecuador: qué significa para el exportador | cacao libre de deforestación · fecha de corte 31 diciembre 2020 | /eudr | Fecha de corte, evidencia de cobertura, riesgo estándar de Ecuador, por qué no existe un certificado EUDR oficial. |
-| 2027-01-06 | Primer mes con la EUDR: 5 preguntas de exportadores y cooperativas | EUDR cacao · trazabilidad del cacao | /diagnostico | Responder las preguntas recibidas (GeoJSON, lotes, productores sin coordenadas). CTA al diagnóstico. |
+| 2027-02-08 | EUDR: fechas vigentes 30/12/2026 y 30/06/2027, explicadas | EUDR fecha de aplicación 2026 · prórroga EUDR | /eudr | Aclarar fechas, revisión de mayo de 2026 sin nuevos aplazamientos y qué hace el exportador. Citar EUR-Lex y el Consejo de la UE. |
+| 2027-02-22 | Georreferenciación de fincas de cacao: punto o polígono | georreferenciación de fincas cacao · geolocalización EUDR polígonos 4 hectáreas | /recursos/guia-trazabilidad | Cuándo basta un punto, cuándo hace falta polígono, decimales, errores frecuentes, GeoJSON. |
+| 2027-03-08 | Declaración de diligencia debida: qué datos necesita su comprador europeo | declaración de diligencia debida EUDR · número de referencia EUDR | /soluciones/exportadores | Quién declara, qué información le pide al proveedor, número de referencia, conservación 5 años. |
+| 2027-03-22 | Sistema GUIA de Agrocalidad y EUDR: qué cubre y qué falta al exportador | sistema GUIA Agrocalidad registro cacao · Mi finca, mi huella | /soluciones/cooperativas | Explicar el registro público y lo que el exportador aún debe vincular (entregas, lotes, evidencia). Verificar datos con fuentes oficiales antes de publicar. |
+| 2027-04-05 | Cacao libre de deforestación en Ecuador: qué significa para el exportador | cacao libre de deforestación · fecha de corte 31 diciembre 2020 | /eudr | Fecha de corte, evidencia de cobertura, riesgo estándar de Ecuador, por qué no existe un certificado EUDR oficial. |
+| 2027-04-28 | Primer mes con la EUDR: 5 preguntas de exportadores y cooperativas | EUDR cacao · trazabilidad del cacao | /diagnostico | Responder las preguntas recibidas (GeoJSON, lotes, productores sin coordenadas). CTA al diagnóstico. |
 
 ## Reglas para los artículos
 

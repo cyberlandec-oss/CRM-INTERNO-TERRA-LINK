@@ -8,3 +8,6 @@ dist/
 coverage/
 *.log
 *.tsbuildinfo
+
+# Informes del QA local de correos (scripts/qa-correos.ts)
+qa-correos/

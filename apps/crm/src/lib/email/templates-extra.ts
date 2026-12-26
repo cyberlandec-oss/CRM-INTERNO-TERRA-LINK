@@ -1,14 +1,15 @@
 import type { DefaultTemplate } from "./templates-plan";
 
 /**
- * Plantillas que el plan exige pero no redactaba (needsReview: true hasta que Marketing las apruebe):
+ * Plantillas que el plan exige pero no redactaba (aprobadas para la etapa local de pruebas el 2026-12-26; revisión posterior de Marketing):
  *  - WF-03 / BOFU para MQL (MKT-00 §7: "MQL → WF-03/BOFU").
  *  - Resultado del diagnóstico por correo (MKT-05 §8).
  *  - Confirmación del formulario de contacto.
  *  - Avisos internos al equipo (MKT-06 §3 notificación de handoff, SLA, MQL, ABM).
  * Tono y reglas: H01-COPY (usted, sin promesas de cumplimiento, sin "certifica").
  */
-const base = { cta2Label: null, cta2Url: null, needsReview: true, source: "CRM (nuevo)" } as const;
+// Aprobadas por el propietario para la etapa local de pruebas (2026-12-26), sujetas a revisión posterior de Marketing.
+const base = { cta2Label: null, cta2Url: null, needsReview: false, source: "CRM (nuevo)" } as const;
 
 export const EXTRA_TEMPLATES: DefaultTemplate[] = [
   {

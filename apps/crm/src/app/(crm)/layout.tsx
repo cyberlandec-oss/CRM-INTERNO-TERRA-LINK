@@ -23,7 +23,7 @@ export default async function CrmLayout({ children }: { children: React.ReactNod
   const missing = [
     general.senderName.includes("[") && "nombre de quien firma",
     general.companyLegalName.includes("[") && "razón social del pie legal",
-    !general.replyTo && "correo de respuesta",
+    smtpConfigured() && !general.replyTo && "correo de respuesta",
   ].filter(Boolean) as string[];
   const campaignEnd = addDays(new Date(`${general.campaignStart}T12:00:00-05:00`), 90);
   const campaignOver = campaignEnd < new Date();
