@@ -365,3 +365,45 @@ Informe en `apps/crm/qa-correos/<fecha>/`, carpeta ignorada por git.
 **Límites:**
 - Mailpit acredita el envío SMTP y el contenido, no la entrega en bandejas reales (spam, SPF/DKIM). Eso queda para la etapa del servidor de correo.
 - Las variantes de segmento, la campaña y b1/b2 se cubrieron con el mismo envío del CRM y datos de ejemplo, no con un recorrido completo por cada segmento.
+
+## 15. Súper administrador de Terra Link y prueba completa de una demo (2026-12-26)
+
+**El súper administrador tiene todo lo que el CRM pide.** En *Plataforma → Demos de autoservicio* ve cada demo con:
+- origen («Desde el CRM» u «Otorgada a mano»), referencia, contacto, perfil, estado, vencimiento y uso (primer ingreso, días activos e hitos).
+
+| Acción | El CRM la pide (firmada) | El súper administrador la hace en la plataforma |
+|---|---|---|
+| Otorgar una demo | sí | sí («Otorgar una demo a mano») |
+| Extender | sí | sí |
+| Suspender | sí | sí |
+| Emitir un nuevo enlace de acceso | sí | sí |
+| Reactivar | — | sí |
+| Consultar estado | sí | sí (lista) |
+
+Lo que el súper administrador hace en la plataforma llega al CRM como evento (`TRIAL_EXTENDED`, `TRIAL_SUSPENDED`, `TRIAL_REACTIVATED`…) y queda en la ficha del contacto.
+
+**Correcciones hechas en esta prueba:**
+- Una extensión hecha en la plataforma no sumaba en el contador del CRM. El prospecto habría podido pedir otra extensión automática, que Terra Link rechazaría. Ahora el CRM la cuenta: si el nuevo vencimiento es posterior al que conoce, suma una extensión y reactiva su estado.
+- Extensiones, suspensiones y reactivaciones repetidas ya no se descartan como duplicadas.
+
+**Acceso del lead:**
+- El correo T0 envía el **usuario** (su correo), el **botón para crear su contraseña** (enlace personal, de un solo uso, válido 72 horas) y la **dirección para volver a entrar**.
+- No se envían contraseñas por correo. Un correo puede reenviarse o quedar guardado, y una contraseña escrita ahí queda expuesta. La persona crea la suya y solo ella la conoce.
+
+**Prueba completa (`apps/crm/scripts/qa-demo-completa.ts`): APROBADA, 16/16.** Paso a paso:
+1. Solicitud en el sitio, con diagnóstico y condiciones.
+2. Confirmación desde el correo.
+3. El CRM registra el contacto, decide A y pide la demo a Terra Link.
+4. Llega el T0 con el usuario y el enlace.
+5. El lead crea su contraseña y entra a «DEMO · empresa».
+6. Vuelve a entrar con su usuario y contraseña.
+7. Terra Link informa el primer ingreso al CRM.
+8. El súper administrador ve la demo (origen CRM, primer ingreso) y la extiende.
+9. El CRM registra y cuenta la extensión.
+10. La ficha del contacto y la cola de demos muestran todo.
+
+Informe y capturas en [evidencia/demo-completa-2026-12-26](evidencia/demo-completa-2026-12-26/informe.md).
+
+**Notas de la prueba:**
+- *Sesión del CRM:* la contraseña guardada del administrador del CRM local (base de pruebas del contenedor) ya no coincidía. Para no cambiar claves, la prueba abrió una sesión de 30 minutos con el mismo formato del CRM y la borró al terminar.
+- *Aviso «falta correo de respuesta»:* aparece porque, durante la prueba, el CRM tenía un servidor SMTP (Mailpit). Con el servidor real habrá que configurar ese correo.

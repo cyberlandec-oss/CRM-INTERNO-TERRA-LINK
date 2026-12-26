@@ -241,6 +241,7 @@ export const EXTRA_TEMPLATES: DefaultTemplate[] = [
     body:
       "Preparamos un espacio de demostración para **{{empresa}}** con datos de ejemplo de un **{{perfil}}**. Es solo suyo: nadie más lo ve.\n\n" +
       "**Usuario:** {{email}}\n\n**Contraseña:** la crea usted con el botón de abajo. El enlace es personal, de un solo uso y vence en 72 horas.\n\n" +
+      "**Para volver a entrar:** {{url_ingreso}} con su correo y la contraseña que creó.\n\n" +
       "La demo está disponible hasta el **{{fecha_fin}}**. Le sugerimos empezar por: {{recorrido}}\n\n" +
       "Los datos son sintéticos y la demo no certifica nada ni presenta declaraciones oficiales. Condiciones: {{url_condiciones}}",
     ctaLabel: "Crear mi contraseña",

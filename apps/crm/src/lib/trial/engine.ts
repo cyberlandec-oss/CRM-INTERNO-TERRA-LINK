@@ -114,7 +114,8 @@ export async function provisionTrial(trialId: string, opts: { durationDays?: 3 |
     const expiresAt = new Date(r.expires_at);
     await db.update(trials).set({ status: "PROVISIONADA", tlOrganizationId: r.organization_id, expiresAt, provisionedAt: new Date(), error: null }).where(eq(trials.id, trialId));
     await recordEvent({ contactId: contact.id, accountId: contact.accountId, type: "TRIAL_GRANTED", source: "engine", dedupeKey: `trial_granted:${trialId}`, data: { trialRef: t.trialRef, days, decision: t.decision } });
-    if (r.invitation_link) await sendStep(trialId, "t0", { enlace_acceso: r.invitation_link }, [r.invitation_link]);
+    // Usuario = su correo; la contraseña la crea la persona con el enlace (no se envían contraseñas por correo).
+    if (r.invitation_link) await sendStep(trialId, "t0", { enlace_acceso: r.invitation_link, url_ingreso: `${new URL(r.invitation_link).origin}/` }, [r.invitation_link]);
     const [owner] = t.handoffId ? await db.select({ id: users.id, email: users.email }).from(handoffs).innerJoin(users, eq(users.id, handoffs.ownerId)).where(eq(handoffs.id, t.handoffId)) : [];
     if (owner) await sendInternal(owner.email, "int_demo", { ...(await internalVars(trialId)), novedad: `Demo otorgada (${t.decision}, ${days} días). Se envió el acceso.` });
   } catch (e) {
@@ -186,7 +187,9 @@ export async function ingestTrialEvent(p: TrialEventPayload): Promise<{ ok: bool
   const patch: Partial<Trial> = { lastEventAt: at };
   if (p.expires_at) patch.expiresAt = new Date(p.expires_at);
   // TRIAL_GRANTED ya lo registra el CRM al otorgar: misma clave para no duplicarlo.
-  const dedupe = p.event === "TRIAL_GRANTED" ? `trial_granted:${t.id}` : `tl:${t.trialRef}:${p.event}:${p.milestone ?? ""}:${p.event === "TRIAL_ACTIVE_DAY" ? at.toISOString().slice(0, 10) : ""}`;
+  // Extensión, suspensión y reactivación pueden repetirse: la clave incluye el momento para no descartar la segunda.
+  const repeatable = ["TRIAL_EXTENDED", "TRIAL_SUSPENDED", "TRIAL_REACTIVATED"].includes(p.event) ? at.toISOString() : "";
+  const dedupe = p.event === "TRIAL_GRANTED" ? `trial_granted:${t.id}` : `tl:${t.trialRef}:${p.event}:${p.milestone ?? ""}:${p.event === "TRIAL_ACTIVE_DAY" ? at.toISOString().slice(0, 10) : repeatable}`;
   switch (p.event) {
     case "TRIAL_STARTED":
       patch.startedAt = t.startedAt ?? at;
@@ -198,8 +201,18 @@ export async function ingestTrialEvent(p: TrialEventPayload): Promise<{ ok: bool
     case "TRIAL_MILESTONE":
       if (p.milestone && !t.milestones.includes(p.milestone)) patch.milestones = [...t.milestones, p.milestone];
       break;
+    case "TRIAL_EXTENDED":
+      // Extendida desde la plataforma (súper administrador): el CRM no la contó. Si la pidió el CRM, el vencimiento ya coincide.
+      if (patch.expiresAt && (!t.expiresAt || patch.expiresAt.getTime() > t.expiresAt.getTime() + 60_000)) {
+        patch.extensions = t.extensions + 1;
+        if (t.status === "VENCIDA" || t.status === "POR_VENCER") patch.status = t.startedAt ? "ACTIVA" : "PROVISIONADA";
+      }
+      break;
     case "TRIAL_EXPIRED":
       patch.status = "VENCIDA";
+      break;
+    case "TRIAL_REACTIVATED":
+      patch.error = null;
       break;
     case "TRIAL_SUSPENDED":
       patch.error = "Suspendida en Terra Link";

@@ -28,7 +28,7 @@ const EXTRAS: Record<string, string[]> = {
   int_alerta: ["titulo", "detalle", "url_crm"],
   int_demo: ["novedad", "perfil", "decision", "vence", "estado", "dias_activos", "hitos", "url_crm"],
   campana: ["asunto", "cuerpo"],
-  t0_demo_acceso: [...TRIAL, "enlace_acceso"],
+  t0_demo_acceso: [...TRIAL, "enlace_acceso", "url_ingreso"],
   t1_demo_recorrido: TRIAL, t1_demo_recordatorio: TRIAL, t2_demo_caso: TRIAL, t3_demo_vence: TRIAL, t4_demo_fin: TRIAL,
 };
 
