@@ -852,3 +852,15 @@ button.btn--link { background: transparent; border: 0; padding: 0 4px; }
   color: var(--color-bosque); font-size: var(--fs-small); font-weight: 600; text-decoration: none;
 }
 .hero__announce:hover { border-color: var(--color-operacion); }
+
+/* Redes sociales (YouTube, Instagram, LinkedIn) */
+.social-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.social-links__label { color: var(--color-hoja); font-size: var(--fs-label); letter-spacing: 0.08em; text-transform: uppercase; }
+.social-links ul { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.social-links a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid currentColor; color: inherit; transition: background .15s, color .15s; }
+.social-links--footer a { color: var(--color-marfil); border-color: rgba(245,242,233,.35); }
+.social-links--footer a:hover, .social-links--footer a:focus-visible { background: var(--color-marfil); color: var(--color-bosque); }
+.social-links--contact a { color: var(--color-bosque); border-color: rgba(26,61,52,.3); }
+.social-links--contact a:hover, .social-links--contact a:focus-visible { background: var(--color-bosque); color: var(--color-marfil); }
+@media (prefers-reduced-motion: reduce) { .social-links a { transition: none; } }
+.social-links--contact .social-links__label { color: var(--color-bosque); }

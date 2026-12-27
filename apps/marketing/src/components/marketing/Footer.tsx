@@ -4,6 +4,7 @@ import { AgrodevecWordmark, TerraLinkLogo } from "@/components/ui/BrandMarks";
 import { ConsentPreferencesButton } from "./ConsentBanner";
 import { WHATSAPP, whatsappHref } from "@/lib/contact/whatsapp";
 import { OFFICE } from "@/lib/contact/office";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 
 /** Footer global (H01-T035). */
 export function Footer() {
@@ -29,6 +30,7 @@ export function Footer() {
               <br />
               <a href={whatsappHref("contact", { ctaId: "whatsapp_footer" })} target="_blank" rel="noopener noreferrer">WhatsApp {WHATSAPP.display}<span className="visually-hidden"> (abre WhatsApp)</span></a>
             </address>
+            <SocialLinks className="social-links social-links--footer" />
           </div>
           {site.footer.columns.map((column) => (
             <nav key={column.title} aria-label={column.title} className="site-footer__column">

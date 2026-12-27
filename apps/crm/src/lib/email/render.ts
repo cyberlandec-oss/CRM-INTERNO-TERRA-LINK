@@ -157,6 +157,13 @@ export function renderEmail(tpl: RenderInput, opts: RenderOptions): Rendered {
             : ""
         }<a href="${esc(opts.siteUrl.replace(/\/$/, ""))}/privacidad" style="color:#2B6650;">Política de privacidad</a><br>${esc(opts.companyLegalName)} · Av. de los Shyris N35-174 y Suecia, Quito, Ecuador · Tel. <a href="tel:+59325155524" style="color:#2B6650;">+593 2 515 5524</a><br>Terra Link es la plataforma de trazabilidad de AGRODEVEC.`;
 
+  const base = esc(opts.siteUrl.replace(/\/$/, ""));
+  const socialHtml = isInternal
+    ? ""
+    : `<tr><td class="px" align="center" style="background:#F5F2E9;padding:20px 32px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#4A5A57;"><p style="margin:0 0 10px;">Síganos y vea Terra Link en acción</p><table role="presentation" cellpadding="0" cellspacing="0"><tr>${SOCIAL_CHANNELS.map(
+        (c) => `<td style="padding:0 6px;"><a href="${esc(c.href)}" title="${esc(c.name)}"><img src="${base}/marca/redes/${c.id}-64.png" width="32" height="32" alt="${esc(c.name)}" style="display:block;border:0;width:32px;height:32px;color:#2B6650;font-family:Arial,Helvetica,sans-serif;font-size:12px;"></a></td>`,
+      ).join("")}</tr></table></td></tr>`;
+
   const greeting = opts.greeting === false || isInternal ? "" : `<p style="margin:0 0 16px;">Hola, ${esc(String(opts.vars.nombre ?? ""))}:</p>`;
 
   const doc = `<!doctype html>
@@ -174,6 +181,7 @@ ${
     ? ""
     : `<tr><td class="px" style="padding:24px 32px 32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#172B29;"><p style="margin:0;">${esc(opts.senderName)}<br><span style="color:#4A5A57;">${esc(opts.senderTitle)} · AGRODEVEC</span></p><p style="margin:12px 0 0;color:#4A5A57;font-size:14px;">Puede responder directamente a este correo. Oficina: +593 2 515 5524 · WhatsApp: +593 98 778 1303</p></td></tr>`
 }
+${socialHtml}
 <tr><td class="px" style="background:#F5F2E9;padding:20px 32px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#4A5A57;">${footer}</td></tr>
 </table></td></tr></table></body></html>`;
 
@@ -185,6 +193,7 @@ ${
     ctaLabel && ctaHref ? `${ctaLabel}: ${ctaHref}` : "",
     cta2Label && cta2Href ? `${cta2Label}: ${cta2Href}` : "",
     isInternal ? "" : `${opts.senderName}\n${opts.senderTitle} · AGRODEVEC\nOficina: +593 2 515 5524 · WhatsApp: +593 98 778 1303`,
+    isInternal ? "" : `Síganos: ${SOCIAL_CHANNELS.map((c) => `${c.name} ${c.href}`).join(" · ")}`,
     "—",
     opts.kind === "interno"
       ? "Aviso interno del CRM de AGRODEVEC."
@@ -193,3 +202,10 @@ ${
 
   return { subject, html: doc, text: textParts.join("\n\n"), links };
 }
+
+/** Canales oficiales de Terra Link (mismos que el sitio: apps/marketing/src/lib/contact/social.ts). */
+export const SOCIAL_CHANNELS = [
+  { id: "youtube", name: "YouTube", href: "https://www.youtube.com/@terralinkec" },
+  { id: "instagram", name: "Instagram", href: "https://www.instagram.com/terralinkec/" },
+  { id: "linkedin", name: "LinkedIn", href: "https://www.linkedin.com/company/147030607/" },
+] as const;

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LeadForm } from "@/components/marketing/LeadForm";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { WHATSAPP, whatsappHref } from "@/lib/contact/whatsapp";
 import { OFFICE } from "@/lib/contact/office";
 
@@ -35,6 +36,7 @@ export default function ContactoPage() {
               <strong>WhatsApp:</strong>{" "}
               <a href={whatsappHref("contact", { ctaId: "whatsapp_contacto" })} target="_blank" rel="noopener noreferrer">{WHATSAPP.display}</a>
             </p>
+            <SocialLinks className="social-links social-links--contact" label="Síganos" />
           </aside>
         </div>
       </div>

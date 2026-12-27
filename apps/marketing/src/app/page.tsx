@@ -18,6 +18,7 @@ import { Differentiators } from "@/components/marketing/Differentiators";
 import { FinalCta } from "@/components/marketing/FinalCta";
 import { BlogSection } from "@/components/marketing/BlogSection";
 import { PageViewEvent } from "@/components/marketing/PageTracker";
+import { SOCIAL } from "@/lib/contact/social";
 import { OFFICE } from "@/lib/contact/office";
 
 export const metadata: Metadata = {
@@ -36,6 +37,7 @@ const jsonLd = {
       name: site.name,
       url: site.url,
       areaServed: "EC",
+      sameAs: SOCIAL.map((s) => s.href),
       telephone: OFFICE.phoneE164,
       address: { "@type": "PostalAddress", streetAddress: OFFICE.street, addressLocality: OFFICE.city, addressRegion: OFFICE.region, addressCountry: OFFICE.countryCode },
       contactPoint: { "@type": "ContactPoint", telephone: OFFICE.phoneE164, contactType: "sales", areaServed: "EC", availableLanguage: ["es"] },
