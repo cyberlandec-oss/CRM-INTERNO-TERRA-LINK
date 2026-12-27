@@ -257,3 +257,17 @@ dl.kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
   }
   .main { padding: 16px; }
 }
+
+/* Agenda pública de demostraciones (/agendar) */
+.booking .booking-card { max-width: 640px; width: 100%; }
+.booking-title { font-size: 22px; margin: 8px 0 6px; color: var(--bosque, #173D35); }
+.booking-when { font-size: 16px; }
+.booking-days { border: 0; padding: 0; margin: 0; display: grid; gap: 14px; }
+.booking-days legend { font-weight: 700; margin-bottom: 6px; }
+.booking-day h2 { font-size: 14px; margin: 0 0 6px; text-transform: capitalize; }
+.booking-slots { display: flex; flex-wrap: wrap; gap: 8px; }
+.booking-slot { position: relative; }
+.booking-slot input { position: absolute; opacity: 0; inset: 0; }
+.booking-slot span { display: inline-flex; align-items: center; justify-content: center; min-width: 72px; min-height: 44px; padding: 0 12px; border: 1px solid #c9d6cf; border-radius: 8px; background: #fff; cursor: pointer; font-weight: 600; }
+.booking-slot input:checked + span { background: #2B6650; color: #fff; border-color: #2B6650; }
+.booking-slot input:focus-visible + span { outline: 3px solid #9cc5b1; outline-offset: 2px; }

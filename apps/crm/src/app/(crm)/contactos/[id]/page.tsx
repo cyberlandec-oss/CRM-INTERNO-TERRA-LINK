@@ -1,3 +1,6 @@
+import { TaskList } from "@/components/TaskList";
+import { createTaskAction } from "@/app/(crm)/tareas/actions";
+import { listTasks } from "@/lib/tasks";
 import { PLAN_SUMMARY, type PlanId } from "@/lib/diagnosis/plan";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -48,6 +51,7 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
   const fit = formFit(c, cfg);
   const band = scoreBand(c.leadScore, cfg);
   const editor = can(user, ["MARKETING", "COMERCIAL"]);
+  const contactTasks = await listTasks({ contactId: id, limit: 30 });
   const diag = diags[0];
   const owner = team.find((u) => u.id === c.ownerId);
   const up = updateContactAction.bind(null, id);
@@ -253,6 +257,22 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
                 </div>
               );
             })}
+          </section>
+
+          <section className="card" id="tareas">
+            <h2>Tareas</h2>
+            <TaskList rows={contactTasks} back={`/contactos/${id}`} showContact={false} showOwner canAct={(t) => t.ownerId === user.id || user.role === "SUPERADMIN"} />
+            {editor && (
+              <form action={createTaskAction} className="stack mt">
+                <input type="hidden" name="back" value={`/contactos/${id}`} />
+                <input type="hidden" name="contactId" value={id} />
+                <div className="form-grid">
+                  <div className="field full"><label htmlFor="task-title">Nueva tarea</label><input id="task-title" name="title" type="text" required maxLength={200} placeholder="Llamar para confirmar la demo" /></div>
+                  <div className="field"><label htmlFor="task-due">Para cuándo</label><input id="task-due" name="dueAt" type="datetime-local" required defaultValue={toLocalInput(new Date(Date.now() + 86_400_000))} /></div>
+                </div>
+                <SubmitButton>Crear tarea</SubmitButton>
+              </form>
+            )}
           </section>
 
           {editor && (

@@ -30,9 +30,21 @@ export const users = pgTable("users", {
   failedLogins: integer("failed_logins").notNull().default(0),
   lockedUntil: ts("locked_until"),
   lastLoginAt: ts("last_login_at"),
+  /** Agenda de demostraciones guiadas que el lead reserva solo (lib/booking.ts). Null = sin agenda publicada. */
+  agenda: jsonb("agenda").$type<Agenda>(),
   createdAt: createdAt(),
   updatedAt: updatedAt(),
 });
+
+export type Agenda = {
+  enabled: boolean;
+  meetingUrl: string; // sala fija de videollamada (Meet, Teams, Zoom)
+  slotMinutes: 30 | 45 | 60;
+  minNoticeHours: number; // anticipación mínima para reservar
+  horizonDays: number; // cuántos días hacia adelante se ofrecen
+  days: Record<string, [string, string][]>; // "1".."5" (lunes..viernes, también "6"/"0") → franjas hh:mm
+  blocked: string[]; // días sin atención (feriados, vacaciones), aaaa-mm-dd
+};
 
 export const sessions = pgTable("sessions", {
   id: id(),
@@ -577,6 +589,34 @@ export const notifications = pgTable("notifications", {
   readAt: ts("read_at"),
   dedupeKey: text("dedupe_key"),
 }, (t) => [uniqueIndex("notifications_dedupe_idx").on(t.dedupeKey), index("notifications_created_idx").on(t.createdAt)]);
+
+// ---------------------------------------------------------------- Tareas y recordatorios del comercial
+
+/**
+ * Lista de trabajo del equipo. Las automáticas (kind = AUTO) las crea el motor con una clave única y se cierran solas
+ * cuando el hecho ocurre (p. ej. se registra el primer contacto); las manuales las cierra la persona.
+ */
+export const tasks = pgTable("tasks", {
+  id: id(),
+  title: text("title").notNull(),
+  notes: text("notes"),
+  kind: text("kind").notNull().default("MANUAL"), // MANUAL | AUTO
+  autoKey: text("auto_key").unique(),
+  dueAt: ts("due_at").notNull(),
+  ownerId: text("owner_id").references(() => users.id, { onDelete: "set null" }),
+  contactId: text("contact_id").references(() => contacts.id, { onDelete: "cascade" }),
+  handoffId: text("handoff_id").references(() => handoffs.id, { onDelete: "cascade" }),
+  trialId: text("trial_id").references(() => trials.id, { onDelete: "cascade" }),
+  opportunityId: text("opportunity_id").references(() => opportunities.id, { onDelete: "cascade" }),
+  doneAt: ts("done_at"),
+  doneById: text("done_by_id").references(() => users.id, { onDelete: "set null" }),
+  resolution: text("resolution"), // "hecha" | "resuelta sola: …" | "descartada"
+  remindedAt: ts("reminded_at"),
+  createdById: text("created_by_id").references(() => users.id, { onDelete: "set null" }),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+}, (t) => [index("tasks_owner_due_idx").on(t.ownerId, t.doneAt, t.dueAt), index("tasks_contact_idx").on(t.contactId)]);
+export type Task = typeof tasks.$inferSelect;
 
 // ---------------------------------------------------------------- Relaciones
 

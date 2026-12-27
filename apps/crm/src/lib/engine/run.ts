@@ -1,3 +1,4 @@
+import { syncAutoTasks } from "@/lib/tasks";
 import { purgePending } from "./verification";
 import { purgeWeb } from "./web";
 import { and, eq, gte, inArray, isNull, lte, ne, notInArray, or, sql } from "drizzle-orm";
@@ -92,6 +93,12 @@ export async function runEngine(trigger: "cron" | "manual" | "autorun" | "script
       await notify({ kind: "opp_vencida", title: `Próximo paso vencido · ${o.name}`, body: `${o.nextStep} (${fmtDate(o.nextStepAt)}). Actualice la oportunidad.`, href: `/oportunidades?abrir=${o.id}`, userIds: o.ownerId ? [o.ownerId] : undefined, dedupeKey: `opp:${o.id}:${o.nextStepAt.toISOString().slice(0, 10)}` });
     }
     summary.oppAlerts = overdue.length;
+
+    // 7b. Tareas automáticas del comercial y recordatorio de tareas vencidas (entrega 6)
+    const tk = await syncAutoTasks(now);
+    summary.tasksCreated = tk.created;
+    summary.tasksResolved = tk.resolved;
+    summary.taskReminders = tk.reminded;
 
     // 8. LOPDP: borrar formularios sin confirmar (7 días) y confirmados ya ingresados (30 días)
     summary.pendingPurged = await purgePending();

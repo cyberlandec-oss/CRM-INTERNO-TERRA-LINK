@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { contacts, emailMessages, emailTemplates, newToken, users, type Contact, type EmailTemplate } from "@/db/schema";
 import { EXTRA_TEMPLATES } from "@/lib/email/templates-extra";
@@ -8,6 +8,7 @@ import { deliver } from "@/lib/email/transport";
 import { COMPANY_TYPES, MARKETS, RESOURCES, SOLUTION_SLUG, TRACEABILITY_STATUS, labelOf } from "@/lib/options";
 import { getSetting } from "@/lib/settings";
 import { env } from "@/lib/util/env";
+import { agendaReady, bookingUrl } from "@/lib/booking-link";
 
 export const ALL_DEFAULT_TEMPLATES = [...PLAN_TEMPLATES, ...EXTRA_TEMPLATES];
 
@@ -26,6 +27,11 @@ export function preferencesUrl(contact: Pick<Contact, "prefToken">) {
 export function whatsappUrl(contact: Pick<Contact, "firstName" | "company">, intent: string) {
   const msg = `Hola, soy ${contact.firstName}${contact.company ? ` de ${contact.company}` : ""}. ${intent}`;
   return `https://wa.me/${env.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+}
+
+async function agendaPublished() {
+  const rows = await db.select({ agenda: users.agenda }).from(users).where(and(eq(users.active, true), inArray(users.role, ["COMERCIAL", "SUPERADMIN"])));
+  return rows.some((r) => agendaReady(r.agenda));
 }
 
 /** Variables disponibles en todas las plantillas (lista visible en el editor). */
@@ -56,7 +62,8 @@ export async function contactVars(contact: Contact, extra: Record<string, string
     url_whatsapp: whatsappUrl(contact, "Acabo de escribirles desde agtech.ec."),
     responsable: owner?.name ?? general.senderName,
     lead_score: contact.leadScore,
-    enlace_reservas: general.bookingUrl || `mailto:${owner?.email ?? general.replyTo}`,
+    // Agenda propia del CRM si algún comercial la publicó; si no, el calendario externo de Configuración o un correo.
+    enlace_reservas: (await agendaPublished()) ? bookingUrl(contact.id) : general.bookingUrl || `mailto:${owner?.email ?? general.replyTo}`,
     ...extra,
   } as Record<string, string | number | null | undefined>;
 }

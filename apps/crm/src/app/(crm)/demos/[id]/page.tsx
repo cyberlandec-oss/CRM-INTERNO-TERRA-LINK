@@ -1,3 +1,4 @@
+import { bookingUrl } from "@/lib/booking-link";
 import type { Metadata } from "next";
 import { WebActivity } from "@/components/WebActivity";
 import { contactWebSummary } from "@/lib/engine/web";
@@ -118,6 +119,7 @@ export default async function HandoffPage({ params, searchParams }: PageProps<"/
                 <label className="checkbox"><input type="checkbox" name="sendD2" defaultChecked /> Enviar D2 con invitación de calendario (.ics). El recordatorio D3 sale solo 24 h antes.</label>
                 <SubmitButton>{h.status === "AGENDADA" ? "Reagendar" : "Agendar"}</SubmitButton>
               </form>
+              <p className="small mt">Enlace para que el lead elija su horario: <a href={bookingUrl(h.contactId)} target="_blank" rel="noreferrer">abrir agenda del lead</a>. Cópielo en WhatsApp o en un correo personal; los correos automáticos ya lo incluyen cuando hay agendas publicadas.</p>
               {h.scheduledFor && <p className="small muted mt">Agendada: {fmtDate(h.scheduledFor, true)} · D3 {h.reminderSentAt ? `enviado ${fmtDate(h.reminderSentAt, true)}` : "pendiente"}</p>}
             </section>
             <section className="card">
