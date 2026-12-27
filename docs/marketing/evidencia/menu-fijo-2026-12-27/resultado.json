@@ -1,0 +1,79 @@
+{
+  "ok": 16,
+  "total": 16,
+  "checks": [
+    {
+      "check": "Dashboard: el contenido se desplaza",
+      "ok": true,
+      "detail": "desplazamiento 859 px"
+    },
+    {
+      "check": "Dashboard: el menú queda fijo arriba y ocupa la pantalla",
+      "ok": true,
+      "detail": "top 0 px, alto 800/800"
+    },
+    {
+      "check": "Dashboard: el pie del menú (usuario y cerrar sesión) sigue visible",
+      "ok": true
+    },
+    {
+      "check": "/contactos: el contenido se desplaza",
+      "ok": true,
+      "detail": "desplazamiento 4707 px"
+    },
+    {
+      "check": "/contactos: el menú queda fijo arriba y ocupa la pantalla",
+      "ok": true,
+      "detail": "top 0 px, alto 800/800"
+    },
+    {
+      "check": "/contactos: el pie del menú (usuario y cerrar sesión) sigue visible",
+      "ok": true
+    },
+    {
+      "check": "/configuracion?tab=usuarios: el contenido se desplaza",
+      "ok": true,
+      "detail": "desplazamiento 132 px"
+    },
+    {
+      "check": "/configuracion?tab=usuarios: el menú queda fijo arriba y ocupa la pantalla",
+      "ok": true,
+      "detail": "top 0 px, alto 800/800"
+    },
+    {
+      "check": "/configuracion?tab=usuarios: el pie del menú (usuario y cerrar sesión) sigue visible",
+      "ok": true
+    },
+    {
+      "check": "/auditoria: el contenido se desplaza",
+      "ok": true,
+      "detail": "desplazamiento 11257 px"
+    },
+    {
+      "check": "/auditoria: el menú queda fijo arriba y ocupa la pantalla",
+      "ok": true,
+      "detail": "top 0 px, alto 800/800"
+    },
+    {
+      "check": "/auditoria: el pie del menú (usuario y cerrar sesión) sigue visible",
+      "ok": true
+    },
+    {
+      "check": "800 px de alto: el menú completo del superusuario cabe sin desplazarse",
+      "ok": true,
+      "detail": "16 enlaces, 586/586 px"
+    },
+    {
+      "check": "pantalla baja: solo la lista de enlaces se desplaza por dentro; el menú sigue fijo",
+      "ok": true
+    },
+    {
+      "check": "pantalla baja: la marca y el pie (usuario, cerrar sesión) siguen visibles",
+      "ok": true
+    },
+    {
+      "check": "móvil: barra lateral oculta y cabecera fija arriba",
+      "ok": true
+    }
+  ]
+}

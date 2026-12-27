@@ -264,3 +264,17 @@ Migración aditiva `0009_whatsapp` (tabla `whatsapp_messages`). Unitarias 76/76;
 Evidencia en `docs/marketing/evidencia/asistente-mcp-2026-12-27/`. Se omitió la captura que mostraba una clave, aunque ya estaba revocada.
 
 **Pendiente para producción:** generar el `.mcpb` con `CRM_MCPB_URL=https://<dominio del CRM>`, instalarlo en el equipo de la gerencia y generar la clave allí. Lo que se consulta sale hacia el proveedor de IA (LOPDP): usar un plan de Claude que no entrene con los datos.
+
+## 2.8 Menú lateral fijo (27-12-2026)
+
+En escritorio, el menú lateral queda **fijo** y solo se desplaza el contenido de la pantalla. La marca, arriba, y el usuario con «Cambiar contraseña» y «Cerrar sesión», abajo, siempre están a la vista.
+
+- Si los enlaces no caben (pantallas bajas), se desplaza solo la lista de enlaces, por dentro, sin arrastrar la página.
+- Se compactó el espaciado para que el menú completo del superusuario (16 enlaces) quepa sin desplazarse en una pantalla de 800 px de alto.
+- En móvil no cambia nada: sigue la cabecera fija con el botón de menú.
+
+Antes, el menú quedaba fijo solo en algunos navegadores; con el superusuario era más alto que la pantalla, ocultaba el pie y, al usar la rueda sobre él, terminaba moviendo la página entera.
+
+De paso, la política de seguridad del CRM admite `eval()` solo en desarrollo, porque React lo necesita para sus herramientas de depuración; en producción sigue prohibido.
+
+Prueba local `scripts/qa-menu-fijo.ts`: **16/16** sobre la compilación de producción. Evidencia en `docs/marketing/evidencia/menu-fijo-2026-12-27/`.
