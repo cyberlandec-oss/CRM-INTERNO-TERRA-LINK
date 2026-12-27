@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { COMPANY_TYPES, FREE_EMAIL, MARKETS, TRACEABILITY_STATUS, validateLead } from "@/lib/opciones";
+import { trackLead } from "@/lib/pixels";
 
 type Touch = { utms: Record<string, string>; page: string; section: string; cta_id: string; at: string };
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"] as const;
@@ -37,7 +38,7 @@ const ERRORS: Record<string, string> = {
   crm_not_configured: "El formulario aún no está conectado. Escríbanos y le enviamos el checklist.",
 };
 
-export function LeadForm({ campana, cta, recurso, privacidad }: { campana: string; cta: string; recurso: string; privacidad: string }) {
+export function LeadForm({ campana, cta, recurso, corto, garantias, privacidad }: { campana: string; cta: string; recurso: string; corto: string; garantias: string[]; privacidad: string }) {
   const [step, setStep] = useState<1 | 2>(1);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<State>({ kind: "form" });
@@ -88,7 +89,10 @@ export function LeadForm({ campana, cta, recurso, privacidad }: { campana: strin
     try {
       const res = await fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...data, campana, attribution: attr.current ?? attribution(campana) }) });
       const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: Record<string, string>; pendingId?: string; email?: string; testLink?: string };
-      if (res.ok && body.ok) return setState({ kind: "sent", email: body.email || data.email, pendingId: body.pendingId ?? "", testLink: body.testLink });
+      if (res.ok && body.ok) {
+        trackLead(campana, body.pendingId || crypto.randomUUID());
+        return setState({ kind: "sent", email: body.email || data.email, pendingId: body.pendingId ?? "", testLink: body.testLink });
+      }
       if (body.error === "validation" && body.fields) {
         setErrors(body.fields);
         setState({ kind: "form" });
@@ -117,7 +121,7 @@ export function LeadForm({ campana, cta, recurso, privacidad }: { campana: strin
           <svg viewBox="0 0 48 48" width="48" height="48"><rect x="4" y="10" width="40" height="28" rx="5" fill="none" stroke="currentColor" strokeWidth="3" /><path d="M6 13l18 13 18-13" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
         </div>
         <h2>Revise su correo</h2>
-        <p>Enviamos un enlace a <strong>{state.email}</strong>. Ábralo para confirmar y descargar el <strong>{recurso}</strong> al instante.</p>
+        <p>Enviamos un enlace a <strong>{state.email}</strong>. Ábralo para confirmar y descargar <strong>{recurso}</strong> al instante.</p>
         <p className="lp-form__small">¿No lo ve? Revise la carpeta de correo no deseado o promociones. El enlace vale 24 horas.</p>
         {state.pendingId && <button type="button" className="lp-btn lp-btn--ghost" onClick={() => reenviar(state.pendingId)}>Reenviar el correo</button>}
         {resend && <p className="lp-form__small">{resend}</p>}
@@ -143,8 +147,8 @@ export function LeadForm({ campana, cta, recurso, privacidad }: { campana: strin
       }}
     >
       <div className="lp-form__head">
-        <p className="lp-form__eyebrow">Descarga gratuita</p>
-        <h2>Reciba el {recurso}</h2>
+        <p className="lp-form__eyebrow"><span className="lp-live" aria-hidden />Descarga gratuita</p>
+        <h2>{recurso}</h2>
         <div className="lp-progress" aria-label={`Paso ${step} de 2`}>
           <span className={step >= 1 ? "on" : ""} /><span className={step >= 2 ? "on" : ""} />
           <em>Paso {step} de 2</em>
@@ -193,7 +197,7 @@ export function LeadForm({ campana, cta, recurso, privacidad }: { campana: strin
         </div>
         <label className="lp-check">
           <input type="checkbox" name="consent" {...aria("consent")} />
-          <span>Acepto que AGRODEVEC trate mis datos para enviarme el checklist, según la <a href={privacidad} target="_blank" rel="noopener">política de privacidad</a>.</span>
+          <span>Acepto que AGRODEVEC trate mis datos para enviarme {corto}, según la <a href={privacidad} target="_blank" rel="noopener">política de privacidad</a>.</span>
         </label>
         {err("consent")}
         <label className="lp-check">
@@ -202,12 +206,12 @@ export function LeadForm({ campana, cta, recurso, privacidad }: { campana: strin
         </label>
         <div className="lp-actions">
           <button type="button" className="lp-btn lp-btn--ghost" onClick={() => setStep(1)} disabled={sending}>← Atrás</button>
-          <button type="submit" className="lp-btn lp-btn--primary lp-btn--grow" disabled={sending}>{sending ? "Enviando…" : cta}</button>
+          <button type="submit" className="lp-btn lp-btn--primary lp-btn--grow" disabled={sending}>{sending ? "Enviando…" : <>{cta} <span aria-hidden>→</span></>}</button>
         </div>
       </fieldset>
 
       {state.kind === "error" && <p className="lp-alert" role="alert">{state.message}</p>}
-      <p className="lp-form__small lp-form__trust"><span aria-hidden>🔒</span> Sin spam. Puede darse de baja cuando quiera.</p>
+      <ul className="lp-guar">{garantias.map((g) => <li key={g}>{g}</li>)}</ul>
     </form>
   );
 }

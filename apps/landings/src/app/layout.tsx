@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { ConsentBanner } from "@/components/ConsentBanner";
+import { Pixels } from "@/components/Pixels";
 import "./landing.css";
 
 const inter = localFont({ src: "./fonts/InterVariable-latin.woff2", variable: "--font-inter", display: "swap", weight: "100 900" });
@@ -16,7 +18,11 @@ export const viewport: Viewport = { themeColor: "#173d35", width: "device-width"
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={inter.variable}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <ConsentBanner cookiesUrl={process.env.NEXT_PUBLIC_SITE_URL ? `${process.env.NEXT_PUBLIC_SITE_URL}/cookies` : ""} />
+        <Pixels />
+      </body>
     </html>
   );
 }

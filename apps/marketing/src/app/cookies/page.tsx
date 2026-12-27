@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata({ title: "Política de cookies", 
 /** Refleja el comportamiento real del sitio (src/lib/consent, src/lib/attribution, src/lib/analytics). */
 export default function CookiesPage() {
   return (
-    <LegalPage title="Política de cookies" updated="octubre de 2026">
+    <LegalPage title="Política de cookies" updated="diciembre de 2026">
       <p>
         Este sitio usa almacenamiento en su navegador (cookies, almacenamiento local y de sesión) para funcionar y, solo con su permiso, para medir cómo se usa.
         Puede cambiar su decisión en cualquier momento: <ConsentPreferencesButton label="Abrir preferencias de cookies" />.
@@ -44,9 +44,16 @@ export default function CookiesPage() {
           </tr>
           <tr>
             <td><strong>Marketing</strong><br />Solo con su permiso</td>
-            <td>Ninguna por ahora</td>
-            <td>Si en el futuro se usan, servirán para medir campañas publicitarias. Se informará aquí antes de activarlas.</td>
-            <td>—</td>
+            <td>
+              En este sitio: ninguna.
+              <br />
+              En las páginas de nuestras campañas: Insight Tag de LinkedIn y píxel de Meta (cookies como <code>li_fat_id</code>, <code>_fbp</code>, <code>_fbc</code>)
+            </td>
+            <td>
+              Medir qué anuncio de LinkedIn, Facebook o Instagram le llevó a la página y si envió el formulario, para mejorar las campañas y mostrar anuncios relacionados.
+              No enviamos su nombre ni su correo a LinkedIn ni a Meta. Solo se cargan si usted acepta «Marketing» en el aviso de cookies de esa página y no si su navegador envía la señal Global Privacy Control.
+            </td>
+            <td>Las fija cada red; por ejemplo, <code>_fbp</code>: 90 días; <code>li_fat_id</code>: 30 días</td>
           </tr>
         </tbody>
       </table>

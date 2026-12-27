@@ -8,7 +8,7 @@ export function crmConfigured(): boolean {
   return Boolean(process.env.CRM_URL && (process.env.CRM_INGEST_SECRET ?? "").length >= 32);
 }
 
-type CrmPath = "/api/ingest/pending" | "/api/ingest/pending/confirm" | "/api/ingest/pending/resend";
+type CrmPath = "/api/ingest/pending" | "/api/ingest/pending/confirm" | "/api/ingest/pending/resend" | "/api/ingest/consent";
 
 export async function sendToCrm<T = Record<string, unknown>>(path: CrmPath, payload: unknown): Promise<{ ok: boolean; status: number; body: T | null }> {
   const base = (process.env.CRM_URL ?? "").replace(/\/$/, "");

@@ -3,17 +3,31 @@ import type { NextConfig } from "next";
 const dev = process.env.NODE_ENV !== "production";
 
 /**
+ * Píxeles de campañas (lib/pixels.ts): sus dominios se abren en la CSP solo si hay identificadores configurados.
+ * Igual se cargan únicamente con el permiso de Marketing del aviso de cookies.
+ */
+const ID = /^\d{4,20}$/;
+const linkedin = ID.test(process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID ?? "");
+const meta = ID.test(process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "");
+const px = {
+  script: [linkedin && "https://snap.licdn.com", meta && "https://connect.facebook.net"],
+  img: [linkedin && "https://px.ads.linkedin.com", meta && "https://www.facebook.com"],
+  connect: [linkedin && "https://px.ads.linkedin.com", meta && "https://www.facebook.com", meta && "https://connect.facebook.net"],
+};
+const extra = (list: (string | false)[]) => list.filter(Boolean).map((s) => ` ${s}`).join("");
+
+/**
  * Landings de campañas (LinkedIn, Meta). Se publican en un subdominio propio y NO forman parte del sitio:
  * ninguna página se indexa (X-Robots-Tag en todo), no hay sitemap y el sitio principal no las enlaza.
- * Misma política de seguridad que el sitio: nada se carga de otros dominios.
+ * Misma política de seguridad que el sitio; solo los píxeles (si se configuran) cargan de otros dominios.
  */
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}${extra(px.script)}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
+  `img-src 'self' data:${extra(px.img)}`,
   "font-src 'self'",
-  `connect-src 'self'${dev ? " ws: wss:" : ""}`,
+  `connect-src 'self'${dev ? " ws: wss:" : ""}${extra(px.connect)}`,
   "frame-src 'none'",
   "frame-ancestors 'none'",
   "form-action 'self'",

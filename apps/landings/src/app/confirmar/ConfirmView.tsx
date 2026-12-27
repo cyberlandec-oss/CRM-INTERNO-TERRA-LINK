@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { trackDownload } from "@/lib/pixels";
 
 type Ok = { ok: true; firstName: string; alreadyConfirmed: boolean; recurso: { titulo: string; href: string; detalle: string } | null };
 type St = { k: "loading" } | { k: "ok"; d: Ok } | { k: "error"; msg: string };
@@ -28,6 +29,9 @@ export function ConfirmView({ site }: { site: string }) {
         if (b.ok) {
           setSt({ k: "ok", d: b });
           if (b.recurso) {
+            const titulo = b.recurso.titulo;
+            // Los píxeles se cargan al aceptar las cookies; se espera un momento por si la página recién abrió.
+            setTimeout(() => trackDownload(titulo), 1200);
             const a = document.createElement("a");
             a.href = b.recurso.href;
             a.download = "";
@@ -48,13 +52,13 @@ export function ConfirmView({ site }: { site: string }) {
       {d.recurso ? (
         <>
           <p>Su correo está confirmado. La descarga de <strong>{d.recurso.titulo}</strong> empieza sola; si no, use el botón.</p>
-          <a className="lp-btn lp-btn--primary lp-btn--lg lp-btn--block" href={d.recurso.href} download>Descargar el checklist <span className="lp-btn__meta">{d.recurso.detalle}</span></a>
+          <a className="lp-btn lp-btn--primary lp-btn--lg lp-btn--block" href={d.recurso.href} download>Descargar ahora <span className="lp-btn__meta">{d.recurso.detalle}</span></a>
         </>
       ) : (
         <p>Su correo está confirmado. Gracias.</p>
       )}
       <div className="lp-next">
-        <p><strong>¿Y después del checklist?</strong> Le mostramos en 30 minutos cómo Terra Link organiza parcelas, lotes y evidencia para su comprador.</p>
+        <p><strong>¿Y después?</strong> Le mostramos en 30 minutos cómo Terra Link organiza parcelas, lotes y evidencia para su comprador.</p>
         {site && <a className="lp-btn lp-btn--ghost" href={`${site}/demo`}>Solicitar una demo</a>}
       </div>
     </div>

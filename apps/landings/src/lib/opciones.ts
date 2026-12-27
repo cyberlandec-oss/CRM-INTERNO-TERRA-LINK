@@ -44,6 +44,6 @@ export function validateLead(b: LeadFields): Record<string, string> {
   if (!has(COMPANY_TYPES, b.companyType)) e.companyType = "Elija el tipo de empresa.";
   if (!has(MARKETS, b.market)) e.market = "Elija su mercado principal.";
   if (!has(TRACEABILITY_STATUS, b.traceabilityStatus)) e.traceabilityStatus = "Elija una opción.";
-  if (b.consent !== true) e.consent = "Necesitamos su aceptación para enviarle el checklist.";
+  if (b.consent !== true) e.consent = "Necesitamos su aceptación para enviarle el documento.";
   return e;
 }

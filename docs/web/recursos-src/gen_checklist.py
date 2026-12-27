@@ -148,7 +148,7 @@ html=f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Check
   <div class="cta">
     <h3>¿Quiere revisarlo con nuestro equipo?</h3>
     <p>En una conversación de 30 minutos revisamos su resultado, identificamos las brechas prioritarias y le mostramos cómo organizarlas con Terra Link.</p>
-    <p class="contact">agtech.ec/diagnostico · WhatsApp +593 98 778 1303</p>
+    <p class="contact">Escríbanos por WhatsApp: +593 98 778 1303</p>
     <p class="contact">Oficina: Av. de los Shyris N35-174 y Suecia, Quito, Ecuador · Tel. +593 2 515 5524</p>
   </div>
 
