@@ -1,18 +1,24 @@
 /**
- * Píxeles de campañas: Insight Tag de LinkedIn y píxel de Meta.
- * - Solo se cargan con consentimiento de Marketing y sin Global Privacy Control (components/Pixels.tsx).
- * - Sin identificadores configurados no se carga nada (y la CSP no abre esos dominios: next.config.ts).
- * - Eventos: vista de página al cargar; «Lead» al enviar el formulario; descarga al confirmar el correo.
- *   No se envían datos personales (ni correo ni nombre) a LinkedIn ni a Meta.
+ * Medidores de campañas: Insight Tag de LinkedIn y píxel de Meta (identificadores de AGRODEVEC, 27-12-2026).
+ * - Solo en páginas públicas (landings y sitio), nunca en la plataforma Terra Link ni en el CRM.
+ * - Solo se cargan con el permiso de Marketing del aviso de cookies y sin Global Privacy Control (components/Pixels.tsx).
+ * - Cada identificador se puede cambiar o desactivar (valor vacío) con su variable de entorno; next.config.ts usa los
+ *   mismos valores para abrir la CSP solo a esas redes.
+ * - No se envían datos personales (ni nombre ni correo) a LinkedIn ni a Meta.
  */
 const ID = /^\d{4,20}$/;
-const clean = (v: string | undefined) => (v && ID.test(v) ? v : "");
+const pick = (v: string | undefined, def: string) => {
+  const x = v === undefined ? def : v;
+  return ID.test(x) ? x : "";
+};
 
 export const PIXELS = {
-  linkedin: clean(process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID),
-  linkedinLead: clean(process.env.NEXT_PUBLIC_LINKEDIN_CONVERSION_LEAD),
-  linkedinDownload: clean(process.env.NEXT_PUBLIC_LINKEDIN_CONVERSION_DOWNLOAD),
-  meta: clean(process.env.NEXT_PUBLIC_META_PIXEL_ID),
+  linkedin: pick(process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID, "10368266"),
+  /** Conversión «Solicitud de demostración»: formulario de demo enviado con éxito. */
+  linkedinDemo: pick(process.env.NEXT_PUBLIC_LINKEDIN_CONVERSION_DEMO, "33283402"),
+  /** Conversión «Contacto por WhatsApp»: clic en un botón de WhatsApp. */
+  linkedinWhatsapp: pick(process.env.NEXT_PUBLIC_LINKEDIN_CONVERSION_WHATSAPP, "33283410"),
+  meta: pick(process.env.NEXT_PUBLIC_META_PIXEL_ID, "2315244469256443"),
 };
 export const pixelsConfigured = Boolean(PIXELS.linkedin || PIXELS.meta);
 
@@ -57,18 +63,30 @@ export function loadPixels(): void {
   }
 }
 
-/** Formulario enviado (antes de confirmar el correo): optimiza las campañas hacia leads. */
+const w = () => window as W;
+
+/** Formulario de un recurso enviado (antes de confirmar el correo). */
 export function trackLead(campana: string, eventId: string): void {
   if (!loaded) return;
-  const w = window as W;
-  w.fbq?.("track", "Lead", { content_name: campana }, { eventID: eventId });
-  if (PIXELS.linkedinLead) w.lintrk?.("track", { conversion_id: Number(PIXELS.linkedinLead) });
+  w().fbq?.("track", "Lead", { content_name: campana }, { eventID: eventId });
 }
 
-/** Correo confirmado y recurso descargado: lead verificado. */
+/** Formulario de demostración enviado con éxito: conversión «Solicitud de demostración». */
+export function trackDemo(origen: string, eventId: string): void {
+  if (!loaded) return;
+  w().fbq?.("track", "Lead", { content_name: "demo", content_category: origen }, { eventID: eventId });
+  if (PIXELS.linkedinDemo) w().lintrk?.("track", { conversion_id: Number(PIXELS.linkedinDemo) });
+}
+
+/** Clic en WhatsApp: conversión «Contacto por WhatsApp». */
+export function trackWhatsapp(): void {
+  if (!loaded) return;
+  w().fbq?.("track", "Contact", { content_name: "whatsapp" });
+  if (PIXELS.linkedinWhatsapp) w().lintrk?.("track", { conversion_id: Number(PIXELS.linkedinWhatsapp) });
+}
+
+/** Correo confirmado y recurso descargado. */
 export function trackDownload(recurso: string): void {
   if (!loaded) return;
-  const w = window as W;
-  w.fbq?.("track", "CompleteRegistration", { content_name: recurso });
-  if (PIXELS.linkedinDownload) w.lintrk?.("track", { conversion_id: Number(PIXELS.linkedinDownload) });
+  w().fbq?.("track", "CompleteRegistration", { content_name: recurso });
 }

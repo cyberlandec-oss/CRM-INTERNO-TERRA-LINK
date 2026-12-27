@@ -70,7 +70,7 @@ export const site = {
   },
 
   consent: {
-    text: "Usamos cookies necesarias para que el sitio funcione y, con su permiso, cookies de analítica para entender cómo se utiliza.",
+    text: "Usamos cookies necesarias para que el sitio funcione y, con su permiso, cookies de analítica para entender cómo se utiliza y cookies de marketing de LinkedIn y Meta para medir nuestras campañas.",
     link: "Más información",
     configure: "Configurar",
     reject: "Rechazar",
@@ -80,7 +80,7 @@ export const site = {
     categories: {
       necessary: { title: "Necesarias", text: "Permiten el funcionamiento básico del sitio. Siempre activas." },
       analytics: { title: "Analítica", text: "Nos ayudan a medir visitas y mejorar el contenido. Si completa un formulario, también relacionan las páginas que visitó con su solicitud para atenderle mejor." },
-      marketing: { title: "Marketing", text: "Permiten medir campañas y personalizar comunicaciones." },
+      marketing: { title: "Marketing", text: "Píxeles de LinkedIn y Meta: miden qué anuncio le trajo aquí, si solicitó una demostración o nos escribió por WhatsApp, y permiten mostrarle anuncios relacionados. No les enviamos su nombre ni su correo." },
     },
   },
 

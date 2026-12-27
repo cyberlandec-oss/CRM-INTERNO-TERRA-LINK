@@ -18,8 +18,8 @@ export async function POST(request: Request) {
     if (!res.ok || !res.body?.ok) return NextResponse.json({ ok: false, error: (res.body as { error?: string } | null)?.error ?? "invalid" }, { status: res.status >= 500 ? 502 : 410 });
     const body = res.body as Confirmed;
     // Solo se entrega un recurso que alguna campaña ofrece.
-    const recurso = Object.values(CAMPANAS).map((c) => c.recurso).find((r) => r.id === body.resourceId);
-    return NextResponse.json({ ok: true, firstName: body.firstName, alreadyConfirmed: Boolean(body.alreadyConfirmed), recurso: recurso ? { titulo: recurso.titulo, href: recurso.archivo, detalle: recurso.detalle } : null });
+    const recurso = body.resourceId ? Object.values(CAMPANAS).map((c) => c.recurso).find((r) => r?.id === body.resourceId) : undefined;
+    return NextResponse.json({ ok: true, kind: body.kind === "demo" ? "demo" : "resource", firstName: body.firstName, alreadyConfirmed: Boolean(body.alreadyConfirmed), recurso: recurso ? { titulo: recurso.titulo, href: recurso.archivo, detalle: recurso.detalle } : null });
   } catch (e) {
     console.error(JSON.stringify({ level: "error", msg: "landing_confirm_failed", error: String(e) }));
     return NextResponse.json({ ok: false, error: "delivery_failed" }, { status: 502 });

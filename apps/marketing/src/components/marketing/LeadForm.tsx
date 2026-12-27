@@ -17,6 +17,7 @@ import { track } from "@/lib/analytics/track";
 import { WHATSAPP, whatsappHref, type WhatsAppIntent } from "@/lib/contact/whatsapp";
 import { resourceFiles } from "@/content/marketing/site";
 import { VerifyPending } from "./VerifyPending";
+import { trackDemo } from "@/lib/pixels/pixels";
 
 const PLAN_NAME: Record<string, string> = { starter: "Starter", professional: "Professional", business: "Business", enterprise: "Enterprise" };
 
@@ -100,6 +101,8 @@ export function LeadForm({ type, submitLabel, resourceId, showMessage }: { type:
         refCta: attribution.last_touch?.cta_id ?? `${type}_form`,
       });
       track("LEAD_SUBMITTED", { section: `${type}_form`, cta_id: `${type}_submit`, resource_id: resourceId, segment_id: segment });
+      // Conversión «Solicitud de demostración» (LinkedIn) y «Lead» (Meta): solo si los medidores están cargados.
+      if (type === "demo") trackDemo("sitio", result.pendingId ?? result.requestId ?? crypto.randomUUID());
       if (result.pending && result.pendingId) {
         setPending({ pendingId: result.pendingId, email: result.email ?? payload.email!, testLink: result.testLink });
         setStatus("pending");

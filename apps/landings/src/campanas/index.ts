@@ -22,15 +22,22 @@ export type Hero = {
 
 export type Interactivo =
   | { tipo: "quiz"; kicker: string; titulo: string; subtitulo: string; items: { letra: string; titulo: string; puntos: number; ejemplo: string }[] }
-  | { tipo: "cadena"; kicker: string; titulo: string; subtitulo: string };
+  | { tipo: "cadena"; kicker: string; titulo: string; subtitulo: string }
+  | { tipo: "segmentos"; kicker: string; titulo: string; subtitulo: string; items: { id: string; label: string; pitch: string; bullets: string[] }[] };
+
+export type Recurso = { id: "checklist-eudr" | "guia-trazabilidad"; titulo: string; corto: string; archivo: string; detalle: string; paginas: [string, string, string] };
 
 export type Campana = {
   slug: string;
   /** Nombre interno (CRM, informes). */
   nombre: string;
+  /** Nombre que ve la persona (mensaje de WhatsApp). */
+  nombreVisible: string;
   /** utm_campaign recomendado para los enlaces de los anuncios (MKT-02 §2). */
   utmCampaign: string;
-  recurso: { id: "checklist-eudr" | "guia-trazabilidad"; titulo: string; corto: string; archivo: string; detalle: string; paginas: [string, string, string] };
+  /** Oferta: un recurso descargable o una solicitud de demostración (una de las dos). */
+  recurso?: Recurso;
+  demo?: { titulo: string; detalle: string };
   meta: { title: string; description: string };
   /** Texto base y variaciones por red: LinkedIn (rol y empresa) y Meta (directo, móvil). Se eligen con utm_source. */
   hero: Hero;
@@ -53,6 +60,7 @@ export type Campana = {
 const checklistEudr: Campana = {
   slug: "checklist-eudr",
   nombre: "Checklist EUDR · exportadores de cacao",
+  nombreVisible: "Checklist de preparación EUDR",
   utmCampaign: "in_eudr_checklist_2027q1",
   recurso: {
     id: "checklist-eudr",
@@ -162,6 +170,7 @@ const checklistEudr: Campana = {
 const guiaTrazabilidad: Campana = {
   slug: "guia-trazabilidad",
   nombre: "Guía de trazabilidad · operaciones y cooperativas",
+  nombreVisible: "Guía práctica de trazabilidad",
   utmCampaign: "in_trazabilidad_guia_2027q1",
   recurso: {
     id: "guia-trazabilidad",
@@ -260,7 +269,114 @@ const guiaTrazabilidad: Campana = {
   aviso: "Guía elaborada por AGRODEVEC con fines informativos. Los ejemplos y cifras son ilustrativos. No constituye asesoría legal ni certifica el cumplimiento de ninguna norma.",
 };
 
-export const CAMPANAS: Record<string, Campana> = { [checklistEudr.slug]: checklistEudr, [guiaTrazabilidad.slug]: guiaTrazabilidad };
+
+const demoTerraLink: Campana = {
+  slug: "demo-terra-link",
+  nombre: "Demostración guiada · retargeting y prospección",
+  nombreVisible: "Demostración de Terra Link",
+  utmCampaign: "in_demo_2027q1",
+  demo: { titulo: "Demostración guiada", detalle: "30 minutos con un especialista" },
+  meta: {
+    title: "Demostración de Terra Link: su trazabilidad del cacao en 30 minutos · AGRODEVEC",
+    description: "Vea con un especialista cómo Terra Link reconstruye un embarque hasta sus parcelas, ordena la evidencia y prepara el expediente para su comprador.",
+  },
+  hero: {
+    etiqueta: "Demostración guiada · 30 minutos",
+    titulo: "Del embarque a la parcela, en minutos y no en días.",
+    resaltado: "en minutos y no en días.",
+    bajada: "En 30 minutos un especialista le muestra Terra Link con un lote como los suyos: origen, balance de masa, evidencia, riesgo y el expediente listo para su comprador.",
+    cta: "Quiero mi demostración",
+  },
+  porCanal: {
+    linkedin: {
+      etiqueta: "Para exportadores, cooperativas y compradores",
+      titulo: "Su comprador pide el origen. Muéstreselo en minutos.",
+      resaltado: "Muéstreselo en minutos.",
+      bajada: "Vea en una demostración de 30 minutos cómo Terra Link conecta productores, parcelas, entregas, lotes y evidencia, y genera el expediente de debida diligencia de cada lote.",
+    },
+    meta: {
+      etiqueta: "30 minutos · con un especialista",
+      titulo: "Toda su trazabilidad del cacao, en una sola plataforma",
+      resaltado: "en una sola plataforma",
+      bajada: "Agende una demostración y vea cómo seguir cada saco desde la parcela hasta el contenedor, también sin conexión en el campo.",
+      cta: "Agendar mi demostración",
+    },
+  },
+  garantias: ["30 minutos", "Con un lote como los suyos", "Sin instalar nada"],
+  cifras: [
+    { valor: "30 min", texto: "de demostración guiada" },
+    { valor: "2", texto: "direcciones: del embarque a la parcela y de vuelta" },
+    { valor: "12", texto: "roles, cada uno ve solo lo suyo" },
+    { valor: "3", texto: "formatos del expediente: PDF, JSON y GeoJSON" },
+  ],
+  cinta: ["Productores", "Parcelas y geolocalización", "Captura sin conexión", "Recepción y lotes", "Balance de masa", "Centro de evidencia", "Riesgo explicable", "Expediente de debida diligencia", "Portal del comprador"],
+  riesgo: {
+    kicker: "Por qué ahora",
+    titulo: "El EUDR ya llegó. Su comprador no va a esperar.",
+    texto: "Quien coloca el cacao en la Unión Europea necesita el origen, la geolocalización y la evidencia de cada lote. Si usted no la tiene, la buscará en otro proveedor.",
+    items: [
+      { valor: "30 dic 2026", titulo: "grandes y medianas empresas", texto: "Desde esta fecha el reglamento aplica a los operadores grandes y medianos." },
+      { valor: "30 jun 2027", titulo: "micro y pequeñas empresas", texto: "Seis meses después aplica también a las micro y pequeñas." },
+      { valor: "≥ 4 %", titulo: "de la facturación del importador", texto: "Las multas máximas deben llegar al menos al 4 % de su facturación anual en la Unión." },
+    ],
+    fuente: "Reglamento (UE) 2023/1115, modificado en diciembre de 2025; artículo 25 para las sanciones.",
+  },
+  comparacion: {
+    titulo: "Hojas de cálculo y carpetas o una plataforma hecha para el cacao",
+    sin: { titulo: "Hoy, con hojas sueltas", items: ["Productores duplicados y nombres mal escritos", "Coordenadas sin validar ni versiones", "Lotes sin composición ni balance de masa", "Documentos sueltos que nadie revisa", "Días para armar lo que pide el comprador"] },
+    con: { titulo: "Con Terra Link", items: ["Padrón importado desde Excel y depurado", "Puntos y polígonos validados, con historial", "Saldo que nunca queda negativo ni se consume dos veces", "Cada documento vinculado a lo que respalda", "Expediente por lote en PDF, JSON y GeoJSON"] },
+  },
+  interactivo: {
+    tipo: "segmentos",
+    kicker: "Su demostración, a su medida",
+    titulo: "¿Qué tipo de organización es usted?",
+    subtitulo: "Elija la suya y vea en qué nos enfocamos durante la demostración.",
+    items: [
+      { id: "exportadores", label: "Exportador o procesador", pitch: "Exporte cada lote con su origen, su riesgo y su expediente.", bullets: ["Reconstruya cualquier embarque hasta sus parcelas en minutos.", "Procesamiento con merma y balance de masa sin doble consumo.", "Embarques con controles previos y paquete listo para su comprador."] },
+      { id: "cooperativas", label: "Acopio o cooperativa", pitch: "Ordene a sus productores y su recepción, también sin conexión.", bullets: ["Importe su padrón de productores desde Excel y depure duplicados.", "Levante parcelas en campo con aplicaciones web que funcionan sin conexión.", "Recepción con peso real y lotes que conservan su origen."] },
+      { id: "compradores", label: "Comprador en Europa", pitch: "Reciba el origen, el riesgo y la evidencia del cacao que compra.", bullets: ["Expediente por lote con parcelas, mapa y GeoJSON.", "Factores de riesgo explicados y mitigaciones verificadas.", "Portal del comprador: acceso a sus lotes, con vencimiento y revocable."] },
+      { id: "enterprise", label: "Empresa multinacional", pitch: "Integre la trazabilidad del cacao con sus sistemas y su red de proveedores.", bullets: ["API REST documentada (OpenAPI) y formatos abiertos.", "Datos aislados por organización y auditoría completa.", "Portal del comprador para ver a todos sus proveedores."] },
+    ],
+  },
+  dentro: {
+    titulo: "Qué verá en la demostración",
+    items: [
+      { titulo: "Trazabilidad en ambas direcciones", texto: "Un lote seguido del embarque a la parcela y de la parcela al embarque." },
+      { titulo: "Recepción, lotes y balance de masa", texto: "Peso real, procesamiento con merma e inventario sin saldos negativos." },
+      { titulo: "Centro de evidencia y riesgo explicable", texto: "Cada documento vinculado a lo que respalda y cada factor de riesgo con causa, fuente y acción." },
+      { titulo: "Expediente y portal del comprador", texto: "De borrador a listo con bloqueos visibles, y acceso para su comprador que usted concede y revoca." },
+    ],
+  },
+  pasos: {
+    titulo: "En 3 pasos",
+    items: [
+      { titulo: "Déjenos sus datos", texto: "Formulario corto en dos pasos. Cuéntenos qué quiere revisar." },
+      { titulo: "Confirme su correo", texto: "Abra el enlace que le enviamos para registrar su solicitud." },
+      { titulo: "Agendamos la reunión", texto: "Un especialista le escribe en horario laboral y le envía la invitación." },
+    ],
+  },
+  faq: [
+    { pregunta: "¿Cuánto dura?", respuesta: "30 minutos. Recorremos la plataforma con datos de ejemplo o con un caso de su operación, y respondemos sus preguntas." },
+    { pregunta: "¿Tengo que instalar algo?", respuesta: "No. Terra Link funciona en el navegador, en computadora, tableta o teléfono, y las aplicaciones de campo trabajan sin conexión." },
+    { pregunta: "¿Puedo probarla por mi cuenta?", respuesta: "Sí. Después de la demostración, o en lugar de ella, puede pedir un espacio de prueba de 5 días con datos de ejemplo de su tipo de empresa, sujeto a las condiciones de la demo." },
+    { pregunta: "¿Terra Link certifica que cumplo el EUDR?", respuesta: "No. Terra Link organiza el origen, la evidencia y el riesgo, y prepara el expediente interno. La conformidad la evalúa el operador en la UE con evidencia, reglas vigentes y revisión autorizada." },
+    { pregunta: "¿Qué hacen con mis datos?", respuesta: "Los usamos para gestionar su solicitud y, solo si usted lo acepta, enviarle contenido relacionado. Puede darse de baja en cualquier correo. Detalles en nuestra política de privacidad." },
+  ],
+  cierre: {
+    titulo: "Véala funcionar con uno de sus lotes.",
+    texto: "30 minutos para saber si Terra Link resuelve lo que su comprador le va a pedir.",
+    cta: "Quiero mi demostración",
+  },
+  aviso: "Terra Link es una plataforma de AGRODEVEC. Organiza información de trazabilidad y prepara expedientes internos; no constituye asesoría legal ni certifica la conformidad con el EUDR. La presentación de la declaración de debida diligencia corresponde al operador en la UE.",
+};
+
+export const CAMPANAS: Record<string, Campana> = { [checklistEudr.slug]: checklistEudr, [guiaTrazabilidad.slug]: guiaTrazabilidad, [demoTerraLink.slug]: demoTerraLink };
+
+/** Lo que ofrece el formulario (título, texto del consentimiento, detalle). */
+export function oferta(c: Campana): { tipo: "recurso" | "demo"; titulo: string; para: string; detalle: string } {
+  if (c.recurso) return { tipo: "recurso", titulo: c.recurso.titulo, para: `enviarme ${c.recurso.corto}`, detalle: c.recurso.detalle };
+  return { tipo: "demo", titulo: c.demo?.titulo ?? "Demostración guiada", para: "gestionar mi solicitud de demostración", detalle: c.demo?.detalle ?? "" };
+}
 
 /** utm_source → red (MKT-02 §2: linkedin, facebook, instagram). */
 export function canalDe(utmSource: string | undefined): Canal {

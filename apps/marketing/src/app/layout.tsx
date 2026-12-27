@@ -5,6 +5,7 @@ import { Footer } from "@/components/marketing/Footer";
 import { ConsentBanner } from "@/components/marketing/ConsentBanner";
 import { RouteTracker } from "@/components/marketing/PageTracker";
 import { WhatsAppFloat } from "@/components/marketing/WhatsAppFloat";
+import { Pixels } from "@/components/marketing/Pixels";
 import { ScrollAssist } from "@/components/marketing/ScrollAssist";
 import { site } from "@/content/marketing/site";
 import { indexable, jsonLdHtml, OG_IMAGE, ORG_ID, orgLogo } from "@/lib/seo";
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ScrollAssist />
         <WhatsAppFloat />
         <ConsentBanner />
+        <Pixels />
       </body>
     </html>
   );

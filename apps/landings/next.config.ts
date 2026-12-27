@@ -3,12 +3,13 @@ import type { NextConfig } from "next";
 const dev = process.env.NODE_ENV !== "production";
 
 /**
- * Píxeles de campañas (lib/pixels.ts): sus dominios se abren en la CSP solo si hay identificadores configurados.
+ * Medidores de campañas (lib/pixels.ts): sus dominios se abren en la CSP solo si hay identificadores.
  * Igual se cargan únicamente con el permiso de Marketing del aviso de cookies.
  */
 const ID = /^\d{4,20}$/;
-const linkedin = ID.test(process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID ?? "");
-const meta = ID.test(process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "");
+// Mismos valores por defecto que src/lib/pixels.ts (una variable vacía desactiva la red).
+const linkedin = ID.test(process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID ?? "10368266");
+const meta = ID.test(process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "2315244469256443");
 const px = {
   script: [linkedin && "https://snap.licdn.com", meta && "https://connect.facebook.net"],
   img: [linkedin && "https://px.ads.linkedin.com", meta && "https://www.facebook.com"],

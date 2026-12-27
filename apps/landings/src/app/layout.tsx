@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { ConsentBanner } from "@/components/ConsentBanner";
 import { Pixels } from "@/components/Pixels";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import "./landing.css";
 
 const inter = localFont({ src: "./fonts/InterVariable-latin.woff2", variable: "--font-inter", display: "swap", weight: "100 900" });
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <ConsentBanner cookiesUrl={process.env.NEXT_PUBLIC_SITE_URL ? `${process.env.NEXT_PUBLIC_SITE_URL}/cookies` : ""} />
+        <WhatsAppFloat />
         <Pixels />
       </body>
     </html>

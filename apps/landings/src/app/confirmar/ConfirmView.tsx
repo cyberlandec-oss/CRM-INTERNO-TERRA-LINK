@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { trackDownload } from "@/lib/pixels";
 
-type Ok = { ok: true; firstName: string; alreadyConfirmed: boolean; recurso: { titulo: string; href: string; detalle: string } | null };
+type Ok = { ok: true; kind: "demo" | "resource"; firstName: string; alreadyConfirmed: boolean; recurso: { titulo: string; href: string; detalle: string } | null };
 type St = { k: "loading" } | { k: "ok"; d: Ok } | { k: "error"; msg: string };
 
 const MSG: Record<string, string> = {
@@ -22,6 +22,8 @@ export function ConfirmView({ site }: { site: string }) {
   useEffect(() => {
     if (sent.current) return;
     sent.current = true;
+    // El código del enlace no queda en la barra de direcciones (ni en lo que puedan leer los medidores de campañas).
+    if (token) history.replaceState(null, "", "/confirmar");
     if (!token) return setSt({ k: "error", msg: MSG.invalid });
     fetch("/api/confirmar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token }) })
       .then(async (r) => {
@@ -54,13 +56,22 @@ export function ConfirmView({ site }: { site: string }) {
           <p>Su correo está confirmado. La descarga de <strong>{d.recurso.titulo}</strong> empieza sola; si no, use el botón.</p>
           <a className="lp-btn lp-btn--primary lp-btn--lg lp-btn--block" href={d.recurso.href} download>Descargar ahora <span className="lp-btn__meta">{d.recurso.detalle}</span></a>
         </>
+      ) : d.kind === "demo" ? (
+        <p>Su solicitud de <strong>demostración</strong> está registrada. Un especialista le escribirá en horario laboral para agendar la reunión de 30 minutos y le enviará la invitación.</p>
       ) : (
         <p>Su correo está confirmado. Gracias.</p>
       )}
-      <div className="lp-next">
-        <p><strong>¿Y después?</strong> Le mostramos en 30 minutos cómo Terra Link organiza parcelas, lotes y evidencia para su comprador.</p>
-        {site && <a className="lp-btn lp-btn--ghost" href={`${site}/demo`}>Solicitar una demo</a>}
-      </div>
+      {d.kind === "demo" ? (
+        <div className="lp-next">
+          <p><strong>Aproveche mejor esos 30 minutos:</strong> complete antes la evaluación de trazabilidad (6 minutos) y el especialista llegará con su resultado.</p>
+          {site && <a className="lp-btn lp-btn--ghost" href={`${site}/diagnostico?objetivo=demo`}>Completar la evaluación</a>}
+        </div>
+      ) : (
+        <div className="lp-next">
+          <p><strong>¿Y después?</strong> Le mostramos en 30 minutos cómo Terra Link organiza parcelas, lotes y evidencia para su comprador.</p>
+          {site && <a className="lp-btn lp-btn--ghost" href={`${site}/demo`}>Solicitar una demo</a>}
+        </div>
+      )}
     </div>
   );
 }

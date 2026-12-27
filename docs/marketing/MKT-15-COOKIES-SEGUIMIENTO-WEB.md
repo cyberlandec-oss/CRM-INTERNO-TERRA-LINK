@@ -91,3 +91,22 @@ Los números del sitio son una muestra: solo cubren a quienes aceptaron la anal�
 - [ ] Ajustar las reglas de páginas cuando se publique el contenido definitivo del sitio.
 - [ ] Decidir si la categoría «Marketing» del banner se usará (píxeles publicitarios). Hoy no carga nada.
 - [ ] Si se agrega GA4/GTM, conectarlo a la misma decisión de consentimiento: ya existe la capa `dataLayer`.
+
+## Medidores de campañas: LinkedIn y Meta (27-12-2026)
+
+La categoría **Marketing** del aviso de cookies ya no está vacía. Con ese permiso, las páginas públicas del sitio y de las landings cargan dos medidores:
+- el Insight Tag de LinkedIn (`10368266`);
+- el píxel de Meta (`2315244469256443`).
+
+Hay dos conversiones de LinkedIn:
+- demostración enviada (`33283402`);
+- clic en WhatsApp (`33283410`).
+
+Dónde no se cargan:
+- en la plataforma Terra Link y en el CRM;
+- en `/confirmar` y `/preferencias`;
+- con GPC.
+
+No reciben nombre ni correo.
+
+La política de privacidad pasa a la versión `2026-12-27`. Detalle y pruebas en **MKT-18 §5 y §8**.

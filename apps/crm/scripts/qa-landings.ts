@@ -1,11 +1,12 @@
 /**
  * Prueba local de punta a punta de las landings de campaña (apps/landings) → CRM.
  * Por cada landing: anuncio con UTM → aviso de cookies → formulario en 2 pasos → correo de confirmación (enlace a la
- * propia landing) → confirmación → descarga del PDF → contacto en el CRM con la campaña, la página y el correo verificado.
+ * propia landing) → confirmación → descarga del PDF o solicitud de demo registrada → contacto en el CRM con la campaña,
+ * la página y el correo verificado. Conversiones de LinkedIn con los identificadores reales: demo (33283402) y WhatsApp (33283410).
  * También: noindex, sin enlaces al sitio salvo privacidad y cookies, variantes por red, herramienta interactiva,
  * botón fijo en celular, y píxeles de LinkedIn y Meta: solo con permiso de Marketing, nunca con GPC, se retiran al revocar.
- * Requiere CRM en :3002 (CRM_VERIFY_TEST_LINKS=1, LANDINGS_URL=http://localhost:3003) y landings en :3003 compiladas
- * con identificadores de píxel de prueba (NEXT_PUBLIC_LINKEDIN_PARTNER_ID, NEXT_PUBLIC_META_PIXEL_ID, …).
+ * Requiere CRM en :3002 (CRM_VERIFY_TEST_LINKS=1, LANDINGS_URL=http://localhost:3003) y landings en :3003 (identificadores
+ * de medidores por defecto).
  * Los dominios de LinkedIn y Meta se simulan en el navegador: la prueba no contacta a esas redes.
  * Usa correos «+test» (excluidos de los dashboards) y al terminar borra solo lo que creó.
  */
@@ -39,7 +40,9 @@ const check = (c: string, ok: boolean, detail?: string) => { checks.push({ check
 
 type W = { fbq?: { queue?: unknown[][] }; lintrk?: { q?: unknown[][] } };
 const fbqCalls = (p: Page) => p.evaluate(() => ((window as unknown as W).fbq?.queue ?? []).map((a) => String(a[1])));
-const lintrkCalls = (p: Page) => p.evaluate(() => ((window as unknown as W).lintrk?.q ?? []).length);
+const convs = (p: Page) => p.evaluate(() => ((window as unknown as W).lintrk?.q ?? []).map((a) => Number((a[1] as { conversion_id?: number } | undefined)?.conversion_id ?? 0)));
+const DEMO_CONV = 33283402;
+const WA_CONV = 33283410;
 
 /** Abre una página con las redes simuladas y registra las solicitudes a sus dominios y los errores de consola. */
 async function open(browser: Browser, opts: Record<string, unknown>, errors: string[]) {
@@ -53,7 +56,7 @@ async function open(browser: Browser, opts: Record<string, unknown>, errors: str
   return { ctx, p, hits };
 }
 
-type Caso = { slug: string; canal: string; source: string; campaign: string; titular: string; archivo: string; cta: RegExp; out: string };
+type Caso = { slug: string; canal: string; source: string; campaign: string; titular: string; archivo: string | null; cta: RegExp; out: string };
 
 async function flujo(browser: Browser, k: Caso, errors: string[]) {
   const EMAIL = `qa.lp.${k.slug}.${RUN}+test@exportadoracacao.test`;
@@ -67,12 +70,18 @@ async function flujo(browser: Browser, k: Caso, errors: string[]) {
   const h1 = (await p.locator("h1").first().textContent()) ?? "";
   check(t(`variante ${k.canal} del titular`), h1.includes(k.titular), h1);
   const links = await p.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href") ?? ""));
-  const outside = links.filter((h) => !h.startsWith("#") && !/\/(privacidad|cookies)$/.test(h));
-  check(t("sin enlaces al sitio (solo #formulario, privacidad y cookies)"), outside.length === 0, outside.join(", ") || `${links.length} enlaces`);
+  const outside = links.filter((h) => !h.startsWith("#") && !/\/(privacidad|cookies)$/.test(h) && !h.startsWith("https://wa.me/593987781303?"));
+  check(t("sin enlaces al sitio (solo #formulario, privacidad, cookies y WhatsApp)"), outside.length === 0, outside.join(", ") || `${links.length} enlaces`);
   const urg = (await p.locator(".lp-urgency").textContent()) ?? "";
   check(t("barra de urgencia con la cuenta real del EUDR"), /EUDR/.test(urg) && /\d/.test(urg), urg);
-  const pages = await p.evaluate(() => [...document.querySelectorAll<HTMLImageElement>(".lp-mock img")].map((i) => i.naturalWidth));
-  check(t("maqueta con las páginas reales del PDF"), pages.length === 3 && pages.every((w) => w > 0));
+  if (k.archivo) {
+    const pages = await p.evaluate(() => [...document.querySelectorAll<HTMLImageElement>(".lp-mock img")].map((i) => i.naturalWidth));
+    check(t("maqueta con las páginas reales del PDF"), pages.length === 3 && pages.every((w) => w > 0));
+  } else {
+    check(t("maqueta del producto marcada como ilustrativa"), ((await p.locator(".lp-app figcaption").first().textContent()) ?? "").includes("ilustrativa"));
+  }
+  const wa = (await p.locator(".lp-wa").getAttribute("href")) ?? "";
+  check(t("botón de WhatsApp como en el sitio, con la landing de origen"), wa.startsWith("https://wa.me/593987781303?text=") && decodeURIComponent(wa).includes(`lp_${k.slug}_whatsapp`));
 
   // Aviso de cookies: visible, sin píxeles antes de decidir; se aceptan para medir la conversión.
   check(t("aviso de cookies visible al llegar"), await p.locator(".lp-consent").isVisible());
@@ -84,10 +93,19 @@ async function flujo(browser: Browser, k: Caso, errors: string[]) {
   check(t("vista de página enviada a Meta"), (await fbqCalls(p)).includes("PageView"));
 
   // Herramienta interactiva
+  // WhatsApp: el clic cuenta como «Contacto por WhatsApp» (se evita abrir WhatsApp en la prueba).
+  await p.evaluate(() => window.addEventListener("click", (e) => { if ((e.target as Element).closest(".lp-wa")) e.preventDefault(); }, true));
+  await p.locator(".lp-wa").click();
+  check(t("clic en WhatsApp: conversión 33283410 (LinkedIn) y «Contact» (Meta)"), (await convs(p)).includes(WA_CONV) && (await fbqCalls(p)).includes("Contact"));
+
   if (k.slug === "checklist-eudr") {
     for (let i = 0; i < 8; i++) await p.locator(".lp-quiz__item").nth(i).locator(".lp-seg__b--si").click();
     const ring = (await p.locator(".lp-ring span").textContent()) ?? "";
     check(t("prueba rápida: 8 «Sí» = 100 %"), ring.trim() === "100%", ring);
+  } else if (k.slug === "demo-terra-link") {
+    await p.getByRole("tab", { name: /Acopio o cooperativa/ }).click();
+    const pitch = (await p.locator(".lp-seg2__pitch").textContent()) ?? "";
+    check(t("selector por tipo de organización"), pitch.includes("productores"), pitch);
   } else {
     await p.getByRole("button", { name: /Reconstruir el embarque/ }).click();
     await p.waitForTimeout(2300);
@@ -111,16 +129,18 @@ async function flujo(browser: Browser, k: Caso, errors: string[]) {
   check(t("sin aceptar privacidad no envía"), ((await p.locator(".lp-err").first().textContent()) ?? "").includes("aceptación"));
   await p.locator('input[name="consent"]').check();
   await p.locator('input[name="marketingOptIn"]').check();
+  if (!k.archivo) await p.locator('textarea[name="message"]').fill("Geolocalización de parcelas y expediente para el comprador");
   await p.screenshot({ path: join(k.out, `${k.slug}-1-paso2.png`) });
   await p.locator(".lp-form").getByRole("button", { name: k.cta }).click();
   await p.waitForSelector(".lp-form--done", { timeout: 20_000 });
   check(t("pantalla «Revise su correo»"), ((await p.locator(".lp-form--done h2").textContent()) ?? "").includes("Revise su correo"));
-  check(t("evento «Lead» a Meta y conversión a LinkedIn al enviar"), (await fbqCalls(p)).includes("Lead") && (await lintrkCalls(p)) >= 1);
+  if (k.archivo) check(t("formulario enviado: «Lead» a Meta, sin conversión de demo"), (await fbqCalls(p)).includes("Lead") && !(await convs(p)).includes(DEMO_CONV));
+  else check(t("demo enviada: conversión 33283402 (LinkedIn) y «Lead» (Meta)"), (await convs(p)).includes(DEMO_CONV) && (await fbqCalls(p)).includes("Lead"));
   const link = (await p.locator(".lp-form__test a").getAttribute("href")) ?? "";
   check(t("el enlace de confirmación vuelve a la landing"), link.startsWith(`${LP}/confirmar?t=`));
   const [pending] = await db.select().from(pendingSubmissions).where(eq(pendingSubmissions.email, EMAIL));
   const [before] = await db.select({ id: contacts.id }).from(contacts).where(eq(contacts.email, EMAIL));
-  check(t("CRM: envío pendiente, aún sin contacto"), pending?.kind === "resource" && !pending.confirmedAt && !before);
+  check(t("CRM: envío pendiente, aún sin contacto"), pending?.kind === (k.archivo ? "resource" : "demo") && !pending.confirmedAt && !before);
   await p.getByRole("button", { name: /Reenviar/ }).click();
   await p.waitForTimeout(1200);
   const resendMsg = (await p.locator(".lp-form--done .lp-form__small").nth(1).textContent()) ?? "";
@@ -129,13 +149,19 @@ async function flujo(browser: Browser, k: Caso, errors: string[]) {
   // Confirmación y descarga
   await p.goto(link);
   await p.waitForSelector(".lp-okmark", { timeout: 20_000 });
-  const href = (await p.locator(".lp-confirm__body a[download]").getAttribute("href")) ?? "";
-  check(t("confirmación entrega su PDF"), href === k.archivo, href);
-  await p.waitForTimeout(1600);
-  check(t("descarga registrada en Meta (CompleteRegistration)"), (await fbqCalls(p)).includes("CompleteRegistration"));
+  check(t("el código del enlace se quita de la dirección"), !(await p.evaluate(() => location.search)).includes("t="));
+  if (k.archivo) {
+    const href = (await p.locator(".lp-confirm__body a[download]").getAttribute("href")) ?? "";
+    check(t("confirmación entrega su PDF"), href === k.archivo, href);
+    await p.waitForTimeout(1600);
+    check(t("descarga registrada en Meta (CompleteRegistration)"), (await fbqCalls(p)).includes("CompleteRegistration"));
+    const pdf = await p.request.get(`${LP}${href}`);
+    check(t("el PDF descarga (application/pdf)"), pdf.status() === 200 && /pdf/.test(pdf.headers()["content-type"] ?? ""));
+  } else {
+    const txt = (await p.locator(".lp-confirm__body").textContent()) ?? "";
+    check(t("confirmación: solicitud de demo registrada y siguiente paso"), txt.includes("demostración") && txt.includes("evaluación"));
+  }
   await p.screenshot({ path: join(k.out, `${k.slug}-2-confirmado.png`) });
-  const pdf = await p.request.get(`${LP}${href}`);
-  check(t("el PDF descarga (application/pdf)"), pdf.status() === 200 && /pdf/.test(pdf.headers()["content-type"] ?? ""));
 
   const [c] = await db.select().from(contacts).where(eq(contacts.email, EMAIL));
   check(t("CRM: contacto creado y verificado"), Boolean(c?.emailVerifiedAt));
@@ -143,7 +169,8 @@ async function flujo(browser: Browser, k: Caso, errors: string[]) {
     check(t("CRM: campaña registrada"), c.lastUtmSource === k.source && c.lastUtmMedium === "pagado" && c.lastUtmCampaign === k.campaign && c.lastUtmContent === "video_a", `${c.lastUtmSource}/${c.lastUtmMedium}/${c.lastUtmCampaign}/${c.lastUtmContent}`);
     check(t("CRM: página de la landing en la atribución"), (c.lastTouch as { page?: string } | null)?.page === `lp:/${k.slug}`);
     const types = (await db.select({ type: events.type }).from(events).where(eq(events.contactId, c.id))).map((e) => e.type);
-    check(t("CRM: eventos FORM_SUBMITTED y CONTENT_DOWNLOADED"), types.includes("FORM_SUBMITTED") && types.includes("CONTENT_DOWNLOADED"), [...new Set(types)].join(", "));
+    const second = k.archivo ? "CONTENT_DOWNLOADED" : "DEMO_REQUESTED";
+    check(t(`CRM: eventos FORM_SUBMITTED y ${second}`), types.includes("FORM_SUBMITTED") && types.includes(second), [...new Set(types)].join(", "));
   }
   await ctx.close();
 }
@@ -160,6 +187,7 @@ async function main() {
     await rc.close();
 
     await flujo(browser, { slug: "checklist-eudr", canal: "LinkedIn", source: "linkedin", campaign: "in_eudr_checklist_2027q1", titular: "¿Las tiene hoy?", archivo: "/archivos/checklist-preparacion-eudr-agrodevec.pdf", cta: /Descargar gratis/, out }, errors);
+    await flujo(browser, { slug: "demo-terra-link", canal: "LinkedIn", source: "linkedin", campaign: "in_demo_2027q1", titular: "Muéstreselo en minutos", archivo: null, cta: /Quiero mi demostración/, out }, errors);
     await flujo(browser, { slug: "guia-trazabilidad", canal: "Meta", source: "facebook", campaign: "in_trazabilidad_guia_2027q1", titular: "sin perder el origen", archivo: "/archivos/guia-practica-trazabilidad-agrodevec.pdf", cta: /Enviármela/, out }, errors);
 
     // Cookies: rechazo, preferencias, revocación

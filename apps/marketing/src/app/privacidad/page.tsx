@@ -31,7 +31,7 @@ const SECTIONS = [
  */
 export default function PrivacidadPage() {
   return (
-    <LegalPage title="Política de privacidad" updated={`4 de octubre de 2026 · versión ${PRIVACY_POLICY_VERSION}`}>
+    <LegalPage title="Política de privacidad" updated={`27 de diciembre de 2026 · versión ${PRIVACY_POLICY_VERSION}`}>
       <p>
         En AGRODEVEC cuidamos los datos que nos confía. Esta política explica, en lenguaje claro, qué datos personales recogemos a través de
         este sitio web y de sus formularios, para qué los usamos, con quién los compartimos y cómo puede ejercer sus derechos, conforme a la
@@ -52,10 +52,10 @@ export default function PrivacidadPage() {
         <table>
           <tbody>
             <tr><th scope="row">Responsable</th><td>AGRODEVEC ([Razón social], RUC [número]) · {OFFICE.street}, {OFFICE.city}, {OFFICE.country} · {OFFICE.phoneDisplay}</td></tr>
-            <tr><th scope="row">Qué datos</th><td>Los que usted escribe en los formularios (nombre, empresa, cargo, correo, tipo de empresa, mercado, estado de su trazabilidad y, si lo completa, el diagnóstico), el origen de su visita y, solo si las acepta, cookies de analítica.</td></tr>
+            <tr><th scope="row">Qué datos</th><td>Los que usted escribe en los formularios (nombre, empresa, cargo, correo, tipo de empresa, mercado, estado de su trazabilidad y, si lo completa, el diagnóstico), el origen de su visita y, solo si las acepta, cookies de analítica y de marketing (LinkedIn y Meta).</td></tr>
             <tr><th scope="row">Para qué</th><td>Responder a su solicitud (demostración, diagnóstico, recurso o contacto) y, solo si lo autoriza aparte, enviarle recursos por correo.</td></tr>
             <tr><th scope="row">Base legal</th><td>Su consentimiento y la atención de su solicitud previa a un posible contrato.</td></tr>
-            <tr><th scope="row">Con quién</th><td>Solo con proveedores que nos prestan servicios (alojamiento, gestión de contactos, correo) y por nuestra cuenta. No vendemos sus datos.</td></tr>
+            <tr><th scope="row">Con quién</th><td>Con proveedores que nos prestan servicios (alojamiento, gestión de contactos, correo) y, solo si acepta las cookies de marketing, con LinkedIn y Meta para medir nuestras campañas. No vendemos sus datos.</td></tr>
             <tr><th scope="row">Sus derechos</th><td>Acceso, rectificación y actualización, eliminación, oposición, portabilidad, suspensión, no ser objeto de decisiones solo automatizadas y revocación del consentimiento.</td></tr>
             <tr><th scope="row">Cómo ejercerlos</th><td>Escribiendo a [correo de privacidad], llamando al {OFFICE.phoneDisplay} o en nuestra oficina. Respondemos en un máximo de 15 días.</td></tr>
           </tbody>
@@ -89,6 +89,7 @@ export default function PrivacidadPage() {
           <tr><td>Origen de la visita</td><td>Campaña o enlace por el que llegó (parámetros UTM), página y botón desde el que envió el formulario, fecha y hora.</td><td>El sitio, al enviar un formulario.</td></tr>
           <tr><td>Datos técnicos</td><td>Dirección IP y datos del navegador, usados para seguridad y para evitar envíos automatizados.</td><td>El sitio, de forma automática.</td></tr>
           <tr><td>Uso del sitio</td><td>Páginas visitadas, tiempo de lectura, página de referencia, campaña (UTM) y botones pulsados, con un identificador aleatorio. Si envía un formulario, se relacionan con su solicitud.</td><td>Solo si acepta las cookies de analítica.</td></tr>
+          <tr><td>Medición de campañas</td><td>Que visitó una página pública del sitio o de nuestras campañas, que envió el formulario de demostración o de un recurso, o que pulsó el botón de WhatsApp, con los identificadores de las cookies de LinkedIn y Meta. No les enviamos su nombre, su correo ni lo que escribe en los formularios.</td><td>El Insight Tag de LinkedIn y el píxel de Meta, solo si acepta las cookies de marketing.</td></tr>
         </tbody>
       </table>
       <p>
@@ -107,6 +108,7 @@ export default function PrivacidadPage() {
           <tr><td>Hacer seguimiento comercial de su solicitud (coordinar la demostración, enviarle el resumen y la propuesta).</td><td>Ejecución de medidas precontractuales a petición suya.</td></tr>
           <tr><td>Enviarle por correo recursos, guías y novedades sobre trazabilidad.</td><td>Su consentimiento específico, solo si marca la casilla opcional. Puede retirarlo en cualquier momento.</td></tr>
           <tr><td>Medir el uso del sitio para mejorarlo y, si nos envió una solicitud, conocer qué páginas y contenidos le interesaron para atenderle mejor (no se toman decisiones automáticas con efectos jurídicos: un miembro del equipo revisa cada caso).</td><td>Su consentimiento a las cookies de analítica, que puede retirar en cualquier momento.</td></tr>
+          <tr><td>Medir el resultado de nuestras campañas en LinkedIn, Facebook e Instagram (visitas, solicitudes de demostración, descargas y contactos por WhatsApp) y mostrar anuncios relacionados a quienes ya visitaron el sitio.</td><td>Su consentimiento a las cookies de marketing, que puede retirar en cualquier momento.</td></tr>
           <tr><td>Proteger el sitio y los formularios frente a abusos, fraudes y envíos automatizados.</td><td>Interés legítimo de AGRODEVEC en la seguridad de sus sistemas.</td></tr>
           <tr><td>Conservar la prueba de su consentimiento y atender reclamos o requerimientos de autoridades.</td><td>Cumplimiento de obligaciones legales.</td></tr>
         </tbody>
@@ -147,11 +149,18 @@ export default function PrivacidadPage() {
         <li><strong>Analítica web</strong>, solo si acepta esas cookies: [proveedor].</li>
         <li><strong>Mensajería</strong>, solo si usted decide escribirnos por WhatsApp: WhatsApp (Meta Platforms), según sus propias condiciones.</li>
       </ul>
+      <p>
+        <strong>Medición de campañas (LinkedIn y Meta).</strong> Solo si usted acepta las cookies de marketing, las páginas públicas del sitio y de
+        nuestras campañas cargan el Insight Tag de LinkedIn (LinkedIn Ireland Unlimited Company) y el píxel de Meta (Meta Platforms Ireland Ltd.,
+        para Facebook e Instagram). Estas empresas reciben los datos de la fila «Medición de campañas» de la sección 2 y los tratan también según
+        sus propias políticas de privacidad, en las que puede consultar sus derechos frente a ellas. Nunca se cargan en la plataforma Terra Link ni en
+        páginas con datos de productores, fincas, pagos o documentos, ni si su navegador envía la señal Global Privacy Control.
+      </p>
       <p>También podremos comunicar datos a autoridades públicas cuando una ley o una orden judicial lo exija.</p>
 
       <h2 id="transferencias">7. Transferencias internacionales</h2>
       <p>
-        Algunos de nuestros proveedores alojan los datos fuera del Ecuador (por ejemplo, en Estados Unidos o en la Unión Europea). En esos casos
+        Algunos de nuestros proveedores alojan los datos fuera del Ecuador (por ejemplo, en Estados Unidos o en la Unión Europea); LinkedIn y Meta pueden tratar los datos de medición de campañas en esos mismos lugares. En esos casos
         aplicamos las garantías que exige la LOPDP para las transferencias internacionales: [cláusulas contractuales tipo u otro mecanismo
         aplicable]. Puede pedirnos más información sobre estas garantías escribiendo a [correo de privacidad].
       </p>
@@ -207,7 +216,8 @@ export default function PrivacidadPage() {
 
       <h2 id="cookies">12. Cookies</h2>
       <p>
-        Usamos cookies técnicas necesarias para que el sitio funcione y, solo si las acepta, cookies de analítica. Puede cambiar su elección en
+        Usamos cookies técnicas necesarias para que el sitio funcione y, solo si las acepta, cookies de analítica y cookies de marketing de LinkedIn
+        y Meta. Puede cambiar su elección en
         cualquier momento desde «Preferencias de cookies» en el pie de página. Más detalle en la <Link href="/cookies">política de cookies</Link>.
       </p>
 

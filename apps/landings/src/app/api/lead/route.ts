@@ -6,14 +6,14 @@ import { domainAcceptsMail, MX_ERROR } from "@/lib/mx";
 import { FREE_EMAIL, validateLead, type LeadFields } from "@/lib/opciones";
 
 /** Versión de la política de privacidad del sitio (apps/marketing/src/lib/legal/privacy.ts). */
-const PRIVACY_POLICY_VERSION = process.env.PRIVACY_POLICY_VERSION ?? "2026-10-04";
+const PRIVACY_POLICY_VERSION = process.env.PRIVACY_POLICY_VERSION ?? "2026-12-27";
 
-type Body = LeadFields & { campana?: unknown; marketingOptIn?: unknown; website?: unknown; attribution?: unknown };
+type Body = LeadFields & { campana?: unknown; marketingOptIn?: unknown; website?: unknown; attribution?: unknown; message?: unknown };
 
 /**
  * Formulario de una landing → CRM (WF-01 con confirmación del correo).
  * El lead queda pendiente; entra al CRM (contacto, scoring, nurturing) cuando la persona abre el enlace,
- * que vuelve a esta misma landing (/confirmar) y entrega el recurso.
+ * que vuelve a esta misma landing (/confirmar) y entrega el recurso o registra la solicitud de demostración.
  */
 export async function POST(request: Request) {
   const requestId = crypto.randomUUID();
@@ -35,11 +35,14 @@ export async function POST(request: Request) {
   if (!crmConfigured()) return NextResponse.json({ ok: false, error: "crm_not_configured" }, { status: 503 });
 
   const now = new Date().toISOString();
+  const kind = campana.recurso ? "resource" : "demo";
+  const message = kind === "demo" && typeof b.message === "string" && b.message.trim() ? b.message.trim().slice(0, 1000) : undefined;
   const lead = {
     requestId,
     receivedAt: now,
-    type: "resource",
-    resourceId: campana.recurso.id,
+    type: kind,
+    resourceId: campana.recurso?.id,
+    message,
     origin: "landing",
     firstName: String(b.firstName).trim(),
     lastName: String(b.lastName).trim(),
@@ -59,7 +62,7 @@ export async function POST(request: Request) {
   };
 
   try {
-    const res = await sendToCrm<{ ok: boolean; pendingId?: string; status?: string; testLink?: string | null; fields?: Record<string, string> }>("/api/ingest/pending", { kind: "resource", requestId, contact: lead });
+    const res = await sendToCrm<{ ok: boolean; pendingId?: string; status?: string; testLink?: string | null; fields?: Record<string, string> }>("/api/ingest/pending", { kind, requestId, contact: lead });
     if (res.status === 429) return NextResponse.json({ ok: false, error: "too_many" }, { status: 429 });
     if (res.status === 422) return NextResponse.json({ ok: false, error: "validation", fields: res.body?.fields }, { status: 422 });
     if (!res.ok || !res.body?.pendingId) throw new Error(`crm_${res.status}`);

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { COMPANY_TYPES, FREE_EMAIL, MARKETS, TRACEABILITY_STATUS, validateLead } from "@/lib/opciones";
-import { trackLead } from "@/lib/pixels";
+import { trackDemo, trackLead } from "@/lib/pixels";
 
 type Touch = { utms: Record<string, string>; page: string; section: string; cta_id: string; at: string };
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"] as const;
@@ -35,10 +35,13 @@ const ERRORS: Record<string, string> = {
   rate_limited: "Demasiados intentos seguidos. Espere unos minutos y vuelva a intentarlo.",
   too_many: "Ya enviamos varios correos a esta dirección hoy. Revise su bandeja (y la de correo no deseado).",
   email_failed: "No pudimos enviar el correo de confirmación. Revise la dirección o inténtelo más tarde.",
-  crm_not_configured: "El formulario aún no está conectado. Escríbanos y le enviamos el checklist.",
+  crm_not_configured: "El formulario aún no está conectado. Escríbanos por WhatsApp y le atendemos.",
 };
 
-export function LeadForm({ campana, cta, recurso, corto, garantias, privacidad }: { campana: string; cta: string; recurso: string; corto: string; garantias: string[]; privacidad: string }) {
+type Oferta = { tipo: "recurso" | "demo"; titulo: string; para: string; detalle: string };
+
+export function LeadForm({ campana, cta, oferta, garantias, privacidad }: { campana: string; cta: string; oferta: Oferta; garantias: string[]; privacidad: string }) {
+  const demo = oferta.tipo === "demo";
   const [step, setStep] = useState<1 | 2>(1);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<State>({ kind: "form" });
@@ -57,7 +60,7 @@ export function LeadForm({ campana, cta, recurso, corto, garantias, privacidad }
     return {
       firstName: s("firstName"), lastName: s("lastName"), email: s("email"), company: s("company"), jobTitle: s("jobTitle"),
       companyType: s("companyType"), market: s("market"), traceabilityStatus: s("traceabilityStatus"),
-      consent: d.get("consent") === "on", marketingOptIn: d.get("marketingOptIn") === "on", website: s("website"),
+      consent: d.get("consent") === "on", marketingOptIn: d.get("marketingOptIn") === "on", website: s("website"), message: s("message").slice(0, 1000),
     };
   }
 
@@ -90,7 +93,9 @@ export function LeadForm({ campana, cta, recurso, corto, garantias, privacidad }
       const res = await fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...data, campana, attribution: attr.current ?? attribution(campana) }) });
       const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: Record<string, string>; pendingId?: string; email?: string; testLink?: string };
       if (res.ok && body.ok) {
-        trackLead(campana, body.pendingId || crypto.randomUUID());
+        const eventId = body.pendingId || crypto.randomUUID();
+        if (demo) trackDemo(campana, eventId);
+        else trackLead(campana, eventId);
         return setState({ kind: "sent", email: body.email || data.email, pendingId: body.pendingId ?? "", testLink: body.testLink });
       }
       if (body.error === "validation" && body.fields) {
@@ -121,7 +126,7 @@ export function LeadForm({ campana, cta, recurso, corto, garantias, privacidad }
           <svg viewBox="0 0 48 48" width="48" height="48"><rect x="4" y="10" width="40" height="28" rx="5" fill="none" stroke="currentColor" strokeWidth="3" /><path d="M6 13l18 13 18-13" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
         </div>
         <h2>Revise su correo</h2>
-        <p>Enviamos un enlace a <strong>{state.email}</strong>. Ábralo para confirmar y descargar <strong>{recurso}</strong> al instante.</p>
+        <p>Enviamos un enlace a <strong>{state.email}</strong>. {demo ? <>Ábralo para confirmar su solicitud de <strong>demostración</strong>; después un especialista le escribe para agendarla.</> : <>Ábralo para confirmar y descargar <strong>{oferta.titulo}</strong> al instante.</>}</p>
         <p className="lp-form__small">¿No lo ve? Revise la carpeta de correo no deseado o promociones. El enlace vale 24 horas.</p>
         {state.pendingId && <button type="button" className="lp-btn lp-btn--ghost" onClick={() => reenviar(state.pendingId)}>Reenviar el correo</button>}
         {resend && <p className="lp-form__small">{resend}</p>}
@@ -147,8 +152,8 @@ export function LeadForm({ campana, cta, recurso, corto, garantias, privacidad }
       }}
     >
       <div className="lp-form__head">
-        <p className="lp-form__eyebrow"><span className="lp-live" aria-hidden />Descarga gratuita</p>
-        <h2>{recurso}</h2>
+        <p className="lp-form__eyebrow"><span className="lp-live" aria-hidden />{demo ? oferta.detalle : "Descarga gratuita"}</p>
+        <h2>{oferta.titulo}</h2>
         <div className="lp-progress" aria-label={`Paso ${step} de 2`}>
           <span className={step >= 1 ? "on" : ""} /><span className={step >= 2 ? "on" : ""} />
           <em>Paso {step} de 2</em>
@@ -195,9 +200,15 @@ export function LeadForm({ campana, cta, recurso, corto, garantias, privacidad }
             {err("traceabilityStatus")}
           </label>
         </div>
+        {demo && (
+          <label className="lp-field">
+            <span>¿Qué le gustaría revisar? <em className="lp-opt">(opcional)</em></span>
+            <textarea name="message" rows={2} maxLength={1000} placeholder="Por ejemplo: geolocalización de parcelas, lotes, expediente para mi comprador…" />
+          </label>
+        )}
         <label className="lp-check">
           <input type="checkbox" name="consent" {...aria("consent")} />
-          <span>Acepto que AGRODEVEC trate mis datos para enviarme {corto}, según la <a href={privacidad} target="_blank" rel="noopener">política de privacidad</a>.</span>
+          <span>Acepto que AGRODEVEC trate mis datos para {oferta.para}, según la <a href={privacidad} target="_blank" rel="noopener">política de privacidad</a>.</span>
         </label>
         {err("consent")}
         <label className="lp-check">

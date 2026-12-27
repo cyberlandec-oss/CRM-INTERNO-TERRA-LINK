@@ -1,6 +1,6 @@
 # MKT-18 — Landings de campañas pagadas (LinkedIn y Meta)
 
-**Fecha:** 27-12-2026 · **Estado:** v2 (27-12-2026): diseño más comercial común, aviso de cookies, píxeles de LinkedIn y Meta, landing 2 (Guía de trazabilidad). Probadas en local, **pendientes de aprobación** del propietario · **App:** `apps/landings`
+**Fecha:** 27-12-2026 · **Estado:** v3 (27-12-2026): landing 3 (Demostración), medidores reales de LinkedIn y Meta en landings y sitio público, botón de WhatsApp. Probadas en local, **pendientes de aprobación** del propietario · **App:** `apps/landings`
 
 ## 1. Qué son y en qué se diferencian del sitio
 
@@ -79,7 +79,26 @@ Variantes del titular según la red:
 
 Contenido tomado de la guía: 6 eslabones, errores frecuentes, 6 buenas prácticas de geolocalización, ejemplo de balance de masa (EXP-0142 → L-0418 → 3 entregas → 2 parcelas, marcado como ilustrativo) y el plan de 90 días.
 
-### 4.3 URLs para los anuncios (MKT-02 §2)
+### 4.3 Demostración de Terra Link (`/demo-terra-link`, `in_demo_2027q1`)
+
+Para retargeting de quien ya descargó un recurso o visitó el sitio, y para prospección.
+
+- El formulario pide una **demostración guiada de 30 minutos** (tipo `demo` en el CRM), con un campo opcional «¿Qué le gustaría revisar?».
+- Al confirmar el correo, el CRM registra `FORM_SUBMITTED` y `DEMO_REQUESTED` y pasa a WF-04.
+- La página de confirmación invita a completar la evaluación de trazabilidad antes de la reunión.
+- Maqueta del producto con el ejemplo de la guía, marcada como «Imagen ilustrativa · datos de ejemplo».
+- Selector por tipo de organización con el contenido de las soluciones del sitio.
+- «Por qué ahora» con las fechas del EUDR y el art. 25.
+
+Variantes del titular según la red:
+
+| Red | Titular |
+|---|---|
+| LinkedIn | «Su comprador pide el origen. Muéstreselo en minutos.» |
+| Meta | «Toda su trazabilidad del cacao, en una sola plataforma» |
+| General | «Del embarque a la parcela, en minutos y no en días.» |
+
+### 4.4 URLs para los anuncios (MKT-02 §2)
 
 `https://lp.<dominio>/<slug>?utm_source={linkedin|facebook|instagram}&utm_medium=pagado&utm_campaign=<campaña>&utm_content={formato}_{variante}`
 
@@ -93,22 +112,48 @@ Contenido tomado de la guía: 6 eslabones, errores frecuentes, 6 buenas práctic
 
 Las landings no tienen analítica propia, así que la única categoría opcional es **Marketing**.
 
-**Píxeles** (`lib/pixels.ts`, `components/Pixels.tsx`): Insight Tag de LinkedIn y píxel de Meta. Condiciones de carga:
-- Se cargan **solo** si hay identificadores configurados, la persona acepta Marketing y el navegador no envía Global Privacy Control.
-- Al revocar, la página se recarga sin ellos.
-- Sin identificadores, la CSP no abre los dominios de LinkedIn ni de Meta. Con identificadores, abre solo esos dominios: `snap.licdn.com`, `px.ads.linkedin.com`, `connect.facebook.net`, `www.facebook.com`.
+**Medidores** (`lib/pixels.ts` en las landings, `src/lib/pixels/pixels.ts` en el sitio; mantener ambas copias iguales).
+
+Identificadores de AGRODEVEC (27-12-2026), por defecto en el código:
+
+| Medidor | Identificador |
+|---|---|
+| Insight Tag de LinkedIn (Partner ID) | `10368266` |
+| Conversión LinkedIn «Solicitud de demostración» | `33283402` |
+| Conversión LinkedIn «Contacto por WhatsApp» | `33283410` |
+| Píxel de Meta | `2315244469256443` |
+
+Cada uno se puede cambiar con su variable `NEXT_PUBLIC_*`; una variable vacía desactiva esa red y la CSP deja de abrir su dominio.
+
+Dónde y cuándo se cargan:
+- **Solo en páginas públicas:** las landings y el sitio. **Nunca** en la plataforma Terra Link ni en el CRM, donde hay cédulas, fincas, pagos o documentos.
+- En el sitio, tampoco en `/confirmar` ni en `/preferencias`, porque su dirección lleva un código personal. En la confirmación de las landings, el código se quita de la dirección antes de cargar nada.
+- Solo después de que la persona acepta las cookies de **Marketing** (medición de campañas).
+- Nunca con Global Privacy Control.
+- Al revocar el permiso, la página se recarga sin ellos.
+- La CSP abre solo `snap.licdn.com`, `px.ads.linkedin.com`, `connect.facebook.net` y `www.facebook.com`.
 
 Eventos:
 
 | Momento | Meta | LinkedIn |
 |---|---|---|
-| Carga | `PageView` | Insight Tag (vista) |
-| Formulario enviado | `Lead` (con `eventID`) | conversión `NEXT_PUBLIC_LINKEDIN_CONVERSION_LEAD` |
-| Correo confirmado y descarga | `CompleteRegistration` | conversión `NEXT_PUBLIC_LINKEDIN_CONVERSION_DOWNLOAD` |
+| Carga de una página pública | `PageView` | Insight Tag |
+| Formulario de demo enviado con éxito (sitio `/demo` y landing de demo) | `Lead` | conversión **33283402** |
+| Clic en cualquier botón o enlace de WhatsApp | `Contact` | conversión **33283410** |
+| Formulario de un recurso enviado | `Lead` | — |
+| Correo confirmado y recurso descargado | `CompleteRegistration` | — |
 
-**No se envían nombre ni correo** a LinkedIn ni a Meta.
+«Con éxito» significa que el servidor aceptó la solicitud y envió el correo de confirmación. El lead entra al CRM cuando confirma.
 
-La política de cookies del sitio (`/cookies`, fila Marketing) se actualizó para describir estos píxeles. **Pendiente: revisión legal** antes de activarlos.
+**No se envían nombre, correo ni lo escrito en los formularios** a LinkedIn ni a Meta.
+
+**Botón de WhatsApp:** es el mismo del sitio (verde, flotante, abajo a la derecha; en celular solo el ícono, encima del botón fijo). El mensaje indica la landing de origen y lleva la referencia `lp_<slug>_whatsapp`.
+
+**Políticas del sitio** (versión `2026-12-27`):
+- `/privacidad` incluye LinkedIn Ireland y Meta Platforms Ireland: datos, finalidad y base legal (consentimiento), destinatarios y transferencias.
+- `/cookies` describe el Insight Tag y el píxel de Meta.
+- Los textos del aviso de cookies nombran a LinkedIn y Meta.
+- **Pendiente: revisión legal.**
 
 ## 6. Cómo crear la siguiente landing
 
@@ -125,38 +170,48 @@ Variables de `apps/landings`:
 - `CRM_URL`, `CRM_INGEST_SECRET`;
 - `NEXT_PUBLIC_LANDINGS_URL`;
 - `NEXT_PUBLIC_SITE_URL` (enlaces de privacidad, cookies y demo);
-- opcionales: `NEXT_PUBLIC_LINKEDIN_PARTNER_ID`, `NEXT_PUBLIC_LINKEDIN_CONVERSION_LEAD`, `NEXT_PUBLIC_LINKEDIN_CONVERSION_DOWNLOAD`, `NEXT_PUBLIC_META_PIXEL_ID`.
+- opcionales (por defecto, los identificadores de AGRODEVEC): `NEXT_PUBLIC_LINKEDIN_PARTNER_ID`, `NEXT_PUBLIC_LINKEDIN_CONVERSION_DEMO`, `NEXT_PUBLIC_LINKEDIN_CONVERSION_WHATSAPP`, `NEXT_PUBLIC_META_PIXEL_ID`. Las mismas sirven para el sitio.
 
 En el CRM: `LANDINGS_URL`.
 
 ## 8. Pruebas (27-12-2026)
 
-**v2: `apps/crm/scripts/qa-landings.ts`, 62/62.** Se ejecutó sobre compilaciones de producción, con identificadores de píxel de prueba; LinkedIn y Meta se simulan en el navegador.
+**v3, landings: `apps/crm/scripts/qa-landings.ts`, 94/94.** Cubre las tres landings y se ejecuta sobre compilaciones de producción con los identificadores reales; LinkedIn, Meta y WhatsApp se simulan en el navegador.
 
-Por landing cubre:
+Por landing:
 - noindex;
-- sin enlaces al sitio;
+- solo enlaces a privacidad, cookies y WhatsApp;
 - variante por red;
 - barra de urgencia;
-- maqueta del PDF;
-- herramienta interactiva;
-- formulario por pasos;
-- pendiente en el CRM sin contacto;
-- reenvío con espera;
-- confirmación en la landing y PDF;
+- maqueta del PDF o del producto (ilustrativa);
+- botón de WhatsApp con la landing de origen, cuyo clic dispara la conversión 33283410 y `Contact`;
+- herramienta interactiva (prueba rápida, cadena o selector por tipo de organización);
+- formulario por pasos y reenvío con espera;
+- pendiente en el CRM;
+- demo: conversión 33283402 y `Lead`; recursos: `Lead` sin conversión de demo;
+- el código se quita de la dirección al confirmar;
+- PDF o confirmación de demo;
 - contacto verificado con UTM y página;
-- eventos `FORM_SUBMITTED` y `CONTENT_DOWNLOADED`;
-- `PageView`, `Lead` y `CompleteRegistration`.
+- eventos `FORM_SUBMITTED` y `CONTENT_DOWNLOADED`, o `DEMO_REQUESTED` en la demo.
 
 Además:
-- sin píxeles antes de decidir y al rechazar;
-- la decisión se recuerda;
-- preferencias;
-- revocación con recarga;
+- cookies (rechazo, recuerdo, preferencias, revocación);
 - GPC;
 - CSP;
-- celular con botón fijo;
+- celular;
 - consola sin errores.
+
+**Sitio: `apps/crm/scripts/qa-sitio-medidores.ts`, 17/17.** Cubre:
+- CSP;
+- sin medidores antes de decidir ni al rechazar;
+- al aceptar se cargan los identificadores reales con `PageView`;
+- WhatsApp dispara la conversión 33283410;
+- la demo enviada dispara la conversión 33283402 y la solicitud queda pendiente en el CRM;
+- nada en `/confirmar` ni en `/preferencias`, aun con permiso;
+- GPC;
+- las políticas mencionan a LinkedIn y Meta.
+
+Evidencia: `docs/marketing/evidencia/landing-demo-medidores-2026-12-27/`. Versiones anteriores en `landings-v2-2026-12-27/` y `landing-checklist-2026-12-27/`.
 
 Otras comprobaciones:
 - CRM: vitest 81/81;
@@ -171,9 +226,9 @@ Evidencia: `docs/marketing/evidencia/landings-v2-2026-12-27/`. La v1 está en `l
 
 - **Aprobación** del diseño y los textos por el propietario.
 - Dominio y subdominio de landings, TLS y SMTP real (mismo bloque de producción ya aplazado).
-- **Píxeles:** instalados y probados con identificadores ficticios. Falta:
-  - cargar los identificadores reales de las cuentas publicitarias (Insight Tag, conversiones de LinkedIn, píxel de Meta);
-  - verificar el dominio en Meta Business;
-  - revisión legal de la política de cookies.
+- **Medidores:** instalados con los identificadores reales. Falta:
+  - verificar el dominio en Meta Business y en LinkedIn Campaign Manager una vez publicado;
+  - comprobar en esas consolas que llegan los eventos;
+  - revisión legal de las políticas de privacidad y de cookies.
 - Revisar fechas, sanciones y clasificación de riesgo de Ecuador antes de lanzar (MKT-03 §5). La barra de urgencia cambia sola de texto al pasar cada fecha.
-- Tercera landing recomendada: **demo / retargeting**, para quien ya descargó un recurso.
+- Audiencias de retargeting en LinkedIn y Meta (visitantes de las landings de recursos) apuntando a `/demo-terra-link`.

@@ -45,13 +45,12 @@ export default function CookiesPage() {
           <tr>
             <td><strong>Marketing</strong><br />Solo con su permiso</td>
             <td>
-              En este sitio: ninguna.
-              <br />
-              En las páginas de nuestras campañas: Insight Tag de LinkedIn y píxel de Meta (cookies como <code>li_fat_id</code>, <code>_fbp</code>, <code>_fbc</code>)
+              Insight Tag de LinkedIn y píxel de Meta, en las páginas públicas de este sitio y de nuestras campañas (cookies como <code>li_fat_id</code>, <code>_fbp</code>, <code>_fbc</code>).
+              Nunca en la plataforma Terra Link
             </td>
             <td>
-              Medir qué anuncio de LinkedIn, Facebook o Instagram le llevó a la página y si envió el formulario, para mejorar las campañas y mostrar anuncios relacionados.
-              No enviamos su nombre ni su correo a LinkedIn ni a Meta. Solo se cargan si usted acepta «Marketing» en el aviso de cookies de esa página y no si su navegador envía la señal Global Privacy Control.
+              Medir qué anuncio de LinkedIn, Facebook o Instagram le llevó a la página, si solicitó una demostración o un recurso y si pulsó el botón de WhatsApp, para mejorar las campañas y mostrar anuncios relacionados.
+              No enviamos su nombre ni su correo a LinkedIn ni a Meta. Solo se cargan si usted acepta «Marketing» en el aviso de cookies, nunca en las páginas que llevan un código personal en la dirección (confirmación de correo, preferencias) y no si su navegador envía la señal Global Privacy Control.
             </td>
             <td>Las fija cada red; por ejemplo, <code>_fbp</code>: 90 días; <code>li_fat_id</code>: 30 días</td>
           </tr>

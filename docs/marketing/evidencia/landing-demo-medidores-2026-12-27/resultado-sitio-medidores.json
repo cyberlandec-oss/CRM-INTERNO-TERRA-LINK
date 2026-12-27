@@ -1,0 +1,75 @@
+{
+  "ok": 17,
+  "total": 17,
+  "checks": [
+    {
+      "check": "CSP del sitio abre solo LinkedIn y Meta",
+      "ok": true
+    },
+    {
+      "check": "sin medidores antes de decidir",
+      "ok": true
+    },
+    {
+      "check": "el aviso de cookies menciona LinkedIn y Meta",
+      "ok": true
+    },
+    {
+      "check": "al rechazar no se carga ningún medidor",
+      "ok": true
+    },
+    {
+      "check": "al aceptar se cargan LinkedIn (10368266) y Meta",
+      "ok": true
+    },
+    {
+      "check": "píxel de Meta 2315244469256443 con PageView",
+      "ok": true
+    },
+    {
+      "check": "clic en WhatsApp: conversión 33283410 y «Contact»",
+      "ok": true
+    },
+    {
+      "check": "visitar una página no dispara la conversión de demo",
+      "ok": true
+    },
+    {
+      "check": "antes de enviar no hay conversión de demo",
+      "ok": true
+    },
+    {
+      "check": "CRM: solicitud de demo pendiente de confirmar",
+      "ok": true
+    },
+    {
+      "check": "demo enviada con éxito: conversión 33283402 y «Lead»",
+      "ok": true
+    },
+    {
+      "check": "/confirmar: nunca se cargan medidores (aun con permiso)",
+      "ok": true
+    },
+    {
+      "check": "/preferencias: nunca se cargan medidores (aun con permiso)",
+      "ok": true
+    },
+    {
+      "check": "con Global Privacy Control no se cargan medidores aunque se acepte",
+      "ok": true
+    },
+    {
+      "check": "política de privacidad menciona LinkedIn y Meta (medición de campañas)",
+      "ok": true
+    },
+    {
+      "check": "política de cookies describe el Insight Tag y el píxel de Meta",
+      "ok": true
+    },
+    {
+      "check": "sin errores de JavaScript en el navegador",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,410 @@
+{
+  "ok": 94,
+  "total": 94,
+  "checks": [
+    {
+      "check": "la raíz no lista campañas (404)",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] responde 200",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] no indexable (X-Robots-Tag noindex)",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] variante LinkedIn del titular",
+      "ok": true,
+      "detail": "Su comprador europeo le va a pedir pruebas. ¿Las tiene hoy?"
+    },
+    {
+      "check": "[checklist-eudr] sin enlaces al sitio (solo #formulario, privacidad, cookies y WhatsApp)",
+      "ok": true,
+      "detail": "10 enlaces"
+    },
+    {
+      "check": "[checklist-eudr] barra de urgencia con la cuenta real del EUDR",
+      "ok": true,
+      "detail": "Faltan 3 días para que el EUDR aplique a grandes y medianas empresas (30 dic 2026)."
+    },
+    {
+      "check": "[checklist-eudr] maqueta con las páginas reales del PDF",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] botón de WhatsApp como en el sitio, con la landing de origen",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] aviso de cookies visible al llegar",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] sin píxeles antes de decidir",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] al aceptar se cargan LinkedIn y Meta",
+      "ok": true,
+      "detail": "2 solicitudes"
+    },
+    {
+      "check": "[checklist-eudr] vista de página enviada a Meta",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] clic en WhatsApp: conversión 33283410 (LinkedIn) y «Contact» (Meta)",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] prueba rápida: 8 «Sí» = 100 %",
+      "ok": true,
+      "detail": "100%"
+    },
+    {
+      "check": "[checklist-eudr] paso 1 vacío: muestra errores",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] sin aceptar privacidad no envía",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] pantalla «Revise su correo»",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] formulario enviado: «Lead» a Meta, sin conversión de demo",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] el enlace de confirmación vuelve a la landing",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] CRM: envío pendiente, aún sin contacto",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] reenviar respeta la espera del CRM",
+      "ok": true,
+      "detail": "Espere 60 s para pedir otro."
+    },
+    {
+      "check": "[checklist-eudr] el código del enlace se quita de la dirección",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] confirmación entrega su PDF",
+      "ok": true,
+      "detail": "/archivos/checklist-preparacion-eudr-agrodevec.pdf"
+    },
+    {
+      "check": "[checklist-eudr] descarga registrada en Meta (CompleteRegistration)",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] el PDF descarga (application/pdf)",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] CRM: contacto creado y verificado",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] CRM: campaña registrada",
+      "ok": true,
+      "detail": "linkedin/pagado/in_eudr_checklist_2027q1/video_a"
+    },
+    {
+      "check": "[checklist-eudr] CRM: página de la landing en la atribución",
+      "ok": true
+    },
+    {
+      "check": "[checklist-eudr] CRM: eventos FORM_SUBMITTED y CONTENT_DOWNLOADED",
+      "ok": true,
+      "detail": "CONTACT_CREATED, ACCOUNT_ASSOCIATED, FORM_SUBMITTED, CONTENT_DOWNLOADED, WORKFLOW_ENTERED, WELCOME_SENT, EMAIL_VERIFIED"
+    },
+    {
+      "check": "[demo-terra-link] responde 200",
+      "ok": true
+    },
+    {
+      "check": "[demo-terra-link] no indexable (X-Robots-Tag noindex)",
+      "ok": true
+    },
+    {
+      "check": "[demo-terra-link] variante LinkedIn del titular",
+      "ok": true,
+      "detail": "Su comprador pide el origen. Muéstreselo en minutos."
+    },
+    {
+      "check": "[demo-terra-link] sin enlaces al sitio (solo #formulario, privacidad, cookies y WhatsApp)",
+      "ok": true,
+      "detail": "10 enlaces"
+    },
+    {
+      "check": "[demo-terra-link] barra de urgencia con la cuenta real del EUDR",
+      "ok": true,
+      "detail": "Faltan 3 días para que el EUDR aplique a grandes y medianas empresas (30 dic 2026)."
+    },
+    {
+      "check": "[demo-terra-link] maqueta del producto marcada como ilustrativa",
+      "ok": true
+    },
+    {
+      "check": "[demo-terra-link] botón de WhatsApp como en el sitio, con la landing de origen",
+      "ok": true
+    },
+    {
+      "check": "[demo-terra-link] aviso de cookies visible al llegar",
+      "ok": true
+    },
+    {
+      "check": "[demo-terra-link] sin píxeles antes de decidir",
+      "ok": true
+    },
+    {
+      "check": "[demo-terra-link] al aceptar se cargan LinkedIn y Meta",
+      "ok": true,
+      "detail": "2 solicitudes"
+    },
+    {
+      "check": "[demo-terra-link] vista de página enviada a Meta",
+      "ok": true
+    },
+    {
+      "check": "[demo-terra-link] clic en WhatsApp: conversión 33283410 (LinkedIn) y «Contact» (Meta)",
+      "ok": true
+    },
+    {
+      "check": "[demo-terra-link] selector por tipo de organización",
+      "ok": true,
+      "detail": "Ordene a sus productores y su recepción, también sin conexión."
+    },
+    {
+      "check": "[demo-terra-link] paso 1 vacío: muestra errores",
+      "ok": true
+    },
+    {
+      "check": "[demo-terra-link] sin aceptar privacidad no envía",
+      "ok": true
+    },
+    {
+      "check": "[demo-terra-link] pantalla «Revise su correo»",
+      "ok": true
+    },
+    {
+      "check": "[demo-terra-link] demo enviada: conversión 33283402 (LinkedIn) y «Lead» (Meta)",
+      "ok": true
+    },
+    {
+      "check": "[demo-terra-link] el enlace de confirmación vuelve a la landing",
+      "ok": true
+    },
+    {
+      "check": "[demo-terra-link] CRM: envío pendiente, aún sin contacto",
+      "ok": true
+    },
+    {
+      "check": "[demo-terra-link] reenviar respeta la espera del CRM",
+      "ok": true,
+      "detail": "Espere 59 s para pedir otro."
+    },
+    {
+      "check": "[demo-terra-link] el código del enlace se quita de la dirección",
+      "ok": true
+    },
+    {
+      "check": "[demo-terra-link] confirmación: solicitud de demo registrada y siguiente paso",
+      "ok": true
+    },
+    {
+      "check": "[demo-terra-link] CRM: contacto creado y verificado",
+      "ok": true
+    },
+    {
+      "check": "[demo-terra-link] CRM: campaña registrada",
+      "ok": true,
+      "detail": "linkedin/pagado/in_demo_2027q1/video_a"
+    },
+    {
+      "check": "[demo-terra-link] CRM: página de la landing en la atribución",
+      "ok": true
+    },
+    {
+      "check": "[demo-terra-link] CRM: eventos FORM_SUBMITTED y DEMO_REQUESTED",
+      "ok": true,
+      "detail": "CONTACT_CREATED, ACCOUNT_ASSOCIATED, FORM_SUBMITTED, DEMO_REQUESTED, SQL_REACHED, WELCOME_SENT, EMAIL_VERIFIED"
+    },
+    {
+      "check": "[guia-trazabilidad] responde 200",
+      "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] no indexable (X-Robots-Tag noindex)",
+      "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] variante Meta del titular",
+      "ok": true,
+      "detail": "Del saco de cacao al contenedor, sin perder el origen"
+    },
+    {
+      "check": "[guia-trazabilidad] sin enlaces al sitio (solo #formulario, privacidad, cookies y WhatsApp)",
+      "ok": true,
+      "detail": "9 enlaces"
+    },
+    {
+      "check": "[guia-trazabilidad] barra de urgencia con la cuenta real del EUDR",
+      "ok": true,
+      "detail": "Faltan 3 días para que el EUDR aplique a grandes y medianas empresas (30 dic 2026)."
+    },
+    {
+      "check": "[guia-trazabilidad] maqueta con las páginas reales del PDF",
+      "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] botón de WhatsApp como en el sitio, con la landing de origen",
+      "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] aviso de cookies visible al llegar",
+      "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] sin píxeles antes de decidir",
+      "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] al aceptar se cargan LinkedIn y Meta",
+      "ok": true,
+      "detail": "2 solicitudes"
+    },
+    {
+      "check": "[guia-trazabilidad] vista de página enviada a Meta",
+      "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] clic en WhatsApp: conversión 33283410 (LinkedIn) y «Contact» (Meta)",
+      "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] cadena interactiva: reconstruye los 4 eslabones",
+      "ok": true,
+      "detail": "Cadena reconstruida"
+    },
+    {
+      "check": "[guia-trazabilidad] paso 1 vacío: muestra errores",
+      "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] sin aceptar privacidad no envía",
+      "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] pantalla «Revise su correo»",
+      "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] formulario enviado: «Lead» a Meta, sin conversión de demo",
+      "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] el enlace de confirmación vuelve a la landing",
+      "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] CRM: envío pendiente, aún sin contacto",
+      "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] reenviar respeta la espera del CRM",
+      "ok": true,
+      "detail": "Espere 60 s para pedir otro."
+    },
+    {
+      "check": "[guia-trazabilidad] el código del enlace se quita de la dirección",
+      "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] confirmación entrega su PDF",
+      "ok": true,
+      "detail": "/archivos/guia-practica-trazabilidad-agrodevec.pdf"
+    },
+    {
+      "check": "[guia-trazabilidad] descarga registrada en Meta (CompleteRegistration)",
+      "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] el PDF descarga (application/pdf)",
+      "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] CRM: contacto creado y verificado",
+      "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] CRM: campaña registrada",
+      "ok": true,
+      "detail": "facebook/pagado/in_trazabilidad_guia_2027q1/video_a"
+    },
+    {
+      "check": "[guia-trazabilidad] CRM: página de la landing en la atribución",
+      "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] CRM: eventos FORM_SUBMITTED y CONTENT_DOWNLOADED",
+      "ok": true,
+      "detail": "CONTACT_CREATED, ACCOUNT_ASSOCIATED, FORM_SUBMITTED, CONTENT_DOWNLOADED, WORKFLOW_ENTERED, WELCOME_SENT, EMAIL_VERIFIED"
+    },
+    {
+      "check": "CSP abre solo los dominios de los píxeles configurados",
+      "ok": true
+    },
+    {
+      "check": "al rechazar no se carga ningún píxel",
+      "ok": true
+    },
+    {
+      "check": "«Rechazar» guarda la decisión (marketing: false)",
+      "ok": true
+    },
+    {
+      "check": "la decisión se recuerda: el aviso no reaparece",
+      "ok": true
+    },
+    {
+      "check": "«Preferencias de cookies» reabre el panel",
+      "ok": true
+    },
+    {
+      "check": "activar Marketing en preferencias carga los píxeles",
+      "ok": true
+    },
+    {
+      "check": "al revocar, la página se recarga sin píxeles",
+      "ok": true
+    },
+    {
+      "check": "con Global Privacy Control no se cargan píxeles aunque se acepte",
+      "ok": true
+    },
+    {
+      "check": "celular: el formulario empieza dentro de la primera pantalla y media",
+      "ok": true,
+      "detail": "409 px"
+    },
+    {
+      "check": "celular: botón fijo visible al bajar",
+      "ok": true
+    },
+    {
+      "check": "sin errores en la consola del navegador",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

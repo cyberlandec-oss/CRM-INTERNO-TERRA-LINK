@@ -1,8 +1,10 @@
-import type { Campana, Canal, Hero } from "@/campanas";
+import { oferta, type Campana, type Canal, type Hero } from "@/campanas";
 import { CadenaInteractiva } from "./CadenaInteractiva";
 import { ConsentPreferencesButton } from "./ConsentBanner";
 import { LeadForm } from "./LeadForm";
 import { MiniChecklist } from "./MiniChecklist";
+import { ProductoMock } from "./ProductoMock";
+import { Segmentos } from "./Segmentos";
 import { Reveal } from "./Reveal";
 import { StickyCta } from "./StickyCta";
 import { UrgencyBar } from "./UrgencyBar";
@@ -23,6 +25,7 @@ function Titulo({ hero }: { hero: Hero }) {
 
 /** Las tres primeras páginas reales del PDF, apiladas como maqueta. */
 function Mockup({ c }: { c: Campana }) {
+  if (!c.recurso) return null;
   const [p1, p2, p3] = c.recurso.paginas;
   return (
     <div className="lp-mock" aria-hidden>
@@ -40,6 +43,7 @@ function Mockup({ c }: { c: Campana }) {
 /** Diseño común de las landings de campaña. Sin menú ni enlaces al sitio: una sola acción, el formulario. */
 export function LandingView({ c, hero, canal }: { c: Campana; hero: Hero; canal: Canal }) {
   const cinta = [...c.cinta, ...c.cinta];
+  const of = oferta(c);
   return (
     <>
       <UrgencyBar />
@@ -60,15 +64,15 @@ export function LandingView({ c, hero, canal }: { c: Campana; hero: Hero; canal:
               <p className="lp-chip"><span className="lp-dot" aria-hidden />{hero.etiqueta}</p>
               <h1 className={hero.titulo.length > 48 ? "lp-h1--long" : undefined}><Titulo hero={hero} /></h1>
               <p className="lp-lead">{hero.bajada}</p>
-              <div className="lp-hero__row">
-                <Mockup c={c} />
+              <div className={`lp-hero__row${c.recurso ? "" : " lp-hero__row--app"}`}>
+                {c.recurso ? <Mockup c={c} /> : <ProductoMock />}
                 <ul className="lp-ticks">
                   {c.cifras.slice(0, 3).map((s) => <li key={s.texto}><strong>{s.valor}</strong> {s.texto}</li>)}
                 </ul>
               </div>
             </div>
             <div className="lp-hero__form" id="formulario">
-              <LeadForm campana={c.slug} cta={hero.cta} recurso={c.recurso.titulo} corto={c.recurso.corto} garantias={c.garantias} privacidad={`${SITE}/privacidad`} />
+              <LeadForm campana={c.slug} cta={hero.cta} oferta={of} garantias={c.garantias} privacidad={`${SITE}/privacidad`} />
             </div>
           </div>
         </section>
@@ -117,20 +121,24 @@ export function LandingView({ c, hero, canal }: { c: Campana; hero: Hero; canal:
             <p className="lp-kicker lp-kicker--light">{c.interactivo.kicker}</p>
             <h2 className="lp-h2">{c.interactivo.titulo}</h2>
             <p className="lp-sub">{c.interactivo.subtitulo}</p>
-            {c.interactivo.tipo === "quiz" ? <MiniChecklist bloques={c.interactivo.items} /> : <CadenaInteractiva />}
+            {c.interactivo.tipo === "quiz" ? <MiniChecklist bloques={c.interactivo.items} /> : c.interactivo.tipo === "segmentos" ? <Segmentos items={c.interactivo.items} /> : <CadenaInteractiva />}
           </div>
         </section>
 
         <section className="lp-sec">
           <div className="lp-wrap lp-inside" data-reveal>
-            <div className="lp-inside__pages" aria-hidden>
-              {c.recurso.paginas.slice(1).map((p) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={p} src={p} alt="" width={794} height={1123} loading="lazy" />
-              ))}
-            </div>
+            {c.recurso ? (
+              <div className="lp-inside__pages" aria-hidden>
+                {c.recurso.paginas.slice(1).map((p) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={p} src={p} alt="" width={794} height={1123} loading="lazy" />
+                ))}
+              </div>
+            ) : (
+              <ProductoMock grande />
+            )}
             <div>
-              <p className="lp-kicker">{c.recurso.titulo} · {c.recurso.detalle}</p>
+              <p className="lp-kicker">{of.titulo} · {of.detalle}</p>
               <h2 className="lp-h2">{c.dentro.titulo}</h2>
               <ul className="lp-inside__list">
                 {c.dentro.items.map((d) => <li key={d.titulo}><strong>{d.titulo}</strong><span>{d.texto}</span></li>)}
