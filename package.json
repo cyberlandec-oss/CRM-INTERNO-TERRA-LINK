@@ -12,7 +12,9 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "dev:crm": "npm run dev --workspace=@agrodevec/crm",
     "build:crm": "npm run build --workspace=@agrodevec/crm",
-    "test:crm": "npm run test --workspace=@agrodevec/crm"
+    "test:crm": "npm run test --workspace=@agrodevec/crm",
+    "test:mcp": "npm run test --workspace=@agrodevec/crm-mcp",
+    "pack:mcpb": "npm run pack:mcpb --workspace=@agrodevec/crm-mcp"
   },
   "engines": {
     "node": ">=22.13.0"

@@ -1,6 +1,6 @@
 /**
  * Crea (o restablece) el SUPERUSUARIO del CRM.
- *   npm run superadmin -- --email gerencia@agtech.ec --name "Nombre Apellido"
+ *   npm run superadmin -- --email gerencia@su-dominio.ec --name "Nombre Apellido"
  * La contraseña se pide por consola (no queda en el historial). En servidores sin consola puede usarse
  * SUPERADMIN_PASSWORD como variable de entorno temporal. Al primer ingreso el sistema obliga a cambiarla.
  */

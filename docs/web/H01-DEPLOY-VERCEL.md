@@ -1,7 +1,7 @@
 # Despliegue de `apps/marketing` en Vercel
 
-**Sitio:** AGRODEVEC (Home H01) · **Dominio:** `agtech.ec`
-**Repositorio:** `github.com/cyberlandec-oss/TERRA-LINK-EUDR` · **Carpeta de la app:** `apps/marketing`
+**Sitio:** AGRODEVEC (Home H01) · **Dominio:** `<dominio>` (dominio por comprar: reemplace `<dominio>` por el definitivo)
+**Repositorio:** `github.com/cyberlandec-oss/CRM-INTERNO-TERRA-LINK` · **Carpeta de la app:** `apps/marketing`
 
 La configuración de build ya está en `apps/marketing/vercel.json`: instala solo las dependencias de la app de marketing (42 paquetes, unos 10 s) y ejecuta `next build`. Esto se probó en una copia del monorepo con el `package-lock.json` actualizado.
 
@@ -26,7 +26,7 @@ Abrir un Pull Request hacia `main` y fusionarlo cuando el CI pase. El job `typec
 ## 2. Crear el proyecto en Vercel
 
 1. Entrar en <https://vercel.com> con la cuenta de GitHub que tiene acceso al repositorio.
-2. **Add New → Project →** importar `TERRA-LINK-EUDR`. Si no aparece, pulsar *Adjust GitHub App Permissions* y dar acceso al repositorio.
+2. **Add New → Project →** importar `CRM-INTERNO-TERRA-LINK`. Si no aparece, pulsar *Adjust GitHub App Permissions* y dar acceso al repositorio.
 3. En la pantalla de configuración:
 
 | Campo | Valor |
@@ -35,7 +35,7 @@ Abrir un Pull Request hacia `main` y fusionarlo cuando el CI pase. El job `typec
 | Framework Preset | Next.js (se detecta solo) |
 | **Root Directory** | **`apps/marketing`** ← obligatorio |
 | Build / Install Command | dejar por defecto (los toma de `vercel.json`) |
-| Environment Variables | ninguna obligatoria. Opcional: `NEXT_PUBLIC_SITE_URL=https://agtech.ec` |
+| Environment Variables | ninguna obligatoria. Opcional: `NEXT_PUBLIC_SITE_URL=https://<dominio>` |
 
 4. **Deploy.** Al terminar, Vercel muestra una URL del tipo `agtech-ec-web.vercel.app`.
 5. En **Settings → General → Node.js Version**, elegir **22.x** (la misma del CI).
@@ -50,12 +50,12 @@ Abrir un Pull Request hacia `main` y fusionarlo cuando el CI pase. El job `typec
 - [ ] En Vercel → **Logs**, aparece `lead_received` con nombre y email redactados.
 - [ ] `/sitemap.xml` y `/robots.txt` responden.
 
-## 4. Conectar el dominio `agtech.ec`
+## 4. Conectar el dominio `<dominio>`
 
-1. En el proyecto: **Settings → Domains → Add** → `agtech.ec`.
-2. Añadir también `www.agtech.ec` y elegir la opción de **redirigir `www` → `agtech.ec`**.
+1. En el proyecto: **Settings → Domains → Add** → `<dominio>`.
+2. Añadir también `www.<dominio>` y elegir la opción de **redirigir `www` → `<dominio>`**.
 3. Vercel muestra los registros DNS exactos que hay que crear. **Copiar los valores del panel**, porque pueden ser específicos del proyecto. Normalmente son:
-   - `agtech.ec` (raíz, `@`): registro **A** hacia la IP que indique Vercel.
+   - `<dominio>` (raíz, `@`): registro **A** hacia la IP que indique Vercel.
    - `www`: registro **CNAME** hacia el destino que indique Vercel.
 4. Crear esos registros en el panel DNS del proveedor del dominio. Si existen registros A o CNAME anteriores para `@` o `www`, hay que eliminarlos o reemplazarlos. **No tocar los registros MX** (correo).
 5. Esperar la propagación (de minutos a unas horas). Vercel emite el certificado HTTPS automáticamente cuando el dominio aparece como *Valid Configuration*.

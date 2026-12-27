@@ -1,11 +1,13 @@
-# AGRODEVEC · Home, landings y CRM interno — paquete completo (12-10-2026)
+# AGRODEVEC · Home, landings y CRM interno — contenido del repositorio (actualizado 27-12-2026)
 
 | Carpeta | Contenido |
 |---|---|
 | `apps/marketing` | Código del sitio público: Home, landings de soluciones (exportadores, cooperativas, compradores), precios, EUDR, recursos, blog, diagnóstico de trazabilidad con confirmación de correo, demo y contacto. Next.js + TypeScript |
 | `apps/marketing/public/recursos/archivos` | PDF descargables: checklist EUDR y guía práctica de trazabilidad |
 | `apps/crm` | CRM interno: login y roles, lead scoring, workflows de correo (nurturing, BOFU, conversión, ABM, re-engagement), handoff con SLA, oportunidades, campañas, LOPDP, dashboards, confirmación de correo y plan recomendado. Next.js + PostgreSQL (Drizzle) |
-| `docs/marketing` | Plan de marketing MKT-00 a MKT-14 (.md) con sus versiones Word/Excel, inventario de materiales (MKT-01) y plantillas HTML de correo |
+| `apps/crm-mcp` | Conector MCP del CRM para el asistente de IA de la gerencia, de uso personal; se empaqueta como `.mcpb` para Claude Desktop |
+| `docs/web/artefacto` | Versión estática del sitio publicada como artefacto de Claude y su generador (`generar.py`) |
+| `docs/marketing` | Plan de marketing MKT-00 a MKT-17 (.md) con sus versiones Word/Excel, inventario de materiales (MKT-01) y plantillas HTML de correo |
 | `docs/web` | Documentación de la Home y landings: H01 (backlog, wireframe, copy, alineación de marca, auditoría del repo, despliegue en Vercel) y L02 soluciones |
 | `docs/manuales` | Manuales de usuario del CRM en PDF por rol (Superusuario, Marketing, Comercial, Solo lectura), resúmenes por rol, capturas y pruebas del flujo de confirmación de correo |
 | `presentaciones` | Presentación comercial Terra Link (.pptx) |

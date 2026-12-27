@@ -8,7 +8,7 @@
  *
  * Requisitos (todo local, nada sale a internet):
  *   - Mailpit:   docker run -d --name qa-mailpit -p 127.0.0.1:1025:1025 -p 127.0.0.1:8025:8025 axllent/mailpit
- *   - CRM:       SMTP_HOST=127.0.0.1 SMTP_PORT=1025 SMTP_FROM_EMAIL=hola@agtech.ec ENGINE_AUTORUN_SECONDS=0 npm run dev (3002)
+ *   - CRM:       SMTP_HOST=127.0.0.1 SMTP_PORT=1025 SMTP_FROM_EMAIL=hola@agrodevec.local ENGINE_AUTORUN_SECONDS=0 npm run dev (3002)
  *   - Sitio:     CRM_URL=http://localhost:3002 SKIP_MX_CHECK=1 npm run dev -w apps/marketing -- -p 3001
  *   - Terra Link (opcional, para la demo de autoservicio): API en 4000 con DEMO_PROVISIONING_ENABLED=true
  *   - Playwright disponible (NODE_PATH a los módulos globales)

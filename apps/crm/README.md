@@ -17,7 +17,7 @@ npm install
 npm run setup
 
 # 4. Superusuario (pide la contraseña por consola; al primer ingreso obliga a cambiarla)
-npm run superadmin -- --email gerencia@agtech.ec --name "Nombre Apellido"
+npm run superadmin -- --email gerencia@su-dominio.ec --name "Nombre Apellido"
 
 # 5. Arrancar
 npm run dev                   # http://localhost:3002
@@ -27,16 +27,24 @@ En `apps/marketing/.env.local` configura `CRM_URL=http://localhost:3002` y el mi
 
 ## Producción
 
-- `npm run build && npm run db:deploy && npm start` (puerto 3002) detrás de HTTPS, por ejemplo `crm.agtech.ec`.
+- `npm run build && npm run db:deploy && npm start` (puerto 3002) detrás de HTTPS, por ejemplo `crm.<dominio de AGRODEVEC>`.
 - Motor: `ENGINE_AUTORUN_SECONDS=300` en un servidor propio, o un cron cada 5 minutos a `GET /api/cron` con
   `Authorization: Bearer $CRM_CRON_SECRET` (Vercel Cron, cron del servidor o `npm run engine:run`).
 - Correo: variables `SMTP_*`. Sin ellas el CRM trabaja en **modo prueba** (los correos quedan en Correos → Bandeja).
 - Antes de activar el envío real: SPF, DKIM y DMARC del dominio, razón social en Configuración → Operación, revisión de
   las plantillas marcadas «Revisar».
 
+## Respaldo
+
+`npm run backup` crea una copia comprimida y verificada de la base. Con `BACKUP_DIR` (y `BACKUP_KEEP`) configurados, el motor la hace cada día desde las 02:00. Ver MKT-14 §2.6.
+
+## Asistente de IA (MCP)
+
+Servicio `POST /api/asistente/<herramienta>` para el conector de `apps/crm-mcp`, con la clave única del superusuario (Configuración › Asistente IA). Ver MKT-14 §2.7.
+
 ## Pruebas
 
-`npm test` y `npm run typecheck`.
+`npm test` y `npm run typecheck`. Las pruebas completas de cada entrega están en `scripts/qa-*.ts` (necesitan PostgreSQL y Mailpit).
 
 ## Tecnología
 
