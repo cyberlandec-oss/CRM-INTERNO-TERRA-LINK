@@ -12,7 +12,7 @@ import { eq } from "drizzle-orm";
 import { db, getPool } from "@/db";
 import { accounts, contacts, events, pendingSubmissions } from "@/db/schema";
 
-type Loc = { first(): Loc; nth(i: number): Loc; click(): Promise<void>; fill(v: string): Promise<void>; check(): Promise<void>; selectOption(v: string): Promise<unknown>; textContent(): Promise<string | null>; getAttribute(n: string): Promise<string | null>; isVisible(): Promise<boolean>; count(): Promise<number> };
+type Loc = { first(): Loc; nth(i: number): Loc; locator(s: string): Loc; click(): Promise<void>; fill(v: string): Promise<void>; check(): Promise<void>; selectOption(v: string): Promise<unknown>; textContent(): Promise<string | null>; getAttribute(n: string): Promise<string | null>; isVisible(): Promise<boolean>; count(): Promise<number> };
 type Page = {
   goto(u: string): Promise<{ headers(): Record<string, string>; status(): number } | null>; locator(s: string): Loc; getByRole(r: string, o: { name: string | RegExp }): Loc;
   waitForSelector(s: string, o?: { timeout?: number }): Promise<unknown>; screenshot(o: { path: string; fullPage?: boolean }): Promise<unknown>;
