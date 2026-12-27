@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { resources, resourcesIndex } from "@/content/marketing/resources";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { Icon } from "@/components/ui/Icon";
 
-export const metadata: Metadata = {
-  title: resourcesIndex.meta.title,
-  description: resourcesIndex.meta.description,
-  alternates: { canonical: "/recursos" },
-};
+export const metadata: Metadata = pageMetadata({ title: resourcesIndex.meta.title, description: resourcesIndex.meta.description, path: "/recursos" });
 
 export default function RecursosPage() {
   return (

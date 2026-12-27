@@ -7,6 +7,9 @@ import { RouteTracker } from "@/components/marketing/PageTracker";
 import { WhatsAppFloat } from "@/components/marketing/WhatsAppFloat";
 import { ScrollAssist } from "@/components/marketing/ScrollAssist";
 import { site } from "@/content/marketing/site";
+import { indexable, jsonLdHtml, OG_IMAGE, ORG_ID, orgLogo } from "@/lib/seo";
+import { OFFICE } from "@/lib/contact/office";
+import { SOCIAL } from "@/lib/contact/social";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
 import "@/styles/sections.css";
@@ -26,8 +29,11 @@ export const metadata: Metadata = {
   title: { default: "AGRODEVEC", template: "%s · AGRODEVEC" },
   description: "AGRODEVEC, agro fintech ecuatoriana: tecnología de vanguardia para el sector agrícola. Terra Link, trazabilidad del cacao de la finca al comprador europeo.",
   applicationName: "AGRODEVEC",
-  openGraph: { type: "website", locale: "es_EC", siteName: "AGRODEVEC" },
-  robots: { index: true, follow: true },
+  openGraph: { type: "website", locale: "es_EC", siteName: "AGRODEVEC", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
+  // Sin dominio definitivo (vista previa): noindex en todas las páginas.
+  robots: indexable ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } } : { index: false, follow: false },
+  formatDetection: { telephone: false, email: false, address: false },
   // Iconos oficiales de Terra Link (paquete de logo de la plataforma): pestaña, favoritos, iOS, Android y Windows.
   icons: {
     icon: [
@@ -48,10 +54,32 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+/** Datos estructurados del sitio en todas las páginas: la organización y el sitio web. */
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": ORG_ID,
+      name: site.name,
+      url: site.url,
+      logo: orgLogo,
+      description: "Agro fintech ecuatoriana: tecnología para el sector agrícola. Terra Link, trazabilidad del cacao de la finca al comprador europeo.",
+      areaServed: "EC",
+      sameAs: SOCIAL.map((s) => s.href),
+      telephone: OFFICE.phoneE164,
+      address: { "@type": "PostalAddress", streetAddress: OFFICE.street, addressLocality: OFFICE.city, addressRegion: OFFICE.region, addressCountry: OFFICE.countryCode },
+      contactPoint: { "@type": "ContactPoint", telephone: OFFICE.phoneE164, contactType: "sales", areaServed: "EC", availableLanguage: ["es"] },
+    },
+    { "@type": "WebSite", "@id": `${site.url}/#sitio`, name: site.name, url: site.url, inLanguage: "es-EC", publisher: { "@id": ORG_ID } },
+  ],
+};
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es-EC" className={inter.variable} data-scroll-behavior="smooth">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(siteJsonLd)} />
         <RouteTracker />
         <Header />
         <main id="contenido" tabIndex={-1}>

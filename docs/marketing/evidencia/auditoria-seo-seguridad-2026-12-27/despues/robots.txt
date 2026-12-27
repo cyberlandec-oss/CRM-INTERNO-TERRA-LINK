@@ -1,0 +1,8 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /confirmar
+Disallow: /preferencias
+
+Host: https://www.agrodevec.example
+Sitemap: https://www.agrodevec.example/sitemap.xml

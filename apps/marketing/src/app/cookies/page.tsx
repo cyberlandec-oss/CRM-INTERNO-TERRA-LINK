@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/marketing/LegalPage";
 import { ConsentPreferencesButton } from "@/components/marketing/ConsentBanner";
 
-export const metadata: Metadata = {
-  title: "Política de cookies",
-  description: "Qué cookies y almacenamiento local usa el sitio de AGRODEVEC y cómo cambiar sus preferencias.",
-  alternates: { canonical: "/cookies" },
-};
+export const metadata: Metadata = pageMetadata({ title: "Política de cookies", description: "Qué cookies y almacenamiento local usa el sitio de AGRODEVEC y cómo cambiar sus preferencias.", path: "/cookies" });
 
 /** Refleja el comportamiento real del sitio (src/lib/consent, src/lib/attribution, src/lib/analytics). */
 export default function CookiesPage() {

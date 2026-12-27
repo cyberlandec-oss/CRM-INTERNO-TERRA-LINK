@@ -14,6 +14,8 @@ export const capabilityPosts: BlogPost[] = [
   {
     slug: "trazabilidad-de-extremo-a-extremo",
     title: "Trazabilidad de extremo a extremo: del productor al comprador en Europa",
+    seoTitle: "Trazabilidad de extremo a extremo del cacao, hasta Europa",
+    seoDescription: "Qué eslabones deben quedar unidos, cómo funcionan los eventos críticos (CTE) y datos clave (KDE) y cómo Terra Link reconstruye la cadena del cacao.",
     description: "Qué eslabones deben quedar unidos, cómo funcionan los eventos críticos (CTE) y datos clave (KDE) y cómo Terra Link reconstruye la cadena hacia atrás y hacia adelante.",
     date: "2026-10-05",
     updated: "2026-10-18",
@@ -119,6 +121,7 @@ export const capabilityPosts: BlogPost[] = [
   {
     slug: "captura-movil-sin-conexion",
     title: "Aplicaciones web offline-first: el campo no espera a la conexión",
+    seoDescription: "Cómo trabaja el técnico de campo sin internet con Terra Link: qué se guarda en el teléfono, cómo sincroniza sin duplicar y cómo se resuelven conflictos.",
     description: "Cómo trabaja el técnico de campo con las aplicaciones web offline-first de Terra Link sin internet: qué se guarda en el teléfono, cómo sincroniza sin duplicar y cómo se resuelven los conflictos.",
     date: "2026-10-18",
     minutes: 5,
@@ -169,6 +172,7 @@ export const capabilityPosts: BlogPost[] = [
   {
     slug: "gestion-de-lotes",
     title: "Recepción, lotes y balance de masa: el origen no se pierde en la planta",
+    seoTitle: "Lotes y balance de masa del cacao: el origen no se pierde",
     description: "Recepción con peso real, procesamiento con merma, inventario, reservas y balance de masa que bloquea el doble consumo y el saldo negativo.",
     date: "2026-10-05",
     updated: "2026-10-18",
@@ -378,6 +382,7 @@ export const capabilityPosts: BlogPost[] = [
   {
     slug: "expediente-para-el-comprador-europeo",
     title: "El portal del comprador: su cliente en Europa entra a ver el lote completo",
+    seoTitle: "Portal del comprador europeo: el lote completo, en línea",
     description: "Cómo funciona el portal del comprador de Terra Link: qué ve el importador europeo, cómo se concede y revoca el acceso, el pasaporte con QR y qué no se expone.",
     date: "2026-10-18",
     minutes: 5,
@@ -429,6 +434,7 @@ export const capabilityPosts: BlogPost[] = [
   {
     slug: "roles-y-permisos-cadena-cacao",
     title: "Doce roles en la cadena del cacao: cada persona ve y hace lo que le corresponde",
+    seoTitle: "Roles y permisos en la cadena del cacao: 12 perfiles",
     description: "Los roles de Terra Link del campo a la exportación, cómo se aíslan los datos de cada organización y por qué quien aporta una mitigación no la verifica.",
     date: "2026-10-18",
     minutes: 5,
@@ -474,6 +480,7 @@ export const capabilityPosts: BlogPost[] = [
   },  {
     slug: "asistentes-de-ia-claude-chatgpt-trazabilidad",
     title: "Claude y ChatGPT conectados a Terra Link: pregunte qué le falta a cada lote",
+    seoTitle: "Claude y ChatGPT conectados a la trazabilidad del cacao",
     description: "Cómo funciona el conector MCP de solo lectura de Terra Link, qué puede responder su asistente de IA y qué controles protegen sus datos y los de sus productores.",
     date: "2026-12-19",
     minutes: 5,
@@ -522,6 +529,8 @@ export const capabilityPosts: BlogPost[] = [
   {
     slug: "doble-lectura-satelital-parcelas",
     title: "Doble lectura satelital: dos fuentes para cada parcela y una alerta cuando no coinciden",
+    seoTitle: "Doble lectura satelital de parcelas de cacao",
+    seoDescription: "Terra Link contrasta el análisis satelital del proveedor principal con uno propio sobre datos abiertos de bosque, y declara cuando la cobertura es parcial.",
     description: "Cómo Terra Link contrasta el análisis del proveedor principal con un análisis propio sobre datos abiertos de bosque, y por qué la cobertura «parcial» se dice en voz alta.",
     date: "2026-12-19",
     minutes: 5,

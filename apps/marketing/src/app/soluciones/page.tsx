@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { solutions, solutionsIndex } from "@/content/marketing/solutions";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { Icon } from "@/components/ui/Icon";
 
-export const metadata: Metadata = {
-  title: solutionsIndex.meta.title,
-  description: solutionsIndex.meta.description,
-  alternates: { canonical: "/soluciones" },
-};
+export const metadata: Metadata = pageMetadata({ title: solutionsIndex.meta.title, description: solutionsIndex.meta.description, path: "/soluciones" });
 
 /** Índice de soluciones: distribuye hacia las 4 landings de segmento. */
 export default function SolucionesPage() {

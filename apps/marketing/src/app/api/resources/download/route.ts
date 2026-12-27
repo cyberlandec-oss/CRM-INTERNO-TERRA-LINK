@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { readGuardedJson } from "@/lib/http/guard";
 import { crmConfigured, sendToCrm } from "@/lib/crm/client";
 import { clientIp, limited } from "@/lib/crm/verify";
 import { resourceFiles } from "@/content/marketing/site";
@@ -10,7 +11,9 @@ import { resourceFiles } from "@/content/marketing/site";
  */
 export async function POST(request: Request) {
   if (limited(`download:${clientIp(request)}`, 30)) return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
-  const { token, resourceId, ctaId } = (await request.json().catch(() => ({}))) as { token?: string; resourceId?: string; ctaId?: string };
+  const parsed = await readGuardedJson<{ token?: string; resourceId?: string; ctaId?: string }>(request, { maxBytes: 2000 });
+  if (!parsed.ok) return parsed.response;
+  const { token, resourceId, ctaId } = parsed.body;
   const file = typeof resourceId === "string" ? resourceFiles[resourceId] : undefined;
   if (!file) return NextResponse.json({ ok: false, error: "unknown_resource" }, { status: 404 });
   let recorded = false;

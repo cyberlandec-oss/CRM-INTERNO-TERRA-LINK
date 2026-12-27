@@ -13,6 +13,7 @@ export const novedadesPosts: BlogPost[] = [
   {
     slug: "como-solicitar-demo-terra-link",
     title: "Cómo solicitar su demo de Terra Link: los pasos y qué revisamos",
+    seoDescription: "Cómo pedir la prueba de 5 días o la demostración guiada de Terra Link: el diagnóstico, la confirmación del correo y qué revisamos para aprobarla.",
     description: "Guía paso a paso para pedir la prueba de 5 días o la demostración guiada de Terra Link: el diagnóstico, la confirmación del correo, cómo evaluamos la solicitud y qué hacer para que se apruebe.",
     date: "2026-12-27",
     minutes: 7,
@@ -94,6 +95,8 @@ export const novedadesPosts: BlogPost[] = [
   {
     slug: "terra-link-plataforma-pionera-ecuador-latam",
     title: "Terra Link: trazabilidad del cacao de nueva generación, hecha en Ecuador para Latinoamérica",
+    seoTitle: "Terra Link: trazabilidad del cacao hecha en Ecuador",
+    seoDescription: "Las tecnologías que distinguen a Terra Link: offline-first, asistentes de IA, doble lectura satelital, origen con consentimiento y expediente inmutable.",
     description: "Las tecnologías que distinguen a Terra Link: aplicaciones offline-first, asistentes de IA conectados, doble lectura satelital, origen con consentimiento entre organizaciones, evidencia protegida y expediente inmutable.",
     date: "2026-12-27",
     minutes: 6,
@@ -151,6 +154,7 @@ export const novedadesPosts: BlogPost[] = [
   {
     slug: "importar-parcelas-kml-shapefile-excel",
     title: "Importe sus parcelas desde KML, Shapefile, GeoPackage, GeoJSON o Excel",
+    seoTitle: "Importar parcelas desde KML, Shapefile, GeoJSON o Excel",
     description: "Cómo Terra Link lee los archivos de coordenadas que ya tiene su equipo, revisa cada geometría antes de guardarla y explica los errores fila por fila.",
     date: "2026-12-27",
     minutes: 5,
@@ -197,6 +201,7 @@ export const novedadesPosts: BlogPost[] = [
   {
     slug: "traspasos-de-lotes-entre-organizaciones",
     title: "Traspasos de lotes entre organizaciones: el origen solo viaja con consentimiento",
+    seoTitle: "Traspasos de lotes de cacao entre organizaciones",
     description: "Cómo una cooperativa entrega un lote a una exportadora en Terra Link, por qué el origen no se hereda automáticamente y qué controles hay antes de la salida.",
     date: "2026-12-27",
     minutes: 5,
@@ -237,6 +242,8 @@ export const novedadesPosts: BlogPost[] = [
   {
     slug: "documentos-de-exportacion-y-lista-de-verificacion",
     title: "Documentos de exportación y de la organización, con lista de verificación",
+    seoTitle: "Documentos de exportación de cacao con lista de verificación",
+    seoDescription: "Factura, certificados, RUC y permisos ordenados por embarque, revisados por una segunda persona y compartidos con el comprador solo si usted decide.",
     description: "Factura, certificados, RUC, registros y permisos ordenados por embarque y por organización, revisados por una segunda persona y compartidos con el comprador solo si usted lo decide.",
     date: "2026-12-27",
     minutes: 5,
@@ -270,6 +277,8 @@ export const novedadesPosts: BlogPost[] = [
   {
     slug: "seguridad-de-datos-y-evidencia",
     title: "Seguridad en Terra Link: sus datos aislados, su evidencia protegida",
+    seoTitle: "Seguridad en Terra Link: datos aislados, evidencia protegida",
+    seoDescription: "Aislamiento por organización, antimalware, separación de funciones, auditoría inmutable y accesos que vencen: así protege Terra Link su información.",
     description: "Aislamiento por organización, escáner antimalware, analizadores sin red, separación de funciones, auditoría inmutable y accesos que vencen: cómo Terra Link protege la información de su cadena.",
     date: "2026-12-27",
     minutes: 5,

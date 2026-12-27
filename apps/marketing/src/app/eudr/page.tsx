@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { InfoPageView } from "@/components/marketing/InfoPageView";
 import { infoPages } from "@/content/marketing/pages";
 import { site } from "@/content/marketing/site";
 
 const page = infoPages.eudr;
 
-export const metadata: Metadata = {
-  title: page.meta.title,
-  description: page.meta.description,
-  alternates: { canonical: page.path },
-  openGraph: { title: page.meta.title, description: page.meta.description, url: page.path },
-};
+export const metadata: Metadata = pageMetadata({ title: page.meta.title, description: page.meta.description, path: page.path });
 
 export default function Page() {
   const jsonLd = {

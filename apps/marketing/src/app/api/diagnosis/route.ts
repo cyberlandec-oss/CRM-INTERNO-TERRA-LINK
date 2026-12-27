@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { clientIp, readGuardedJson, smallRecord } from "@/lib/http/guard";
 import { DEMO_TERMS_VERSION } from "@/lib/legal/demo-terms";
 import { readVisitorId } from "@/lib/visitor/server";
 import { isFreeEmail, SEGMENT_BY_COMPANY_TYPE, validateLead, type LeadInput } from "@/lib/leads/validation";
@@ -30,15 +31,12 @@ function rateLimited(key: string): boolean {
 
 export async function POST(request: Request) {
   const requestId = crypto.randomUUID();
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+  const ip = clientIp(request);
   if (rateLimited(ip)) return NextResponse.json({ ok: false, error: "rate_limited", requestId }, { status: 429 });
 
-  let body: { contact?: Partial<LeadInput>; answers?: unknown; attribution?: unknown };
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ ok: false, error: "invalid_json", requestId }, { status: 400 });
-  }
+  const parsed = await readGuardedJson<{ contact?: Partial<LeadInput>; answers?: unknown; attribution?: unknown }>(request);
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.body;
 
   const contact = { ...(body.contact ?? {}), type: "diagnosis" as const };
   if (typeof contact.website === "string" && contact.website.length > 0) return NextResponse.json({ ok: true, requestId }, { status: 202 });
@@ -69,7 +67,7 @@ export async function POST(request: Request) {
     consentAt: new Date().toISOString(),
     privacyPolicyVersion: PRIVACY_POLICY_VERSION,
     marketingOptIn: contact.marketingOptIn === true,
-    attribution: body.attribution ?? null,
+    attribution: smallRecord(body.attribution),
     // MKT-16: versión de las condiciones de la demo aceptadas (solo la vigente).
     demoTermsVersion: (contact as { demoTerms?: unknown }).demoTerms === DEMO_TERMS_VERSION ? DEMO_TERMS_VERSION : undefined,
   };

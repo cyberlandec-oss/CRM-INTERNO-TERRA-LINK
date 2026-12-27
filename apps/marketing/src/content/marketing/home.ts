@@ -9,9 +9,9 @@ import type { HomeContent } from "@/lib/marketing/types";
 
 export const home: HomeContent = {
   meta: {
-    title: "Terra Link · Trazabilidad, riesgo y debida diligencia del cacao, de la finca a Europa · AGRODEVEC",
+    title: "Terra Link: trazabilidad del cacao y EUDR",
     description:
-      "Productores, parcelas georreferenciadas, entregas, lotes, balance de masa, evidencia, riesgo y expedientes de debida diligencia en aplicaciones web offline-first, hechas en Ecuador para la cadena del cacao.",
+      "Trazabilidad del cacao de la finca a Europa: productores, parcelas georreferenciadas, lotes, evidencia, riesgo y debida diligencia EUDR. Hecho en Ecuador.",
     ogTitle: "Cada grano con su historia. Cada lote, listo para su comprador en Europa",
     ogDescription: "AGRODEVEC, agro fintech ecuatoriana, presenta Terra Link: trazabilidad, riesgo y debida diligencia del cacao, de la finca al comprador europeo.",
   },

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE, ORG_ID, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { publishedPosts } from "@/content/marketing/blog";
@@ -19,13 +20,7 @@ export async function generateMetadata(props: PageProps<"/blog/[slug]">): Promis
   const post = getPost(slug);
   if (!post) return {};
   const url = `/blog/${post.slug}`;
-  return {
-    title: { absolute: `${post.title} · AGRODEVEC` },
-    description: post.description,
-    keywords: post.keywords,
-    alternates: { canonical: url },
-    openGraph: { type: "article", title: post.title, description: post.description, url, publishedTime: post.date },
-  };
+  return pageMetadata({ title: post.seoTitle ?? post.title, description: post.seoDescription ?? post.description, path: url, type: "article", ogTitle: post.title, ogDescription: post.seoDescription ?? post.description, publishedTime: post.date, keywords: post.keywords });
 }
 
 export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
@@ -38,7 +33,7 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "BlogPosting", headline: post.title, description: post.description, datePublished: post.date, dateModified: post.updated ?? post.date,
-        mainEntityOfPage: url, inLanguage: "es", keywords: post.keywords.join(", "), author: { "@type": "Organization", name: site.name }, publisher: { "@type": "Organization", name: site.name } },
+        mainEntityOfPage: url, inLanguage: "es", keywords: post.keywords.join(", "), image: [`${site.url}${OG_IMAGE.url}`], author: { "@type": "Organization", name: site.name, url: site.url }, publisher: { "@id": ORG_ID } },
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Inicio", item: site.url },
         { "@type": "ListItem", position: 2, name: "Blog", item: `${site.url}/blog` },

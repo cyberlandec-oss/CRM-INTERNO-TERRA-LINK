@@ -42,8 +42,8 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
     path: "/plataforma",
     label: "Plataforma",
     meta: {
-      title: "Plataforma Terra Link: trazabilidad del cacao de nueva generación, de la parcela al embarque",
-      description: "Aplicaciones web offline-first, asistentes de IA conectados, doble lectura satelital, origen con consentimiento, parcelas georreferenciadas, lotes con balance de masa, evidencia protegida, riesgo explicable, expediente de debida diligencia y portal del comprador europeo.",
+      title: "Plataforma Terra Link: trazabilidad del cacao",
+      description: "Aplicaciones offline-first, asistentes de IA, doble lectura satelital, parcelas georreferenciadas, balance de masa, evidencia y debida diligencia EUDR.",
     },
     hero: {
       eyebrow: "Plataforma Terra Link",
@@ -192,7 +192,7 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
     path: "/eudr",
     label: "EUDR",
     meta: {
-      title: "EUDR y cacao: qué pide el reglamento europeo y cómo prepararse desde Ecuador",
+      title: "EUDR y cacao: qué pide y cómo prepararse en Ecuador",
       description: "Fechas vigentes (30-12-2026 y 30-06-2027), geolocalización, evidencia, riesgo y debida diligencia explicados para exportadores y cooperativas de cacao.",
     },
     hero: {
@@ -306,8 +306,8 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
     path: "/integraciones",
     label: "Integraciones",
     meta: {
-      title: "Integraciones de Terra Link: API REST, asistentes de IA, satélite y exportación",
-      description: "API REST v1 documentada en OpenAPI, asistentes de IA conectados por MCP en solo lectura, doble lectura satelital, exportación en PDF, JSON y GeoJSON y registro de auditoría.",
+      title: "Integraciones de Terra Link: API, IA y satélite",
+      description: "API REST v1 documentada en OpenAPI, asistentes de IA por MCP en solo lectura, doble lectura satelital, exportación PDF, JSON y GeoJSON y auditoría.",
     },
     hero: {
       eyebrow: "Integraciones",
@@ -417,8 +417,8 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
     path: "/nosotros",
     label: "Nosotros",
     meta: {
-      title: "Nosotros: AGRODEVEC, agro fintech ecuatoriana de tecnología para el campo",
-      description: "AGRODEVEC es una agro fintech ecuatoriana que desarrolla tecnología de vanguardia para el sector agrícola. Su plataforma Terra Link lleva la trazabilidad del cacao de la finca al comprador europeo.",
+      title: "Nosotros: agro fintech ecuatoriana para el campo",
+      description: "AGRODEVEC es una agro fintech ecuatoriana de tecnología para el sector agrícola. Su plataforma Terra Link lleva la trazabilidad del cacao hasta Europa.",
     },
     hero: {
       eyebrow: "Nosotros",

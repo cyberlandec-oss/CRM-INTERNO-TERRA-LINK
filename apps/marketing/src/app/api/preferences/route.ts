@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { clientIp, readGuardedJson } from "@/lib/http/guard";
+import { limited } from "@/lib/crm/verify";
 import { crmConfigured, sendToCrm } from "@/lib/crm/client";
 
 /**
@@ -12,8 +14,10 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function POST(request: Request) {
   const requestId = crypto.randomUUID();
-  let body: { email?: unknown; choice?: unknown; website?: unknown };
-  try { body = await request.json(); } catch { return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 }); }
+  if (limited(`prefs:${clientIp(request)}`, 10)) return NextResponse.json({ ok: false, error: "rate_limited", requestId }, { status: 429 });
+  const parsed = await readGuardedJson<{ email?: unknown; choice?: unknown; website?: unknown }>(request, { maxBytes: 2000 });
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.body;
   if (typeof body.website === "string" && body.website) return NextResponse.json({ ok: true, requestId }, { status: 202 });
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const choice = CHOICES.find((c) => c === body.choice);

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Fragment } from "react";
 import Link from "next/link";
 import { CtaLink } from "@/components/ui/CtaLink";
@@ -10,13 +11,7 @@ import {
   type Availability, type Cell,
 } from "@/content/marketing/pricing";
 
-export const metadata: Metadata = {
-  title: "Precios de Terra Link",
-  description: "Planes de Terra Link desde $299 al mes según productores, parcelas y usuarios. Piloto EUDR, servicios de implementación y comparación con otras soluciones.",
-  alternates: { canonical: "/precios" },
-  // Borrador: no se indexa hasta su aprobación.
-  robots: PRICING_DRAFT ? { index: false, follow: false } : undefined,
-};
+export const metadata: Metadata = pageMetadata({ title: "Precios de Terra Link", description: "Planes de Terra Link desde $299 al mes según productores, parcelas y usuarios. Piloto EUDR, servicios de implementación y comparación con otras soluciones.", path: "/precios", noindex: PRICING_DRAFT });
 
 const STATUS_LABEL: Record<Availability, string> = { hoy: "Disponible hoy", proximamente: "Próximamente", proyecto: "Por proyecto" };
 

@@ -38,4 +38,4 @@ export function limited(key: string, max: number, windowMs = 10 * 60_000): boole
   return recent.length > max;
 }
 
-export const clientIp = (request: Request) => request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+export { clientIp } from "@/lib/http/guard";

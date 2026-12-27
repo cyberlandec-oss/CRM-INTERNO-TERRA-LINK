@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { clientIp, readGuardedJson } from "@/lib/http/guard";
+import { limited } from "@/lib/crm/verify";
 import { CRM_COOKIE, crmConfigured, LEGACY_CRM_COOKIE, sendToCrm } from "@/lib/crm/client";
 import { LEGACY_VID_COOKIE, readVisitorId, VID_COOKIE } from "@/lib/visitor/server";
 
@@ -10,12 +12,10 @@ import { LEGACY_VID_COOKIE, readVisitorId, VID_COOKIE } from "@/lib/visitor/serv
 const DECISIONS = new Set(["todas", "rechazo", "personalizado", "revocado"]);
 
 export async function POST(request: Request) {
-  let body: { analytics?: boolean; decision?: string };
-  try {
-    body = JSON.parse(await request.text());
-  } catch {
-    return new NextResponse(null, { status: 400 });
-  }
+  if (limited(`consent:${clientIp(request)}`, 30)) return new NextResponse(null, { status: 429 });
+  const parsed = await readGuardedJson<{ analytics?: boolean; decision?: string }>(request, { maxBytes: 1000 });
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.body;
   const res = new NextResponse(null, { status: 204 });
   if (crmConfigured() && DECISIONS.has(String(body.decision))) {
     await sendToCrm("/api/ingest/consent", { decision: body.decision }).catch(() => null);

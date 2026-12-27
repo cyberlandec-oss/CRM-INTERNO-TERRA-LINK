@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { publishedPosts } from "@/content/marketing/blog";
 import { site } from "@/content/marketing/site";
 
-export const metadata: Metadata = {
-  title: "Blog: EUDR y trazabilidad del cacao",
-  description: "Artículos prácticos sobre el EUDR, la geolocalización de parcelas, la debida diligencia y la trazabilidad del cacao en Ecuador.",
-  alternates: { canonical: "/blog" },
-};
+export const metadata: Metadata = pageMetadata({ title: "Blog: EUDR y trazabilidad del cacao", description: "Artículos prácticos sobre el EUDR, la geolocalización de parcelas, la debida diligencia y la trazabilidad del cacao en Ecuador.", path: "/blog" });
 
 const fmt = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("es-EC", { day: "numeric", month: "long", year: "numeric" });
 

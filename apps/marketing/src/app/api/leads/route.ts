@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { clientIp, readGuardedJson, smallRecord } from "@/lib/http/guard";
 import { analyticsAllowed, readVisitorId } from "@/lib/visitor/server";
 import { isFreeEmail, SEGMENT_BY_COMPANY_TYPE, validateLead, type LeadInput, type LeadType } from "@/lib/leads/validation";
 import { resourcePages } from "@/content/marketing/site";
@@ -54,18 +55,15 @@ async function deliverLead(lead: Record<string, unknown>): Promise<string | null
 
 export async function POST(request: Request) {
   const requestId = crypto.randomUUID();
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+  const ip = clientIp(request);
 
   if (rateLimited(ip)) {
     return NextResponse.json({ ok: false, error: "rate_limited", requestId }, { status: 429 });
   }
 
-  let body: Partial<LeadInput>;
-  try {
-    body = (await request.json()) as Partial<LeadInput>;
-  } catch {
-    return NextResponse.json({ ok: false, error: "invalid_json", requestId }, { status: 400 });
-  }
+  const parsed = await readGuardedJson<Partial<LeadInput>>(request);
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.body;
 
   // Honeypot: respuesta neutra, sin persistir
   if (typeof body.website === "string" && body.website.length > 0) {
@@ -111,7 +109,7 @@ export async function POST(request: Request) {
     privacyPolicyVersion: PRIVACY_POLICY_VERSION,
     marketingOptIn: body.marketingOptIn === true,
     lead_source: "inbound",
-    attribution: body.attribution ?? null,
+    attribution: smallRecord(body.attribution),
   };
 
   // Demo, contacto y recursos: confirmar el correo antes de ingresar al CRM (solo correos que existen y funcionan;

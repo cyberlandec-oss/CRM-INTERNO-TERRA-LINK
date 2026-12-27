@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { DiagnosisWizard } from "@/components/marketing/diagnosis/DiagnosisWizard";
 
-export const metadata: Metadata = {
-  title: "Evaluar mi trazabilidad",
-  description: "Diagnóstico gratuito de 20 preguntas para conocer el estado de la trazabilidad de su operación de cacao, con recomendaciones por bloque.",
-  alternates: { canonical: "/diagnostico" },
-};
+export const metadata: Metadata = pageMetadata({ title: "Diagnóstico gratuito de trazabilidad del cacao", description: "Diagnóstico gratuito de 20 preguntas para conocer el estado de la trazabilidad de su operación de cacao, con recomendaciones por bloque.", path: "/diagnostico" });
 
 /** WF-03 — Diagnóstico de trazabilidad (MKT-05). */
 export default async function DiagnosticoPage({ searchParams }: PageProps<"/diagnostico">) {

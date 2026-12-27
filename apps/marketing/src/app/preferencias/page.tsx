@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PreferencesForm } from "./PreferencesForm";
 
-export const metadata: Metadata = {
-  title: "Preferencias de correo",
-  description: "Elija qué correos quiere recibir de AGRODEVEC o dese de baja.",
-  robots: { index: false, follow: false },
-  alternates: { canonical: "/preferencias" },
-};
+export const metadata: Metadata = pageMetadata({ title: "Preferencias de correo", description: "Elija qué correos quiere recibir de AGRODEVEC o dese de baja.", path: "/preferencias", noindex: true });
 
 export default function PreferenciasPage() {
   return (

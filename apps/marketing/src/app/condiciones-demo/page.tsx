@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { LegalPage } from "@/components/marketing/LegalPage";
 import { DEMO_TERMS_VERSION } from "@/lib/legal/demo-terms";
 
-export const metadata: Metadata = {
-  title: "Condiciones de la demo de Terra Link",
-  description: "Qué incluye la demo de autoservicio de Terra Link (3 a 5 días), qué datos usa, qué no incluye y cuándo se cierra.",
-  alternates: { canonical: "/condiciones-demo" },
-};
+export const metadata: Metadata = pageMetadata({ title: "Condiciones de la demo de Terra Link", description: "Qué incluye la demo de autoservicio de Terra Link (3 a 5 días), qué datos usa, qué no incluye y cuándo se cierra.", path: "/condiciones-demo" });
 
 /**
  * Condiciones de la demo de autoservicio (MKT-16 §11, decisión 8). Borrador propio pendiente de revisión legal.

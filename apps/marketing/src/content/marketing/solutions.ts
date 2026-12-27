@@ -39,7 +39,7 @@ export const solutions: Record<PublishedSolutionId, SolutionPage> = {
     label: "Acopiadores, cooperativas y asociaciones",
     navLabel: "Acopio y cooperativas",
     meta: {
-      title: "Trazabilidad para acopiadores, cooperativas y asociaciones de cacao",
+      title: "Trazabilidad para cooperativas y acopiadores de cacao",
       description: "Centralice productores, parcelas georreferenciadas y entregas, y conforme lotes que conservan la relación con su origen.",
     },
     hero: {
@@ -124,7 +124,7 @@ export const solutions: Record<PublishedSolutionId, SolutionPage> = {
     label: "Compradores internacionales",
     navLabel: "Compradores",
     meta: {
-      title: "Origen, riesgo y evidencia del cacao para compradores europeos",
+      title: "Origen y riesgo del cacao para compradores europeos",
       description: "Reciba de sus proveedores expedientes estructurados por lote con productores, parcelas georreferenciadas, riesgo y evidencia.",
     },
     hero: {

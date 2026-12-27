@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { LeadForm } from "@/components/marketing/LeadForm";
 import { CtaLink } from "@/components/ui/CtaLink";
 
-export const metadata: Metadata = {
-  title: "Solicitar una demostración",
-  description: "Vea cómo Terra Link conecta productores, parcelas, entregas, lotes y evidencia en su operación.",
-  alternates: { canonical: "/demo" },
-};
+export const metadata: Metadata = pageMetadata({ title: "Solicitar una demostración de Terra Link", description: "Vea cómo Terra Link conecta productores, parcelas, entregas, lotes y evidencia en su operación de cacao. Demo guiada o prueba de 5 días.", path: "/demo" });
 
 export default function DemoPage() {
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { solutions } from "@/content/marketing/solutions";
 import { site } from "@/content/marketing/site";
@@ -21,12 +22,7 @@ export async function generateMetadata(props: PageProps<"/soluciones/[segmento]"
   const page = getPage(segmento);
   if (!page) return {};
   const url = `/soluciones/${page.id}`;
-  return {
-    title: { absolute: `${page.meta.title} · AGRODEVEC` },
-    description: page.meta.description,
-    alternates: { canonical: url },
-    openGraph: { title: page.meta.title, description: page.meta.description, url },
-  };
+  return pageMetadata({ title: page.meta.title, description: page.meta.description, path: url });
 }
 
 export default async function Page(props: PageProps<"/soluciones/[segmento]">) {

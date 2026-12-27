@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { resources } from "@/content/marketing/resources";
@@ -15,12 +16,7 @@ export async function generateMetadata(props: PageProps<"/recursos/[recurso]">):
   const { recurso } = await props.params;
   const page = resources[recurso];
   if (!page) return {};
-  return {
-    title: { absolute: `${page.meta.title} · AGRODEVEC` },
-    description: page.meta.description,
-    alternates: { canonical: `/recursos/${page.id}` },
-    openGraph: { title: page.meta.title, description: page.meta.description, url: `/recursos/${page.id}` },
-  };
+  return pageMetadata({ title: page.meta.title, description: page.meta.description, path: `/recursos/${page.id}` });
 }
 
 /** Landing de recurso (WF-01): valor del recurso + formulario de 8 campos → descarga + WhatsApp. */

@@ -23,7 +23,7 @@ type Context = { segmentId?: string; resourceId?: string; ctaId?: string; firstN
 export function whatsappMessage(intent: WhatsAppIntent, { segmentId, resourceId, ctaId, firstName, company }: Context = {}): string {
   const segment = segmentId ? segmentPages[segmentId as SegmentId] : undefined;
   const lines: string[] = [];
-  if (firstName) lines.push(`Hola, soy ${firstName}${company ? ` de ${company}` : ""}. Acabo de completar el formulario en agtech.ec.`);
+  if (firstName) lines.push(`Hola, soy ${firstName}${company ? ` de ${company}` : ""}. Acabo de completar el formulario en el sitio de Terra Link.`);
   switch (intent) {
     case "demo":
       lines.push("Hola, quiero solicitar una demostración de Terra Link.");

@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { LegalPage } from "@/components/marketing/LegalPage";
 import { OFFICE } from "@/lib/contact/office";
 import { PRIVACY_POLICY_VERSION } from "@/lib/legal/privacy";
 
-export const metadata: Metadata = {
-  title: "Política de privacidad",
-  description:
-    "Cómo AGRODEVEC trata los datos personales que recoge en su sitio web y en sus formularios, conforme a la Ley Orgánica de Protección de Datos Personales del Ecuador (LOPDP).",
-  alternates: { canonical: "/privacidad" },
-};
+export const metadata: Metadata = pageMetadata({ title: "Política de privacidad", description: "Cómo AGRODEVEC trata los datos personales de su sitio web y formularios, conforme a la Ley Orgánica de Protección de Datos Personales (LOPDP).", path: "/privacidad" });
 
 const SECTIONS = [
   ["resumen", "Resumen"],

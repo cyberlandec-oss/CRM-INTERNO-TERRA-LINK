@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE, ORG_ID, pageMetadata } from "@/lib/seo";
 import { home } from "@/content/marketing/home";
 import { site } from "@/content/marketing/site";
 import { Hero } from "@/components/marketing/Hero";
@@ -18,37 +19,24 @@ import { Differentiators } from "@/components/marketing/Differentiators";
 import { FinalCta } from "@/components/marketing/FinalCta";
 import { BlogSection } from "@/components/marketing/BlogSection";
 import { PageViewEvent } from "@/components/marketing/PageTracker";
-import { SOCIAL } from "@/lib/contact/social";
-import { OFFICE } from "@/lib/contact/office";
 
-export const metadata: Metadata = {
-  title: { absolute: home.meta.title },
-  description: home.meta.description,
-  alternates: { canonical: "/" },
-  openGraph: { title: home.meta.ogTitle, description: home.meta.ogDescription, url: "/" },
-  twitter: { card: "summary_large_image", title: home.meta.ogTitle, description: home.meta.ogDescription },
-};
+export const metadata: Metadata = pageMetadata({ title: home.meta.title, description: home.meta.description, path: "/", ogTitle: home.meta.ogTitle, ogDescription: home.meta.ogDescription });
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      name: site.name,
-      url: site.url,
-      areaServed: "EC",
-      sameAs: SOCIAL.map((s) => s.href),
-      telephone: OFFICE.phoneE164,
-      address: { "@type": "PostalAddress", streetAddress: OFFICE.street, addressLocality: OFFICE.city, addressRegion: OFFICE.region, addressCountry: OFFICE.countryCode },
-      contactPoint: { "@type": "ContactPoint", telephone: OFFICE.phoneE164, contactType: "sales", areaServed: "EC", availableLanguage: ["es"] },
-    },
     {
       "@type": "SoftwareApplication",
       name: site.platformName,
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       description: home.meta.description,
-      publisher: { "@type": "Organization", name: site.name },
+      url: site.url,
+      image: `${site.url}${OG_IMAGE.url}`,
+      inLanguage: "es",
+      // Precio desde el plan Inicial publicado en /precios (USD por mes).
+      offers: { "@type": "Offer", price: "299", priceCurrency: "USD", url: `${site.url}/precios` },
+      publisher: { "@id": ORG_ID },
     },
   ],
 };

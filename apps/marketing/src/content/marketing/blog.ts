@@ -14,6 +14,10 @@ export type BlogPost = {
   slug: string;
   title: string;
   description: string;
+  /** Título para Google (≤ 60 caracteres) cuando el del artículo es más largo. Borrador SEO 27-12-2026, pendiente de revisión. */
+  seoTitle?: string;
+  /** Descripción para Google (≤ 160 caracteres) cuando la del artículo es más larga. */
+  seoDescription?: string;
   date: string; // ISO, fecha de publicación
   promoDate?: string; // fecha de difusión en el calendario MKT-10
   draft?: boolean; // no se publica hasta quitar la marca
@@ -33,6 +37,7 @@ const guidePosts: BlogPost[] = [
   {
     slug: "eudr-fechas-vigentes",
     title: "EUDR: fechas vigentes 30/12/2026 y 30/06/2027, explicadas",
+    seoDescription: "Qué fechas del reglamento europeo de deforestación valen hoy, qué cambió en 2025 y 2026 y qué debe tener listo un exportador de cacao en Ecuador.",
     description: "Qué fechas del reglamento europeo de productos libres de deforestación valen hoy, qué cambió en 2025 y 2026, y qué debe tener listo un exportador de cacao en Ecuador.",
     date: "2026-10-05",
     promoDate: "2026-10-19",
@@ -166,6 +171,7 @@ const guidePosts: BlogPost[] = [
   {
     slug: "declaracion-diligencia-debida-datos-comprador",
     title: "Declaración de diligencia debida: qué datos necesita su comprador europeo",
+    seoTitle: "Diligencia debida EUDR: qué datos pide su comprador europeo",
     description: "Quién presenta la declaración de diligencia debida del EUDR, qué información le pedirá al exportador ecuatoriano y cuánto tiempo debe conservarse.",
     date: "2026-10-05",
     promoDate: "2026-11-16",
@@ -232,6 +238,8 @@ const guidePosts: BlogPost[] = [
   {
     slug: "sistema-guia-agrocalidad-eudr",
     title: "Sistema GUIA de Agrocalidad y EUDR: qué cubre y qué falta al exportador",
+    seoTitle: "Sistema GUIA de Agrocalidad y EUDR: qué cubre y qué falta",
+    seoDescription: "La campaña «Mi finca, mi huella» registra fincas en el sistema GUIA. Qué aporta para el EUDR y qué sigue dependiendo del exportador y la cooperativa.",
     description: "La campaña «Mi finca, mi huella» registra productores y fincas en el sistema GUIA. Qué aporta para el EUDR y qué información sigue dependiendo del exportador y la cooperativa.",
     date: "2026-10-05",
     promoDate: "2026-11-30",
@@ -294,6 +302,7 @@ const guidePosts: BlogPost[] = [
   {
     slug: "cacao-libre-de-deforestacion-ecuador",
     title: "Cacao libre de deforestación en Ecuador: qué significa para el exportador",
+    seoTitle: "Cacao libre de deforestación en Ecuador: guía al exportador",
     description: "La fecha de corte del 31 de diciembre de 2020, la evidencia de no deforestación, el riesgo estándar de Ecuador y por qué no existe un certificado EUDR oficial.",
     date: "2026-10-05",
     promoDate: "2026-12-14",

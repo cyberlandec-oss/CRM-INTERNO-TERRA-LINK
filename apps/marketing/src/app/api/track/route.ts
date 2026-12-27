@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { clientIp, readGuardedJson, smallRecord } from "@/lib/http/guard";
 import { CRM_COOKIE, crmConfigured, crmCookieOptions, LEGACY_CRM_COOKIE, sendToCrm } from "@/lib/crm/client";
 import { gpcOn, LEGACY_VID_COOKIE, readCookie, readVisitorId, VID_COOKIE, vidCookieOptions } from "@/lib/visitor/server";
 
@@ -19,16 +20,11 @@ function limited(ip: string) {
 }
 
 export async function POST(request: Request) {
+  const parsed = await readGuardedJson(request, { maxBytes: 4000 });
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.body;
   if (gpcOn(request) || !crmConfigured()) return new NextResponse(null, { status: 204 });
-  if (limited(request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local")) return new NextResponse(null, { status: 429 });
-  let body: Record<string, unknown>;
-  try {
-    const raw = await request.text();
-    if (raw.length > 4000) return new NextResponse(null, { status: 413 });
-    body = JSON.parse(raw);
-  } catch {
-    return new NextResponse(null, { status: 400 });
-  }
+  if (limited(clientIp(request))) return new NextResponse(null, { status: 429 });
   if (body.consent !== true || !TYPES.has(String(body.type))) return new NextResponse(null, { status: 204 });
 
   let visitorId = readVisitorId(request);
@@ -44,7 +40,7 @@ export async function POST(request: Request) {
     path: s(body.path, 300) ?? "/",
     title: s(body.title, 160),
     referrer: s(body.referrer, 300),
-    utms: typeof body.utms === "object" && body.utms ? body.utms : undefined,
+    utms: smallRecord(body.utms, 10, 150) ?? undefined,
     seconds: typeof body.seconds === "number" ? body.seconds : undefined,
     scroll: typeof body.scroll === "number" ? body.scroll : undefined,
     device: s(body.device, 20),

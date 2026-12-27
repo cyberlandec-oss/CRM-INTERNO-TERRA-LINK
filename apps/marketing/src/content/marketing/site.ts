@@ -3,7 +3,9 @@ import type { SegmentId } from "@/lib/marketing/types";
 
 export const site = {
   name: "AGRODEVEC",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://agtech.ec",
+  // Dominio definitivo en NEXT_PUBLIC_SITE_URL (https). Sin él, el sitio se publica como vista previa sin indexar
+  // (robots.txt bloquea todo y cada página lleva noindex), para que Google no registre una dirección equivocada.
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3001").replace(/\/$/, ""),
   platformName: "Terra Link",
 
   nav: [

@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LeadForm } from "@/components/marketing/LeadForm";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { WHATSAPP, whatsappHref } from "@/lib/contact/whatsapp";
 import { OFFICE } from "@/lib/contact/office";
 
-export const metadata: Metadata = {
-  title: "Contacto",
-  description: "Hable con el equipo de AGRODEVEC. Oficina en Av. de los Shyris N35-174 y Suecia, Quito. Teléfono +593 2 515 5524.",
-  alternates: { canonical: "/contacto" },
-};
+export const metadata: Metadata = pageMetadata({ title: "Contacto con el equipo de Terra Link", description: "Hable con el equipo de AGRODEVEC. Oficina en Av. de los Shyris N35-174 y Suecia, Quito. Teléfono +593 2 515 5524.", path: "/contacto" });
 
 export default function ContactoPage() {
   return (
