@@ -6,6 +6,7 @@ import { computeDiagnosis, RECOMMENDATIONS, validateAnswers } from "@/lib/diagno
 import { COMPANY_TYPES, MARKETS, RESOURCES, SEGMENT_BY_COMPANY_TYPE, TRACEABILITY_STATUS } from "@/lib/options";
 import { getSetting } from "@/lib/settings";
 import { associateAccount } from "./accounts";
+import { cleanTouch } from "./touch";
 import { recordEvent } from "./events";
 import { createHandoff } from "./handoff";
 import { afterChange } from "./lifecycle";
@@ -40,6 +41,8 @@ export type LeadPayload = {
   receivedAt?: string;
   /** Versión de las condiciones de la demo aceptadas en el sitio (MKT-16). */
   demoTermsVersion?: string;
+  /** Formulario enviado desde una landing de campaña (apps/landings): el enlace de confirmación vuelve a la landing. */
+  origin?: "landing";
   /** Solo lo pone el CRM al confirmar el correo (verification.ts): el correo ya está verificado al ingresar. */
   emailVerified?: boolean;
 };
@@ -66,15 +69,6 @@ export function validateLeadPayload(p: Partial<LeadPayload>): Record<string, str
   if (!["demo", "diagnosis", "resource", "contact"].includes(String(p.type))) e.type = "inválido";
   if (p.type === "resource" && !(p.resourceId && RESOURCES[p.resourceId])) e.resourceId = "inválido";
   return e;
-}
-
-function cleanTouch(t: unknown): Touch | null {
-  if (!t || typeof t !== "object") return null;
-  const o = t as Record<string, unknown>;
-  const utms: Record<string, string> = {};
-  const raw = (o.utms ?? {}) as Record<string, unknown>;
-  for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content"]) if (typeof raw[k] === "string") utms[k] = (raw[k] as string).slice(0, 120).toLowerCase();
-  return { utms, page: str(o.page, 300) || undefined, section: str(o.section, 80) || undefined, cta_id: str(o.cta_id, 120) || undefined, at: str(o.at, 40) || undefined };
 }
 
 /** WF-01: validar → deduplicar por email → contacto → cuenta → ICP → scoring inicial → segmentación → routing. */

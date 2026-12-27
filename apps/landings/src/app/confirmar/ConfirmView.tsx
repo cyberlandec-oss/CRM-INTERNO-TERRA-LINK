@@ -1,0 +1,62 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+
+type Ok = { ok: true; firstName: string; alreadyConfirmed: boolean; recurso: { titulo: string; href: string; detalle: string } | null };
+type St = { k: "loading" } | { k: "ok"; d: Ok } | { k: "error"; msg: string };
+
+const MSG: Record<string, string> = {
+  expired: "El enlace venció. Vuelva a llenar el formulario del anuncio y le enviaremos uno nuevo.",
+  invalid: "Este enlace no es válido o ya no se puede usar. Revise que lo haya copiado completo.",
+  rate_limited: "Demasiados intentos. Espere unos minutos.",
+};
+
+/** Confirma el correo (POST con el token) y entrega el recurso en la misma página. */
+export function ConfirmView({ site }: { site: string }) {
+  const token = useSearchParams().get("t") ?? "";
+  const [st, setSt] = useState<St>({ k: "loading" });
+  const sent = useRef(false);
+
+  useEffect(() => {
+    if (sent.current) return;
+    sent.current = true;
+    if (!token) return setSt({ k: "error", msg: MSG.invalid });
+    fetch("/api/confirmar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token }) })
+      .then(async (r) => {
+        const b = (await r.json().catch(() => ({}))) as Ok | { ok: false; error?: string };
+        if (b.ok) {
+          setSt({ k: "ok", d: b });
+          if (b.recurso) {
+            const a = document.createElement("a");
+            a.href = b.recurso.href;
+            a.download = "";
+            setTimeout(() => a.click(), 700);
+          }
+        } else setSt({ k: "error", msg: MSG[(b as { error?: string }).error ?? ""] ?? "No pudimos confirmar su correo. Inténtelo de nuevo en un momento." });
+      })
+      .catch(() => setSt({ k: "error", msg: "Sin conexión. Revise su internet y recargue la página." }));
+  }, [token]);
+
+  if (st.k === "loading") return <div className="lp-confirm__body" aria-live="polite"><div className="lp-spinner" aria-hidden /><p>Confirmando su correo…</p></div>;
+  if (st.k === "error") return <div className="lp-confirm__body" role="alert"><h1>No pudimos confirmar</h1><p>{st.msg}</p></div>;
+  const { d } = st;
+  return (
+    <div className="lp-confirm__body" aria-live="polite">
+      <div className="lp-okmark" aria-hidden>✓</div>
+      <h1>¡Listo{d.firstName ? `, ${d.firstName}` : ""}!</h1>
+      {d.recurso ? (
+        <>
+          <p>Su correo está confirmado. La descarga de <strong>{d.recurso.titulo}</strong> empieza sola; si no, use el botón.</p>
+          <a className="lp-btn lp-btn--primary lp-btn--lg lp-btn--block" href={d.recurso.href} download>Descargar el checklist <span className="lp-btn__meta">{d.recurso.detalle}</span></a>
+        </>
+      ) : (
+        <p>Su correo está confirmado. Gracias.</p>
+      )}
+      <div className="lp-next">
+        <p><strong>¿Y después del checklist?</strong> Le mostramos en 30 minutos cómo Terra Link organiza parcelas, lotes y evidencia para su comprador.</p>
+        {site && <a className="lp-btn lp-btn--ghost" href={`${site}/demo`}>Solicitar una demo</a>}
+      </div>
+    </div>
+  );
+}

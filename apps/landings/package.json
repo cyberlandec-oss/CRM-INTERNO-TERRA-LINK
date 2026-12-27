@@ -1,0 +1,26 @@
+{
+  "name": "@agrodevec/landings",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Landings de campañas pagadas (LinkedIn, Meta). Fuera del sitio principal: sin enlaces, sin sitemap, noindex.",
+  "scripts": {
+    "recursos": "node scripts/copiar-recursos.mjs",
+    "predev": "node scripts/copiar-recursos.mjs",
+    "dev": "next dev --port 3003",
+    "prebuild": "node scripts/copiar-recursos.mjs",
+    "build": "next build",
+    "start": "next start --port 3003",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.6.3"
+  }
+}

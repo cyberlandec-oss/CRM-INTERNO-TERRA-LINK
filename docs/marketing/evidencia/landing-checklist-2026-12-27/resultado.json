@@ -1,0 +1,128 @@
+{
+  "ok": 28,
+  "total": 28,
+  "checks": [
+    {
+      "check": "la landing responde 200",
+      "ok": true
+    },
+    {
+      "check": "no indexable (X-Robots-Tag noindex)",
+      "ok": true
+    },
+    {
+      "check": "meta robots noindex",
+      "ok": true,
+      "detail": "noindex, nofollow, nocache"
+    },
+    {
+      "check": "variante LinkedIn del titular",
+      "ok": true,
+      "detail": "Su comprador europeo le va a pedir pruebas. ¿Las tiene hoy?"
+    },
+    {
+      "check": "sin menú ni enlaces al sitio (solo #formulario y privacidad)",
+      "ok": true,
+      "detail": "5 enlaces"
+    },
+    {
+      "check": "la raíz no lista campañas (404)",
+      "ok": true
+    },
+    {
+      "check": "robots.txt responde",
+      "ok": true
+    },
+    {
+      "check": "prueba rápida: 8 «Sí» = 100 %",
+      "ok": true,
+      "detail": "100%"
+    },
+    {
+      "check": "paso 1 vacío: muestra errores",
+      "ok": true
+    },
+    {
+      "check": "pasa al paso 2",
+      "ok": true
+    },
+    {
+      "check": "sin aceptar privacidad no envía",
+      "ok": true
+    },
+    {
+      "check": "pantalla «Revise su correo»",
+      "ok": true
+    },
+    {
+      "check": "el enlace de confirmación vuelve a la landing",
+      "ok": true
+    },
+    {
+      "check": "CRM: envío pendiente de confirmar (tipo recurso)",
+      "ok": true
+    },
+    {
+      "check": "CRM: aún no hay contacto antes de confirmar",
+      "ok": true
+    },
+    {
+      "check": "reenviar respeta la espera del CRM",
+      "ok": true,
+      "detail": "Espere 60 s para pedir otro."
+    },
+    {
+      "check": "confirmación entrega el checklist",
+      "ok": true,
+      "detail": "/archivos/checklist-preparacion-eudr-agrodevec.pdf"
+    },
+    {
+      "check": "el PDF descarga (application/pdf)",
+      "ok": true
+    },
+    {
+      "check": "CRM: contacto creado al confirmar",
+      "ok": true
+    },
+    {
+      "check": "CRM: correo verificado",
+      "ok": true
+    },
+    {
+      "check": "CRM: campaña de LinkedIn registrada",
+      "ok": true,
+      "detail": "linkedin/pagado/in_eudr_checklist_2027q1/video_a"
+    },
+    {
+      "check": "CRM: página de la landing en la atribución",
+      "ok": true
+    },
+    {
+      "check": "CRM: tipo, mercado y trazabilidad",
+      "ok": true
+    },
+    {
+      "check": "CRM: eventos FORM_SUBMITTED y CONTENT_DOWNLOADED",
+      "ok": true,
+      "detail": "CONTACT_CREATED, ACCOUNT_ASSOCIATED, FORM_SUBMITTED, CONTENT_DOWNLOADED, WORKFLOW_ENTERED, WELCOME_SENT, EMAIL_VERIFIED"
+    },
+    {
+      "check": "variante Meta del titular",
+      "ok": true
+    },
+    {
+      "check": "celular: el formulario empieza dentro de la primera pantalla y media",
+      "ok": true,
+      "detail": "361 px"
+    },
+    {
+      "check": "celular: botón fijo visible al bajar",
+      "ok": true
+    },
+    {
+      "check": "sin errores en la consola del navegador",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

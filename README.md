@@ -7,6 +7,7 @@ Monorepo de AGRODEVEC para el sitio de marketing y el CRM interno de gestión co
 - `apps/marketing`: sitio público y flujos de captación, diagnóstico y contacto. Puerto `3001`.
 - `apps/crm`: CRM interno para contactos, cuentas, campañas, oportunidades y operación comercial: embudo y lead scoring, demos y SLA, tareas y agenda, avisos, origen de los leads y proyección de ventas, WhatsApp en la ficha, exportación a Excel, respaldo diario, informe semanal y servicio del asistente de IA. Puerto `3002`.
 - `apps/crm-mcp`: conector MCP del CRM para el asistente de IA de la gerencia, de uso personal: 8 consultas y 7 acciones. Se empaqueta como extensión de Claude Desktop (`.mcpb`).
+- `apps/landings`: landings de campañas pagadas (LinkedIn, Meta). App separada del sitio, sin enlaces desde él y no indexable; conectada al CRM con confirmación del correo.
 - `docs/web/artefacto`: versión estática del sitio publicada como artefacto de Claude, con su generador.
 
 ## Requisitos
@@ -33,6 +34,7 @@ npm run test:crm
 npm run test:mcp
 npm run build:marketing
 npm run build:crm
+npm run dev:landings     # landings de campañas en http://localhost:3003/checklist-eudr
 npm run pack:mcpb        # genera apps/crm-mcp/paquete/crm-terra-link-<versión>.mcpb y lo prueba
 ```
 
@@ -52,4 +54,5 @@ Las pruebas completas de cada entrega (`apps/crm/scripts/qa-*.ts`) corren contra
 - [Plan maestro de marketing](docs/marketing/MKT-00-PLAN-MAESTRO.md)
 - [CRM interno y sus entregas (MKT-14)](docs/marketing/MKT-14-CRM.md)
 - [Auditoría de seguridad y SEO del sitio (MKT-17)](docs/marketing/MKT-17-AUDITORIA-SEO-SEGURIDAD.md)
+- [Landings de campañas pagadas (MKT-18)](docs/marketing/MKT-18-LANDINGS-CAMPANAS.md)
 - [Artefacto del sitio: cómo se genera y publica](docs/web/artefacto/LEEME.md)

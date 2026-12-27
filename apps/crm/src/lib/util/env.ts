@@ -3,6 +3,8 @@ export const env = {
   publicUrl: (process.env.CRM_PUBLIC_URL ?? "http://localhost:3002").replace(/\/$/, ""),
   ingestSecret: process.env.CRM_INGEST_SECRET ?? "",
   cronSecret: process.env.CRM_CRON_SECRET ?? "",
+  /** Dominio de las landings de campañas (apps/landings). Sin él, sus confirmaciones usan el sitio. */
+  landingsUrl: (process.env.LANDINGS_URL ?? "").replace(/\/$/, ""),
   isProd: process.env.NODE_ENV === "production",
   whatsappNumber: "593987781303",
 };

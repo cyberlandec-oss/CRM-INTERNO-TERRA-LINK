@@ -165,7 +165,9 @@ async function sendVerification(row: PendingSubmission, token: string): Promise<
   const general = await getSetting("general");
   const lead = (row.payload as { lead: LeadPayload }).lead;
   const kind = row.kind as PendingKind;
-  const url = `${general.siteUrl.replace(/\/$/, "")}/confirmar?t=${encodeURIComponent(token)}`;
+  // El dominio sale siempre de la configuración del CRM, nunca del formulario (no se puede desviar el enlace).
+  const base = lead.origin === "landing" && env.landingsUrl ? env.landingsUrl : general.siteUrl.replace(/\/$/, "");
+  const url = `${base}/confirmar?t=${encodeURIComponent(token)}`;
   const rendered = renderEmail(tpl, {
     vars: { nombre: lead.firstName, empresa: lead.company, accion: kind === "resource" && lead.resourceId && RESOURCES[lead.resourceId] ? `descargar «${RESOURCES[lead.resourceId].title}»` : ACTION[kind].long, accion_corta: ACTION[kind].short, url_confirmacion: url },
     token: newToken(),

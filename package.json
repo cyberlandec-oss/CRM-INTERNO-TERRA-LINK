@@ -9,6 +9,8 @@
   "scripts": {
     "dev:marketing": "npm run dev --workspace=@agrodevec/marketing",
     "build:marketing": "npm run build --workspace=@agrodevec/marketing",
+    "dev:landings": "npm run dev --workspace=@agrodevec/landings",
+    "build:landings": "npm run build --workspace=@agrodevec/landings",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "dev:crm": "npm run dev --workspace=@agrodevec/crm",
     "build:crm": "npm run build --workspace=@agrodevec/crm",

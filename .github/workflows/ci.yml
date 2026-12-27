@@ -27,7 +27,7 @@ jobs:
           node-version: 22.13.0
           cache: npm
       - run: npm ci
-      - name: Tipos (sitio, CRM y conector)
+      - name: Tipos (sitio, landings, CRM y conector)
         run: npm run typecheck
       - name: Pruebas unitarias del CRM
         run: npm run test:crm
@@ -35,6 +35,8 @@ jobs:
         run: npm test --workspace=@agrodevec/crm-mcp
       - name: Compilar el sitio
         run: npm run build:marketing
+      - name: Compilar las landings de campañas
+        run: npm run build:landings
       - name: Compilar el CRM
         run: npm run build:crm
       - name: Empaquetar y probar el conector (.mcpb)
