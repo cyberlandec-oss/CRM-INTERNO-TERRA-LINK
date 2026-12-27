@@ -1,19 +1,33 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { CAMPANAS } from "@/campanas";
+import { useEffect, useState } from "react";
+import { CAMPANAS, canalDe, mensajeWhatsapp, type Canal } from "@/campanas";
 
 /** Mismo número del sitio (apps/marketing/src/lib/contact/whatsapp.ts). */
 const NUMBER = "593987781303";
+/** /confirmar avisa de qué campaña era la confirmación (la página se abre desde el correo, sin UTM). */
+export const CAMPANA_EVENT = "lp:campana-confirmada";
 
-/** Botón flotante de WhatsApp, igual al del sitio: abre WhatsApp con un mensaje que indica la landing de origen. */
+/**
+ * Botón flotante de WhatsApp, igual al del sitio. El primer mensaje saluda, dice desde qué landing escribe la persona,
+ * qué le interesa y cierra con una referencia fija (Ref: LP-…) y la red del anuncio, para filtrar en WhatsApp Business.
+ */
 export function WhatsAppFloat() {
-  const slug = (usePathname() ?? "/").split("/")[1] ?? "";
-  const c = CAMPANAS[slug];
-  const text = [
-    c ? `Hola, vengo de la página «${c.nombreVisible}» y quiero hablar con el equipo de AGRODEVEC.` : "Hola, quiero hablar con el equipo de AGRODEVEC.",
-    `(ref: lp_${c ? c.slug : "confirmar"}_whatsapp)`,
-  ].join("\n");
+  const path = usePathname() ?? "/";
+  const slug = path.split("/")[1] ?? "";
+  const [canal, setCanal] = useState<Canal>("general");
+  const [confirmada, setConfirmada] = useState<string | null>(null);
+
+  useEffect(() => {
+    setCanal(canalDe(new URLSearchParams(location.search).get("utm_source") ?? undefined));
+    const on = (e: Event) => setConfirmada((e as CustomEvent<string>).detail);
+    window.addEventListener(CAMPANA_EVENT, on);
+    return () => window.removeEventListener(CAMPANA_EVENT, on);
+  }, [path]);
+
+  const c = CAMPANAS[confirmada ?? slug];
+  const text = mensajeWhatsapp(c, canal, Boolean(confirmada));
   return (
     <a
       className="lp-wa"

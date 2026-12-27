@@ -33,6 +33,11 @@ export type Campana = {
   nombre: string;
   /** Nombre que ve la persona (mensaje de WhatsApp). */
   nombreVisible: string;
+  /**
+   * Primer mensaje de WhatsApp desde esta landing: qué busca la persona y una referencia fija para filtrar y
+   * etiquetar los chats en WhatsApp Business (buscar «Ref: LP-…»).
+   */
+  whatsapp: { interes: string; ref: string };
   /** utm_campaign recomendado para los enlaces de los anuncios (MKT-02 §2). */
   utmCampaign: string;
   /** Oferta: un recurso descargable o una solicitud de demostración (una de las dos). */
@@ -61,6 +66,7 @@ const checklistEudr: Campana = {
   slug: "checklist-eudr",
   nombre: "Checklist EUDR · exportadores de cacao",
   nombreVisible: "Checklist de preparación EUDR",
+  whatsapp: { interes: "Quiero saber qué le falta a mi cacao para cumplir lo que pide el comprador europeo.", ref: "LP-CHECKLIST" },
   utmCampaign: "in_eudr_checklist_2027q1",
   recurso: {
     id: "checklist-eudr",
@@ -171,6 +177,7 @@ const guiaTrazabilidad: Campana = {
   slug: "guia-trazabilidad",
   nombre: "Guía de trazabilidad · operaciones y cooperativas",
   nombreVisible: "Guía práctica de trazabilidad",
+  whatsapp: { interes: "Quiero ordenar la trazabilidad de mis productores, parcelas y lotes.", ref: "LP-GUIA" },
   utmCampaign: "in_trazabilidad_guia_2027q1",
   recurso: {
     id: "guia-trazabilidad",
@@ -274,6 +281,7 @@ const demoTerraLink: Campana = {
   slug: "demo-terra-link",
   nombre: "Demostración guiada · retargeting y prospección",
   nombreVisible: "Demostración de Terra Link",
+  whatsapp: { interes: "Quiero agendar una demostración de la plataforma.", ref: "LP-DEMO" },
   utmCampaign: "in_demo_2027q1",
   demo: { titulo: "Demostración guiada", detalle: "30 minutos con un especialista" },
   meta: {
@@ -379,6 +387,18 @@ export function oferta(c: Campana): { tipo: "recurso" | "demo"; titulo: string; 
 }
 
 /** utm_source → red (MKT-02 §2: linkedin, facebook, instagram). */
+/**
+ * Primer mensaje de WhatsApp: saludo, landing de origen, interés y referencia (con la red del anuncio si se conoce).
+ * Ejemplo: «Hola, equipo de AGRODEVEC 👋 / Les escribo desde la página del *Checklist de preparación EUDR*. … / Ref: LP-CHECKLIST · LinkedIn»
+ */
+export function mensajeWhatsapp(c: Campana | undefined, canal: Canal, despuesDeConfirmar = false): string {
+  const red = canal === "linkedin" ? " · LinkedIn" : canal === "meta" ? " · Meta" : "";
+  if (!c) return `Hola, equipo de AGRODEVEC 👋\nLes escribo desde una página de Terra Link y quiero más información.\n\nRef: LP-GENERAL${red}`;
+  const pagina = c.recurso ? `la página ${c.recurso.id === "guia-trazabilidad" ? "de la" : "del"} *${c.nombreVisible}*` : `la página de *${c.nombreVisible}*`;
+  const extra = despuesDeConfirmar ? (c.recurso ? " Ya confirmé mi correo y descargué el documento." : " Ya confirmé mi solicitud.") : "";
+  return `Hola, equipo de AGRODEVEC 👋\nLes escribo desde ${pagina}.${extra} ${c.whatsapp.interes}\n\nRef: ${c.whatsapp.ref}${red}`;
+}
+
 export function canalDe(utmSource: string | undefined): Canal {
   const s = (utmSource ?? "").toLowerCase();
   if (s === "linkedin") return "linkedin";

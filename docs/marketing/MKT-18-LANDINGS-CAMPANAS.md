@@ -147,7 +147,23 @@ Eventos:
 
 **No se envían nombre, correo ni lo escrito en los formularios** a LinkedIn ni a Meta.
 
-**Botón de WhatsApp:** es el mismo del sitio (verde, flotante, abajo a la derecha; en celular solo el ícono, encima del botón fijo). El mensaje indica la landing de origen y lleva la referencia `lp_<slug>_whatsapp`.
+**Botón de WhatsApp:** es el mismo del sitio (verde, flotante, abajo a la derecha; en celular solo el ícono, encima del botón fijo).
+
+El primer mensaje que llega a WhatsApp Business tiene cuatro partes:
+- un saludo;
+- la landing de origen;
+- lo que busca la persona;
+- una **referencia fija** al final, para buscar y etiquetar los chats. La referencia incluye la red del anuncio cuando se conoce por `utm_source`.
+
+| Landing | Mensaje | Referencia |
+|---|---|---|
+| Checklist EUDR | «Hola, equipo de AGRODEVEC 👋 / Les escribo desde la página del *Checklist de preparación EUDR*. Quiero saber qué le falta a mi cacao para cumplir lo que pide el comprador europeo.» | `Ref: LP-CHECKLIST · LinkedIn` o `· Meta` |
+| Guía de trazabilidad | «… desde la página de la *Guía práctica de trazabilidad*. Quiero ordenar la trazabilidad de mis productores, parcelas y lotes.» | `Ref: LP-GUIA · …` |
+| Demostración | «… desde la página de *Demostración de Terra Link*. Quiero agendar una demostración de la plataforma.» | `Ref: LP-DEMO · …` |
+
+En la página de confirmación (se abre desde el correo, sin UTM) la referencia sale de la campaña que devuelve el CRM y se añade «Ya confirmé mi correo y descargué el documento» o «Ya confirmé mi solicitud».
+
+**Sugerencia para WhatsApp Business:** crear etiquetas `LP-CHECKLIST`, `LP-GUIA` y `LP-DEMO` y asignarlas según la referencia. Los mensajes se editan en `apps/landings/src/campanas/index.ts` (campo `whatsapp` y función `mensajeWhatsapp`).
 
 **Políticas del sitio** (versión `2026-12-27`):
 - `/privacidad` incluye LinkedIn Ireland y Meta Platforms Ireland: datos, finalidad y base legal (consentimiento), destinatarios y transferencias.
@@ -176,7 +192,7 @@ En el CRM: `LANDINGS_URL`.
 
 ## 8. Pruebas (27-12-2026)
 
-**v3, landings: `apps/crm/scripts/qa-landings.ts`, 94/94.** Cubre las tres landings y se ejecuta sobre compilaciones de producción con los identificadores reales; LinkedIn, Meta y WhatsApp se simulan en el navegador.
+**v3, landings: `apps/crm/scripts/qa-landings.ts`, 97/97.** Cubre las tres landings y se ejecuta sobre compilaciones de producción con los identificadores reales; LinkedIn, Meta y WhatsApp se simulan en el navegador.
 
 Por landing:
 - noindex;
@@ -184,7 +200,7 @@ Por landing:
 - variante por red;
 - barra de urgencia;
 - maqueta del PDF o del producto (ilustrativa);
-- botón de WhatsApp con la landing de origen, cuyo clic dispara la conversión 33283410 y `Contact`;
+- primer mensaje de WhatsApp con el saludo, la landing de origen y la referencia `LP-…` con la red (también en la confirmación); el clic dispara la conversión 33283410 y `Contact`;
 - herramienta interactiva (prueba rápida, cadena o selector por tipo de organización);
 - formulario por pasos y reenvío con espera;
 - pendiente en el CRM;

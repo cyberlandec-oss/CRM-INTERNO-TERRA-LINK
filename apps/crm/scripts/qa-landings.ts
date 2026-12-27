@@ -81,7 +81,10 @@ async function flujo(browser: Browser, k: Caso, errors: string[]) {
     check(t("maqueta del producto marcada como ilustrativa"), ((await p.locator(".lp-app figcaption").first().textContent()) ?? "").includes("ilustrativa"));
   }
   const wa = (await p.locator(".lp-wa").getAttribute("href")) ?? "";
-  check(t("botón de WhatsApp como en el sitio, con la landing de origen"), wa.startsWith("https://wa.me/593987781303?text=") && decodeURIComponent(wa).includes(`lp_${k.slug}_whatsapp`));
+  const REF: Record<string, string> = { "checklist-eudr": "LP-CHECKLIST", "guia-trazabilidad": "LP-GUIA", "demo-terra-link": "LP-DEMO" };
+  const red = k.source === "linkedin" ? "LinkedIn" : "Meta";
+  const msg = decodeURIComponent(wa.split("?text=")[1] ?? "");
+  check(t("WhatsApp: saludo, landing de origen y referencia para filtrar"), wa.startsWith("https://wa.me/593987781303?text=") && msg.startsWith("Hola, equipo de AGRODEVEC") && msg.includes("Les escribo desde la página") && msg.endsWith(`Ref: ${REF[k.slug]} · ${red}`), msg.replace(/\n/g, " / "));
 
   // Aviso de cookies: visible, sin píxeles antes de decidir; se aceptan para medir la conversión.
   check(t("aviso de cookies visible al llegar"), await p.locator(".lp-consent").isVisible());
@@ -150,6 +153,8 @@ async function flujo(browser: Browser, k: Caso, errors: string[]) {
   await p.goto(link);
   await p.waitForSelector(".lp-okmark", { timeout: 20_000 });
   check(t("el código del enlace se quita de la dirección"), !(await p.evaluate(() => location.search)).includes("t="));
+  const waConf = decodeURIComponent(((await p.locator(".lp-wa").getAttribute("href")) ?? "").split("?text=")[1] ?? "");
+  check(t("WhatsApp en la confirmación: misma landing y «Ya confirmé»"), waConf.includes(`Ref: ${REF[k.slug]}`) && waConf.includes("Ya confirmé"), waConf.replace(/\n/g, " / "));
   if (k.archivo) {
     const href = (await p.locator(".lp-confirm__body a[download]").getAttribute("href")) ?? "";
     check(t("confirmación entrega su PDF"), href === k.archivo, href);

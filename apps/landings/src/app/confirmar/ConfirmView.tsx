@@ -3,8 +3,9 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { trackDownload } from "@/lib/pixels";
+import { CAMPANA_EVENT } from "@/components/WhatsAppFloat";
 
-type Ok = { ok: true; kind: "demo" | "resource"; firstName: string; alreadyConfirmed: boolean; recurso: { titulo: string; href: string; detalle: string } | null };
+type Ok = { ok: true; kind: "demo" | "resource"; campana: string | null; firstName: string; alreadyConfirmed: boolean; recurso: { titulo: string; href: string; detalle: string } | null };
 type St = { k: "loading" } | { k: "ok"; d: Ok } | { k: "error"; msg: string };
 
 const MSG: Record<string, string> = {
@@ -30,6 +31,8 @@ export function ConfirmView({ site }: { site: string }) {
         const b = (await r.json().catch(() => ({}))) as Ok | { ok: false; error?: string };
         if (b.ok) {
           setSt({ k: "ok", d: b });
+          // El botón de WhatsApp sabrá de qué landing venía la confirmación.
+          if (b.campana) window.dispatchEvent(new CustomEvent(CAMPANA_EVENT, { detail: b.campana }));
           if (b.recurso) {
             const titulo = b.recurso.titulo;
             // Los píxeles se cargan al aceptar las cookies; se espera un momento por si la página recién abrió.

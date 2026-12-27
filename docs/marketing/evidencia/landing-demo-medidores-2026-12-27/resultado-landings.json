@@ -1,6 +1,6 @@
 {
-  "ok": 94,
-  "total": 94,
+  "ok": 97,
+  "total": 97,
   "checks": [
     {
       "check": "la raíz no lista campañas (404)",
@@ -34,8 +34,9 @@
       "ok": true
     },
     {
-      "check": "[checklist-eudr] botón de WhatsApp como en el sitio, con la landing de origen",
-      "ok": true
+      "check": "[checklist-eudr] WhatsApp: saludo, landing de origen y referencia para filtrar",
+      "ok": true,
+      "detail": "Hola, equipo de AGRODEVEC 👋 / Les escribo desde la página del *Checklist de preparación EUDR*. Quiero saber qué le falta a mi cacao para cumplir lo que pide el comprador europeo. /  / Ref: LP-CHECKLIST · LinkedIn"
     },
     {
       "check": "[checklist-eudr] aviso de cookies visible al llegar",
@@ -97,6 +98,11 @@
       "ok": true
     },
     {
+      "check": "[checklist-eudr] WhatsApp en la confirmación: misma landing y «Ya confirmé»",
+      "ok": true,
+      "detail": "Hola, equipo de AGRODEVEC 👋 / Les escribo desde la página del *Checklist de preparación EUDR*. Ya confirmé mi correo y descargué el documento. Quiero saber qué le falta a mi cacao para cumplir lo que pide el comprador europeo. /  / Ref: LP-CHECKLIST"
+    },
+    {
       "check": "[checklist-eudr] confirmación entrega su PDF",
       "ok": true,
       "detail": "/archivos/checklist-preparacion-eudr-agrodevec.pdf"
@@ -155,8 +161,9 @@
       "ok": true
     },
     {
-      "check": "[demo-terra-link] botón de WhatsApp como en el sitio, con la landing de origen",
-      "ok": true
+      "check": "[demo-terra-link] WhatsApp: saludo, landing de origen y referencia para filtrar",
+      "ok": true,
+      "detail": "Hola, equipo de AGRODEVEC 👋 / Les escribo desde la página de *Demostración de Terra Link*. Quiero agendar una demostración de la plataforma. /  / Ref: LP-DEMO · LinkedIn"
     },
     {
       "check": "[demo-terra-link] aviso de cookies visible al llegar",
@@ -218,6 +225,11 @@
       "ok": true
     },
     {
+      "check": "[demo-terra-link] WhatsApp en la confirmación: misma landing y «Ya confirmé»",
+      "ok": true,
+      "detail": "Hola, equipo de AGRODEVEC 👋 / Les escribo desde la página de *Demostración de Terra Link*. Ya confirmé mi solicitud. Quiero agendar una demostración de la plataforma. /  / Ref: LP-DEMO"
+    },
+    {
       "check": "[demo-terra-link] confirmación: solicitud de demo registrada y siguiente paso",
       "ok": true
     },
@@ -267,8 +279,9 @@
       "ok": true
     },
     {
-      "check": "[guia-trazabilidad] botón de WhatsApp como en el sitio, con la landing de origen",
-      "ok": true
+      "check": "[guia-trazabilidad] WhatsApp: saludo, landing de origen y referencia para filtrar",
+      "ok": true,
+      "detail": "Hola, equipo de AGRODEVEC 👋 / Les escribo desde la página de la *Guía práctica de trazabilidad*. Quiero ordenar la trazabilidad de mis productores, parcelas y lotes. /  / Ref: LP-GUIA · Meta"
     },
     {
       "check": "[guia-trazabilidad] aviso de cookies visible al llegar",
@@ -328,6 +341,11 @@
     {
       "check": "[guia-trazabilidad] el código del enlace se quita de la dirección",
       "ok": true
+    },
+    {
+      "check": "[guia-trazabilidad] WhatsApp en la confirmación: misma landing y «Ya confirmé»",
+      "ok": true,
+      "detail": "Hola, equipo de AGRODEVEC 👋 / Les escribo desde la página de la *Guía práctica de trazabilidad*. Ya confirmé mi correo y descargué el documento. Quiero ordenar la trazabilidad de mis productores, parcelas y lotes. /  / Ref: LP-GUIA"
     },
     {
       "check": "[guia-trazabilidad] confirmación entrega su PDF",
