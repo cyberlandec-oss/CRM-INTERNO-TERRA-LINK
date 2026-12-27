@@ -1,5 +1,8 @@
+import { originOf } from "@/lib/origin";
+import { STAGE_PROBABILITY, forecast, probabilityOf } from "@/lib/forecast";
 import { sql, type SQL } from "drizzle-orm";
 import { db } from "@/db";
+import { opportunities } from "@/db/schema";
 import { businessHoursBetween } from "@/lib/time/business";
 
 /**
@@ -317,4 +320,50 @@ export async function trialMetrics(f: Filters, business: { start: string; end: s
     byDecision, byProfile, milestones, reasons, monthly,
     reviewDecided: hours.length, reviewMedianHours: median, reviewSlaRate: hours.length ? withinSla / hours.length : null,
   };
+}
+
+/**
+ * Origen de los leads por canal (entrega 7). Agrupa en JS con lib/origin.ts (misma regla que la ficha del contacto):
+ * leads del periodo, MQL, demos, oportunidades, ganadas y su valor; y los artículos del blog que traen leads.
+ */
+export async function originMetrics(f: Filters) {
+  const rows = await q<{ id: string; origin_channel: string | null; first_utm_source: string | null; first_utm_medium: string | null; first_utm_content: string | null; first_touch: Record<string, unknown> | null; v_touch: Record<string, unknown> | null; mql: boolean; demo: boolean; opps: number; won: number; won_usd: number }>(sql`
+    SELECT c.id, c.origin_channel, c.first_utm_source, c.first_utm_medium, c.first_utm_content, c.first_touch,
+      (SELECT v.first_touch FROM visitors v WHERE v.contact_id = c.id ORDER BY v.first_seen_at ASC LIMIT 1) AS v_touch,
+      (c.mql_at IS NOT NULL) AS mql,
+      EXISTS (SELECT 1 FROM handoffs h WHERE h.contact_id = c.id AND h.is_demo) AS demo,
+      (SELECT count(*)::int FROM opportunities o WHERE o.contact_id = c.id) AS opps,
+      (SELECT count(*)::int FROM opportunities o WHERE o.contact_id = c.id AND o.stage = 'GANADA') AS won,
+      (SELECT COALESCE(sum(o.amount_usd), 0)::int FROM opportunities o WHERE o.contact_id = c.id AND o.stage = 'GANADA') AS won_usd
+    FROM contacts c WHERE c.first_conversion_at BETWEEN ${f.from} AND ${f.to} AND ${inbound(f)}`);
+  type Agg = { k: string; leads: number; mql: number; demos: number; opps: number; won: number; wonUsd: number };
+  const empty = (k: string): Agg => ({ k, leads: 0, mql: 0, demos: 0, opps: 0, won: 0, wonUsd: 0 });
+  const byChannel = new Map<string, Agg>();
+  const byArticle = new Map<string, Agg>();
+  for (const r of rows) {
+    const o = originOf({ originChannel: r.origin_channel, firstUtmSource: r.first_utm_source, firstUtmMedium: r.first_utm_medium, firstUtmContent: r.first_utm_content, firstTouch: r.first_touch as never, visitorTouch: r.v_touch as never });
+    const targets = [byChannel.get(o.channel) ?? byChannel.set(o.channel, empty(o.channel)).get(o.channel)!];
+    if (o.article) targets.push(byArticle.get(o.article) ?? byArticle.set(o.article, empty(o.article)).get(o.article)!);
+    for (const a of targets) {
+      a.leads++;
+      if (r.mql) a.mql++;
+      if (r.demo) a.demos++;
+      if (r.opps) a.opps++;
+      if (r.won) a.won++;
+      a.wonUsd += r.won_usd;
+    }
+  }
+  const sort = (m: Map<string, Agg>) => [...m.values()].sort((a, b) => b.wonUsd - a.wonUsd || b.opps - a.opps || b.leads - a.leads);
+  return { total: rows.length, channels: sort(byChannel), articles: sort(byArticle).slice(0, 15) };
+}
+
+/** Proyección de ventas (entrega 8): oportunidades abiertas y ganadas, con valor ponderado por mes de cierre probable. */
+export async function salesForecast(now = new Date()) {
+  const rows = await db.select({ stage: opportunities.stage, probability: opportunities.probability, amountUsd: opportunities.amountUsd, expectedCloseAt: opportunities.expectedCloseAt, closedAt: opportunities.closedAt, plan: opportunities.plan }).from(opportunities);
+  const f = forecast(rows, now, 6);
+  const byStage = Object.keys(STAGE_PROBABILITY).filter((s) => s !== "GANADA" && s !== "PERDIDA").map((s) => {
+    const list = rows.filter((r) => r.stage === s);
+    return { stage: s, n: list.length, amount: list.reduce((a, r) => a + (r.amountUsd ?? 0), 0), weighted: Math.round(list.reduce((a, r) => a + ((r.amountUsd ?? 0) * probabilityOf(r)) / 100, 0)) };
+  });
+  return { ...f, byStage };
 }

@@ -57,6 +57,13 @@
       "when": 1798341263633,
       "tag": "0007_agenda_tareas",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798342468829,
+      "tag": "0008_origen_proyeccion",
+      "breakpoints": true
     }
   ]
 }

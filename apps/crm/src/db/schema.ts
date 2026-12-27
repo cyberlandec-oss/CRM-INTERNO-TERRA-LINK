@@ -223,6 +223,8 @@ export const contacts = pgTable("contacts", {
   lastUtmCampaign: text("last_utm_campaign"),
   lastUtmContent: text("last_utm_content"),
   lastCtaId: text("last_cta_id"),
+  /** Canal de origen fijado a mano (p. ej. llegó por WhatsApp o en un evento). Null = se deduce del primer toque (lib/origin.ts). */
+  originChannel: text("origin_channel"),
   firstResourceId: text("first_resource_id"),
 
   prefToken: text("pref_token").notNull().unique().$defaultFn(newToken),
@@ -528,6 +530,9 @@ export const opportunities = pgTable("opportunities", {
   stage: stageEnum("stage").notNull().default("DESCUBRIMIENTO"),
   plan: text("plan"),
   amountUsd: integer("amount_usd"),
+  /** Proyección de ventas: fecha probable de cierre y probabilidad (null = la de la etapa, lib/forecast.ts). */
+  expectedCloseAt: ts("expected_close_at"),
+  probability: integer("probability"),
   nextStep: text("next_step").notNull(),
   nextStepAt: ts("next_step_at").notNull(),
   lossReason: text("loss_reason"),

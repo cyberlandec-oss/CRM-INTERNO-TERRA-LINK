@@ -1,3 +1,4 @@
+import { CHANNELS, channelLabel, originOf } from "@/lib/origin";
 import { TaskList } from "@/components/TaskList";
 import { createTaskAction } from "@/app/(crm)/tareas/actions";
 import { listTasks } from "@/lib/tasks";
@@ -7,7 +8,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { asc, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { accounts, activities, contacts, diagnoses, emailMessages, enrollments, events, handoffs, opportunities, users } from "@/db/schema";
+import { accounts, activities, contacts, diagnoses, emailMessages, enrollments, events, handoffs, opportunities, users, visitors } from "@/db/schema";
 import { SubmitButton } from "@/components/SubmitButton";
 import { WebActivity } from "@/components/WebActivity";
 import { contactWebSummary } from "@/lib/engine/web";
@@ -23,7 +24,7 @@ import { getSetting } from "@/lib/settings";
 import { fmtDate, toLocalInput } from "@/lib/time/business";
 import {
   addActivityAction, adjustScoreAction, assignOwnerAction, createOpportunityAction, deleteContactAction, emailReplyAction,
-  manualDemoAction, markBouncedAction, preferenceAction, updateContactAction, workflowAction,
+  manualDemoAction, markBouncedAction, preferenceAction, setOriginChannelAction, updateContactAction, workflowAction,
 } from "../actions";
 
 export const metadata: Metadata = { title: "Ficha del contacto" };
@@ -52,6 +53,8 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
   const band = scoreBand(c.leadScore, cfg);
   const editor = can(user, ["MARKETING", "COMERCIAL"]);
   const contactTasks = await listTasks({ contactId: id, limit: 30 });
+  const [firstVisit] = await db.select({ t: visitors.firstTouch }).from(visitors).where(eq(visitors.contactId, id)).orderBy(asc(visitors.firstSeenAt)).limit(1);
+  const origin = originOf({ ...c, visitorTouch: firstVisit?.t });
   const diag = diags[0];
   const owner = team.find((u) => u.id === c.ownerId);
   const up = updateContactAction.bind(null, id);
@@ -259,6 +262,19 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
             })}
           </section>
 
+          <section className="card">
+            <h2>Origen</h2>
+            <p className="small"><strong>{channelLabel(origin.channel)}</strong>{c.originChannel ? " (fijado a mano)" : ""}{origin.article ? <> · artículo <code>{origin.article}</code></> : null}</p>
+            <p className="small muted">Primer toque: {c.firstUtmSource ? `${c.firstUtmSource} / ${c.firstUtmMedium ?? "—"}${c.firstUtmCampaign ? ` · ${c.firstUtmCampaign}` : ""}` : "sin marca de origen"}{firstVisit?.t?.referrerHost ? ` · llegó desde ${firstVisit.t.referrerHost}` : ""}</p>
+            {editor && (
+              <form action={setOriginChannelAction.bind(null, id)} className="row mt" style={{ gap: 8 }}>
+                <label className="sr-only" htmlFor="originChannel">Canal de origen</label>
+                <select id="originChannel" name="originChannel" defaultValue={c.originChannel ?? ""}><option value="">Deducir automáticamente</option>{CHANNELS.map((x) => <option key={x.value} value={x.value}>{x.label}</option>)}</select>
+                <SubmitButton>Guardar</SubmitButton>
+              </form>
+            )}
+          </section>
+
           <section className="card" id="tareas">
             <h2>Tareas</h2>
             <TaskList rows={contactTasks} back={`/contactos/${id}`} showContact={false} showOwner canAct={(t) => t.ownerId === user.id || user.role === "SUPERADMIN"} />
@@ -318,6 +334,8 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
                     <div className="form-grid">
                       <div className="field"><label htmlFor="plan">Plan</label><select id="plan" name="plan"><option value="">—</option>{PLANS.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}</select></div>
                       <div className="field"><label htmlFor="amountUsd">Valor anual (USD)</label><input id="amountUsd" name="amountUsd" type="number" min={0} /></div>
+                      <div className="field"><label htmlFor="expectedCloseAt">Fecha probable de cierre</label><input id="expectedCloseAt" name="expectedCloseAt" type="date" /></div>
+                      <div className="field"><label htmlFor="oprob">Probabilidad (%)</label><input id="oprob" name="probability" type="number" min={0} max={100} placeholder="10 (Descubrimiento)" /></div>
                       <div className="field full"><label htmlFor="nextStep">Siguiente paso acordado</label><input id="nextStep" name="nextStep" type="text" required /></div>
                       <div className="field"><label htmlFor="nextStepAt">Fecha</label><input id="nextStepAt" name="nextStepAt" type="date" required /></div>
                     </div>

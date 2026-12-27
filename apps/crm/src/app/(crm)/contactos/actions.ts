@@ -1,4 +1,5 @@
 "use server";
+import { CHANNELS } from "@/lib/origin";
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
@@ -174,11 +175,14 @@ export async function createOpportunityAction(id: string, fd: FormData) {
   const [c] = await db.select().from(contacts).where(eq(contacts.id, id));
   const nextStepAt = parseLocalDateTime(`${s(fd, "nextStepAt")}T09:00`);
   if (!s(fd, "nextStep") || !nextStepAt) back(path(id), { error: "Una oportunidad exige un siguiente paso con fecha (MKT-06 §1)." });
+  const expectedCloseAt = s(fd, "expectedCloseAt") ? parseLocalDateTime(`${s(fd, "expectedCloseAt")}T12:00`) : null;
+  if ((int(fd, "amountUsd") ?? 0) > 0 && !expectedCloseAt) back(path(id), { error: "Con un valor estimado, indique también la fecha probable de cierre para proyectar ventas." });
+  const probability = s(fd, "probability") === "" ? null : Math.min(100, Math.max(0, Math.round(Number(s(fd, "probability"))) || 0));
   const [o] = await db
     .insert(opportunities)
-    .values({ name: s(fd, "name") || `${c.company ?? c.email} · ${s(fd, "plan") || "Terra Link"}`, accountId: c.accountId, contactId: c.id, plan: opt(fd, "plan"), amountUsd: int(fd, "amountUsd"), nextStep: s(fd, "nextStep"), nextStepAt: nextStepAt!, source: c.source === "abm" ? "abm" : "inbound", ownerId: user.id })
+    .values({ name: s(fd, "name") || `${c.company ?? c.email} · ${s(fd, "plan") || "Terra Link"}`, accountId: c.accountId, contactId: c.id, plan: opt(fd, "plan"), amountUsd: int(fd, "amountUsd"), expectedCloseAt, probability, nextStep: s(fd, "nextStep"), nextStepAt: nextStepAt!, source: c.source === "abm" ? "abm" : "inbound", ownerId: user.id })
     .returning();
-  await recordEvent({ contactId: c.id, accountId: c.accountId, type: "OPPORTUNITY_CREATED", source: "user", userId: user.id, data: { opportunityId: o.id, plan: o.plan } });
+  await recordEvent({ contactId: c.id, accountId: c.accountId, type: "OPPORTUNITY_CREATED", source: "user", userId: user.id, data: { opportunityId: o.id, plan: o.plan, amountUsd: o.amountUsd, expectedCloseAt: o.expectedCloseAt?.toISOString() ?? null } });
   await db.update(contacts).set({ lifecycle: "OPPORTUNITY" }).where(eq(contacts.id, c.id));
   await audit("opportunity.create", { userId: user.id, entityType: "opportunity", entityId: o.id });
   await afterChange(c.id);
@@ -220,4 +224,14 @@ export async function assignOwnerAction(id: string, fd: FormData) {
   await db.update(contacts).set({ ownerId }).where(eq(contacts.id, id));
   await audit("contact.assign", { userId: user.id, entityType: "contact", entityId: id, detail: { ownerId } });
   back(path(id), { ok: "Responsable asignado." });
+}
+
+/** Canal de origen fijado a mano (entrega 7): p. ej. llegó por WhatsApp o por recomendación. Vacío = se deduce. */
+export async function setOriginChannelAction(id: string, fd: FormData) {
+  const user = await requireUser(["MARKETING", "COMERCIAL"]);
+  const v = s(fd, "originChannel");
+  if (v && !CHANNELS.some((c) => c.value === v)) back(path(id), { error: "Canal inválido." });
+  await db.update(contacts).set({ originChannel: v || null }).where(eq(contacts.id, id));
+  await audit("contact.origin_channel", { userId: user.id, entityType: "contact", entityId: id, detail: { originChannel: v || null } });
+  back(path(id), { ok: "Canal de origen guardado." });
 }

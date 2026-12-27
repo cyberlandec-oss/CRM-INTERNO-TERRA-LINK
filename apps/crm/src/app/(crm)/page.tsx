@@ -4,6 +4,9 @@ import { channelOf } from "@/lib/web/config";
 import { BarList, Funnel, MaturityBars, WeeklyBars } from "@/components/charts";
 import { Badge, Flash, PageHead, Stat, pct } from "@/components/ui";
 import { requireUser } from "@/lib/auth/session";
+import { originMetrics, salesForecast } from "@/lib/metrics";
+import { CHANNELS, channelLabel, taggedLink, type Channel } from "@/lib/origin";
+import { STAGE_PROBABILITY } from "@/lib/forecast";
 import { abm, attribution, conversion, diagnosis, filterOptions, inboundFunnel, nurturing, productViews, quality, trialMetrics, webMetrics, weeklyLeads, type Filters } from "@/lib/metrics";
 import { ABM_STATUS_LABEL, HANDOFF_STATUS_LABEL, LOSS_REASONS, MISSING_FEATURES, SEGMENTS, STAGE_LABEL, labelOf } from "@/lib/options";
 import { getSetting } from "@/lib/settings";
@@ -17,6 +20,8 @@ const TABS = [
   { id: "diagnostico", label: "Diagnóstico" },
   { id: "demos", label: "Demos de autoservicio" },
   { id: "conversion", label: "Conversión y SLA" },
+  { id: "origen", label: "Origen de leads" },
+  { id: "proyeccion", label: "Proyección de ventas" },
   { id: "abm", label: "ABM" },
   { id: "calidad", label: "Consentimiento y calidad" },
   { id: "sitio", label: "Sitio y contenido" },
@@ -77,6 +82,8 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
       {tab === "diagnostico" && <Diagnosis f={f} />}
       {tab === "demos" && <Demos f={f} business={{ start: general.businessStart, end: general.businessEnd, sla: general.slaBusinessHours }} goalDemos={general.goalDemos} />}
       {tab === "conversion" && <Conversion f={f} business={{ start: general.businessStart, end: general.businessEnd }} />}
+      {tab === "origen" && <Origin f={f} siteUrl={general.siteUrl} link={sp} />}
+      {tab === "proyeccion" && <Forecast />}
       {tab === "abm" && <Abm />}
       {tab === "calidad" && <Quality f={f} />}
       {tab === "sitio" && <Site f={f} />}
@@ -400,6 +407,83 @@ async function Demos({ f, business, goalDemos }: { f: Filters; business: { start
           <table className="t"><thead><tr><th>Mes</th><th className="num">Solicitadas</th><th className="num">Otorgadas</th><th className="num">Con ingreso</th><th className="num">Activación</th></tr></thead>
             <tbody>{d.monthly.map((m) => <tr key={m.m}><td>{m.m}</td><td className="num">{m.requested}</td><td className="num">{m.granted}</td><td className="num">{m.started}</td><td className="num">{pct(m.started, m.granted)}</td></tr>)}</tbody></table>
         )}
+      </section>
+    </div>
+  );
+}
+
+const usd = (n: number) => `US$ ${Math.round(n).toLocaleString("es-EC")}`;
+
+async function Origin({ f, siteUrl, link }: { f: Filters; siteUrl: string; link: Record<string, string | string[] | undefined> }) {
+  const o = await originMetrics(f);
+  const known = o.channels.filter((c) => c.k !== "directo").reduce((a, c) => a + c.leads, 0);
+  const lc = CHANNELS.some((c) => c.value === link.l_canal) ? (link.l_canal as Channel) : "instagram";
+  const lp = typeof link.l_pagina === "string" && link.l_pagina.startsWith("/") ? link.l_pagina : "/demo";
+  const lcamp = typeof link.l_campana === "string" && /^[a-z0-9_-]{2,60}$/.test(link.l_campana) ? link.l_campana : "lanzamiento_2027";
+  const lcont = typeof link.l_pieza === "string" && /^[a-z0-9_-]{1,60}$/.test(link.l_pieza) ? link.l_pieza : "";
+  return (
+    <div className="stack" style={{ gap: 16 }}>
+      <div className="grid grid-4">
+        <Stat label="Leads del periodo" value={o.total} sub={`${known} con canal identificado (${pct(known, o.total)})`} />
+        <Stat label="Canal con más leads" value={o.channels.slice().sort((a, b) => b.leads - a.leads)[0] ? channelLabel(o.channels.slice().sort((a, b) => b.leads - a.leads)[0].k) : "—"} />
+        <Stat label="Canal con más ventas" value={o.channels[0]?.wonUsd ? channelLabel(o.channels[0].k) : "—"} sub={o.channels[0]?.wonUsd ? usd(o.channels[0].wonUsd) : "Aún sin ventas ganadas"} />
+        <Stat label="Artículos que traen leads" value={o.articles.length} />
+      </div>
+      <section className="card">
+        <div className="card-head"><h2>Leads, demos y ventas por canal</h2><p>Primer toque: canal fijado a mano, marca de origen (utm), sitio de procedencia o página de entrada. Sin dato queda como «Directo o desconocido».</p></div>
+        <div className="table-wrap"><table className="t">
+          <thead><tr><th>Canal</th><th className="num">Leads</th><th className="num">MQL</th><th className="num">Demos</th><th className="num">Oportunidades</th><th className="num">Ganadas</th><th className="num">Valor ganado</th><th className="num">Lead → oportunidad</th></tr></thead>
+          <tbody>
+            {o.channels.map((c) => <tr key={c.k}><td>{channelLabel(c.k)}</td><td className="num">{c.leads}</td><td className="num">{c.mql}</td><td className="num">{c.demos}</td><td className="num">{c.opps}</td><td className="num">{c.won}</td><td className="num">{c.wonUsd ? usd(c.wonUsd) : "—"}</td><td className="num">{pct(c.opps, c.leads)}</td></tr>)}
+            {!o.channels.length && <tr><td colSpan={8} className="empty">Sin leads en el periodo.</td></tr>}
+          </tbody>
+        </table></div>
+      </section>
+      <section className="card">
+        <div className="card-head"><h2>Artículos del blog que traen leads</h2><p>Página de entrada /blog/… o pieza (utm_content) «blog-…».</p></div>
+        <BarList rows={o.articles.map((a) => ({ label: a.k, value: a.leads, extra: <span className="small muted">{a.demos} demos · {a.opps} oport. · {a.wonUsd ? usd(a.wonUsd) : "sin ventas"}</span> }))} />
+      </section>
+      <section className="card">
+        <div className="card-head"><h2>Enlace para publicar</h2><p>Use este enlace en la descripción del video, la biografía, la publicación o el mensaje: así el lead llega con su canal marcado.</p></div>
+        <form method="get" className="form-grid">
+          <input type="hidden" name="tab" value="origen" />
+          {["desde", "hasta", "segmento", "fuente", "campana"].map((k) => typeof link[k] === "string" && <input key={k} type="hidden" name={k} value={link[k] as string} />)}
+          <div className="field"><label htmlFor="l_canal">Canal</label><select id="l_canal" name="l_canal" defaultValue={lc}>{CHANNELS.filter((c) => c.value !== "directo" && c.value !== "referido" && c.value !== "buscador").map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}</select></div>
+          <div className="field"><label htmlFor="l_pagina">Página del sitio</label><input id="l_pagina" name="l_pagina" type="text" defaultValue={lp} /></div>
+          <div className="field"><label htmlFor="l_campana">Campaña</label><input id="l_campana" name="l_campana" type="text" defaultValue={lcamp} pattern="[a-z0-9_-]{2,60}" /></div>
+          <div className="field"><label htmlFor="l_pieza">Pieza (opcional)</label><input id="l_pieza" name="l_pieza" type="text" defaultValue={lcont} placeholder="video_eudr_1" /></div>
+          <div className="field full"><label htmlFor="l_url">Enlace</label><input id="l_url" readOnly type="text" value={taggedLink(siteUrl, lp, lc, lcamp, lcont || undefined)} /></div>
+          <button className="btn btn-secondary" type="submit">Generar</button>
+        </form>
+      </section>
+    </div>
+  );
+}
+
+async function Forecast() {
+  const fc = await salesForecast();
+  const MONTH = new Intl.DateTimeFormat("es-EC", { month: "long", year: "numeric", timeZone: "UTC" });
+  return (
+    <div className="stack" style={{ gap: 16 }}>
+      <div className="grid grid-4">
+        <Stat label="Valor en curso" value={usd(fc.pipeline)} sub="Suma del valor anual de las oportunidades abiertas" />
+        <Stat label="Proyección ponderada" value={usd(fc.weighted)} sub="Valor × probabilidad de cada oportunidad" />
+        <Stat label="Sin fecha probable de cierre" value={fc.noDate} sub="No entran en la proyección mensual" />
+        <Stat label="Sin valor / cierre vencido" value={`${fc.noAmount} / ${fc.overdue}`} sub={<Link href="/oportunidades">Completar en Oportunidades</Link>} />
+      </div>
+      <section className="card">
+        <div className="card-head"><h2>Proyección por mes de cierre probable</h2><p>Estimación interna para planificar, no un compromiso del cliente. Las de cierre vencido se cuentan en el mes actual.</p></div>
+        <div className="table-wrap"><table className="t">
+          <thead><tr><th>Mes</th><th className="num">Oportunidades</th><th className="num">Valor</th><th className="num">Ponderado</th><th className="num">Ganado</th></tr></thead>
+          <tbody>{fc.months.map((m) => <tr key={m.month}><td>{((t) => t.charAt(0).toUpperCase() + t.slice(1))(MONTH.format(new Date(`${m.month}-15T12:00:00Z`)))}</td><td className="num">{m.open}</td><td className="num">{usd(m.pipeline)}</td><td className="num"><strong>{usd(m.weighted)}</strong></td><td className="num">{m.won ? usd(m.won) : "—"}</td></tr>)}</tbody>
+        </table></div>
+      </section>
+      <section className="card">
+        <div className="card-head"><h2>Por etapa</h2><p>Probabilidad por defecto de cada etapa; el comercial puede fijar otra en la oportunidad.</p></div>
+        <div className="table-wrap"><table className="t">
+          <thead><tr><th>Etapa</th><th className="num">Prob. por defecto</th><th className="num">Oportunidades</th><th className="num">Valor</th><th className="num">Ponderado</th></tr></thead>
+          <tbody>{fc.byStage.map((s) => <tr key={s.stage}><td>{STAGE_LABEL[s.stage as keyof typeof STAGE_LABEL]}</td><td className="num">{STAGE_PROBABILITY[s.stage]} %</td><td className="num">{s.n}</td><td className="num">{usd(s.amount)}</td><td className="num">{usd(s.weighted)}</td></tr>)}</tbody>
+        </table></div>
       </section>
     </div>
   );

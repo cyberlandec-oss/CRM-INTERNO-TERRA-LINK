@@ -21,11 +21,18 @@ export async function updateOpportunityAction(id: string, fd: FormData) {
   const nextStepAt = parseLocalDateTime(`${s(fd, "nextStepAt")}T09:00`) ?? o.nextStepAt;
   const missing = fd.getAll("missingFeatures").map(String).filter((v) => MISSING_FEATURES.some((f) => f.value === v));
   const closed = stage === "GANADA" || stage === "PERDIDA";
+  const expectedCloseAt = s(fd, "expectedCloseAt") ? parseLocalDateTime(`${s(fd, "expectedCloseAt")}T12:00`) : null;
+  const probRaw = s(fd, "probability");
+  const probability = probRaw === "" ? null : Math.min(100, Math.max(0, Math.round(Number(probRaw))));
+  if (probRaw !== "" && !Number.isFinite(Number(probRaw))) back(`/oportunidades?abrir=${id}`, { error: "La probabilidad va de 0 a 100." });
+  if (!closed && (int(fd, "amountUsd") ?? 0) > 0 && !expectedCloseAt) back(`/oportunidades?abrir=${id}`, { error: "Con un valor estimado, indique también la fecha probable de cierre para proyectar ventas." });
   await db.update(opportunities).set({
     name: s(fd, "name") || o.name,
     stage,
     plan: opt(fd, "plan"),
     amountUsd: int(fd, "amountUsd"),
+    expectedCloseAt,
+    probability,
     nextStep: s(fd, "nextStep") || o.nextStep,
     nextStepAt,
     lossReason: stage === "PERDIDA" ? lossReason : null,
@@ -39,7 +46,7 @@ export async function updateOpportunityAction(id: string, fd: FormData) {
     else if (o.accountId && stage !== "PERDIDA") await db.update(accounts).set({ abmStatus: "OPORTUNIDAD" }).where(eq(accounts.id, o.accountId));
     if (o.contactId && stage === "GANADA") await db.update(contacts).set({ lifecycle: "CUSTOMER" }).where(eq(contacts.id, o.contactId));
   }
-  await audit("opportunity.update", { userId: user.id, entityType: "opportunity", entityId: id, detail: { stage } });
+  await audit("opportunity.update", { userId: user.id, entityType: "opportunity", entityId: id, detail: { stage, amountUsd: int(fd, "amountUsd"), expectedCloseAt: expectedCloseAt?.toISOString() ?? null, probability } });
   if (o.contactId) await afterChange(o.contactId);
   back(`/oportunidades?abrir=${id}`, { ok: "Oportunidad actualizada." });
 }
