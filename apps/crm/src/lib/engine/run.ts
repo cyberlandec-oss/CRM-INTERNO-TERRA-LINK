@@ -1,3 +1,6 @@
+import { audit } from "@/lib/util/audit";
+import { sendWeeklyReport, weeklyReportDue } from "@/lib/reports/weekly";
+import { backupDir, backupDueToday, runBackup } from "@/lib/backup";
 import { syncAutoTasks } from "@/lib/tasks";
 import { purgePending } from "./verification";
 import { purgeWeb } from "./web";
@@ -99,6 +102,18 @@ export async function runEngine(trigger: "cron" | "manual" | "autorun" | "script
     summary.tasksCreated = tk.created;
     summary.tasksResolved = tk.resolved;
     summary.taskReminders = tk.reminded;
+
+    // 7c. Informe semanal a la gerencia (entrega 11) y respaldo diario de la base (entrega 10)
+    if (await weeklyReportDue(now)) {
+      const wr = await sendWeeklyReport(now);
+      summary.weeklyReportSent = wr.status === "SENT" ? wr.delivered : 0;
+    }
+    if (backupDir() && backupDueToday(now)) {
+      const b = await runBackup(now);
+      summary.backupOk = b.ok ? 1 : 0;
+      await audit(b.ok ? "backup.daily" : "backup.daily_failed", { detail: b.ok ? { file: b.file.name, bytes: b.file.bytes, tables: b.tables, removed: b.removed.length } : { error: b.error } });
+      if (!b.ok) await notify({ kind: "sistema", title: "El respaldo diario del CRM falló", body: b.error, href: "/exportar", dedupeKey: `backup_fail:${now.toISOString().slice(0, 10)}`, email: true });
+    }
 
     // 8. LOPDP: borrar formularios sin confirmar (7 días) y confirmados ya ingresados (30 días)
     summary.pendingPurged = await purgePending();

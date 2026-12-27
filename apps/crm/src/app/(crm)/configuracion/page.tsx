@@ -191,6 +191,8 @@ export default async function SettingsPage({ searchParams }: PageProps<"/configu
             <div className="field"><label htmlFor="goalLeads">Meta leads</label><input id="goalLeads" name="goalLeads" type="number" defaultValue={general.goalLeads} /></div>
             <div className="field"><label htmlFor="goalMql">Meta MQL</label><input id="goalMql" name="goalMql" type="number" defaultValue={general.goalMql} /></div>
             <div className="field"><label htmlFor="goalDemos">Meta demos</label><input id="goalDemos" name="goalDemos" type="number" defaultValue={general.goalDemos} /></div>
+            <div className="field full"><label className="checkbox"><input type="checkbox" name="weeklyReportEnabled" defaultChecked={general.weeklyReportEnabled} /> Enviar el informe semanal a la gerencia (lunes desde las 08:00)</label></div>
+            <div className="field full"><label htmlFor="managementEmails">Destinatarios del informe semanal</label><input id="managementEmails" name="managementEmails" type="text" placeholder="gerencia@empresa.ec, socio@empresa.ec" defaultValue={general.managementEmails.join(", ")} /><span className="hint">Separados por coma. Vista previa en Administración → Informe semanal.</span></div>
             <div className="full"><SubmitButton>Guardar</SubmitButton></div>
           </section>
         </form>

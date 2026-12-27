@@ -29,6 +29,9 @@ export type GeneralSettings = {
   goalMql: number;
   goalDemos: number;
   campaignStart: string; // inicio del periodo de 90 días (aaaa-mm-dd)
+  /** Informe semanal por correo (entrega 11): lunes desde las 08:00 de Ecuador, a estos destinatarios. */
+  weeklyReportEnabled: boolean;
+  managementEmails: string[];
   /** Demo de autoservicio (MKT-16 §4): umbrales propuestos, a calibrar con las primeras 30 demos. */
   trial: TrialRules;
 };
@@ -58,6 +61,8 @@ export const DEFAULT_GENERAL: GeneralSettings = {
   goalDemos: 10,
   // Inicio previsto de operaciones y del plan maestro: finales de enero de 2027 (propietario, 2026-12-26).
   campaignStart: "2027-01-21",
+  weeklyReportEnabled: false,
+  managementEmails: [],
   trial: DEFAULT_TRIAL_RULES,
 };
 

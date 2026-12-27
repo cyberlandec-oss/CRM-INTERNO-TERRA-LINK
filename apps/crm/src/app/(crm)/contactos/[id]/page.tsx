@@ -1,3 +1,4 @@
+import { whatsappSummary } from "@/lib/whatsapp/import";
 import { CHANNELS, channelLabel, originOf } from "@/lib/origin";
 import { TaskList } from "@/components/TaskList";
 import { createTaskAction } from "@/app/(crm)/tareas/actions";
@@ -24,7 +25,7 @@ import { getSetting } from "@/lib/settings";
 import { fmtDate, toLocalInput } from "@/lib/time/business";
 import {
   addActivityAction, adjustScoreAction, assignOwnerAction, createOpportunityAction, deleteContactAction, emailReplyAction,
-  manualDemoAction, markBouncedAction, preferenceAction, setOriginChannelAction, updateContactAction, workflowAction,
+  manualDemoAction, markBouncedAction, preferenceAction, setOriginChannelAction, importWhatsappAction, whatsappAuthorAction, updateContactAction, workflowAction,
 } from "../actions";
 
 export const metadata: Metadata = { title: "Ficha del contacto" };
@@ -55,6 +56,7 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
   const contactTasks = await listTasks({ contactId: id, limit: 30 });
   const [firstVisit] = await db.select({ t: visitors.firstTouch }).from(visitors).where(eq(visitors.contactId, id)).orderBy(asc(visitors.firstSeenAt)).limit(1);
   const origin = originOf({ ...c, visitorTouch: firstVisit?.t });
+  const wa = await whatsappSummary(id);
   const diag = diags[0];
   const owner = team.find((u) => u.id === c.ownerId);
   const up = updateContactAction.bind(null, id);
@@ -271,6 +273,38 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
                 <label className="sr-only" htmlFor="originChannel">Canal de origen</label>
                 <select id="originChannel" name="originChannel" defaultValue={c.originChannel ?? ""}><option value="">Deducir automáticamente</option>{CHANNELS.map((x) => <option key={x.value} value={x.value}>{x.label}</option>)}</select>
                 <SubmitButton>Guardar</SubmitButton>
+              </form>
+            )}
+          </section>
+
+          <section className="card" id="whatsapp">
+            <h2>Conversaciones de WhatsApp</h2>
+            {wa.n ? (
+              <>
+                <p className="small muted">{wa.n} mensajes · del {fmtDate(wa.first)} al {fmtDate(wa.last)}{wa.n > wa.recent.length ? ` · se muestran los últimos ${wa.recent.length}` : ""}</p>
+                <div className="wa-chat" role="log" aria-label="Mensajes de WhatsApp">
+                  {wa.recent.map((m) => (
+                    <div key={m.id} className={`wa-msg ${m.fromContact ? "in" : "out"}`}>
+                      <span className="wa-meta">{m.author} · {fmtDate(m.at, true)}</span>
+                      <span className={m.media ? "muted" : undefined} style={{ whiteSpace: "pre-wrap" }}>{m.body}</span>
+                    </div>
+                  ))}
+                </div>
+                {editor && wa.authors.length > 1 && (
+                  <form action={whatsappAuthorAction.bind(null, id)} className="row mt" style={{ gap: 8 }}>
+                    <label className="small" htmlFor="wa-author">El contacto es</label>
+                    <select id="wa-author" name="author" defaultValue={wa.authors.find((a) => a.isContact)?.author ?? ""}>{wa.authors.map((a) => <option key={a.author} value={a.author}>{a.author} ({a.n})</option>)}</select>
+                    <SubmitButton>Guardar</SubmitButton>
+                  </form>
+                )}
+              </>
+            ) : <p className="small muted">Aún no hay conversaciones importadas.</p>}
+            {editor && (
+              <form action={importWhatsappAction.bind(null, id)} className="stack mt">
+                <div className="field"><label htmlFor="wa-chat">Importar chat exportado (.txt)</label><input id="wa-chat" name="chat" type="file" accept=".txt,text/plain" required /></div>
+                <div className="field"><label htmlFor="wa-alias">Cómo aparece el contacto en el chat (opcional)</label><input id="wa-alias" name="alias" type="text" placeholder={c.firstName} maxLength={80} /></div>
+                <p className="hint">En el teléfono: abra el chat → ⋮ / nombre del contacto → Exportar chat → Sin archivos. Reimportar no duplica mensajes.</p>
+                <SubmitButton>Importar</SubmitButton>
               </form>
             )}
           </section>

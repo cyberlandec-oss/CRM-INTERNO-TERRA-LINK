@@ -271,3 +271,10 @@ dl.kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .booking-slot span { display: inline-flex; align-items: center; justify-content: center; min-width: 72px; min-height: 44px; padding: 0 12px; border: 1px solid #c9d6cf; border-radius: 8px; background: #fff; cursor: pointer; font-weight: 600; }
 .booking-slot input:checked + span { background: #2B6650; color: #fff; border-color: #2B6650; }
 .booking-slot input:focus-visible + span { outline: 3px solid #9cc5b1; outline-offset: 2px; }
+
+/* Conversaciones de WhatsApp en la ficha */
+.wa-chat { display: flex; flex-direction: column; gap: 6px; max-height: 420px; overflow-y: auto; padding: 8px; background: #efeae2; border-radius: 8px; }
+.wa-msg { max-width: 85%; padding: 6px 10px; border-radius: 8px; font-size: 14px; display: flex; flex-direction: column; gap: 2px; }
+.wa-msg.in { align-self: flex-start; background: #fff; }
+.wa-msg.out { align-self: flex-end; background: #d9fdd3; }
+.wa-meta { font-size: 11px; color: #4a5a52; }

@@ -43,7 +43,7 @@ export default async function CrmLayout({ children }: { children: React.ReactNod
     { href: "/lopdp", label: "Consentimiento y LOPDP", group: "Automatización" },
   ];
   if (user.role === "SUPERADMIN") {
-    items.push({ href: "/configuracion", label: "Configuración", group: "Administración" }, { href: "/auditoria", label: "Auditoría", group: "Administración" });
+    items.push({ href: "/configuracion", label: "Configuración", group: "Administración" }, { href: "/auditoria", label: "Auditoría", group: "Administración" }, { href: "/exportar", label: "Exportar y respaldos", group: "Administración" }, { href: "/informe-semanal", label: "Informe semanal", group: "Administración" });
   }
   return (
     <div className="shell">

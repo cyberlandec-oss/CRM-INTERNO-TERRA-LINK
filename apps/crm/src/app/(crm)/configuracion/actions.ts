@@ -99,6 +99,8 @@ export async function saveGeneralAction(fd: FormData) {
     goalLeads: num("goalLeads", 1, 100000, g.goalLeads),
     goalMql: num("goalMql", 1, 100000, g.goalMql),
     goalDemos: num("goalDemos", 1, 100000, g.goalDemos),
+    weeklyReportEnabled: fd.get("weeklyReportEnabled") === "on",
+    managementEmails: [...new Set(s(fd, "managementEmails").split(/[,;\s]+/).map((e) => e.trim().toLowerCase()).filter((e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)))].slice(0, 20),
     campaignStart: /^\d{4}-\d{2}-\d{2}$/.test(s(fd, "campaignStart")) ? s(fd, "campaignStart") : g.campaignStart,
   };
   await saveSetting("general", next, admin.id);

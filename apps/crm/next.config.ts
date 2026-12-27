@@ -17,6 +17,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Importación del chat de WhatsApp (hasta 2 MB) desde la ficha del contacto.
+  experimental: { serverActions: { bodySizeLimit: "3mb" } },
   serverExternalPackages: ["pg", "bcryptjs", "nodemailer"],
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

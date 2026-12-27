@@ -595,6 +595,25 @@ export const notifications = pgTable("notifications", {
   dedupeKey: text("dedupe_key"),
 }, (t) => [uniqueIndex("notifications_dedupe_idx").on(t.dedupeKey), index("notifications_created_idx").on(t.createdAt)]);
 
+// ---------------------------------------------------------------- Conversaciones de WhatsApp (entrega 9)
+
+/**
+ * Mensajes de WhatsApp en la ficha del contacto, importados del chat exportado desde el teléfono del equipo.
+ * La clave (hash de hora, autor y texto) evita duplicados al reimportar. Se borran con el contacto (LOPDP).
+ */
+export const whatsappMessages = pgTable("whatsapp_messages", {
+  id: id(),
+  contactId: text("contact_id").notNull().references(() => contacts.id, { onDelete: "cascade" }),
+  key: text("key").notNull(),
+  at: ts("at").notNull(),
+  author: text("author").notNull(),
+  fromContact: boolean("from_contact").notNull(),
+  body: text("body").notNull(),
+  media: boolean("media").notNull().default(false),
+  importedById: text("imported_by_id").references(() => users.id, { onDelete: "set null" }),
+  createdAt: createdAt(),
+}, (t) => [uniqueIndex("whatsapp_contact_key_uq").on(t.contactId, t.key), index("whatsapp_contact_at_idx").on(t.contactId, t.at)]);
+
 // ---------------------------------------------------------------- Tareas y recordatorios del comercial
 
 /**

@@ -17,7 +17,8 @@
     "setup": "npm run db:deploy && npm run db:seed",
     "db:seed:demo": "tsx --env-file-if-exists=.env scripts/seed-demo.ts",
     "db:purge:demo": "tsx --env-file-if-exists=.env scripts/purge-demo.ts",
-    "abm:import": "tsx --env-file-if-exists=.env scripts/import-abm-csv.ts"
+    "abm:import": "tsx --env-file-if-exists=.env scripts/import-abm-csv.ts",
+    "backup": "tsx --env-file-if-exists=.env scripts/backup.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

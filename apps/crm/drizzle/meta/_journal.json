@@ -64,6 +64,13 @@
       "when": 1798342468829,
       "tag": "0008_origen_proyeccion",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798343344931,
+      "tag": "0009_whatsapp",
+      "breakpoints": true
     }
   ]
 }

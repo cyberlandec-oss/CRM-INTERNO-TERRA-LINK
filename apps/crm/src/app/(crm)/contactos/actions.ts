@@ -1,4 +1,5 @@
 "use server";
+import { WA_MAX_BYTES, importWhatsappChat, setWhatsappContactAuthor } from "@/lib/whatsapp/import";
 import { CHANNELS } from "@/lib/origin";
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
@@ -234,4 +235,25 @@ export async function setOriginChannelAction(id: string, fd: FormData) {
   await db.update(contacts).set({ originChannel: v || null }).where(eq(contacts.id, id));
   await audit("contact.origin_channel", { userId: user.id, entityType: "contact", entityId: id, detail: { originChannel: v || null } });
   back(path(id), { ok: "Canal de origen guardado." });
+}
+
+/** Importa el chat exportado de WhatsApp a la ficha (entrega 9). Solo .txt, hasta 2 MB. */
+export async function importWhatsappAction(id: string, fd: FormData) {
+  const user = await requireUser(["MARKETING", "COMERCIAL"]);
+  const file = fd.get("chat");
+  if (!(file instanceof File) || !file.size) back(path(id), { error: "Elija el archivo .txt del chat exportado." });
+  const f = file as File;
+  if (f.size > WA_MAX_BYTES) back(path(id), { error: "El archivo supera 2 MB. Exporte el chat «sin archivos»." });
+  if (!/\.txt$/i.test(f.name) && f.type !== "text/plain") back(path(id), { error: "Use el .txt del chat (si recibió un .zip, ábralo y suba el .txt)." });
+  const res = await importWhatsappChat(id, await f.text(), user.id, s(fd, "alias", 80) || null);
+  if (!res.ok) back(path(id), { error: res.error });
+  await audit("whatsapp.import", { userId: user.id, entityType: "contact", entityId: id, detail: { total: res.total, inserted: res.inserted } });
+  back(`${path(id)}#whatsapp`, { ok: `Chat importado: ${res.inserted} mensajes nuevos${res.duplicates ? `, ${res.duplicates} ya estaban` : ""}.${res.contactMatched ? "" : " No se reconoció al contacto entre los autores: indíquelo abajo."}` });
+}
+
+export async function whatsappAuthorAction(id: string, fd: FormData) {
+  const user = await requireUser(["MARKETING", "COMERCIAL"]);
+  await setWhatsappContactAuthor(id, s(fd, "author", 80));
+  await audit("whatsapp.author", { userId: user.id, entityType: "contact", entityId: id });
+  back(`${path(id)}#whatsapp`, { ok: "Actualizado quién es el contacto en el chat." });
 }
