@@ -47,7 +47,9 @@ export default async function CrmLayout({ children }: { children: React.ReactNod
       <aside className="sidebar">
         <div className="brand">
           <strong>AGRODEVEC</strong>
-          <span>CRM · Terra Link</span>
+          <span>CRM comercial de</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="brand-logo" src="/marca/terra-link-cabecera-blanco-32px@1x.png" srcSet="/marca/terra-link-cabecera-blanco-32px@1x.png 1x, /marca/terra-link-cabecera-blanco-32px@2x.png 2x" alt="Terra Link" height={28} />
         </div>
         <Nav items={items} />
         <div className="sidebar-foot">

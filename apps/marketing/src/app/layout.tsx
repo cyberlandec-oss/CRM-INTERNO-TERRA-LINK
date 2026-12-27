@@ -28,6 +28,18 @@ export const metadata: Metadata = {
   applicationName: "AGRODEVEC",
   openGraph: { type: "website", locale: "es_EC", siteName: "AGRODEVEC" },
   robots: { index: true, follow: true },
+  // Iconos oficiales de Terra Link (paquete de logo de la plataforma): pestaña, favoritos, iOS, Android y Windows.
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-circulo-verde-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-circulo-verde-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon-180x180.png", sizes: "180x180" }],
+  },
+  manifest: "/site.webmanifest",
+  other: { "msapplication-TileColor": "#173D35", "msapplication-TileImage": "/mstile-150x150.png" },
 };
 
 export const viewport: Viewport = {

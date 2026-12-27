@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/content/marketing/site";
-import { AgrodevecWordmark } from "@/components/ui/BrandMarks";
+import { AgrodevecWordmark, TerraLinkLogo } from "@/components/ui/BrandMarks";
 import { ConsentPreferencesButton } from "./ConsentBanner";
 import { WHATSAPP, whatsappHref } from "@/lib/contact/whatsapp";
 import { OFFICE } from "@/lib/contact/office";
@@ -16,6 +16,9 @@ export function Footer() {
             <AgrodevecWordmark inverse />
             <p>{site.footer.tagline}</p>
             <p>{site.footer.platformLine}</p>
+            <Link href="/plataforma" className="site-footer__platform" aria-label="Plataforma Terra Link">
+              <TerraLinkLogo inverse compact={false} height={32} />
+            </Link>
             <address className="site-footer__contact">
               <span className="site-footer__label">Oficina</span>
               {OFFICE.street}

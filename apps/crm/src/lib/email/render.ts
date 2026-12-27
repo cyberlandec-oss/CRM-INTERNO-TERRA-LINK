@@ -166,7 +166,7 @@ export function renderEmail(tpl: RenderInput, opts: RenderOptions): Rendered {
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#F5F2E9;">${esc(preheader)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F2E9;"><tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#FFFFFF;border-radius:12px;overflow:hidden;">
-<tr><td class="px" style="background:#173D35;padding:22px 32px;"><span style="font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;letter-spacing:1px;color:#F5F2E9;">AGRODEVEC${isInternal ? " · CRM" : ""}</span></td></tr>
+<tr><td class="px" style="background:#173D35;padding:18px 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="vertical-align:middle;"><span style="font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;letter-spacing:1px;color:#F5F2E9;">AGRODEVEC${isInternal ? " · CRM" : ""}</span></td><td align="right" style="vertical-align:middle;"><img src="${esc(opts.siteUrl.replace(/\/$/, ""))}/marca/terra-link-cabecera-blanco-40px@2x.png" width="161" height="32" alt="Terra Link" style="display:block;border:0;height:32px;width:161px;color:#F5F2E9;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;"></td></tr></table></td></tr>
 <tr><td class="px" style="padding:32px 32px 8px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#172B29;">${greeting}${html.join("\n")}</td></tr>
 ${ctaHtml}
 ${

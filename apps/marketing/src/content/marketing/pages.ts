@@ -12,7 +12,7 @@ import type { AnalyticsEventName } from "@/lib/analytics/events";
 export type Cta = { label: string; href: string; ctaId: string; event: AnalyticsEventName; variant?: "primary" | "secondary" | "inverse" | "outline-inverse" };
 
 export type Block =
-  | { kind: "cards"; id: string; title: string; subtitle?: string; tone?: "blanco" | "marfil"; items: { id?: string; icon: IconName; title: string; text: string; detail?: string }[] }
+  | { kind: "cards"; id: string; title: string; subtitle?: string; tone?: "blanco" | "marfil"; items: { id?: string; icon: IconName; title: string; text: string; detail?: string; href?: string; linkLabel?: string }[] }
   | { kind: "steps"; id: string; title: string; subtitle?: string; tone?: "blanco" | "marfil"; steps: { label: string; hint: string }[] }
   | { kind: "facts"; id: string; title: string; subtitle?: string; tone?: "blanco" | "marfil"; rows: { label: string; value: string }[]; note?: string }
   | { kind: "detail"; id: string; title: string; eyebrow?: string; tone?: "blanco" | "marfil"; icon: IconName; paragraphs: string[]; bullets?: string[]; terraLink?: string }
@@ -27,11 +27,12 @@ export type InfoPage = {
   path: string;
   label: string;
   meta: { title: string; description: string };
-  hero: { eyebrow: string; title: string; subtitle: string; note?: string; ctas: Cta[] };
+  hero: { eyebrow: string; title: string; subtitle: string; note?: string; ctas: Cta[]; logo?: boolean };
   blocks: Block[];
   finalCta: { title: string; subtitle: string; ctas: Cta[] };
 };
 
+const trial = (id: string, variant: Cta["variant"] = "primary"): Cta => ({ label: "Probar Terra Link 5 días", href: "/diagnostico?objetivo=demo", ctaId: `${id}_trial`, event: "DEMO_CTA_CLICKED", variant });
 const demo = (id: string, label = "Solicitar una demostración", variant: Cta["variant"] = "primary", href = "/demo"): Cta => ({ label, href, ctaId: `${id}_demo`, event: "DEMO_CTA_CLICKED", variant });
 const diag = (id: string, label = "Evaluar mi trazabilidad", variant: Cta["variant"] = "secondary"): Cta => ({ label, href: "/diagnostico", ctaId: `${id}_diagnosis`, event: "DIAGNOSIS_CTA_CLICKED", variant });
 
@@ -41,23 +42,37 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
     path: "/plataforma",
     label: "Plataforma",
     meta: {
-      title: "Plataforma Terra Link: trazabilidad del cacao de la parcela al embarque",
-      description: "Aplicaciones web offline-first, parcelas georreferenciadas, lotes con balance de masa, evidencia, riesgo explicable, expediente de debida diligencia y portal del comprador europeo.",
+      title: "Plataforma Terra Link: trazabilidad del cacao de nueva generación, de la parcela al embarque",
+      description: "Aplicaciones web offline-first, asistentes de IA conectados, doble lectura satelital, origen con consentimiento, parcelas georreferenciadas, lotes con balance de masa, evidencia protegida, riesgo explicable, expediente de debida diligencia y portal del comprador europeo.",
     },
     hero: {
       eyebrow: "Plataforma Terra Link",
       title: "Toda la cadena del cacao en un solo registro, de la parcela al embarque.",
-      subtitle: "Terra Link es la plataforma de trazabilidad de AGRODEVEC. Conecta al técnico de campo, la báscula, la planta, el equipo de cumplimiento y el comprador en Europa sobre un mismo registro de origen, evidencia y riesgo.",
-      ctas: [demo("plat_hero"), diag("plat_hero")],
+      subtitle: "Terra Link es la plataforma de trazabilidad de AGRODEVEC, pionera desde Ecuador. Conecta al técnico de campo, la báscula, la planta, el equipo de cumplimiento y el comprador en Europa sobre un mismo registro de origen, evidencia y riesgo, con inteligencia artificial, doble lectura satelital y aplicaciones que funcionan sin conexión.",
+      ctas: [trial("plat_hero"), demo("plat_hero", "Solicitar una demostración guiada", "secondary")],
+      note: "Pruébela usted mismo: 5 días con su propia organización de demostración y datos de ejemplo de su tipo de empresa.",
+      logo: true,
     },
     blocks: [
       {
+        kind: "cards", id: "vanguardia", tone: "marfil", title: "Tecnología de vanguardia, pionera desde Ecuador",
+        subtitle: "Lo que distingue a Terra Link de un registro de trazabilidad: tecnologías que rara vez se encuentran juntas en una sola plataforma de la región.",
+        items: [
+          { icon: "eye", title: "Asistentes de IA conectados", text: "Pregunte a Claude o ChatGPT qué le falta a un lote o qué bloquea un embarque. Protocolo abierto MCP, solo lectura, con sus mismos permisos y revocable.", href: "/blog/asistentes-de-ia-claude-chatgpt-trazabilidad" },
+          { icon: "globe", title: "Doble lectura satelital", text: "Proveedor principal más análisis propio sobre datos abiertos de bosque, con alerta de revisión cuando no coinciden y cobertura calculada, nunca supuesta.", href: "/blog/doble-lectura-satelital-parcelas" },
+          { icon: "offline", title: "Offline-first, sin instalar nada", text: "Aplicaciones web que funcionan sin señal en cualquier dispositivo y sincronizan sin duplicar pesos ni stock.", href: "/blog/captura-movil-sin-conexion" },
+          { icon: "route", title: "Origen con consentimiento", text: "Los traspasos entre organizaciones solo transfieren el origen completo cuando las dos partes lo respaldan sobre la misma huella.", href: "/blog/traspasos-de-lotes-entre-organizaciones" },
+          { icon: "lock", title: "Evidencia protegida", text: "Escáner antimalware, lectores y analizadores aislados sin red, separación de funciones y auditoría inmutable.", href: "/blog/seguridad-de-datos-y-evidencia" },
+          { icon: "layers", title: "Sus parcelas, en el formato que ya tiene", text: "KML, Shapefile, GeoPackage, GeoJSON o Excel, con vista previa y errores explicados fila por fila antes de guardar.", href: "/blog/importar-parcelas-kml-shapefile-excel" },
+        ],
+      },
+      {
         kind: "cards", id: "modulos", tone: "blanco", title: "Los módulos de Terra Link",
-        subtitle: "Cinco pilares: identidad, origen, cadena, evidencia y mercado. Dieciocho módulos en una sola plataforma.",
+        subtitle: "Cinco pilares: identidad, origen, cadena, evidencia y mercado. Veinte módulos en una sola plataforma.",
         items: [
           { icon: "users", title: "Productores y organizaciones", text: "Productores, cooperativas, centros de acopio y proveedores con código único, consentimiento y estado de verificación.", detail: "Importación desde Excel con vista previa y errores por fila antes de guardar." },
           { icon: "offline", title: "Aplicaciones web offline-first", text: "Sin instalar nada y en cualquier dispositivo, el técnico registra productores, parcelas, entregas y fotos sin conexión; al reconectar se sincroniza sin duplicados. Ninguna otra solución del mercado lo ofrece así.", detail: "Cada operación tiene un identificador único y los conflictos se muestran para resolverlos, nunca se sobrescriben en silencio." },
-          { icon: "pin", title: "Parcelas georreferenciadas", text: "Punto o polígono en WGS 84, validado por regla configurable de superficie, con versiones de geometría y precisión GPS real.", detail: "Estados VÁLIDA, ADVERTENCIA, INVÁLIDA o REVISIÓN REQUERIDA: superposiciones, polígonos abiertos o coordenadas imposibles se detectan." },
+          { icon: "pin", title: "Parcelas georreferenciadas", text: "Punto o polígono en WGS 84, validado por regla configurable de superficie, con versiones de geometría y precisión GPS real. Importación desde KML/KMZ, Shapefile, GeoPackage, GeoJSON y Excel con coordenadas X/Y.", detail: "Estados VÁLIDA, ADVERTENCIA, INVÁLIDA o REVISIÓN REQUERIDA: superposiciones, polígonos abiertos o coordenadas imposibles se detectan." },
           { icon: "truck", title: "Recepción y calidad", text: "Cada entrega queda con productor, parcela, peso, humedad, calidad y fecha, registrada por quien la recibió." },
           { icon: "box", title: "Lotes y balance de masa", text: "Mezclas, divisiones, fermentación, secado y mermas con saldo actualizado en cada evento.", detail: "El sistema bloquea el doble consumo y el stock negativo: un kilo no puede salir dos veces." },
           { icon: "route", title: "Grafo de trazabilidad", text: "Desde un embarque hasta cada parcela, y desde una parcela hasta cada lote y comprador, en segundos." },
@@ -65,6 +80,8 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
           { icon: "shield", title: "Centro de riesgo", text: "Diez categorías de riesgo, entre ellas deforestación, legalidad, mezcla, credibilidad documental y derechos humanos, con factores explicables.", detail: "El análisis de cobertura forestal guarda proveedor, conjunto de datos, fecha y método. La ausencia de alertas no se presenta como prueba." },
           { icon: "clipboard", title: "Debida diligencia y expediente", text: "Casos que avanzan de borrador a listo con mitigación y verificación; el paquete sale de una foto inmutable con manifiesto y huellas.", detail: "PDF para leer, JSON para sistemas y GeoJSON para mapas." },
           { icon: "ship", title: "Embarques y control previo", text: "Antes de despachar, el sistema comprueba que cada lote tenga origen, geometría válida, evidencia y caso de debida diligencia." },
+          { icon: "clipboard", title: "Documentos de exportación", text: "Documentos del embarque y de la organización exportadora con versión, vigencia y revisión por una segunda persona, más una lista de verificación por rol.", detail: "Informativa: ayuda a preparar el embarque, no acredita cumplimiento." },
+          { icon: "route", title: "Traspasos entre organizaciones", text: "Entregue lotes de una cooperativa a una exportadora con oferta, aceptación, control previo, salida y recepción; el ledger de ambas cuadra.", detail: "El origen completo solo viaja con el consentimiento de quien entrega y el reconocimiento de quien recibe." },
           { icon: "globe", title: "Portal del comprador", text: "El comprador europeo entra a ver los lotes y embarques que usted le concede: códigos, estados, mapa y evidencia, con vencimiento y revocables.", detail: "La descarga se identifica como vista compartida, no como declaración oficial." },
           { icon: "link", title: "Pasaporte de lote con QR", text: "Cada lote tiene una referencia pública por audiencia, sin identificadores internos ni datos personales." },
           { icon: "process", title: "Simulador de preparación", text: "Pruebe qué le falta a un lote antes de despacharlo, con las mismas reglas del control previo y sin tocar los datos reales." },
@@ -135,6 +152,8 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
           "Importación de parcelas desde GeoJSON, KML/KMZ, Shapefile, GeoPackage y Excel/CSV con coordenadas X/Y.",
           "Traspasos de lotes entre organizaciones con origen consentido y reconocido.",
           "Doble lectura satelital con alerta de discrepancia y asistentes de IA conectados en solo lectura.",
+          "Documentos de exportación y de la organización con lista de verificación, y concesiones al comprador con términos separados.",
+          "Prueba de autoservicio de 5 días con organización de demostración y datos de ejemplo por tipo de empresa.",
         ],
         notIncluded: [
           "Próximamente: envío directo de la declaración al sistema europeo EUDR-IS/TRACES.",
@@ -152,11 +171,19 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
           { label: "Empresas multinacionales", text: "API, aislamiento de datos y registro de auditoría.", href: "/soluciones/enterprise" },
         ],
       },
+      {
+        kind: "links", id: "como-empezar", title: "Cómo empezar",
+        items: [
+          { label: "Pruebe Terra Link 5 días", text: "Guía paso a paso: la evaluación, la confirmación del correo, cómo revisamos su solicitud y cómo entrar a su demo.", href: "/blog/como-solicitar-demo-terra-link" },
+          { label: "Por qué Terra Link es diferente", text: "Las tecnologías que hacen de Terra Link una plataforma de nueva generación, hecha en Ecuador para Latinoamérica.", href: "/blog/terra-link-plataforma-pionera-ecuador-latam" },
+          { label: "Todas las capacidades", text: "Artículos sobre cada módulo: lotes, evidencia, riesgo, expediente, portal del comprador y más.", href: "/blog#capacidades" },
+        ],
+      },
     ],
     finalCta: {
       title: "Véala funcionar con uno de sus lotes",
       subtitle: "En 30 minutos recorremos la plataforma con datos de ejemplo o con un caso de su operación.",
-      ctas: [demo("plat_final", "Solicitar una demostración", "inverse"), diag("plat_final", "Evaluar mi trazabilidad", "outline-inverse")],
+      ctas: [trial("plat_final", "inverse"), demo("plat_final", "Solicitar una demostración guiada", "outline-inverse")],
     },
   },
 

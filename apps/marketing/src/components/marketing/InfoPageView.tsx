@@ -41,6 +41,7 @@ function BlockView({ block, pageId, index }: { block: Block; pageId: string; ind
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                   {item.detail && <p className="cap-list__detail">{item.detail}</p>}
+                  {item.href && <Link className="text-link" href={item.href}>{item.linkLabel ?? "Ver más"}<span className="visually-hidden">: {item.title}</span></Link>}
                 </li>
               ))}
             </ul>
@@ -198,6 +199,10 @@ export function InfoPageView({ page }: { page: InfoPage }) {
               <li aria-current="page">{page.label}</li>
             </ol>
           </nav>
+          {page.hero.logo && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="info-hero__logo" src="/marca/terra-link-cabecera-color-40px@1x.png" srcSet="/marca/terra-link-cabecera-color-40px@1x.png 1x, /marca/terra-link-cabecera-color-40px@2x.png 2x, /marca/terra-link-cabecera-color-40px@3x.png 3x" alt="" height={56} />
+          )}
           <p className="eyebrow">{page.hero.eyebrow}</p>
           <h1 id="page-title">{page.hero.title}</h1>
           <p className="sol-hero__subtitle">{page.hero.subtitle}</p>

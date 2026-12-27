@@ -584,3 +584,7 @@ Los artículos ya están escritos y publicados en `/blog` (el sexto queda como b
 - Citar fuentes oficiales (EUR-Lex, Consejo de la UE, Comisión Europea) para fechas y clasificación de países.
 - Un CTA al recurso o al diagnóstico en la mitad y otro al final.
 - Revisar la lista de palabras prohibidas antes de publicar.
+
+## Artículos añadidos el 2026-12-27
+
+Guía «Cómo solicitar su demo de Terra Link» (Cómo empezar) y cinco artículos de capacidades: plataforma de nueva generación hecha en Ecuador, importación de parcelas multiformato, traspasos entre organizaciones con consentimiento del origen, documentos de exportación con lista de verificación y seguridad de datos y evidencia. Fuente: `apps/marketing/src/content/marketing/blog-novedades.ts`. Las frases comparativas («pionera», «rara vez se encuentran juntas en la región») deben respaldarse con el benchmark de MKT-13 antes del lanzamiento público.

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { site } from "@/content/marketing/site";
-import { TerraLinkWordmark } from "@/components/ui/BrandMarks";
+import { TerraLinkLogo, TerraLinkWordmark } from "@/components/ui/BrandMarks";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { Icon } from "@/components/ui/Icon";
 import { track } from "@/lib/analytics/track";
@@ -160,7 +160,7 @@ export function Header() {
       {mobileOpen && (
         <div id="mobile-menu" ref={mobilePanelRef} className="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú">
           <div className="mobile-menu__top">
-            <TerraLinkWordmark />
+            <TerraLinkLogo compact={false} height={32} />
             <button type="button" className="site-header__menu-button" aria-label={site.header.closeMenu} onClick={closeMobile}>
               <Icon name="close" />
             </button>

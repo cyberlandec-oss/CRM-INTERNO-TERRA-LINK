@@ -13,6 +13,8 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <main className="auth">
       <div className="auth-card">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="auth-logo" src="/marca/terra-link-lockup-oficial-color-56px@1x.png" srcSet="/marca/terra-link-lockup-oficial-color-56px@1x.png 1x, /marca/terra-link-lockup-oficial-color-56px@2x.png 2x" alt="Terra Link" height={56} />
         <div className="brand-dark">AGRODEVEC</div>
         <div className="brand-sub">CRM interno · solo personal autorizado</div>
         <LoginForm next={next} />

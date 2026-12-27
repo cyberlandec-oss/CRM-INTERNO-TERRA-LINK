@@ -407,3 +407,26 @@ Informe y capturas en [evidencia/demo-completa-2026-12-26](evidencia/demo-comple
 **Notas de la prueba:**
 - *Sesión del CRM:* la contraseña guardada del administrador del CRM local (base de pruebas del contenedor) ya no coincidía. Para no cambiar claves, la prueba abrió una sesión de 30 minutos con el mismo formato del CRM y la borró al terminar.
 - *Aviso «falta correo de respuesta»:* aparece porque, durante la prueba, el CRM tenía un servidor SMTP (Mailpit). Con el servidor real habrá que configurar ese correo.
+
+## 16. Puntaje del lead desde la evaluación y el formulario de demo, guía en el blog y logo oficial (2026-12-27)
+
+**Lead Scoring en el embudo (prueba `apps/crm/scripts/qa-scoring-embudo.ts`): APROBADA, 30/30.** Cada lead entra desde el sitio real y se comprueba contra MKT-00 §6–§7 y MKT-05 §5. [Informe](evidencia/scoring-embudo-2026-12-27/informe.md).
+
+| Entrada | Lead Score | Dónde queda |
+|---|---|---|
+| Home → «Evaluar mi trazabilidad», lead educativo (lo está considerando, plazo 3–6 meses, solo información) | 71 = Fit 40 + Engagement 20 + Comercial 11 | MQL · WF-03, sin handoff |
+| La misma persona pide luego la demo con el formulario `/demo` | 80 (re-scoring sobre el mismo contacto) | SQL · handoff · WF-04 |
+| Solo formulario `/demo`, sin evaluación | 50 = Fit 38 + Comercial 12 | SQL · handoff · WF-04 (intención crítica, sin importar el score) |
+| Evaluación con señales de compra («comparamos alternativas ahora», plazo < 3 meses) sin pedir demo | 76 | SQL · revisión de ventas · WF-04 |
+| Productor (fuera del ICP) | 56 | LEAD · WF-02 (MQL exige ICP) |
+
+La ficha del contacto en el CRM explica el puntaje por partes («Por qué tiene este puntaje»). Sin cambios en las reglas: el motor ya aplicaba el plan; la prueba lo acredita de punta a punta.
+
+**Guía para el solicitante:** artículo [`/blog/como-solicitar-demo-terra-link`](../../apps/marketing/src/content/marketing/blog-novedades.ts) (categoría nueva «Cómo empezar»). Explica los dos caminos, los 7 pasos de la prueba, cómo se califica la solicitud (perfil, interés e intención, sin publicar umbrales internos) y qué evita la revisión manual (correo corporativo, confirmar el correo, evaluación completa, condiciones aceptadas, una prueba por empresa cada 90 días). Enlazado desde `/demo`, el diagnóstico con `objetivo=demo`, el menú Recursos, el pie y la página Plataforma.
+
+**Logo oficial de Terra Link** (paquete «TerraLink_Logo_Plataforma», el mismo de la plataforma):
+- Sitio: cabecera a color (40 px; 36 px en tablet; solo isotipo bajo 640 px), menú móvil, pie (versión blanca), portada de `/plataforma`, favicons, iconos de iOS/Android/Windows y `site.webmanifest`.
+- CRM: favicon, logo en el inicio de sesión y en el menú lateral.
+- Correos del CRM: logo blanco en la cabecera, servido desde el sitio (`/marca/…`), con texto alternativo si el cliente bloquea imágenes.
+- Se usan los PNG @1x/2x/3x del paquete: los SVG oficiales llevan el isotipo como imagen incrustada (≈200–400 KB) y no ganan nitidez.
+- AGRODEVEC no tiene aún logo maestro: se muestra su nombre. El LEEME del paquete menciona «AGRODEVEC S.A.S.» como razón social; confirmar antes de usarlo en textos legales.

@@ -50,6 +50,8 @@ code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monosp
 .brand { display: flex; flex-direction: column; padding: 4px 10px 16px; border-bottom: 1px solid rgba(255,255,255,.12); margin-bottom: 10px; }
 .brand strong { color: var(--marfil); letter-spacing: 1px; font-size: 15px; }
 .brand span { color: var(--hoja); font-size: 12px; }
+.brand-logo { height: 28px; width: auto; margin-top: 6px; align-self: flex-start; }
+.auth-logo { display: block; height: 56px; width: auto; margin: 0 0 18px; }
 .nav-group { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #9fb7ad; padding: 12px 10px 4px; }
 .nav-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #e7efe9; text-decoration: none; padding: 8px 10px; border-radius: 8px; font-weight: 500; }
 .nav-link:hover { background: rgba(255,255,255,.08); color: #fff; }

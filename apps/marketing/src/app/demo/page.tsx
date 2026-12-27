@@ -28,7 +28,8 @@ export default function DemoPage() {
             <h2 id="trial-title">¿Prefiere probarla usted mismo?</h2>
             <p>
               Complete el diagnóstico de trazabilidad (6 minutos). Si corresponde, recibe un espacio de demo con datos de ejemplo y el rol de su
-              tipo de empresa durante 3 a 5 días. <Link className="text-link" href="/condiciones-demo">Condiciones de la demo</Link>.
+              tipo de empresa durante 3 a 5 días. <Link className="text-link" href="/condiciones-demo">Condiciones de la demo</Link> ·{" "}
+              <Link className="text-link" href="/blog/como-solicitar-demo-terra-link">Guía paso a paso para solicitarla</Link>.
             </p>
             <CtaLink href="/diagnostico?objetivo=demo" ctaId="demo_page_trial" section="demo" event="DEMO_CTA_CLICKED">Probar Terra Link 5 días</CtaLink>
           </aside>

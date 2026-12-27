@@ -1,4 +1,5 @@
 import { capabilityPosts } from "./blog-capacidades";
+import { novedadesPosts } from "./blog-novedades";
 
 /**
  * Blog de AGRODEVEC. Artículos educativos (TOFU/MOFU) del calendario MKT-10.
@@ -7,7 +8,7 @@ import { capabilityPosts } from "./blog-capacidades";
  */
 
 export type BlogSection = { heading: string; paragraphs: string[]; bullets?: string[]; numbered?: boolean };
-export type BlogCta = "checklist" | "guia" | "diagnostico" | "demo";
+export type BlogCta = "checklist" | "guia" | "diagnostico" | "demo" | "prueba";
 
 export type BlogPost = {
   slug: string;
@@ -18,7 +19,7 @@ export type BlogPost = {
   draft?: boolean; // no se publica hasta quitar la marca
   updated?: string;
   minutes: number;
-  category: "EUDR" | "Trazabilidad práctica" | "Cooperativas" | "Capacidades";
+  category: "EUDR" | "Trazabilidad práctica" | "Cooperativas" | "Capacidades" | "Cómo empezar";
   keywords: string[];
   intro: string;
   sections: BlogSection[];
@@ -395,13 +396,14 @@ const guidePosts: BlogPost[] = [
   },
 ];
 
-/** Guías (EUDR y trazabilidad) primero; luego la serie de capacidades enlazada desde la Home. */
-export const blogPosts: BlogPost[] = [...guidePosts, ...capabilityPosts];
+/** Guías (EUDR y trazabilidad) primero; luego la serie de capacidades enlazada desde la Home y las novedades. */
+export const blogPosts: BlogPost[] = [...guidePosts, ...capabilityPosts, ...novedadesPosts];
 
 export const BLOG_CTAS: Record<BlogCta, { title: string; text: string; label: string; href: string; event: "RESOURCE_SELECTED" | "DIAGNOSIS_CTA_CLICKED" | "DEMO_CTA_CLICKED" }> = {
   checklist: { title: "Checklist de preparación EUDR", text: "Revise punto por punto qué tiene listo su operación. Gratuito.", label: "Descargar el checklist", href: "/recursos/checklist-eudr", event: "RESOURCE_SELECTED" },
   guia: { title: "Guía práctica de trazabilidad", text: "Cómo vincular entregas, lotes y embarques para responder a su comprador.", label: "Descargar la guía", href: "/recursos/guia-trazabilidad", event: "RESOURCE_SELECTED" },
   diagnostico: { title: "¿En qué punto está su operación?", text: "20 preguntas, 6 minutos, resultado inmediato por bloque.", label: "Evaluar mi trazabilidad", href: "/diagnostico", event: "DIAGNOSIS_CTA_CLICKED" },
+  prueba: { title: "Pruebe Terra Link 5 días", text: "Su propia organización de demostración con datos de ejemplo de su tipo de empresa. Empieza con la evaluación de trazabilidad.", label: "Probar Terra Link 5 días", href: "/diagnostico?objetivo=demo", event: "DEMO_CTA_CLICKED" },
   demo: { title: "Véalo con uno de sus lotes", text: "30 minutos para seguir un lote como el suyo del embarque a la parcela.", label: "Solicitar una demostración", href: "/demo", event: "DEMO_CTA_CLICKED" },
 };
 

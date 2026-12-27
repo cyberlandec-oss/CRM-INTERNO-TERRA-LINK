@@ -36,8 +36,9 @@ export default function BlogIndex() {
       <section className="section section--blanco" aria-label="Artículos">
         <div className="container">
           {[
-            { id: "guias", title: "Guías: EUDR y trazabilidad práctica", list: posts.filter((p) => p.category !== "Capacidades") },
-            { id: "capacidades", title: "Capacidades de Terra Link", list: posts.filter((p) => p.category === "Capacidades") },
+            { id: "empezar", title: "Cómo empezar con Terra Link", list: posts.filter((p) => p.category === "Cómo empezar") },
+            { id: "guias", title: "Guías: EUDR y trazabilidad práctica", list: posts.filter((p) => p.category !== "Capacidades" && p.category !== "Cómo empezar") },
+            { id: "capacidades", title: "Capacidades de Terra Link", list: posts.filter((p) => p.category === "Capacidades").sort((a, b) => b.date.localeCompare(a.date)) },
           ].filter((g) => g.list.length).map((g) => (
           <div key={g.id} id={g.id} className="blog-group">
           <h2 className="blog-group__title">{g.title}</h2>

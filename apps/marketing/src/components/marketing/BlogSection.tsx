@@ -5,7 +5,7 @@ import { Icon } from "@/components/ui/Icon";
 
 /** Home · Blog: los 3 artículos más recientes, entre Recursos y la conversión final. */
 export function BlogSection() {
-  const posts = publishedPosts().slice(0, 3);
+  const posts = [...publishedPosts()].sort((a, b) => (b.updated ?? b.date).localeCompare(a.updated ?? a.date)).slice(0, 3);
   if (!posts.length) return null;
   return (
     <Section id="blog" tone="blanco" title="Del blog: EUDR y trazabilidad, explicados" subtitle="Artículos prácticos con fuentes oficiales para exportadores, cooperativas y compradores.">

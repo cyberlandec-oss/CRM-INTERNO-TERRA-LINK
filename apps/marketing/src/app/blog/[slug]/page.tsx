@@ -85,7 +85,7 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
                 <ul>{post.sources.map((s) => <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}<span className="visually-hidden"> (se abre en una pestaña nueva)</span></a></li>)}</ul>
               </>
             )}
-            <p className="field__hint">{post.category === "Capacidades" ? "Describe funciones disponibles en Terra Link. Lo que llega más adelante se indica como «Próximamente»." : "Información general, no asesoría legal. Revisamos los artículos cuando cambian las fuentes oficiales."}</p>
+            <p className="field__hint">{post.category === "Capacidades" ? "Describe funciones disponibles en Terra Link. Lo que llega más adelante se indica como «Próximamente»." : post.category === "Cómo empezar" ? "Describe el proceso vigente de la demo; las condiciones completas están en la página de condiciones de la demo." : "Información general, no asesoría legal. Revisamos los artículos cuando cambian las fuentes oficiales."}</p>
           </section>
           <nav aria-label="Lecturas relacionadas" className="blog-post__related">
             <h2>Siga leyendo</h2>

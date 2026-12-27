@@ -27,6 +27,7 @@ export const site = {
         { id: "checklist-eudr", label: "Checklist de preparación EUDR", href: "/recursos/checklist-eudr" },
         { id: "guia-trazabilidad", label: "Guía práctica de trazabilidad", href: "/recursos/guia-trazabilidad" },
         { id: "blog", label: "Blog: EUDR y trazabilidad", href: "/blog" },
+        { id: "guia-demo", label: "Cómo solicitar su demo", href: "/blog/como-solicitar-demo-terra-link" },
         { id: "todos", label: "Ver todos los recursos", href: "/recursos" },
       ],
     },
@@ -59,7 +60,7 @@ export const site = {
         { label: "Compradores internacionales", href: "/soluciones/compradores" }, { label: "Empresas multinacionales", href: "/soluciones/enterprise" } ] },
       { title: "Recursos", links: [
         { label: "Checklist de preparación EUDR", href: "/recursos/checklist-eudr" }, { label: "Guía práctica de trazabilidad", href: "/recursos/guia-trazabilidad" },
-        { label: "Blog", href: "/blog" }, { label: "Todos los recursos", href: "/recursos" } ] },
+        { label: "Blog", href: "/blog" }, { label: "Cómo solicitar su demo", href: "/blog/como-solicitar-demo-terra-link" }, { label: "Todos los recursos", href: "/recursos" } ] },
       { title: "Empresa", links: [ { label: "Nosotros", href: "/nosotros" }, { label: "Contacto", href: "/contacto" } ] },
     ],
     legal: [ { label: "Privacidad", href: "/privacidad" }, { label: "Cookies", href: "/cookies" } ],
