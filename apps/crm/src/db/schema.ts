@@ -64,6 +64,17 @@ export const settings = pgTable("settings", {
 });
 
 // Límite de intentos de login por IP/correo (persistente, sirve con varias instancias)
+/** Recuperación de contraseña por correo: enlace de un solo uso (solo se guarda el hash), vence en 60 minutos. */
+export const passwordResets = pgTable("password_resets", {
+  id: id(),
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  tokenHash: text("token_hash").notNull().unique(),
+  expiresAt: ts("expires_at").notNull(),
+  usedAt: ts("used_at"),
+  ip: text("ip"),
+  createdAt: createdAt(),
+}, (t) => [index("password_resets_user_idx").on(t.userId, t.createdAt)]);
+
 export const loginAttempts = pgTable("login_attempts", {
   id: id(),
   key: text("key").notNull(),

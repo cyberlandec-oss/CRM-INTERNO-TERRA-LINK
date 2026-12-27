@@ -270,3 +270,51 @@ export async function webMetrics(f: Filters, read: { seconds: number; scroll: nu
   const consent = await q<{ k: string; n: number }>(sql`SELECT decision AS k, sum(count)::int AS n FROM consent_stats WHERE day BETWEEN ${fromDay} AND ${toDay} GROUP BY 1`);
   return { totals: tot, fresh: n(nv?.fresh), converted: n(nv?.converted), conv, landings, channelRows, assisted, content, signals, consent };
 }
+
+/**
+ * Demos de autoservicio (MKT-16 §11): solicitada ≠ otorgada ≠ iniciada ≠ oportunidad. Cada etapa se cuenta por la fecha
+ * de su propio hito; la revisión manual mide horas hábiles desde la solicitud hasta la decisión (otorgar, guiada o rechazo).
+ */
+export async function trialMetrics(f: Filters, business: { start: string; end: string; sla: number }) {
+  const base = sql`c.is_test = false`;
+  const seg = f.segment ? sql` AND c.segment = ${f.segment}` : sql``;
+  const [k] = await q<Record<string, number>>(sql`
+    SELECT
+      count(*) FILTER (WHERE t.created_at BETWEEN ${f.from} AND ${f.to})::int AS requested,
+      count(*) FILTER (WHERE t.created_at BETWEEN ${f.from} AND ${f.to} AND t.decision IN ('A','B'))::int AS automatic,
+      count(*) FILTER (WHERE t.created_at BETWEEN ${f.from} AND ${f.to} AND t.decision NOT IN ('A','B'))::int AS manual,
+      count(*) FILTER (WHERE t.provisioned_at BETWEEN ${f.from} AND ${f.to})::int AS granted,
+      count(*) FILTER (WHERE t.started_at BETWEEN ${f.from} AND ${f.to})::int AS started,
+      count(*) FILTER (WHERE t.started_at BETWEEN ${f.from} AND ${f.to} AND jsonb_array_length(t.milestones) > 0)::int AS milestone,
+      count(*) FILTER (WHERE t.status = 'CONVERTIDA' AND t.updated_at BETWEEN ${f.from} AND ${f.to})::int AS converted,
+      count(*) FILTER (WHERE t.status = 'RECHAZADA' AND t.closed_at BETWEEN ${f.from} AND ${f.to})::int AS rejected,
+      count(*) FILTER (WHERE t.status = 'GUIADA' AND t.closed_at BETWEEN ${f.from} AND ${f.to})::int AS guided,
+      count(*) FILTER (WHERE t.status IN ('EN_REVISION','ERROR_PROVISION'))::int AS in_review_now,
+      count(*) FILTER (WHERE t.status IN ('PROVISIONADA','ACTIVA','POR_VENCER'))::int AS live_now,
+      count(*) FILTER (WHERE t.extensions > 0 AND t.created_at BETWEEN ${f.from} AND ${f.to})::int AS extended
+    FROM trials t JOIN contacts c ON c.id = t.contact_id WHERE ${base}${seg}`);
+  const byDecision = await q<{ k: string; n: number }>(sql`SELECT t.decision AS k, count(*)::int AS n FROM trials t JOIN contacts c ON c.id = t.contact_id WHERE ${base}${seg} AND t.created_at BETWEEN ${f.from} AND ${f.to} GROUP BY 1 ORDER BY n DESC`);
+  const byProfile = await q<{ k: string; n: number }>(sql`SELECT COALESCE(t.profile, 'SIN_PERFIL') AS k, count(*)::int AS n FROM trials t JOIN contacts c ON c.id = t.contact_id WHERE ${base}${seg} AND t.created_at BETWEEN ${f.from} AND ${f.to} GROUP BY 1 ORDER BY n DESC`);
+  const milestones = await q<{ k: string; n: number }>(sql`SELECT m AS k, count(*)::int AS n FROM trials t JOIN contacts c ON c.id = t.contact_id, jsonb_array_elements_text(t.milestones) m WHERE ${base}${seg} AND t.started_at BETWEEN ${f.from} AND ${f.to} GROUP BY 1 ORDER BY n DESC`);
+  const reasons = await q<{ k: string; n: number }>(sql`SELECT r AS k, count(*)::int AS n FROM trials t JOIN contacts c ON c.id = t.contact_id, jsonb_array_elements_text(t.reasons) r WHERE ${base}${seg} AND t.decision NOT IN ('A','B') AND t.created_at BETWEEN ${f.from} AND ${f.to} GROUP BY 1 ORDER BY n DESC LIMIT 8`);
+  const monthly = await q<{ m: string; requested: number; granted: number; started: number }>(sql`
+    WITH x AS (
+      SELECT date_trunc('month', t.created_at AT TIME ZONE 'America/Guayaquil') AS m, 1 AS r, 0 AS g, 0 AS s FROM trials t JOIN contacts c ON c.id = t.contact_id WHERE ${base}${seg} AND t.created_at BETWEEN ${f.from} AND ${f.to}
+      UNION ALL SELECT date_trunc('month', t.provisioned_at AT TIME ZONE 'America/Guayaquil'), 0, 1, 0 FROM trials t JOIN contacts c ON c.id = t.contact_id WHERE ${base}${seg} AND t.provisioned_at BETWEEN ${f.from} AND ${f.to}
+      UNION ALL SELECT date_trunc('month', t.started_at AT TIME ZONE 'America/Guayaquil'), 0, 0, 1 FROM trials t JOIN contacts c ON c.id = t.contact_id WHERE ${base}${seg} AND t.started_at BETWEEN ${f.from} AND ${f.to}
+    ) SELECT to_char(m, 'YYYY-MM') AS m, sum(r)::int AS requested, sum(g)::int AS granted, sum(s)::int AS started FROM x GROUP BY 1 ORDER BY 1`);
+  // Revisión manual: horas hábiles hasta la decisión humana.
+  const decided = await q<{ created_at: Date; decided: Date }>(sql`
+    SELECT t.created_at, COALESCE(t.provisioned_at, t.closed_at) AS decided FROM trials t JOIN contacts c ON c.id = t.contact_id
+    WHERE ${base}${seg} AND t.decision NOT IN ('A','B') AND t.decided_by_id IS NOT NULL AND COALESCE(t.provisioned_at, t.closed_at) IS NOT NULL AND t.created_at BETWEEN ${f.from} AND ${f.to}`);
+  const hours = decided.map((r) => businessHoursBetween(new Date(r.created_at), new Date(r.decided), business.start, business.end)).sort((a, b) => a - b);
+  const median = hours.length ? (hours.length % 2 ? hours[(hours.length - 1) / 2] : (hours[hours.length / 2 - 1] + hours[hours.length / 2]) / 2) : null;
+  const withinSla = hours.filter((h) => h <= business.sla).length;
+  const kk = (key: string) => n(k?.[key]);
+  return {
+    requested: kk("requested"), automatic: kk("automatic"), manual: kk("manual"), granted: kk("granted"), started: kk("started"), milestone: kk("milestone"),
+    converted: kk("converted"), rejected: kk("rejected"), guided: kk("guided"), inReviewNow: kk("in_review_now"), liveNow: kk("live_now"), extended: kk("extended"),
+    byDecision, byProfile, milestones, reasons, monthly,
+    reviewDecided: hours.length, reviewMedianHours: median, reviewSlaRate: hours.length ? withinSla / hours.length : null,
+  };
+}

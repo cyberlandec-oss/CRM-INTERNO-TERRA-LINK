@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { desc, eq, inArray } from "drizzle-orm";
+import { asc, desc, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { contacts, trials } from "@/db/schema";
 import { Badge, Flash, PageHead, Score } from "@/components/ui";
@@ -8,7 +8,8 @@ import { can, requireUser } from "@/lib/auth/session";
 import { PROFILE_LABEL, TRIAL_STATUS_LABEL } from "@/lib/trial/engine";
 import { terraLinkConfigured } from "@/lib/trial/terralink";
 import type { TrialProfile } from "@/lib/trial/evaluate";
-import { fmtDate } from "@/lib/time/business";
+import { businessHoursBetween, fmtDate } from "@/lib/time/business";
+import { getSetting } from "@/lib/settings";
 import { approveAction, extendAction, guidedAction, rejectAction, suspendAction } from "./actions";
 
 export const metadata: Metadata = { title: "Demos de autoservicio" };
@@ -33,13 +34,24 @@ export default async function TrialsPage({ searchParams }: PageProps<"/demos/aut
     if (t) view = VIEWS.find((v) => v.statuses.includes(t.status)) ?? view;
   }
   const rows = await db.select({ t: trials, c: contacts }).from(trials).innerJoin(contacts, eq(contacts.id, trials.contactId))
-    .where(inArray(trials.status, view.statuses)).orderBy(desc(trials.createdAt)).limit(300);
+    .where(inArray(trials.status, view.statuses)).orderBy(view.id === "revision" ? asc(trials.createdAt) : desc(trials.createdAt)).limit(300);
+  const general = await getSetting("general");
+  const sla = general.slaBusinessHours;
+  const now = new Date();
+  const waiting = (created: Date) => businessHoursBetween(created, now, general.businessStart, general.businessEnd);
+  const overdue = view.id === "revision" ? rows.filter(({ t }) => t.status === "EN_REVISION" && waiting(t.createdAt) > sla).length : 0;
   const seller = can(user, ["COMERCIAL"]);
   return (
     <>
       <PageHead title="Demos de autoservicio (WF-04T)" sub="Demo solicitada ≠ otorgada ≠ iniciada ≠ oportunidad. La regla A/B/ABM/C se aplica con el diagnóstico completo; los bloqueos mandan a revisión, nunca rechazan. El acceso lo crea Terra Link y el CRM lo envía una sola vez (T0)." />
       <Flash sp={sp} />
       {!terraLinkConfigured() && <p className="alert warn">Terra Link no está configurado (TERRA_LINK_API_URL y TERRA_LINK_DEMO_SECRET): las demos aprobadas no se pueden otorgar desde aquí.</p>}
+      {view.id === "revision" && rows.length > 0 && (
+        <p className={`alert ${overdue ? "warn" : ""}`} role="status">
+          {rows.length} {rows.length === 1 ? "solicitud espera" : "solicitudes esperan"} decisión, la más antigua primero. Objetivo: decidir en {sla} h hábiles ({general.businessStart}–{general.businessEnd}, hora de Ecuador).
+          {overdue ? ` ${overdue} ya ${overdue === 1 ? "superó" : "superaron"} ese plazo: se avisa al equipo comercial y al superusuario.` : ""}
+        </p>
+      )}
       <nav className="tabs" aria-label="Vistas">
         {VIEWS.map((v) => <Link key={v.id} href={`/demos/autoservicio?vista=${v.id}`} aria-current={v.id === view.id ? "page" : undefined}>{v.label}</Link>)}
         <Link href="/demos" style={{ marginLeft: "auto" }}>Ver handoffs (WF-04)</Link>
@@ -47,7 +59,7 @@ export default async function TrialsPage({ searchParams }: PageProps<"/demos/aut
       {rows.length === 0 ? <p className="muted">No hay demos en esta vista.</p> : (
         <div className="table-wrap">
           <table className="t">
-            <thead><tr><th>Lead</th><th>Perfil</th><th>Regla</th><th className="num">Score</th><th>Estado</th><th>Vence</th><th>Uso</th><th>Acción</th></tr></thead>
+            <thead><tr><th>Lead</th><th>Perfil</th><th>Regla</th><th className="num">Score</th><th>Estado</th>{view.id === "revision" && <th>Espera</th>}<th>Vence</th><th>Uso</th><th>Acción</th></tr></thead>
             <tbody>
               {rows.map(({ t, c }) => (
                 <tr key={t.id} id={t.id} style={abrir === t.id ? { outline: "2px solid var(--brand, #2d6a4f)" } : undefined}>
@@ -60,6 +72,11 @@ export default async function TrialsPage({ searchParams }: PageProps<"/demos/aut
                   <td className="small"><strong>{DECISION_LABEL[t.decision] ?? t.decision}</strong><div className="muted">{t.reasons.join(" · ")}</div></td>
                   <td className="num"><Score value={c.leadScore} /></td>
                   <td><Badge tone={tone(t.status)}>{TRIAL_STATUS_LABEL[t.status] ?? t.status}</Badge>{t.error && <div className="small muted">{t.error}</div>}{t.rejectReason && <div className="small muted">Motivo: {t.rejectReason}</div>}</td>
+                  {view.id === "revision" && (() => {
+                    const h = waiting(t.createdAt);
+                    const late = t.status === "EN_REVISION" && h > sla;
+                    return <td className="small"><Badge tone={late ? "bad" : h > sla / 2 ? "warn" : "ok"}>{h < 1 ? "< 1 h" : `${Math.floor(h)} h`} hábiles</Badge><div className="muted">{late ? `Fuera de plazo (${sla} h)` : `Plazo: ${sla} h`}</div></td>;
+                  })()}
                   <td className="small">{t.expiresAt ? fmtDate(t.expiresAt, true) : "—"}{t.extensions ? <div className="muted">Extendida ×{t.extensions}</div> : null}</td>
                   <td className="small">{t.startedAt ? `Entró ${fmtDate(t.startedAt)}` : t.provisionedAt ? "Aún no entra" : "—"}<div className="muted">Días con uso: {t.activeDays}{t.milestones.length ? ` · ${t.milestones.map((m) => MILESTONE[m] ?? m).join(", ")}` : ""}</div></td>
                   <td className="small">

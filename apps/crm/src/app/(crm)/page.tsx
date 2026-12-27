@@ -4,7 +4,7 @@ import { channelOf } from "@/lib/web/config";
 import { BarList, Funnel, MaturityBars, WeeklyBars } from "@/components/charts";
 import { Badge, Flash, PageHead, Stat, pct } from "@/components/ui";
 import { requireUser } from "@/lib/auth/session";
-import { abm, attribution, conversion, diagnosis, filterOptions, inboundFunnel, nurturing, productViews, quality, webMetrics, weeklyLeads, type Filters } from "@/lib/metrics";
+import { abm, attribution, conversion, diagnosis, filterOptions, inboundFunnel, nurturing, productViews, quality, trialMetrics, webMetrics, weeklyLeads, type Filters } from "@/lib/metrics";
 import { ABM_STATUS_LABEL, HANDOFF_STATUS_LABEL, LOSS_REASONS, MISSING_FEATURES, SEGMENTS, STAGE_LABEL, labelOf } from "@/lib/options";
 import { getSetting } from "@/lib/settings";
 import { fmtDate } from "@/lib/time/business";
@@ -15,6 +15,7 @@ const TABS = [
   { id: "inbound", label: "Inbound" },
   { id: "nurturing", label: "Nurturing" },
   { id: "diagnostico", label: "Diagnóstico" },
+  { id: "demos", label: "Demos de autoservicio" },
   { id: "conversion", label: "Conversión y SLA" },
   { id: "abm", label: "ABM" },
   { id: "calidad", label: "Consentimiento y calidad" },
@@ -74,6 +75,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
       {tab === "inbound" && <Inbound f={f} goals={general} />}
       {tab === "nurturing" && <Nurturing f={f} />}
       {tab === "diagnostico" && <Diagnosis f={f} />}
+      {tab === "demos" && <Demos f={f} business={{ start: general.businessStart, end: general.businessEnd, sla: general.slaBusinessHours }} goalDemos={general.goalDemos} />}
       {tab === "conversion" && <Conversion f={f} business={{ start: general.businessStart, end: general.businessEnd }} />}
       {tab === "abm" && <Abm />}
       {tab === "calidad" && <Quality f={f} />}
@@ -347,6 +349,57 @@ async function Site({ f }: { f: Filters }) {
       <section className="card">
         <div className="card-head"><h2>Páginas de producto visitadas por contactos identificados</h2><p>Evento PRODUCT_VIEWED (+3 cada 7 días, MKT-04)</p></div>
         <BarList rows={views.map((v) => ({ label: v.k, value: v.n }))} />
+      </section>
+    </div>
+  );
+}
+
+const DECISION: Record<string, string> = { A: "A · automática 5 días", B: "B · automática 3 días", ABM: "ABM · un clic", C: "C · revisión comercial" };
+const PROFILE: Record<string, string> = { EXPORTER: "Exportador", COOP: "Acopio o cooperativa", BUYER: "Comprador", SIN_PERFIL: "Sin perfil (guiada)" };
+const MILESTONES: Record<string, string> = { PLOT: "Registró una parcela", DOCUMENT: "Subió un documento", LOT: "Creó un lote", DD_CASE: "Abrió un expediente", AI_CONNECTED: "Conectó un asistente IA", IMPORT: "Importó datos" };
+
+async function Demos({ f, business, goalDemos }: { f: Filters; business: { start: string; end: string; sla: number }; goalDemos: number }) {
+  const d = await trialMetrics(f, business);
+  return (
+    <div className="stack" style={{ gap: 16 }}>
+      <div className="grid grid-4">
+        <Stat label="Demos solicitadas" value={d.requested} sub={`${d.automatic} automáticas (A/B) · ${d.manual} a revisión o ABM`} goal={goalDemos} current={d.requested} />
+        <Stat label="Demos otorgadas" value={d.granted} sub={`Solicitada → otorgada ${pct(d.granted, d.requested)}`} />
+        <Stat label="Con primer ingreso" value={d.started} sub={`Otorgada → ingreso ${pct(d.started, d.granted)} · ${d.milestone} con al menos un hito`} />
+        <Stat label="Pasaron a oportunidad" value={d.converted} sub={`Ingreso → oportunidad ${pct(d.converted, d.started)}`} />
+      </div>
+      <div className="grid grid-4">
+        <Stat label="En revisión ahora" value={d.inReviewNow} sub={<Link href="/demos/autoservicio?vista=revision">Abrir la bandeja</Link>} />
+        <Stat label="Demos vivas ahora" value={d.liveNow} sub="Otorgadas, activas o por vencer" />
+        <Stat label="Decisión manual (mediana)" value={d.reviewMedianHours === null ? "—" : `${d.reviewMedianHours.toFixed(1)} h`} sub={`Horas hábiles · ${d.reviewDecided} decididas · dentro de ${business.sla} h: ${d.reviewSlaRate === null ? "—" : Math.round(d.reviewSlaRate * 100) + " %"}`} />
+        <Stat label="Guiadas / rechazadas" value={`${d.guided} / ${d.rejected}`} sub={`${d.extended} demos extendidas`} />
+      </div>
+      <section className="card">
+        <div className="card-head"><h2>Embudo de la demo</h2><p>Solicitada ≠ otorgada ≠ iniciada ≠ oportunidad. Cada etapa por la fecha de su propio hito.</p></div>
+        <Funnel caption="Embudo de demos de autoservicio" steps={[
+          { label: "Solicitada", value: d.requested, goal: goalDemos },
+          { label: "Otorgada", value: d.granted },
+          { label: "Primer ingreso", value: d.started },
+          { label: "Con un hito de uso", value: d.milestone },
+          { label: "Oportunidad", value: d.converted },
+        ]} />
+      </section>
+      <div className="grid grid-2">
+        <section className="card"><div className="card-head"><h2>Cómo se decidieron</h2><p>Regla A/B/ABM/C de MKT-16 §4.</p></div>
+          <BarList rows={d.byDecision.map((r) => ({ label: DECISION[r.k] ?? r.k, value: r.n }))} /></section>
+        <section className="card"><div className="card-head"><h2>Por qué fueron a revisión</h2><p>Motivos más frecuentes de los casos no automáticos.</p></div>
+          <BarList rows={d.reasons.map((r) => ({ label: r.k, value: r.n }))} /></section>
+        <section className="card"><div className="card-head"><h2>Perfil de empresa</h2></div>
+          <BarList rows={d.byProfile.map((r) => ({ label: PROFILE[r.k] ?? r.k, value: r.n }))} /></section>
+        <section className="card"><div className="card-head"><h2>Qué hicieron dentro de la demo</h2><p>Hitos reportados por Terra Link.</p></div>
+          <BarList rows={d.milestones.map((r) => ({ label: MILESTONES[r.k] ?? r.k, value: r.n }))} /></section>
+      </div>
+      <section className="card">
+        <div className="card-head"><h2>Mes a mes</h2></div>
+        {d.monthly.length === 0 ? <p className="muted small">Sin datos en el periodo.</p> : (
+          <table className="t"><thead><tr><th>Mes</th><th className="num">Solicitadas</th><th className="num">Otorgadas</th><th className="num">Con ingreso</th><th className="num">Activación</th></tr></thead>
+            <tbody>{d.monthly.map((m) => <tr key={m.m}><td>{m.m}</td><td className="num">{m.requested}</td><td className="num">{m.granted}</td><td className="num">{m.started}</td><td className="num">{pct(m.started, m.granted)}</td></tr>)}</tbody></table>
+        )}
       </section>
     </div>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/auth/session";
 import { LoginForm } from "./LoginForm";
@@ -18,9 +19,11 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         <div className="brand-dark">AGRODEVEC</div>
         <div className="brand-sub">CRM interno · solo personal autorizado</div>
         <LoginForm next={next} />
-        <p className="small muted mt">
-          ¿Olvidó su contraseña? Pida al superusuario que la restablezca desde Configuración → Usuarios. Los accesos quedan registrados.
+        {typeof sp.ok === "string" && <p className="notice ok" role="status">{sp.ok}</p>}
+        <p className="small mt">
+          <Link href="/recuperar-clave">¿Olvidó su contraseña?</Link>
         </p>
+        <p className="small muted">Los accesos quedan registrados.</p>
       </div>
     </main>
   );

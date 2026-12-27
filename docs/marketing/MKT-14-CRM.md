@@ -162,3 +162,29 @@ Filtros: periodo, segmento, fuente y campaña. Se excluyen los contactos de prue
 - [ ] Crear los usuarios del equipo (responsable ABM y comercial asignado).
 - [ ] Calibrar los puntos propuestos con los primeros 30 leads.
 - [ ] Revisión legal de los cambios en privacidad y cookies.
+
+## 2.3 Recuperar contraseña, tablero de demos y bandeja de revisión con plazo (27-12-2026)
+
+Primera entrega de la lista de mejoras del CRM para el lanzamiento (puntos 1, 3 y 4). Prueba local `apps/crm/scripts/qa-recuperar-clave-demos.ts`: **APROBADA, 34/34**. [Informe y capturas](evidencia/recuperar-clave-demos-2026-12-27/informe.md).
+
+**1 · Recuperar la contraseña sin depender del superusuario** (`/recuperar-clave`, enlace «¿Olvidó su contraseña?» en el inicio de sesión):
+- La respuesta es la misma exista o no la cuenta; solo las cuentas activas reciben el correo.
+- Enlace personal de un solo uso, válido 60 minutos; se guarda solo su hash. Pedir otro anula el anterior.
+- El correo guardado en el CRM no conserva el enlace (nadie puede usarlo desde Correos → Bandeja).
+- Misma política de contraseñas (12+ caracteres, letras y números, sin el usuario, distinta de la anterior). Un intento inválido no consume el enlace; el consumo es atómico.
+- Al restablecer: se desbloquea la cuenta y se cierran todas sus sesiones. Todo queda en Auditoría.
+- Límites: 5 solicitudes por conexión cada 15 minutos y 3 correos por cuenta por hora.
+- Migración aditiva `drizzle/0006_password_resets.sql` (tabla nueva; no toca datos existentes).
+- Requiere SMTP configurado; sin él, el superusuario sigue restableciendo desde Configuración → Usuarios.
+
+**3 · Tablero → pestaña «Demos de autoservicio»** (el embudo inbound ya existía en la pestaña Inbound):
+- Solicitadas (automáticas A/B frente a revisión o ABM), otorgadas, con primer ingreso, con un hito de uso y pasadas a oportunidad, con tasas entre etapas y la meta de demos.
+- En revisión ahora, demos vivas, mediana de horas hábiles hasta la decisión manual y % dentro del plazo, guiadas, rechazadas y extendidas.
+- Cómo se decidieron, por qué fueron a revisión, perfil de empresa, hitos de uso reportados por Terra Link y tabla mes a mes. Respeta los filtros de fecha y segmento; excluye contactos de prueba.
+
+**4 · Bandeja «En revisión»** (aprobar 3/5 días, demo guiada y rechazar con motivo ya existían):
+- Columna «Espera» en horas hábiles (08:30–17:30, hora de Ecuador) con el plazo de Configuración (`slaBusinessHours`, 4 h): verde, ámbar a la mitad, rojo fuera de plazo.
+- La más antigua primero y un resumen arriba con cuántas superaron el plazo.
+- Escalamiento automático: si una solicitud supera el plazo, el motor avisa una sola vez (aviso en el CRM y correo) a todo el equipo comercial y al superusuario, además del aviso inicial al responsable.
+
+Siguiente entrega acordada: agenda de demostraciones guiadas (5) y tareas y recordatorios del comercial (6).

@@ -7,7 +7,7 @@ import { recordEvent } from "@/lib/engine/events";
 import { sendInternal, sendTemplateToContact } from "@/lib/engine/mailer";
 import { notify } from "@/lib/engine/notify";
 import { getSetting } from "@/lib/settings";
-import { fmtDate, fmtLongDate } from "@/lib/time/business";
+import { businessHoursBetween, fmtDate, fmtLongDate } from "@/lib/time/business";
 import { env } from "@/lib/util/env";
 import { evaluateTrial, type TrialProfile } from "./evaluate";
 import { TerraLinkError, terraLink, terraLinkConfigured } from "./terralink";
@@ -236,7 +236,23 @@ export async function ingestTrialEvent(p: TrialEventPayload): Promise<{ ok: bool
 
 /** Serie WF-04T y reintentos. Se ejecuta en cada pasada del motor. */
 export async function runTrialSteps(now = new Date()): Promise<Record<string, number>> {
-  const out: Record<string, number> = { trialRetries: 0, trialEmails: 0, trialNoLogin: 0 };
+  const out: Record<string, number> = { trialRetries: 0, trialEmails: 0, trialNoLogin: 0, trialReviewLate: 0 };
+  // Revisión manual fuera de plazo (MKT-16 §4: decisión en horas hábiles): un aviso de escalamiento por solicitud,
+  // a todo el equipo comercial y al superusuario, además del aviso inicial al responsable.
+  {
+    const general = await getSetting("general");
+    const pending = await db.select({ t: trials, c: contacts }).from(trials).innerJoin(contacts, eq(contacts.id, trials.contactId)).where(eq(trials.status, "EN_REVISION"));
+    for (const { t, c } of pending) {
+      const h = businessHoursBetween(t.createdAt, now, general.businessStart, general.businessEnd);
+      if (h <= general.slaBusinessHours) continue;
+      const n = await notify({
+        kind: "demo", title: `Demo en revisión fuera de plazo · ${c.company ?? c.email}`,
+        body: `Espera ${Math.floor(h)} h hábiles (plazo ${general.slaBusinessHours} h). ${t.reasons.join(" · ")}`,
+        href: `/demos/autoservicio?abrir=${t.id}`, dedupeKey: `trial_review_late:${t.id}`, email: true,
+      });
+      if (n) out.trialReviewLate++;
+    }
+  }
   // Reintentos de provisión (máx. 3 intentos).
   if (terraLinkConfigured()) {
     const failed = await db.select({ id: trials.id }).from(trials).where(and(eq(trials.status, "ERROR_PROVISION"), sql`${trials.attempts} < 3`));
