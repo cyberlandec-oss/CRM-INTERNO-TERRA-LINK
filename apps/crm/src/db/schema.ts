@@ -32,6 +32,11 @@ export const users = pgTable("users", {
   lastLoginAt: ts("last_login_at"),
   /** Agenda de demostraciones guiadas que el lead reserva solo (lib/booking.ts). Null = sin agenda publicada. */
   agenda: jsonb("agenda").$type<Agenda>(),
+  /** Clave del conector del asistente de IA (lib/assistant/key.ts): solo su huella SHA-256; la clave se muestra una vez. */
+  assistantKeyHash: text("assistant_key_hash").unique(),
+  assistantKeyHint: text("assistant_key_hint"),
+  assistantKeyCreatedAt: ts("assistant_key_created_at"),
+  assistantKeyLastUsedAt: ts("assistant_key_last_used_at"),
   createdAt: createdAt(),
   updatedAt: updatedAt(),
 });

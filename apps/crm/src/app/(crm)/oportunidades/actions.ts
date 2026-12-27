@@ -1,9 +1,9 @@
 "use server";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { accounts, contacts, opportunities, type OpportunityStage } from "@/db/schema";
+import { opportunities, type OpportunityStage } from "@/db/schema";
 import { requireUser } from "@/lib/auth/session";
-import { recordEvent } from "@/lib/engine/events";
+import { applyStageChange } from "@/lib/opportunity";
 import { afterChange } from "@/lib/engine/lifecycle";
 import { LOSS_REASONS, MISSING_FEATURES, STAGE_LABEL } from "@/lib/options";
 import { parseLocalDateTime } from "@/lib/time/business";
@@ -40,12 +40,7 @@ export async function updateOpportunityAction(id: string, fd: FormData) {
     ownerId: opt(fd, "ownerId") ?? o.ownerId,
     closedAt: closed ? o.closedAt ?? new Date() : null,
   }).where(eq(opportunities.id, id));
-  if (stage !== o.stage) {
-    await recordEvent({ contactId: o.contactId, accountId: o.accountId, type: "OPPORTUNITY_STAGE_CHANGED", source: "user", userId: user.id, data: { from: o.stage, to: stage, opportunityId: id } });
-    if (o.accountId && (stage === "PILOTO" || stage === "GANADA")) await db.update(accounts).set({ abmStatus: "PILOTO" }).where(eq(accounts.id, o.accountId));
-    else if (o.accountId && stage !== "PERDIDA") await db.update(accounts).set({ abmStatus: "OPORTUNIDAD" }).where(eq(accounts.id, o.accountId));
-    if (o.contactId && stage === "GANADA") await db.update(contacts).set({ lifecycle: "CUSTOMER" }).where(eq(contacts.id, o.contactId));
-  }
+  await applyStageChange(o!, stage, user.id);
   await audit("opportunity.update", { userId: user.id, entityType: "opportunity", entityId: id, detail: { stage, amountUsd: int(fd, "amountUsd"), expectedCloseAt: expectedCloseAt?.toISOString() ?? null, probability } });
   if (o.contactId) await afterChange(o.contactId);
   back(`/oportunidades?abrir=${id}`, { ok: "Oportunidad actualizada." });

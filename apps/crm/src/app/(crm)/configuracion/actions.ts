@@ -6,6 +6,7 @@ import { users, type Role } from "@/db/schema";
 import { hashPassword, temporaryPassword } from "@/lib/auth/password";
 import { requireUser, revokeSessions } from "@/lib/auth/session";
 import { verifySmtp } from "@/lib/email/transport";
+import { newAssistantKey } from "@/lib/assistant/key";
 import { clearSettingsCache, getSetting, saveSetting } from "@/lib/settings";
 import { audit } from "@/lib/util/audit";
 import { back, bool, int, opt, s } from "@/lib/util/form";
@@ -13,6 +14,23 @@ import { back, bool, int, opt, s } from "@/lib/util/form";
 /** La contraseña temporal no viaja en la URL: se muestra una vez desde una cookie de 2 minutos. */
 async function showOnce(email: string, temp: string) {
   (await cookies()).set("crm_temp_pw", JSON.stringify({ email, temp }), { httpOnly: true, sameSite: "strict", path: "/configuracion", maxAge: 120, secure: process.env.NODE_ENV === "production" && process.env.CRM_INSECURE_COOKIES !== "true" });
+}
+
+/** Clave del conector del asistente de IA: se muestra una sola vez (cookie de 2 minutos, solo en /configuracion). */
+export async function generateAssistantKeyAction() {
+  const admin = await requireUser(["SUPERADMIN"]);
+  const { key, hash, hint } = newAssistantKey();
+  await db.update(users).set({ assistantKeyHash: hash, assistantKeyHint: hint, assistantKeyCreatedAt: new Date(), assistantKeyLastUsedAt: null }).where(eq(users.id, admin.id));
+  await audit("assistant.key_generated", { userId: admin.id, entityType: "user", entityId: admin.id, detail: { hint } });
+  (await cookies()).set("crm_assistant_key", key, { httpOnly: true, sameSite: "strict", path: "/configuracion", maxAge: 120, secure: process.env.NODE_ENV === "production" && process.env.CRM_INSECURE_COOKIES !== "true" });
+  back("/configuracion?tab=asistente", { ok: "Clave generada. Cópiela ahora: no se volverá a mostrar." });
+}
+
+export async function revokeAssistantKeyAction() {
+  const admin = await requireUser(["SUPERADMIN"]);
+  await db.update(users).set({ assistantKeyHash: null, assistantKeyHint: null, assistantKeyCreatedAt: null, assistantKeyLastUsedAt: null }).where(eq(users.id, admin.id));
+  await audit("assistant.key_revoked", { userId: admin.id, entityType: "user", entityId: admin.id });
+  back("/configuracion?tab=asistente", { ok: "Clave revocada: el asistente ya no puede entrar al CRM." });
 }
 
 const ROLES: Role[] = ["SUPERADMIN", "MARKETING", "COMERCIAL", "LECTURA"];

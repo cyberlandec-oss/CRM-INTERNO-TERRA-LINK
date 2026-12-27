@@ -24,6 +24,8 @@ const KIND: Record<string, { label: string; tone: "bad" | "warn" | "info" | "ok"
   en_el_sitio: { label: "Está en el sitio ahora", tone: "info" },
   respuesta: { label: "Respuesta", tone: "info" },
   sistema: { label: "Sistema", tone: "info" },
+  tarea_asignada: { label: "Tarea asignada", tone: "brand" },
+  aviso_gerencia: { label: "Aviso de gerencia", tone: "warn" },
 };
 
 async function markAll() {

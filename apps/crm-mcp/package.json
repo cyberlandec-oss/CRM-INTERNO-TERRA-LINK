@@ -1,0 +1,26 @@
+{
+  "name": "@agrodevec/crm-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Conector MCP del CRM interno de AGRODEVEC para el asistente de IA del superusuario (uso personal): consultas y acciones de bajo riesgo",
+  "type": "module",
+  "bin": { "crm-terra-link-mcp": "dist/main.js" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "pack:mcpb": "npm run build && node scripts/empaquetar.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "ajv": "^8.20.0",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.6.3",
+    "vitest": "^3.2.4"
+  }
+}

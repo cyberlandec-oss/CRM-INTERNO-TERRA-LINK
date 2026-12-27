@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * Comprobación optimista: sin cookie de sesión → /login. La autorización real se hace en cada página y acción
  * (requireUser), nunca solo aquí. Rutas públicas: login, seguimiento de clics, preferencias, baja y APIs firmadas.
  */
-const PUBLIC = [/^\/login$/, /^\/recuperar-clave$/, /^\/agendar\//, /^\/r\//, /^\/preferencias/, /^\/demo-extension/, /^\/api\/public\//, /^\/api\/ingest\//, /^\/api\/cron$/, /^\/api\/health$/, /^\/_next\//, /^\/favicon/, /^\/marca\//, /^\/apple-touch-icon/, /^\/robots\.txt$/];
+const PUBLIC = [/^\/login$/, /^\/recuperar-clave$/, /^\/agendar\//, /^\/r\//, /^\/preferencias/, /^\/demo-extension/, /^\/api\/public\//, /^\/api\/ingest\//, /^\/api\/asistente\//, /^\/api\/cron$/, /^\/api\/health$/, /^\/_next\//, /^\/favicon/, /^\/marca\//, /^\/apple-touch-icon/, /^\/robots\.txt$/];
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;

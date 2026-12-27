@@ -12,7 +12,7 @@ import { COMPANY_TYPES, MARKETS, TRACEABILITY_STATUS } from "@/lib/options";
 import { getSetting } from "@/lib/settings";
 import { fmtDate } from "@/lib/time/business";
 import { env } from "@/lib/util/env";
-import { createUserAction, recalcAllAction, resetPasswordAction, saveGeneralAction, saveWebAction, saveScoringAction, testSmtpAction, unlockUserAction, updateUserAction } from "./actions";
+import { generateAssistantKeyAction, revokeAssistantKeyAction, createUserAction, recalcAllAction, resetPasswordAction, saveGeneralAction, saveWebAction, saveScoringAction, testSmtpAction, unlockUserAction, updateUserAction } from "./actions";
 
 export const metadata: Metadata = { title: "Configuración" };
 
@@ -23,6 +23,7 @@ const TABS = [
   { id: "envio", label: "Envío de correo" },
   { id: "integracion", label: "Integración con el sitio" },
   { id: "web", label: "Sitio web y cookies" },
+  { id: "asistente", label: "Asistente IA" },
 ];
 const ROLE_NAME = { SUPERADMIN: "Superusuario", MARKETING: "Marketing", COMERCIAL: "Comercial", LECTURA: "Solo lectura" } as const;
 const ROLE_HELP = {
@@ -40,6 +41,8 @@ export default async function SettingsPage({ searchParams }: PageProps<"/configu
   const tempRaw = (await cookies()).get("crm_temp_pw")?.value;
   const temp = tempRaw ? (JSON.parse(tempRaw) as { email: string; temp: string }) : null;
   const smtp = smtpSummary();
+  const newKey = (await cookies()).get("crm_assistant_key")?.value ?? null;
+  const meRow = team.find((u) => u.id === me.id);
   const now = new Date();
   return (
     <>
@@ -247,6 +250,41 @@ export default async function SettingsPage({ searchParams }: PageProps<"/configu
           </dl>
           <p className="small mt">El sitio firma cada envío con HMAC-SHA256 (cabeceras x-crm-timestamp y x-crm-signature). En el sitio se configuran CRM_URL y la misma CRM_INGEST_SECRET. Ver docs/marketing/MKT-14-CRM.md.</p>
         </section>
+      )}
+
+      {tab === "asistente" && (
+        <div className="grid grid-2">
+          <section className="card">
+            <h2>Clave del asistente de IA</h2>
+            <p className="small">Conecta Claude con el CRM a través del conector «CRM Terra Link» (MCP). Es de <strong>uso personal</strong>: actúa con su usuario de superusuario y cada consulta o acción queda en la Auditoría a su nombre.</p>
+            {newKey && (
+              <p className="notice warn" role="status">
+                Su clave: <code style={{ fontSize: 14, wordBreak: "break-all" }}>{newKey}</code><br />Cópiela ahora en el conector: se muestra solo durante 2 minutos y el CRM no la guarda (solo su huella). No la comparta ni la envíe por correo.
+              </p>
+            )}
+            <table className="t mt">
+              <tbody>
+                <tr><th>Estado</th><td>{meRow?.assistantKeyHash ? <Badge tone="ok">Activa</Badge> : <Badge tone="info">Sin clave</Badge>}</td></tr>
+                {meRow?.assistantKeyHash && <tr><th>Clave</th><td><code>{meRow.assistantKeyHint}</code></td></tr>}
+                {meRow?.assistantKeyHash && <tr><th>Creada</th><td>{fmtDate(meRow.assistantKeyCreatedAt, true)}</td></tr>}
+                {meRow?.assistantKeyHash && <tr><th>Último uso</th><td>{meRow.assistantKeyLastUsedAt ? fmtDate(meRow.assistantKeyLastUsedAt, true) : "Aún no se ha usado"}</td></tr>}
+              </tbody>
+            </table>
+            <div className="row mt">
+              <form action={generateAssistantKeyAction}><SubmitButton confirm={meRow?.assistantKeyHash ? "La clave actual dejará de funcionar. ¿Generar una nueva?" : undefined}>{meRow?.assistantKeyHash ? "Generar una clave nueva (reemplaza la actual)" : "Generar clave"}</SubmitButton></form>
+              {meRow?.assistantKeyHash && <form action={revokeAssistantKeyAction}><SubmitButton className="btn btn-danger" confirm="¿Revocar la clave? El asistente dejará de tener acceso al CRM de inmediato.">Revocar clave</SubmitButton></form>}
+            </div>
+          </section>
+          <section className="card">
+            <h2>Qué puede hacer el asistente</h2>
+            <ul className="small">
+              <li><strong>Consultar:</strong> resumen del día, equipo, contactos, tareas, oportunidades e indicadores. Correos y teléfonos llegan ocultos salvo que los pida.</li>
+              <li><strong>Actuar (pide su confirmación en Claude):</strong> crear, cerrar o posponer tareas; registrar llamadas y reuniones; mover oportunidades; asignar responsables; avisar al equipo (aviso en el CRM y por correo).</li>
+              <li><strong>Nunca:</strong> borrar, exportar en masa, enviar correos a contactos, cambiar consentimientos, usuarios ni esta configuración.</li>
+            </ul>
+            <p className="small mt">Lo que consulta sale hacia el proveedor de IA (datos personales, LOPDP): use un plan de Claude que no entrene con sus datos. Si pierde el equipo o sospecha un uso indebido, revoque la clave: el acceso se corta al instante.</p>
+          </section>
+        </div>
       )}
     </>
   );

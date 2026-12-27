@@ -1,0 +1,245 @@
+{
+  "run": "my5eedun",
+  "ok": 47,
+  "total": 47,
+  "checks": [
+    {
+      "part": "A · Clave",
+      "check": "la pestaña Asistente IA explica alcance y límites",
+      "ok": true
+    },
+    {
+      "part": "A · Clave",
+      "check": "genera la clave y la muestra una vez",
+      "ok": true
+    },
+    {
+      "part": "A · Clave",
+      "check": "guarda solo la huella SHA-256, no la clave",
+      "ok": true
+    },
+    {
+      "part": "A · Clave",
+      "check": "generar otra reemplaza la anterior",
+      "ok": true
+    },
+    {
+      "part": "A · Clave",
+      "check": "en otra sesión la clave no se muestra (solo la pista)",
+      "ok": true
+    },
+    {
+      "part": "B · Consultas",
+      "check": "el conector empaquetado expone 15 herramientas (8 de consulta)",
+      "ok": true
+    },
+    {
+      "part": "B · Consultas",
+      "check": "quien_soy identifica al superusuario",
+      "ok": true
+    },
+    {
+      "part": "B · Consultas",
+      "check": "equipo lista a las personas activas con su carga",
+      "ok": true
+    },
+    {
+      "part": "B · Consultas",
+      "check": "buscar_contactos encuentra el contacto con el correo oculto",
+      "ok": true
+    },
+    {
+      "part": "B · Consultas",
+      "check": "ver_contacto oculta correo y teléfono por omisión",
+      "ok": true
+    },
+    {
+      "part": "B · Consultas",
+      "check": "el texto de terceros llega como dato, con el aviso",
+      "ok": true
+    },
+    {
+      "part": "B · Consultas",
+      "check": "con datos_contacto=true muestra el correo y lo audita",
+      "ok": true
+    },
+    {
+      "part": "B · Consultas",
+      "check": "resumen_del_dia incluye la oportunidad con próximo paso vencido",
+      "ok": true
+    },
+    {
+      "part": "B · Consultas",
+      "check": "listar_oportunidades filtra por responsable",
+      "ok": true
+    },
+    {
+      "part": "B · Consultas",
+      "check": "indicadores devuelve embudo, origen y proyección",
+      "ok": true
+    },
+    {
+      "part": "B · Consultas",
+      "check": "una fecha imposible se rechaza con un mensaje claro",
+      "ok": true
+    },
+    {
+      "part": "C · Acciones",
+      "check": "crear_tarea crea la tarea asignada a la vendedora",
+      "ok": true
+    },
+    {
+      "part": "C · Acciones",
+      "check": "la vendedora recibe el aviso en el CRM",
+      "ok": true
+    },
+    {
+      "part": "C · Acciones",
+      "check": "y por correo (Mailpit)",
+      "ok": true
+    },
+    {
+      "part": "C · Acciones",
+      "check": "la vendedora ve «Tarea asignada» en Avisos",
+      "ok": true
+    },
+    {
+      "part": "C · Acciones",
+      "check": "listar_tareas por persona la incluye",
+      "ok": true
+    },
+    {
+      "part": "C · Acciones",
+      "check": "posponer no permite adelantar la tarea",
+      "ok": true
+    },
+    {
+      "part": "C · Acciones",
+      "check": "posponer un día hábil mueve el vencimiento",
+      "ok": true,
+      "detail": "2027-01-18T15:00:00.000Z"
+    },
+    {
+      "part": "C · Acciones",
+      "check": "completar_tarea la cierra",
+      "ok": true
+    },
+    {
+      "part": "C · Acciones",
+      "check": "cerrar de nuevo no duplica",
+      "ok": true
+    },
+    {
+      "part": "C · Acciones",
+      "check": "registrar una actividad futura se rechaza",
+      "ok": true
+    },
+    {
+      "part": "C · Acciones",
+      "check": "registrar_actividad la guarda a nombre del superusuario",
+      "ok": true
+    },
+    {
+      "part": "C · Acciones",
+      "check": "marcar perdida sin motivo se rechaza",
+      "ok": true
+    },
+    {
+      "part": "C · Acciones",
+      "check": "un valor sin cierre estimado se rechaza",
+      "ok": true
+    },
+    {
+      "part": "C · Acciones",
+      "check": "mover_oportunidad actualiza etapa, valor y próximo paso",
+      "ok": true
+    },
+    {
+      "part": "C · Acciones",
+      "check": "ganada cierra la oportunidad y convierte al contacto en cliente",
+      "ok": true
+    },
+    {
+      "part": "C · Acciones",
+      "check": "asignar_responsable cambia el responsable y avisa",
+      "ok": true
+    },
+    {
+      "part": "C · Acciones",
+      "check": "una persona inexistente se informa sin crear nada",
+      "ok": true
+    },
+    {
+      "part": "C · Acciones",
+      "check": "avisar_al_equipo envía el aviso",
+      "ok": true
+    },
+    {
+      "part": "C · Acciones",
+      "check": "el aviso llega por correo",
+      "ok": true
+    },
+    {
+      "part": "C · Acciones",
+      "check": "cada acción queda en Auditoría a nombre del superusuario",
+      "ok": true,
+      "detail": "assistant.key_generated, assistant.ver_contacto, assistant.crear_tarea, assistant.posponer_tarea, assistant.completar_tarea, assistant.registrar_actividad, assistant.mover_oportunidad, assistant.asignar_responsable, assistant.avisar_al_equipo"
+    },
+    {
+      "part": "D · Seguridad",
+      "check": "sin clave: 401 en JSON (no redirige al login)",
+      "ok": true
+    },
+    {
+      "part": "D · Seguridad",
+      "check": "clave inventada: 401",
+      "ok": true
+    },
+    {
+      "part": "D · Seguridad",
+      "check": "clave de un usuario que no es superusuario: 401",
+      "ok": true
+    },
+    {
+      "part": "D · Seguridad",
+      "check": "herramienta desconocida: 404",
+      "ok": true
+    },
+    {
+      "part": "D · Seguridad",
+      "check": "propiedad heredada como herramienta: 404",
+      "ok": true
+    },
+    {
+      "part": "D · Seguridad",
+      "check": "GET no está permitido",
+      "ok": true
+    },
+    {
+      "part": "D · Seguridad",
+      "check": "cuerpo que no es JSON: 400",
+      "ok": true
+    },
+    {
+      "part": "D · Seguridad",
+      "check": "límite de frecuencia: más de 120 por minuto devuelve 429",
+      "ok": true,
+      "detail": "33 rechazadas"
+    },
+    {
+      "part": "D · Seguridad",
+      "check": "revocar corta el acceso del conector al instante",
+      "ok": true
+    },
+    {
+      "part": "D · Seguridad",
+      "check": "la revocación borra la huella y queda auditada",
+      "ok": true
+    },
+    {
+      "part": "D · Seguridad",
+      "check": "los intentos rechazados quedan en Auditoría",
+      "ok": true
+    }
+  ]
+}

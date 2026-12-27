@@ -214,3 +214,53 @@ Migración aditiva `0008_origen_proyeccion` (`contacts.origin_channel`, `opportu
 **Informe semanal (entrega 11).** En Configuración se activa el informe y se cargan los destinatarios de la gerencia. El motor lo envía **una vez por semana**, el lunes desde las 08:00, con la semana cerrada anterior comparada con la previa: embudo (leads, MQL, demos, autoservicio, oportunidades, ganadas y perdidas, SLA), origen de los leads por canal, proyección de ventas y tareas vencidas por persona. Sin datos de contactos individuales. Administración → **Informe semanal** muestra la vista previa y permite «Enviarme una prueba» o «Enviar ahora». Sale por el servidor de correo del CRM (en local, Mailpit).
 
 Migración aditiva `0009_whatsapp` (tabla `whatsapp_messages`). Unitarias 76/76; prueba local `scripts/qa-whatsapp-exportar-informe.ts`: **32/32**. Evidencia en `docs/marketing/evidencia/whatsapp-exportar-informe-2026-12-27/`; los libros `.xlsx` de prueba no se versionan porque contienen datos locales, y las copias de respaldo de prueba se borraron.
+
+## 2.7 Conector del asistente de IA para la gerencia (MCP, uso personal) (27-12-2026)
+
+**Qué es.** Un conector MCP que permite al gerente (superusuario) manejar el CRM conversando con Claude, en Claude Desktop o Claude Code: ver el día del equipo, repartir y asignar tareas, avisar a las personas, registrar actividades y mover oportunidades. Es de **uso personal y exclusivo** del propietario. La gerencia sigue siendo quien reparte el trabajo; el personal recibe las tareas y los avisos en el CRM y por correo, como siempre. No hay claves por empleado.
+
+**Clave.** En Configuración → **Asistente IA** se genera una sola clave (`crm_` + 43 caracteres), ligada al usuario superusuario que la genera:
+
+- Se muestra una vez, durante 2 minutos, solo en ese navegador (cookie httpOnly, igual que la contraseña temporal). El CRM guarda solo su huella SHA-256 y una pista.
+- Generar una nueva reemplaza la anterior. «Revocar» corta el acceso al instante.
+- La clave deja de valer si su dueño se desactiva, deja de ser superusuario o tiene pendiente el cambio de contraseña.
+- Límite de 120 consultas por minuto. Cada consulta con datos personales, cada acción y cada intento rechazado quedan en **Auditoría** (`assistant.*`).
+
+**Herramientas** (`POST /api/asistente/<herramienta>` con la clave; `src/lib/assistant/`):
+
+- **Consultas (8):** `quien_soy`, `resumen_del_dia`, `equipo`, `buscar_contactos`, `ver_contacto`, `listar_tareas`, `listar_oportunidades`, `indicadores`.
+  - `resumen_del_dia` reúne: tareas vencidas y del día por persona, demos de hoy y mañana, solicitudes sin primer contacto, oportunidades con el próximo paso vencido y demos de autoservicio que terminan.
+  - Correos y teléfonos llegan ocultos (`a***@dominio`, `***567`) salvo que se pidan con `datos_contacto`.
+  - Los textos de terceros (actividades, notas, WhatsApp) se recortan y se marcan como datos, no como instrucciones.
+- **Acciones (7), con las mismas reglas que la pantalla:**
+  - `crear_tarea` asigna por id, correo o nombre, y avisa a la persona en el CRM y por correo.
+  - `completar_tarea`. `posponer_tarea` nunca adelanta una tarea.
+  - `registrar_actividad`: no acepta fechas futuras; el resultado «intencion» abre la solicitud WF-04.
+  - `mover_oportunidad`: una oportunidad perdida exige motivo; un valor exige cierre estimado; ganada convierte al contacto en cliente. Usa la misma función `src/lib/opportunity.ts` que la pantalla de Oportunidades.
+  - `asignar_responsable` y `avisar_al_equipo` envían un «Aviso de gerencia» a una lista o a todos.
+  - Avisos nuevos: «Tarea asignada» y «Aviso de gerencia».
+- **Fuera de alcance a propósito:** borrar, exportar en masa, enviar correos a contactos, cambiar consentimientos, usuarios o configuración.
+
+**Conector** (`apps/crm-mcp`, versión 0.1.0):
+
+- Servidor stdio con el SDK oficial de MCP. Valida los argumentos antes de llamar al CRM. Exige https salvo en localhost, no sigue redirecciones y no muestra errores internos.
+- Trae 3 plantillas: «Plan del día del equipo», «Seguimiento a una persona» y «Revisión semanal del embudo».
+- Sus instrucciones piden confirmar antes de cada acción y tratar los textos de contactos como datos.
+- `npm run pack:mcpb -w apps/crm-mcp` genera `paquete/crm-terra-link-<versión>.mcpb` y su `.sha256` (no se versionan). Es la extensión de Claude Desktop que se instala con doble clic y pide la clave y la dirección del CRM.
+- Antes de escribir el paquete, el script valida el manifiesto contra el esquema oficial v0.3. Luego arranca el servidor empaquetado por stdio contra un CRM simulado.
+
+**Pruebas.**
+
+- Migración aditiva `0010_asistente_ia`: cuatro columnas en `users`.
+- Unitarias: CRM 79/79 (minimización y fechas, en `tests/assistant.test.ts`); conector 9/9. Una de ellas comprueba que el conector expone exactamente las herramientas del CRM.
+- `next build` correcto.
+- Prueba local `scripts/qa-asistente-mcp.ts`: **47/47**. Se repitió contra la compilación de producción (`next start`). Usa el `.mcpb` extraído y un cliente MCP real contra el CRM local, y cubre:
+  - clave: generar, reemplazar, pista, revocar;
+  - las 15 herramientas;
+  - avisos en el CRM y correo en Mailpit;
+  - reglas de negocio;
+  - seguridad: sin clave, clave falsa, clave de un usuario que no es superusuario, herramienta desconocida o heredada, GET, cuerpo no JSON, límite de frecuencia y revocación.
+
+Evidencia en `docs/marketing/evidencia/asistente-mcp-2026-12-27/`. Se omitió la captura que mostraba una clave, aunque ya estaba revocada.
+
+**Pendiente para producción:** generar el `.mcpb` con `CRM_MCPB_URL=https://<dominio del CRM>`, instalarlo en el equipo de la gerencia y generar la clave allí. Lo que se consulta sale hacia el proveedor de IA (LOPDP): usar un plan de Claude que no entrene con los datos.
