@@ -1,6 +1,6 @@
 {
-  "ok": 17,
-  "total": 17,
+  "ok": 26,
+  "total": 26,
   "checks": [
     {
       "check": "CSP del sitio abre solo LinkedIn y Meta",
@@ -56,6 +56,49 @@
     },
     {
       "check": "con Global Privacy Control no se cargan medidores aunque se acepte",
+      "ok": true
+    },
+    {
+      "check": "WhatsApp desde /: saludo, página y referencia",
+      "ok": true,
+      "detail": "Hola, equipo de AGRODEVEC 👋 / Les escribo desde la página de *Inicio* del sitio web. Quiero conocer Terra Link. /  / Ref: WEB-INICIO"
+    },
+    {
+      "check": "WhatsApp desde /plataforma: saludo, página y referencia",
+      "ok": true,
+      "detail": "Hola, equipo de AGRODEVEC 👋 / Les escribo desde la página de *Plataforma* del sitio web. Quiero saber cómo funciona la plataforma. /  / Ref: WEB-PLATAFORMA"
+    },
+    {
+      "check": "WhatsApp desde /precios: saludo, página y referencia",
+      "ok": true,
+      "detail": "Hola, equipo de AGRODEVEC 👋 / Les escribo desde la página de *Precios* del sitio web. Quiero conocer los planes y precios para mi operación. /  / Ref: WEB-PRECIOS"
+    },
+    {
+      "check": "WhatsApp desde /soluciones/cooperativas: saludo, página y referencia",
+      "ok": true,
+      "detail": "Hola, equipo de AGRODEVEC 👋 / Les escribo desde la página de *Soluciones · Acopiadores, cooperativas y asociaciones* del sitio web. Quiero saber qué ofrece Terra Link para mi tipo de organización. /  / Ref: WEB-SOLUCIONES"
+    },
+    {
+      "check": "WhatsApp desde /recursos/checklist-eudr: saludo, página y referencia",
+      "ok": true,
+      "detail": "Hola, equipo de AGRODEVEC 👋 / Les escribo desde la página del recurso *Checklist de preparación EUDR* del sitio web. Quiero recibir este recurso. /  / Ref: WEB-RECURSOS"
+    },
+    {
+      "check": "WhatsApp desde /contacto: saludo, página y referencia",
+      "ok": true,
+      "detail": "Hola, equipo de AGRODEVEC 👋 / Les escribo desde la página de *Contacto* del sitio web. Quiero hablar con el equipo. /  / Ref: WEB-CONTACTO"
+    },
+    {
+      "check": "enlace de WhatsApp del pie de página con la misma página",
+      "ok": true
+    },
+    {
+      "check": "WhatsApp desde un artículo: título del artículo",
+      "ok": true,
+      "detail": "Hola, equipo de AGRODEVEC 👋 / Les escribo desde el artículo *Cómo solicitar su demo de Terra Link: los pasos y qué revisamos* del blog de Terra Link. Leí el artículo y quiero hablar con el equipo. /  / Ref: WEB-BLOG"
+    },
+    {
+      "check": "llegada desde un anuncio: la referencia indica la red",
       "ok": true
     },
     {

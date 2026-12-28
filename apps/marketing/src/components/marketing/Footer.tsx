@@ -2,7 +2,8 @@ import Link from "next/link";
 import { site } from "@/content/marketing/site";
 import { AgrodevecWordmark, TerraLinkLogo } from "@/components/ui/BrandMarks";
 import { ConsentPreferencesButton } from "./ConsentBanner";
-import { WHATSAPP, whatsappHref } from "@/lib/contact/whatsapp";
+import { WHATSAPP } from "@/lib/contact/whatsapp";
+import { WhatsAppLink } from "./WhatsAppLink";
 import { OFFICE } from "@/lib/contact/office";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 
@@ -28,7 +29,7 @@ export function Footer() {
               <br />
               <a href={OFFICE.phoneHref}>Tel. {OFFICE.phoneDisplay}</a>
               <br />
-              <a href={whatsappHref("contact", { ctaId: "whatsapp_footer" })} target="_blank" rel="noopener noreferrer">WhatsApp {WHATSAPP.display}<span className="visually-hidden"> (abre WhatsApp)</span></a>
+              <WhatsAppLink>WhatsApp {WHATSAPP.display}<span className="visually-hidden"> (abre WhatsApp)</span></WhatsAppLink>
             </address>
             <SocialLinks className="social-links social-links--footer" />
           </div>

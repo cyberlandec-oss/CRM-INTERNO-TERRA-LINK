@@ -27,7 +27,7 @@
     {
       "check": "[checklist-eudr] barra de urgencia con la cuenta real del EUDR",
       "ok": true,
-      "detail": "Faltan 3 días para que el EUDR aplique a grandes y medianas empresas (30 dic 2026)."
+      "detail": "Faltan 2 días para que el EUDR aplique a grandes y medianas empresas (30 dic 2026)."
     },
     {
       "check": "[checklist-eudr] maqueta con las páginas reales del PDF",
@@ -154,7 +154,7 @@
     {
       "check": "[demo-terra-link] barra de urgencia con la cuenta real del EUDR",
       "ok": true,
-      "detail": "Faltan 3 días para que el EUDR aplique a grandes y medianas empresas (30 dic 2026)."
+      "detail": "Faltan 2 días para que el EUDR aplique a grandes y medianas empresas (30 dic 2026)."
     },
     {
       "check": "[demo-terra-link] maqueta del producto marcada como ilustrativa",
@@ -272,7 +272,7 @@
     {
       "check": "[guia-trazabilidad] barra de urgencia con la cuenta real del EUDR",
       "ok": true,
-      "detail": "Faltan 3 días para que el EUDR aplique a grandes y medianas empresas (30 dic 2026)."
+      "detail": "Faltan 2 días para que el EUDR aplique a grandes y medianas empresas (30 dic 2026)."
     },
     {
       "check": "[guia-trazabilidad] maqueta con las páginas reales del PDF",

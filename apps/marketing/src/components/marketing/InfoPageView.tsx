@@ -4,7 +4,8 @@ import { CtaLink } from "@/components/ui/CtaLink";
 import { Icon } from "@/components/ui/Icon";
 import { Faq } from "@/components/marketing/solution/Faq";
 import { OFFICE } from "@/lib/contact/office";
-import { WHATSAPP, whatsappHref } from "@/lib/contact/whatsapp";
+import { WHATSAPP } from "@/lib/contact/whatsapp";
+import { WhatsAppLink } from "./WhatsAppLink";
 
 function Ctas({ ctas, section, center }: { ctas: Cta[]; section: string; center?: boolean }) {
   return (
@@ -179,7 +180,7 @@ function BlockView({ block, pageId, index }: { block: Block; pageId: string; ind
               <br />
               Teléfono: <a href={OFFICE.phoneHref}>{OFFICE.phoneDisplay}</a>
               <br />
-              WhatsApp: <a href={whatsappHref("contact", { ctaId: `${pageId}_office_whatsapp` })} target="_blank" rel="noopener noreferrer">{WHATSAPP.display}</a>
+              WhatsApp: <WhatsAppLink>{WHATSAPP.display}</WhatsAppLink>
             </address>
           </div>
         </section>

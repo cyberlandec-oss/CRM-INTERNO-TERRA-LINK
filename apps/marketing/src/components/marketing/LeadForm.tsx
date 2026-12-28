@@ -15,6 +15,7 @@ import {
 import { getAttribution } from "@/lib/attribution/utm";
 import { track } from "@/lib/analytics/track";
 import { WHATSAPP, whatsappHref, type WhatsAppIntent } from "@/lib/contact/whatsapp";
+import { useWhatsappPage } from "@/lib/contact/useWhatsappPage";
 import { resourceFiles } from "@/content/marketing/site";
 import { VerifyPending } from "./VerifyPending";
 import { trackDemo } from "@/lib/pixels/pixels";
@@ -40,6 +41,7 @@ const SUCCESS: Record<LeadType, { title: string; text: string }> = {
  */
 export function LeadForm({ type, submitLabel, resourceId, showMessage }: { type: LeadType; submitLabel: string; resourceId?: string; showMessage?: boolean }) {
   const [errors, setErrors] = useState<FieldErrors>({});
+  const waPage = useWhatsappPage();
   const [status, setStatus] = useState<Status>("idle");
   const successRef = useRef<HTMLDivElement>(null);
   // Al confirmar, el mensaje de éxito queda arriba y visible (el botón de envío está al final del formulario).
@@ -115,7 +117,7 @@ export function LeadForm({ type, submitLabel, resourceId, showMessage }: { type:
   }
 
   if (status === "success" && lead) {
-    const waHref = whatsappHref(INTENT[type], { firstName: lead.firstName, company: lead.company, segmentId: lead.segment, resourceId, ctaId: lead.refCta });
+    const waHref = whatsappHref(INTENT[type], { firstName: lead.firstName, company: lead.company, segmentId: lead.segment, resourceId, ...waPage });
     const file = resourceId ? resourceFiles[resourceId] : undefined;
     const onWhatsApp = () => track("WHATSAPP_CLICKED", { section: `${type}_success`, cta_id: `${type}_success_whatsapp`, destination: "whatsapp", resource_id: resourceId });
     return (

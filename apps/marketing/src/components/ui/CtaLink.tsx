@@ -6,6 +6,7 @@ import { track } from "@/lib/analytics/track";
 import type { AnalyticsEventName } from "@/lib/analytics/events";
 import { recordCtaTouch, withUtms } from "@/lib/attribution/utm";
 import { INTENT_BY_EVENT, whatsappHref, type WhatsAppIntent } from "@/lib/contact/whatsapp";
+import { useWhatsappPage } from "@/lib/contact/useWhatsappPage";
 
 type Props = {
   href: string;
@@ -34,8 +35,9 @@ const CONVERSION_EVENTS: AnalyticsEventName[] = ["DEMO_CTA_CLICKED", "DIAGNOSIS_
  *   funciona también sin JavaScript.
  */
 export function CtaLink({ href, ctaId, section, event, variant = "primary", segmentId, resourceId, className, children, onNavigate, whatsapp }: Props) {
+  const waPage = useWhatsappPage();
   const intent = whatsapp === false ? undefined : whatsapp ?? (event ? INTENT_BY_EVENT[event] : undefined);
-  const waHref = intent ? whatsappHref(intent, { segmentId, resourceId, ctaId }) : null;
+  const waHref = intent ? whatsappHref(intent, { segmentId, resourceId, ...waPage }) : null;
   const [resolvedHref, setResolvedHref] = useState(href);
 
   useEffect(() => {

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { LeadForm } from "@/components/marketing/LeadForm";
 import { SocialLinks } from "@/components/ui/SocialLinks";
-import { WHATSAPP, whatsappHref } from "@/lib/contact/whatsapp";
+import { WHATSAPP } from "@/lib/contact/whatsapp";
+import { WhatsAppLink } from "@/components/marketing/WhatsAppLink";
 import { OFFICE } from "@/lib/contact/office";
 
 export const metadata: Metadata = pageMetadata({ title: "Contacto con el equipo de Terra Link", description: "Hable con el equipo de AGRODEVEC. Oficina en Av. de los Shyris N35-174 y Suecia, Quito. Teléfono +593 2 515 5524.", path: "/contacto" });
@@ -31,7 +32,7 @@ export default function ContactoPage() {
               <strong>Teléfono:</strong> <a href={OFFICE.phoneHref}>{OFFICE.phoneDisplay}</a>
               <br />
               <strong>WhatsApp:</strong>{" "}
-              <a href={whatsappHref("contact", { ctaId: "whatsapp_contacto" })} target="_blank" rel="noopener noreferrer">{WHATSAPP.display}</a>
+              <WhatsAppLink>{WHATSAPP.display}</WhatsAppLink>
             </p>
             <SocialLinks className="social-links social-links--contact" label="Síganos" />
           </aside>

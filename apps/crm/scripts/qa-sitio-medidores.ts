@@ -13,7 +13,7 @@ import { eq } from "drizzle-orm";
 import { db, getPool } from "@/db";
 import { pendingSubmissions } from "@/db/schema";
 
-type Loc = { first(): Loc; nth(i: number): Loc; click(): Promise<void>; fill(v: string): Promise<void>; check(): Promise<void>; selectOption(v: string): Promise<unknown>; textContent(): Promise<string | null>; isVisible(): Promise<boolean>; getByRole(r: string, o: { name: string | RegExp }): Loc };
+type Loc = { first(): Loc; getAttribute(n: string): Promise<string | null>; nth(i: number): Loc; click(): Promise<void>; fill(v: string): Promise<void>; check(): Promise<void>; selectOption(v: string): Promise<unknown>; textContent(): Promise<string | null>; isVisible(): Promise<boolean>; getByRole(r: string, o: { name: string | RegExp }): Loc };
 type Route = { fulfill(o: { status: number; body: string; contentType?: string }): Promise<void> };
 type Page = {
   goto(u: string): Promise<{ headers(): Record<string, string>; status(): number } | null>; locator(s: string): Loc; getByRole(r: string, o: { name: string | RegExp }): Loc;
@@ -122,7 +122,39 @@ async function main() {
       check("con Global Privacy Control no se cargan medidores aunque se acepte", hits.length === 0, hits[0]);
       await ctx.close();
     }
-    // 4. Políticas
+    // 4. Mensaje de WhatsApp según la página
+    {
+      const { ctx, p } = await open(browser, errors);
+      const msgOf = async (sel = ".wa-float") => decodeURIComponent(((await p.locator(sel).first().getAttribute("href")) ?? "").split("?text=")[1] ?? "");
+      const casos: [string, string, string][] = [
+        ["/", "la página de *Inicio* del sitio web", "Ref: WEB-INICIO"],
+        ["/plataforma", "la página de *Plataforma* del sitio web", "Ref: WEB-PLATAFORMA"],
+        ["/precios", "la página de *Precios* del sitio web", "Ref: WEB-PRECIOS"],
+        ["/soluciones/cooperativas", "*Soluciones · Acopiadores, cooperativas y asociaciones*", "Ref: WEB-SOLUCIONES"],
+        ["/recursos/checklist-eudr", "la página del recurso *Checklist de preparación EUDR*", "Ref: WEB-RECURSOS"],
+        ["/contacto", "la página de *Contacto* del sitio web", "Ref: WEB-CONTACTO"],
+      ];
+      for (const [ruta, donde, ref] of casos) {
+        await p.goto(`${SITE}${ruta}`);
+        await p.waitForTimeout(400);
+        const m = await msgOf();
+        check(`WhatsApp desde ${ruta}: saludo, página y referencia`, m.startsWith("Hola, equipo de AGRODEVEC") && m.includes(donde) && m.endsWith(ref), m.replace(/\n/g, " / "));
+      }
+      const pie = await msgOf("footer a[href^='https://wa.me/']");
+      check("enlace de WhatsApp del pie de página con la misma página", pie.includes("*Contacto*") && pie.endsWith("Ref: WEB-CONTACTO"));
+      await p.goto(`${SITE}/blog`);
+      const slug = await p.evaluate(() => document.querySelector<HTMLAnchorElement>("main a[href^='/blog/']")?.getAttribute("href") ?? "");
+      await p.goto(`${SITE}${slug}`);
+      await p.waitForTimeout(500);
+      const h1 = ((await p.locator("main h1").first().textContent()) ?? "").trim();
+      const mb = await msgOf();
+      check("WhatsApp desde un artículo: título del artículo", Boolean(h1) && mb.includes(`el artículo *${h1}* del blog de Terra Link.`) && mb.endsWith("Ref: WEB-BLOG"), mb.replace(/\n/g, " / "));
+      await p.goto(`${SITE}/precios?utm_source=linkedin&utm_medium=paid_social&utm_campaign=qa`);
+      await p.waitForTimeout(500);
+      check("llegada desde un anuncio: la referencia indica la red", (await msgOf()).endsWith("Ref: WEB-PRECIOS · LinkedIn"));
+      await ctx.close();
+    }
+    // 5. Políticas
     {
       const { ctx, p } = await open(browser, errors);
       await p.goto(`${SITE}/privacidad`);

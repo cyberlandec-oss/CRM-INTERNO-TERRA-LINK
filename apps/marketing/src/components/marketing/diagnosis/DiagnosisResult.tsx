@@ -6,6 +6,7 @@ import type { PublicResult } from "@/lib/diagnosis/present";
 import { PILOT_SUMMARY } from "@/lib/diagnosis/plan";
 import { track } from "@/lib/analytics/track";
 import { WHATSAPP, whatsappHref } from "@/lib/contact/whatsapp";
+import { useWhatsappPage } from "@/lib/contact/useWhatsappPage";
 import { resourceFiles, resourcePages } from "@/content/marketing/site";
 
 /** Registra la descarga en el CRM sin bloquearla (la persona ya dejó sus datos en el diagnóstico). */
@@ -28,9 +29,10 @@ const NEXT_STEP_COPY: Record<PublicResult["nextStep"], { title: string; text: st
 /** Resultado del diagnóstico: madurez, por dónde empezar, camino y plan recomendado. Se muestra tras confirmar el correo. */
 export function DiagnosisResult({ result, firstName, company, headingRef, downloadToken }: { result: PublicResult; firstName: string; company: string; headingRef?: React.Ref<HTMLHeadingElement>; downloadToken?: string }) {
   const copy = NEXT_STEP_COPY[result.nextStep];
+  const page = useWhatsappPage();
   const plan = result.plan;
   const requested = result.nextStep === "pilot" || result.nextStep === "demo";
-  const waHref = whatsappHref(result.nextStep === "info" ? "diagnosis" : "demo", { firstName, company, ctaId: `diagnosis_result_${result.nextStep}` });
+  const waHref = whatsappHref(result.nextStep === "info" ? "diagnosis" : "demo", { firstName, company, ...page });
   return (
     <div className="diag" aria-live="polite">
       <p className="eyebrow">Resultado del diagnóstico</p>

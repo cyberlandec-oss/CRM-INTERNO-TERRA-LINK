@@ -2,16 +2,18 @@
 
 import { track } from "@/lib/analytics/track";
 import { whatsappHref } from "@/lib/contact/whatsapp";
+import { useWhatsappPage } from "@/lib/contact/useWhatsappPage";
 
 /**
  * Acceso directo y permanente a WhatsApp (decisión 2026-10-04: el botón flotante abre WhatsApp
  * sin formulario). Los CTA de demo, recursos y diagnóstico siguen la opción B (formulario primero).
  */
 export function WhatsAppFloat() {
+  const page = useWhatsappPage();
   return (
     <a
       className="wa-float"
-      href={whatsappHref("contact", { ctaId: "whatsapp_float" })}
+      href={whatsappHref("contact", page)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Hablar con el equipo por WhatsApp (abre WhatsApp)"

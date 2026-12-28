@@ -163,7 +163,27 @@ El primer mensaje que llega a WhatsApp Business tiene cuatro partes:
 
 En la página de confirmación (se abre desde el correo, sin UTM) la referencia sale de la campaña que devuelve el CRM y se añade «Ya confirmé mi correo y descargué el documento» o «Ya confirmé mi solicitud».
 
-**Sugerencia para WhatsApp Business:** crear etiquetas `LP-CHECKLIST`, `LP-GUIA` y `LP-DEMO` y asignarlas según la referencia. Los mensajes se editan en `apps/landings/src/campanas/index.ts` (campo `whatsapp` y función `mensajeWhatsapp`).
+**Sitio web (mismo formato):** todos los enlaces de WhatsApp del sitio (botón flotante, pie de página, contacto, oficina, formularios, confirmación y resultado del diagnóstico) usan el mismo saludo e indican **la página desde la que se escribe**. Se definen en `apps/marketing/src/lib/contact/whatsapp.ts` (`paginaWeb`, `whatsappMessage`).
+
+| Página | Cómo aparece en el mensaje | Referencia |
+|---|---|---|
+| `/` | la página de *Inicio* del sitio web · «Quiero conocer Terra Link.» | `WEB-INICIO` |
+| `/plataforma` | la página de *Plataforma* · «Quiero saber cómo funciona la plataforma.» | `WEB-PLATAFORMA` |
+| `/precios` | la página de *Precios* · «Quiero conocer los planes y precios para mi operación.» | `WEB-PRECIOS` |
+| `/demo`, `/condiciones-demo` | *Solicitar demostración* / *Condiciones de la demostración* | `WEB-DEMO` |
+| `/diagnostico` | *Evaluación de trazabilidad* | `WEB-DIAGNOSTICO` |
+| `/eudr` | *EUDR* | `WEB-EUDR` |
+| `/integraciones` | *Integraciones* | `WEB-INTEGRACIONES` |
+| `/soluciones/…` | *Soluciones · (tipo de organización)* | `WEB-SOLUCIONES` |
+| `/recursos/…` | la página del recurso *(nombre)* | `WEB-RECURSOS` |
+| `/blog/…` | el artículo *(título)* del blog de Terra Link | `WEB-BLOG` |
+| `/nosotros`, `/contacto` | *Nosotros* / *Contacto* | `WEB-NOSOTROS` / `WEB-CONTACTO` |
+| `/privacidad`, `/cookies` | *Privacidad* / *Cookies* | `WEB-PRIVACIDAD` |
+| `/confirmar`, `/preferencias` | la confirmación de mi correo / *Preferencias de correo* | `WEB-CONFIRMACION` / `WEB-PREFERENCIAS` |
+
+Después de un formulario se añade «Soy (nombre), de (empresa); acabo de completar el formulario» y el interés del formulario (demo, evaluación, recurso). Si la persona llegó desde un anuncio, la referencia termina en `· LinkedIn` o `· Meta`.
+
+**Sugerencia para WhatsApp Business:** crear etiquetas `LP-CHECKLIST`, `LP-GUIA` y `LP-DEMO` para las landings y `WEB-…` para el sitio (al menos `WEB-INICIO`, `WEB-PLATAFORMA`, `WEB-PRECIOS`, `WEB-BLOG`), y asignarlas según la referencia. Los mensajes se editan en `apps/landings/src/campanas/index.ts` (campo `whatsapp` y función `mensajeWhatsapp`).
 
 **Políticas del sitio** (versión `2026-12-27`):
 - `/privacidad` incluye LinkedIn Ireland y Meta Platforms Ireland: datos, finalidad y base legal (consentimiento), destinatarios y transferencias.
@@ -217,7 +237,7 @@ Además:
 - celular;
 - consola sin errores.
 
-**Sitio: `apps/crm/scripts/qa-sitio-medidores.ts`, 17/17.** Cubre:
+**Sitio: `apps/crm/scripts/qa-sitio-medidores.ts`, 26/26.** Cubre:
 - CSP;
 - sin medidores antes de decidir ni al rechazar;
 - al aceptar se cargan los identificadores reales con `PageView`;
@@ -225,7 +245,8 @@ Además:
 - la demo enviada dispara la conversión 33283402 y la solicitud queda pendiente en el CRM;
 - nada en `/confirmar` ni en `/preferencias`, aun con permiso;
 - GPC;
-- las políticas mencionan a LinkedIn y Meta.
+- las políticas mencionan a LinkedIn y Meta;
+- el mensaje de WhatsApp indica la página (inicio, plataforma, precios, soluciones, recurso, contacto, pie de página, artículo del blog con su título) y la red del anuncio.
 
 Evidencia: `docs/marketing/evidencia/landing-demo-medidores-2026-12-27/`. Versiones anteriores en `landings-v2-2026-12-27/` y `landing-checklist-2026-12-27/`.
 

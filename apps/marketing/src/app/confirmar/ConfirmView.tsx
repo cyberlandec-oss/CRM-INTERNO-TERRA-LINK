@@ -7,6 +7,7 @@ import { DiagnosisResult } from "@/components/marketing/diagnosis/DiagnosisResul
 import type { PublicResult } from "@/lib/diagnosis/present";
 import { track } from "@/lib/analytics/track";
 import { WHATSAPP, whatsappHref } from "@/lib/contact/whatsapp";
+import { useWhatsappPage } from "@/lib/contact/useWhatsappPage";
 import { resourceFiles } from "@/content/marketing/site";
 
 type Confirmed = { kind: "diagnosis" | "demo" | "contact" | "resource"; firstName: string; company: string; alreadyConfirmed: boolean; result?: PublicResult; downloadToken?: string; resourceId?: string };
@@ -23,6 +24,7 @@ const LEAD_COPY = {
  */
 export function ConfirmView() {
   const [state, setState] = useState<State>({ phase: "loading" });
+  const waPage = useWhatsappPage();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const started = useRef(false);
 
@@ -89,7 +91,7 @@ export function ConfirmView() {
     );
   }
   const copy = LEAD_COPY[data.kind === "contact" ? "contact" : "demo"];
-  const waHref = whatsappHref(data.kind === "contact" ? "contact" : "demo", { firstName: data.firstName, company: data.company, ctaId: `${data.kind}_confirmed` });
+  const waHref = whatsappHref(data.kind === "contact" ? "contact" : "demo", { firstName: data.firstName, company: data.company, ...waPage });
   return (
     <div className="form-success" role="status">
       <p className="eyebrow">Correo confirmado</p>
