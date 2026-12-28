@@ -282,3 +282,9 @@ dl.kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .wa-msg.in { align-self: flex-start; background: #fff; }
 .wa-msg.out { align-self: flex-end; background: #d9fdd3; }
 .wa-meta { font-size: 11px; color: #4a5a52; }
+
+/* Campo de contraseña con «ojito» para mostrar u ocultar (components/PasswordInput.tsx). */
+.pw { position: relative; display: flex; }
+.pw input { width: 100%; padding-right: 44px; }
+.pw__toggle { position: absolute; top: 50%; right: 4px; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 0; border-radius: 6px; background: transparent; color: var(--tinta-2); cursor: pointer; }
+.pw__toggle:hover { color: var(--tinta); background: var(--linea-2); }

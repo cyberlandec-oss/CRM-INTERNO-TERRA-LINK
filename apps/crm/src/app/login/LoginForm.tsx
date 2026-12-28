@@ -1,6 +1,7 @@
 "use client";
 import { useActionState } from "react";
 import { loginAction, type LoginState } from "./actions";
+import { PasswordInput } from "@/components/PasswordInput";
 
 export function LoginForm({ next }: { next: string }) {
   const [state, action, pending] = useActionState<LoginState, FormData>(loginAction, undefined);
@@ -13,7 +14,7 @@ export function LoginForm({ next }: { next: string }) {
       </div>
       <div className="field">
         <label htmlFor="password">Contraseña</label>
-        <input id="password" name="password" type="password" autoComplete="current-password" required />
+        <PasswordInput id="password" name="password" autoComplete="current-password" required />
       </div>
       {state?.error && (
         <p className="notice bad" role="alert">

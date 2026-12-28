@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { SubmitButton } from "@/components/SubmitButton";
 import { clientIp } from "@/lib/auth/session";
 import { RESET_MINUTES, requestPasswordReset, resetPassword, resetTokenState } from "@/lib/auth/reset";
+import { PasswordInput } from "@/components/PasswordInput";
 
 export const metadata: Metadata = { title: "Recuperar contraseña", robots: { index: false } };
 
@@ -50,12 +51,12 @@ export default async function RecoverPage({ searchParams }: PageProps<"/recupera
               <input type="hidden" name="token" value={token} />
               <div className="field">
                 <label htmlFor="next">Nueva contraseña</label>
-                <input id="next" name="next" type="password" autoComplete="new-password" minLength={12} maxLength={128} required />
+                <PasswordInput id="next" name="next" autoComplete="new-password" minLength={12} maxLength={128} required />
                 <span className="hint">Mínimo 12 caracteres, con letras y números, sin incluir su usuario.</span>
               </div>
               <div className="field">
                 <label htmlFor="again">Repita la nueva contraseña</label>
-                <input id="again" name="again" type="password" autoComplete="new-password" minLength={12} maxLength={128} required />
+                <PasswordInput id="again" name="again" autoComplete="new-password" minLength={12} maxLength={128} required />
               </div>
               {error && <p className="notice bad" role="alert">{error}</p>}
               <SubmitButton>Guardar y cerrar mis sesiones</SubmitButton>

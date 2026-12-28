@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { SubmitButton } from "@/components/SubmitButton";
 import { changePassword, currentUser } from "@/lib/auth/session";
+import { PasswordInput } from "@/components/PasswordInput";
 
 export const metadata: Metadata = { title: "Cambiar contraseña" };
 
@@ -30,16 +31,16 @@ export default async function ChangePasswordPage({ searchParams }: PageProps<"/c
         <form action={changeAction} className="stack">
           <div className="field">
             <label htmlFor="current">Contraseña actual (o temporal)</label>
-            <input id="current" name="current" type="password" autoComplete="current-password" required />
+            <PasswordInput id="current" name="current" autoComplete="current-password" required />
           </div>
           <div className="field">
             <label htmlFor="next">Nueva contraseña</label>
-            <input id="next" name="next" type="password" autoComplete="new-password" minLength={12} required />
+            <PasswordInput id="next" name="next" autoComplete="new-password" minLength={12} required />
             <span className="hint">Mínimo 12 caracteres, con letras y números.</span>
           </div>
           <div className="field">
             <label htmlFor="again">Repita la nueva contraseña</label>
-            <input id="again" name="again" type="password" autoComplete="new-password" minLength={12} required />
+            <PasswordInput id="again" name="again" autoComplete="new-password" minLength={12} required />
           </div>
           {typeof sp.error === "string" && <p className="notice bad" role="alert">{sp.error}</p>}
           <SubmitButton>Guardar contraseña</SubmitButton>
