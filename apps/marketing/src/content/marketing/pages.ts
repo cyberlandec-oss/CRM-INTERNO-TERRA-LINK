@@ -5,7 +5,7 @@ import type { AnalyticsEventName } from "@/lib/analytics/events";
  * Copy de las páginas Plataforma, EUDR, Integraciones y Nosotros.
  * Fuente: documentación raíz y repositorio de Terra Link (oct-2026). Disponible: P0 y P1-001 a P1-015
  * (portal del comprador, pasaporte QR, GUIA por archivo, simulador, perfil jurídico, histórico y alertas,
- * precio/prima, extracción asistida, indicadores). Próximamente: EUDR-IS/TRACES y SSO. ERP: por proyecto.
+ * precio/prima, extracción asistida, indicadores). Próximamente: SSO. ERP: por proyecto. Sin envío a EUDR-IS/TRACES: la DDS la presenta el importador (D-58, 2026-12-28).
  * Nada de “certifica” ni “garantiza cumplimiento”.
  */
 
@@ -147,7 +147,9 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
           "Recepción, lotes, procesos y embarques con balance de masa.",
           "Centro de evidencia, centro de riesgo y casos de debida diligencia.",
           "Expediente en PDF, JSON y GeoJSON, portal del comprador y pasaporte QR.",
-          "Simulador, histórico y alertas, perfil jurídico de Ecuador e intercambio con GUIA/Agrocalidad.",
+          "Simulador, histórico y alertas, e intercambio con GUIA/Agrocalidad.",
+          "Lista de verificación legal propia, con plantillas orientativas para Ecuador: la revisa y publica su organización; no acredita cumplimiento.",
+          "GeoJSON del lote en el formato del sistema europeo, para que el importador presente su DDS.",
           "Precio, prima y pagos por entrega, indicadores de proveedores, API REST v1 y auditoría.",
           "Importación de parcelas desde GeoJSON, KML/KMZ, Shapefile, GeoPackage y Excel/CSV con coordenadas X/Y.",
           "Traspasos de lotes entre organizaciones con origen consentido y reconocido.",
@@ -156,7 +158,7 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
           "Prueba de autoservicio de 5 días con organización de demostración y datos de ejemplo por tipo de empresa.",
         ],
         notIncluded: [
-          "Próximamente: envío directo de la declaración al sistema europeo EUDR-IS/TRACES.",
+          "No presenta la declaración (DDS) en el sistema europeo: la presenta el importador con el paquete de diligencia y el GeoJSON que entrega Terra Link.",
           "Próximamente: inicio de sesión único (SSO). Conectores ERP: por proyecto.",
           "No certifica cumplimiento EUDR: un expediente «listo» o «exportado» no es una declaración presentada.",
         ],
@@ -267,7 +269,7 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
         ],
         notIncluded: [
           "No certifica cumplimiento EUDR ni origen libre de deforestación.",
-          "La declaración la presenta el operador; el envío directo al sistema europeo llega próximamente. Un expediente «listo» o «exportado» no es una declaración presentada.",
+          "La declaración (DDS) la presenta el importador en el sistema europeo con el paquete y el GeoJSON; Terra Link no la presenta. Un expediente «listo» o «exportado» no es una declaración presentada.",
           "No reemplaza la visita de campo: el GPS registra su precisión real y la ausencia de alertas satelitales no prueba la ausencia de deforestación.",
           "No sustituye el análisis legal de su caso.",
         ],
@@ -386,7 +388,7 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
         ],
         notIncluded: [
           "En piloto: conexión desde Claude.ai y ChatGPT en la web; se habilita por organización.",
-          "Próximamente: envío al sistema europeo EUDR-IS/TRACES, con las credenciales y el rol del operador.",
+          "No presenta la declaración (DDS) en el sistema europeo: la presenta el importador con el paquete de diligencia y el GeoJSON que entrega Terra Link.",
           "Próximamente: inicio de sesión único (SSO).",
           "Conectores con ERP: se diseñan según cada proyecto.",
         ],
@@ -397,7 +399,7 @@ export const infoPages: Record<"plataforma" | "eudr" | "integraciones" | "nosotr
         items: [
           { q: "¿La API es pública?", a: "El acceso se habilita dentro de un acuerdo de implementación, con credenciales por organización." },
           { q: "¿Hay conectores para mi ERP?", a: "No hay conectores preconstruidos. La integración se diseña con su equipo usando la API y los formatos de exportación." },
-          { q: "¿Terra Link envía la declaración al sistema europeo?", a: "El envío directo llega próximamente y requiere las credenciales y el rol del operador. Hoy el operador recibe el expediente completo, o lo revisa en el portal del comprador, para presentar su declaración." },
+          { q: "¿Terra Link envía la declaración al sistema europeo?", a: "No. La declaración la presenta el operador europeo (normalmente el importador) en su propio sistema. Terra Link le entrega el paquete de diligencia y el GeoJSON del lote en el formato del sistema europeo, o se los muestra en el portal del comprador, para que presente su declaración." },
           { q: "¿Cómo se separan los datos de cada organización?", a: "Cada entidad pertenece a una organización y la API filtra por la organización del usuario autenticado, nunca por un identificador enviado por el cliente." },
           { q: "¿Se puede auditar quién hizo cada cambio?", a: "Sí. Los eventos se guardan en un registro de auditoría de solo anexado." },
           { q: "¿El asistente de IA puede cambiar mis datos?", a: "No. El conector es de solo lectura y usa los permisos del usuario que lo autorizó. Puede revocarlo en cualquier momento desde su cuenta." },

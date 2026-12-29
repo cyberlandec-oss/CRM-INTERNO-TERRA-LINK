@@ -4,7 +4,7 @@ import type { BlogPost } from "./blog";
  * Serie «Capacidades de Terra Link», enlazada desde la sección Capacidades de la Home.
  * Actualizada el 18-10-2026 con la documentación raíz de Terra Link (docs 05, 07, 08, 10, 11, 12, 13, 14).
  * Actualizada el 19-12-2026: asistentes de IA (MCP) y doble lectura satelital.
- * Reglas: describir lo que hace la plataforma; «próximamente» solo para EUDR-IS/TRACES y SSO; «en piloto» para la conexión web de IA;
+ * Reglas: describir lo que hace la plataforma; «próximamente» solo para SSO (sin envío a EUDR-IS/TRACES, D-58); «en piloto» para la conexión web de IA;
  * nunca «certifica» ni «garantiza cumplimiento»; paquete listo/exportado ≠ declaración oficial.
  */
 const EURLEX = { label: "Reglamento (UE) 2023/1115 (EUR-Lex)", href: "https://eur-lex.europa.eu/eli/reg/2023/1115/oj" };
@@ -416,7 +416,7 @@ export const capabilityPosts: BlogPost[] = [
           "Portal del comprador: el importador entra con su cuenta y ve solo los lotes y embarques concedidos, con códigos, estados y agregados; descarga cuando tiene esa acción.",
           "Pasaporte de lote con QR: una referencia por audiencia, sin identificadores internos ni datos personales, que puede acompañar al embarque.",
           "Paquete del lote: PDF, JSON y GeoJSON con manifiesto y huellas, para cargarlo en los sistemas del comprador.",
-          "Próximamente: envío directo de la declaración al sistema europeo, con las credenciales y el rol del operador.",
+          "GeoJSON del lote en el formato del sistema europeo. La declaración la presenta el importador: Terra Link no la envía.",
         ],
       },
       {

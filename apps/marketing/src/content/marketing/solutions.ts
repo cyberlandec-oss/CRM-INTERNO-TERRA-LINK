@@ -1,7 +1,7 @@
 /**
  * L02 — Landings de solución por segmento (/soluciones/[segmento]).
  * Fuente única del copy. Capacidades según la documentación raíz de Terra Link (oct-2026):
- * disponible = P0 y P1-001 a P1-015 del repositorio; «Próximamente»: EUDR-IS/TRACES y SSO; ERP por proyecto.
+ * disponible = P0 y P1-001 a P1-015 del repositorio; «Próximamente»: SSO; ERP por proyecto. Sin envío a EUDR-IS/TRACES (D-58): la DDS la presenta el importador.
  */
 import type { IconName } from "@/components/ui/Icon";
 import type { SegmentId } from "@/lib/marketing/types";
@@ -102,7 +102,7 @@ export const solutions: Record<PublishedSolutionId, SolutionPage> = {
         "Exportación de expedientes en PDF, JSON y GeoJSON.",
       ],
       notIncluded: [
-        "Envío de la declaración al sistema europeo: lo hace el operador (próximamente desde Terra Link).",
+        "Envío de la declaración al sistema europeo: lo hace el importador con el paquete y el GeoJSON que entrega Terra Link.",
         "No reemplaza la visita de campo: la plataforma registra la precisión real del GPS.",
       ],
       note: "La exactitud de las coordenadas depende de cómo se levanten en campo.",
@@ -187,7 +187,7 @@ export const solutions: Record<PublishedSolutionId, SolutionPage> = {
         "Pasaporte de lote con código QR.",
       ],
       notIncluded: [
-        "Próximamente: envío al sistema europeo EUDR-IS/TRACES.",
+        "No presenta su DDS: usted la presenta en el sistema europeo con el paquete de diligencia y el GeoJSON que le entrega su proveedor.",
         "No sustituye su propia debida diligencia.",
         "La calidad del expediente depende de los datos que registra el proveedor.",
       ],
@@ -269,7 +269,8 @@ export const solutions: Record<PublishedSolutionId, SolutionPage> = {
         "Expedientes en PDF, JSON y GeoJSON.",
       ],
       notIncluded: [
-        "Próximamente: inicio de sesión único (SSO) y envío a EUDR-IS/TRACES.",
+        "Próximamente: inicio de sesión único (SSO).",
+        "No envía la declaración al sistema europeo: la presenta el importador con el paquete y el GeoJSON.",
         "Conectores con ERP: se definen según cada proyecto.",
       ],
       note: "Construimos integraciones a partir de necesidades comprobadas de cada proyecto.",

@@ -3,7 +3,7 @@
  * entregados por la empresa el 5-10-2026 (ver MKT-13). Reglas:
  *  - Precios en USD, sin impuestos. No publicar COGS, pisos ni política de descuentos.
  *  - Disponible = funciones cerradas en el repositorio de Terra Link (P0 y P1-001 a P1-015, oct-2026).
- *    EUDR-IS/TRACES y SSO no se muestran en la página de precios (decisión 18-10-2026). Por proyecto: ERP.
+ *    SSO no se muestra en la página de precios (decisión 18-10-2026); el envío a EUDR-IS/TRACES salió del alcance (D-58). Por proyecto: ERP.
  *  - La comparativa es por tipo de solución, sin nombrar competidores.
  */
 

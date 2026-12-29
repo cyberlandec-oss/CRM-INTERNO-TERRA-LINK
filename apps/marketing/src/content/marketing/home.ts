@@ -3,7 +3,7 @@
  * (02 Negocio y alcance, 07 RBAC, 10 GIS, 11 Offline, 12 Evidencia, 13 Riesgo y DD, 14 UX por rol, 15 Integraciones,
  * fuentes S2/S3/S4). Todo texto comercial vive aquí; los componentes no contienen copy (H01-T003, US15).
  * Reglas: sin «certifica» ni «garantiza cumplimiento»; paquete listo/exportado ≠ declaración oficial (DDS);
- * disponible = funciones cerradas en el repositorio (P0 y P1-001 a P1-015); «Próximamente»: EUDR-IS/TRACES y SSO.
+ * disponible = funciones cerradas en el repositorio (P0 y P1-001 a P1-015); «Próximamente»: SSO. Sin envío a EUDR-IS/TRACES (D-58).
  */
 import type { HomeContent } from "@/lib/marketing/types";
 
@@ -269,7 +269,7 @@ export const home: HomeContent = {
       { id: "excel", text: "Importación desde Excel con mapeo, vista previa y errores por fila", icon: "layers" },
       { id: "exportacion", text: "Expedientes en PDF, JSON y GeoJSON con manifiesto de versiones", icon: "download" },
       { id: "ia", text: "Asistentes de IA (Claude y ChatGPT) conectados por MCP, de solo lectura y revocables", icon: "eye" },
-      { id: "oficial", text: "Intercambio con GUIA/Agrocalidad por archivo; ERP por proyecto y envío a EUDR-IS próximamente", icon: "link" },
+      { id: "oficial", text: "Intercambio con GUIA/Agrocalidad por archivo; ERP por proyecto; paquete y GeoJSON para la DDS del importador", icon: "link" },
     ],
     cta: { id: "integrations_cta", label: "Conocer integraciones", href: "/integraciones", variant: "link", event: "INTEGRATION_CTA_CLICKED" },
   },

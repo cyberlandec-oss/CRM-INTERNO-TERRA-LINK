@@ -146,7 +146,7 @@ export const MISSING_FEATURES = [
   { value: "portal_proveedores", label: "Portal de proveedores" },
   { value: "monitoreo_satelital", label: "Monitoreo satelital" },
   { value: "sso", label: "Inicio de sesión único (SSO)" },
-  { value: "envio_traces", label: "Envío de la declaración a TRACES" },
+  { value: "envio_traces", label: "Envío de la declaración a TRACES (fuera del alcance: la presenta el importador)" },
   { value: "importacion_excel", label: "Importación desde Excel" },
   { value: "integracion_erp", label: "Integración con ERP" },
   { value: "otra", label: "Otra" },
