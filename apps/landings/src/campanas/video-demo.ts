@@ -12,26 +12,28 @@ export type Capitulo = { t: number; titulo: string; detalle: string };
 
 /** Capítulos y su segundo de inicio en el video completo (se actualizan al volver a renderizar el video). */
 export const CAPITULOS: Capitulo[] = [
-  { t: 0, titulo: "Introducción: el camino completo", detalle: "Los roles, los documentos y las compuertas que recorre un lote" },
-  { t: 128, titulo: "El productor", detalle: "La parcela empieza en el teléfono de quien la trabaja" },
-  { t: 252, titulo: "La organización registra al productor", detalle: "Datos completos y documentos de identidad" },
-  { t: 377, titulo: "El técnico de campo", detalle: "Polígono revisado, título de propiedad y soportes de la parcela" },
-  { t: 549, titulo: "La responsable EUDR", detalle: "Revisión de documentos, análisis satelital y legalidad" },
-  { t: 737, titulo: "Entrega, recepción y calidad", detalle: "El cacao llega al centro de acopio con su origen" },
-  { t: 855, titulo: "Lote, proceso e inventario", detalle: "El origen viaja con el cacao en cada transformación" },
-  { t: 915, titulo: "Riesgo y debida diligencia", detalle: "Compuertas que no se saltan" },
-  { t: 1081, titulo: "Exportación", detalle: "Embarque con lote reservado y sus documentos" },
-  { t: 1141, titulo: "El comprador europeo", detalle: "Acceso por concesión explícita, con vencimiento y revocable" },
-  { t: 1179, titulo: "Pasaporte de origen con QR", detalle: "Del expediente aprobado a la percha del supermercado" },
-  { t: 1327, titulo: "Asistente de IA conectado por MCP", detalle: "Consultar Terra Link conversando, con datos minimizados" },
-  { t: 1427, titulo: "Auditoría", detalle: "Todo deja huella" },
-  { t: 1517, titulo: "Cierre y ventajas diferenciadoras", detalle: "Agende una sesión en vivo con su propio caso" },
+  { t: 0, titulo: "Introducción: quién es quién en la cadena", detalle: "Las personas de la cooperativa, del acopio, del comprador y la regla de oro" },
+  { t: 256, titulo: "Entrar a la plataforma", detalle: "Correo, contraseña y qué ve cada rol al entrar" },
+  { t: 365, titulo: "Registrar a la productora", detalle: "Cada campo del alta, qué es lo correcto y quién la acompaña" },
+  { t: 589, titulo: "Los documentos de la productora", detalle: "Cédula, RUC (RIMPE) y declaración: dónde se consiguen y cómo se corrige un error" },
+  { t: 953, titulo: "La cuenta de la productora", detalle: "Vincular a la persona con su ficha, con motivo y sin perder el historial" },
+  { t: 1056, titulo: "La productora en su teléfono", detalle: "Mi finca, pendientes, entregas, trabajo sin señal y GPS" },
+  { t: 1236, titulo: "La técnica en la parcela", detalle: "Ubicación, superficie, país y los soportes de la tierra, el ambiente y el trabajo" },
+  { t: 1531, titulo: "La revisión", detalle: "Aceptar o rechazar documentos, análisis satelital, suficiencia y revisión legal" },
+  { t: 1834, titulo: "La entrega y el acopio", detalle: "Origen, guía de remisión y liquidación, pesaje y calidad" },
+  { t: 2101, titulo: "Del cacao en baba al cacao seco", detalle: "Lote, fermentación, secado con balance de masa e inventario" },
+  { t: 2218, titulo: "Riesgo y debida diligencia", detalle: "Evaluación, mitigación, expediente e instantánea: compuertas que no se saltan" },
+  { t: 2400, titulo: "El embarque", detalle: "Documentos de exportación y comprobaciones al despachar" },
+  { t: 2508, titulo: "El comprador y el consumidor", detalle: "Portal del importador, pasaporte de origen y QR en el empaque" },
+  { t: 2607, titulo: "Asistente de IA con el conector MCP", detalle: "Descarga desde la web oficial, token de solo lectura, instalación y consulta" },
+  { t: 2769, titulo: "La auditoría", detalle: "Quién hizo qué, cuándo y por qué" },
+  { t: 2832, titulo: "Cierre", detalle: "Lo que vimos y lo que Terra Link no hace" },
 ];
 
 export const VIDEO = {
   titulo: "La demostración completa de Terra Link",
   bajada:
-    "Mientras agendamos su sesión en vivo, recorra rol por rol el camino real que sigue un lote de cacao: del productor y sus documentos hasta el expediente de debida diligencia, el comprador europeo y el pasaporte de origen con código QR.",
+    "Mientras agendamos su sesión en vivo, recorra con calma, rol por rol y paso a paso (unos 48 minutos), el camino real que sigue un lote de cacao: del productor y sus documentos hasta el expediente de debida diligencia, el comprador europeo y el pasaporte de origen con código QR.",
   aviso:
     "Grabado sobre una organización de demostración con datos y documentos ficticios. Terra Link prepara la evidencia y el expediente; no certifica conformidad EUDR ni presenta la declaración de diligencia debida (DDS): esa la presenta el operador o importador en el sistema oficial de la UE.",
 };
