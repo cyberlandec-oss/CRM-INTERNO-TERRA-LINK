@@ -67,6 +67,7 @@ export function ConfirmView({ site }: { site: string }) {
       {d.kind === "demo" ? (
         <div className="lp-next">
           <p><strong>Aproveche mejor esos 30 minutos:</strong> complete antes la evaluación de trazabilidad (6 minutos) y el especialista llegará con su resultado.</p>
+          <a className="lp-btn lp-btn--primary" href="/demostracion-en-video">Ver la demostración completa en video</a>
           {site && <a className="lp-btn lp-btn--ghost" href={`${site}/diagnostico?objetivo=demo`}>Completar la evaluación</a>}
         </div>
       ) : (

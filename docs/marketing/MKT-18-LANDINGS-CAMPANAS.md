@@ -98,6 +98,23 @@ Variantes del titular según la red:
 | Meta | «Toda su trazabilidad del cacao, en una sola plataforma» |
 | General | «Del embarque a la parcela, en minutos y no en días.» |
 
+### 4.5 Video de la demostración guiada (`/demostracion-en-video`, 30-12-2026)
+Se abre **de inmediato** al enviar el formulario de la landing de demostración (`/demo-terra-link`): el formulario
+guarda en `sessionStorage` el correo y el identificador de reenvío (nunca en la URL), conserva los UTM y redirige.
+La página repite el aviso «Último paso: confirme su correo» con «Reenviar el correo»; la solicitud sigue
+registrándose solo al confirmar el enlace, igual que antes. `/confirmar` (demostración) también enlaza al video.
+El flujo de prueba de 5 días (diagnóstico y autoservicio) **no cambia**.
+- Mismo diseño de las landings: cabecera, hero oscuro, tarjetas, cierre y pie; reproductor 16:9 con 14 capítulos
+  que saltan al minuto de cada rol (`src/campanas/video-demo.ts`), ventajas y CTA a la evaluación previa.
+- Video (≈25 min, ≈64 MB): **no se sube al repositorio**. Publíquelo como «no listado» en YouTube o Vimeo y ponga su
+  dirección en `NEXT_PUBLIC_VIDEO_DEMO_URL` (también acepta una URL https a un `.mp4`). La CSP abre solo ese origen
+  (`frame-src` para YouTube/Vimeo, `media-src` para el MP4). Sin la variable, la página muestra la portada,
+  los capítulos y el aviso «el video se está publicando».
+- WhatsApp desde esta página: mensaje propio con `Ref: LP-VIDEO`.
+- Pruebas (local): redirección desde el formulario con `/api/lead` simulado → `/demostracion-en-video?utm_source=…`,
+  aviso de correo visible, video servido, salto al capítulo 10 (19:41) y capítulo activo; `typecheck` y `build`
+  verdes; CSP con YouTube `frame-src https://www.youtube-nocookie.com`.
+
 ### 4.4 URLs para los anuncios (MKT-02 §2)
 
 `https://lp.<dominio>/<slug>?utm_source={linkedin|facebook|instagram}&utm_medium=pagado&utm_campaign=<campaña>&utm_content={formato}_{variante}`

@@ -2,3 +2,6 @@
 next-env.d.ts
 # Los PDF se copian desde apps/marketing al compilar (una sola fuente).
 public/archivos/
+
+# Video servido localmente (pruebas): nunca al repositorio
+public/videos/

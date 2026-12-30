@@ -27,7 +27,10 @@ export function WhatsAppFloat() {
   }, [path]);
 
   const c = CAMPANAS[confirmada ?? slug];
-  const text = mensajeWhatsapp(c, canal, Boolean(confirmada));
+  const text =
+    slug === "demostracion-en-video"
+      ? `Hola, equipo de AGRODEVEC 👋\nLes escribo desde la página del *video de la demostración guiada*. Quiero agendar mi sesión en vivo.\n\nRef: LP-VIDEO${canal === "linkedin" ? " · LinkedIn" : canal === "meta" ? " · Meta" : ""}`
+      : mensajeWhatsapp(c, canal, Boolean(confirmada));
   return (
     <a
       className="lp-wa"
