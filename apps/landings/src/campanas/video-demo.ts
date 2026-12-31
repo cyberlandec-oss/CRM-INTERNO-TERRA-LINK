@@ -5,8 +5,15 @@
  *   - YouTube: https://www.youtube.com/watch?v=ID · https://youtu.be/ID · https://www.youtube.com/embed/ID
  *   - Vimeo:   https://vimeo.com/ID (o https://vimeo.com/ID/HASH si es no listado)
  *   - Archivo: una URL https que termine en .mp4 (o /videos/… servida por estas landings)
- * Sin la variable, la página muestra los capítulos y el aviso «video en preparación»: nunca un reproductor roto.
+ * Sin la variable se usa VIDEO_DEMO_URL_PUBLICADO (el video ya publicado en YouTube). Si ambos faltaran o no se
+ * reconocieran, la página muestra los capítulos y el aviso «video en preparación»: nunca un reproductor roto.
  */
+
+/** Video didáctico publicado en YouTube (48:14, 2026-12-31). NEXT_PUBLIC_VIDEO_DEMO_URL lo reemplaza si se define. */
+export const VIDEO_DEMO_URL_PUBLICADO = "https://youtu.be/S3mCETgfcWo";
+
+/** URL efectiva del video: la variable de entorno si no está vacía; si no, el video publicado. */
+export const urlVideoDemo = (env = process.env.NEXT_PUBLIC_VIDEO_DEMO_URL) => (env ?? "").trim() || VIDEO_DEMO_URL_PUBLICADO;
 
 export type Capitulo = { t: number; titulo: string; detalle: string };
 
@@ -40,8 +47,8 @@ export const VIDEO = {
 
 export type Fuente = { tipo: "youtube" | "vimeo"; embed: string } | { tipo: "mp4"; src: string } | null;
 
-/** Interpreta NEXT_PUBLIC_VIDEO_DEMO_URL. Cualquier otra cosa se ignora (no se incrusta lo que no se reconoce). */
-export function fuenteVideo(url = process.env.NEXT_PUBLIC_VIDEO_DEMO_URL ?? ""): Fuente {
+/** Interpreta la URL del video (por defecto urlVideoDemo()). Cualquier otra cosa se ignora (no se incrusta lo que no se reconoce). */
+export function fuenteVideo(url = urlVideoDemo()): Fuente {
   const u = url.trim();
   if (!u) return null;
   if (/^\/videos\/[\w.-]+\.mp4$/.test(u)) return { tipo: "mp4", src: u };

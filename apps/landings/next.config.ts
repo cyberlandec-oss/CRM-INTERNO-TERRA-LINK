@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { fuenteVideo, origenCsp } from "./src/campanas/video-demo";
+import { fuenteVideo, origenCsp, urlVideoDemo } from "./src/campanas/video-demo";
 
 const dev = process.env.NODE_ENV !== "production";
 
@@ -17,7 +17,7 @@ const px = {
   connect: [linkedin && "https://px.ads.linkedin.com", meta && "https://www.facebook.com", meta && "https://connect.facebook.net"],
 };
 // Video de la demostración guiada (src/campanas/video-demo.ts): solo se abre el origen configurado.
-const video = origenCsp(fuenteVideo(process.env.NEXT_PUBLIC_VIDEO_DEMO_URL ?? ""));
+const video = origenCsp(fuenteVideo(urlVideoDemo()));
 const extra = (list: (string | false | undefined)[]) => list.filter(Boolean).map((s) => ` ${s}`).join("");
 
 /**
