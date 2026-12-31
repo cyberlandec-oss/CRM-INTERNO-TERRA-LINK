@@ -3,6 +3,7 @@
 import { consentHeaders } from "@/lib/visitor/tracker";
 import { useEffect, useRef, useState } from "react";
 import { ContactFields, readContact } from "./ContactFields";
+import { VideoDemo } from "./VideoDemo";
 import {
   COMPANY_TYPE_BY_SEGMENT,
   SEGMENT_BY_COMPANY_TYPE,
@@ -142,6 +143,8 @@ export function LeadForm({ type, submitLabel, resourceId, showMessage }: { type:
             </a>
           </p>
         )}
+        {/* Correo confirmado en otra pestaña: la demostración en video también aparece aquí. */}
+        {type === "demo" && <VideoDemo />}
         {type === "resource" && (
           <p className="form-success__next">
             ¿Quiere saber en qué punto está su operación?{" "}

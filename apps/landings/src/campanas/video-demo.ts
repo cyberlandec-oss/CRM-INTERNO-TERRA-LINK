@@ -1,5 +1,6 @@
 /**
- * Landing del video: se abre justo después de solicitar la demostración guiada (landing «demo-terra-link»).
+ * Landing del video: se abre en cuanto la persona confirma su correo tras pedir la demostración guiada
+ * (landing «demo-terra-link» → /confirmar → aquí). Antes de confirmar solo ve «Revise su correo».
  * El archivo del video NO vive en el repositorio (pesa cientos de MB): se publica en YouTube o Vimeo como
  * «no listado», o en un almacenamiento propio, y su dirección va en NEXT_PUBLIC_VIDEO_DEMO_URL.
  *   - YouTube: https://www.youtube.com/watch?v=ID · https://youtu.be/ID · https://www.youtube.com/embed/ID
@@ -86,7 +87,3 @@ export const mmss = (s: number) => {
   const ss = String(Math.floor(s % 60)).padStart(2, "0");
   return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
 };
-
-/** Datos que la landing de demo deja para esta página (sessionStorage), para el aviso «revise su correo». */
-export const PENDIENTE_KEY = "lp.demo_pendiente";
-export type Pendiente = { email: string; pendingId: string; testLink?: string };

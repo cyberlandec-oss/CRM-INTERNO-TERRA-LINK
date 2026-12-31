@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { COMPANY_TYPES, FREE_EMAIL, MARKETS, TRACEABILITY_STATUS, validateLead } from "@/lib/opciones";
 import { trackDemo, trackLead } from "@/lib/pixels";
-import { PENDIENTE_KEY } from "@/campanas/video-demo";
 
 type Touch = { utms: Record<string, string>; page: string; section: string; cta_id: string; at: string };
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"] as const;
@@ -97,17 +96,6 @@ export function LeadForm({ campana, cta, oferta, garantias, privacidad }: { camp
         const eventId = body.pendingId || crypto.randomUUID();
         if (demo) trackDemo(campana, eventId);
         else trackLead(campana, eventId);
-        if (demo) {
-          // Demostración guiada: se abre de inmediato la landing del video completo; el aviso «confirme su correo»
-          // y el reenvío viajan en sessionStorage (nunca en la URL).
-          try {
-            sessionStorage.setItem(PENDIENTE_KEY, JSON.stringify({ email: body.email || data.email, pendingId: body.pendingId ?? "", testLink: body.testLink }));
-          } catch {
-            /* sin almacenamiento: la página del video se abre sin el aviso */
-          }
-          window.location.assign(`/demostracion-en-video${location.search}`);
-          return;
-        }
         return setState({ kind: "sent", email: body.email || data.email, pendingId: body.pendingId ?? "", testLink: body.testLink });
       }
       if (body.error === "validation" && body.fields) {

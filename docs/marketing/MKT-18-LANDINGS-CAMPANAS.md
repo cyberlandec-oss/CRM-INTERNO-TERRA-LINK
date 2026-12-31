@@ -98,22 +98,27 @@ Variantes del titular según la red:
 | Meta | «Toda su trazabilidad del cacao, en una sola plataforma» |
 | General | «Del embarque a la parcela, en minutos y no en días.» |
 
-### 4.5 Video de la demostración guiada (`/demostracion-en-video`, 30-12-2026)
-Se abre **de inmediato** al enviar el formulario de la landing de demostración (`/demo-terra-link`): el formulario
-guarda en `sessionStorage` el correo y el identificador de reenvío (nunca en la URL), conserva los UTM y redirige.
-La página repite el aviso «Último paso: confirme su correo» con «Reenviar el correo»; la solicitud sigue
-registrándose solo al confirmar el enlace, igual que antes. `/confirmar` (demostración) también enlaza al video.
+### 4.5 Video de la demostración guiada (`/demostracion-en-video`, 30-12-2026; ajustado 31-12-2026)
+**El video se entrega solo después de verificar el correo** (decisión del propietario, 31-12-2026):
+1. Landing `/demo-terra-link`: al enviar el formulario se ve únicamente «Revise su correo» (con reenvío); no hay
+   redirección ni video antes de confirmar.
+2. Al abrir el enlace, `/confirmar` registra la solicitud en el CRM (contacto verificado, WF-04, cola de demos
+   «Solicitada») y abre automáticamente `/demostracion-en-video?confirmado=1`, que muestra «Correo confirmado: su
+   solicitud está registrada» sobre el video.
+3. Sitio `/demo`: la confirmación (`/confirmar`, tipo demo) incrusta el mismo video con sus capítulos
+   (`apps/marketing/src/content/marketing/video-demo.ts`, copia de la de landings) y la CSP del sitio abre solo
+   `frame-src https://www.youtube-nocookie.com`.
+4. Correo D1 «Recibimos su solicitud de demostración»: segundo botón «Ver la demostración en video»
+   (`https://youtu.be/S3mCETgfcWo`, con registro de clic del CRM).
 El flujo de prueba de 5 días (diagnóstico y autoservicio) **no cambia**.
-- Mismo diseño de las landings: cabecera, hero oscuro, tarjetas, cierre y pie; reproductor 16:9 con 14 capítulos
+- Mismo diseño de las landings: cabecera, hero oscuro, tarjetas, cierre y pie; reproductor 16:9 con capítulos
   que saltan al minuto de cada rol (`src/campanas/video-demo.ts`), ventajas y CTA a la evaluación previa.
-- Video (≈25 min, ≈64 MB): **no se sube al repositorio**. Publíquelo como «no listado» en YouTube o Vimeo y ponga su
-  dirección en `NEXT_PUBLIC_VIDEO_DEMO_URL` (también acepta una URL https a un `.mp4`). La CSP abre solo ese origen
-  (`frame-src` para YouTube/Vimeo, `media-src` para el MP4). Sin la variable, la página muestra la portada,
-  los capítulos y el aviso «el video se está publicando».
+- Video publicado en YouTube (`S3mCETgfcWo`, 48:14); `NEXT_PUBLIC_VIDEO_DEMO_URL` permite reemplazarlo.
 - WhatsApp desde esta página: mensaje propio con `Ref: LP-VIDEO`.
-- Pruebas (local): redirección desde el formulario con `/api/lead` simulado → `/demostracion-en-video?utm_source=…`,
-  aviso de correo visible, video servido, salto al capítulo 10 (19:41) y capítulo activo; `typecheck` y `build`
-  verdes; CSP con YouTube `frame-src https://www.youtube-nocookie.com`.
+- Pruebas (local, 31-12-2026, buzón Mailpit): landing demo → sin video antes de confirmar, sin contacto en el CRM
+  antes de confirmar, tras confirmar `/demostracion-en-video` con video; sitio `/demo` → video en la confirmación;
+  ambos con contacto verificado, WF-04 y `demo:SOLICITADA`; correo D1 con el enlace al video (redirección 302 a
+  YouTube); landing checklist sin cambios (PDF automático, WF-02). `tsc` de landings, sitio y CRM verde; CRM 81/81.
 
 ### 4.4 URLs para los anuncios (MKT-02 §2)
 

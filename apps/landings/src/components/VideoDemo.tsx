@@ -1,36 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { PENDIENTE_KEY, mmss, type Capitulo, type Fuente, type Pendiente } from "@/campanas/video-demo";
+import { mmss, type Capitulo, type Fuente } from "@/campanas/video-demo";
 
-/** «Revise su correo»: la solicitud de demostración sigue pendiente hasta que la persona abra el enlace. */
-export function AvisoCorreo() {
-  const [p, setP] = useState<Pendiente | null>(null);
-  const [msg, setMsg] = useState<string | null>(null);
-  useEffect(() => {
-    try {
-      const raw = sessionStorage.getItem(PENDIENTE_KEY);
-      if (raw) setP(JSON.parse(raw) as Pendiente);
-    } catch {
-      /* sin almacenamiento: no hay aviso */
-    }
-  }, []);
-  if (!p) return null;
-  async function reenviar() {
-    setMsg("Enviando…");
-    const res = await fetch("/api/reenviar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pendingId: p!.pendingId }) }).catch(() => null);
-    const b = (await res?.json().catch(() => ({}))) as { ok?: boolean; waitSeconds?: number } | undefined;
-    setMsg(b?.ok ? "Listo: le enviamos un correo nuevo." : b?.waitSeconds ? `Espere ${b.waitSeconds} s para pedir otro.` : "No se pudo reenviar ahora. Inténtelo más tarde.");
-  }
+/** Aviso al llegar desde la confirmación del correo: la solicitud ya está registrada en el CRM. */
+export function AvisoConfirmado() {
   return (
     <div className="lp-vd__correo" role="status">
-      <strong>Último paso: confirme su correo.</strong>{" "}
-      <span>Enviamos un enlace a <b>{p.email}</b>. Ábralo para registrar su solicitud; después un especialista le escribe para agendarla. Revise también la carpeta de no deseado.</span>
-      <span className="lp-vd__correo-acc">
-        {p.pendingId && <button type="button" className="lp-vd__link" onClick={reenviar}>Reenviar el correo</button>}
-        {p.testLink && <a className="lp-vd__link" href={p.testLink}>Modo prueba: abrir el enlace</a>}
-        {msg && <span>{msg}</span>}
-      </span>
+      <strong>✓ Correo confirmado: su solicitud de demostración está registrada.</strong>{" "}
+      <span>Un especialista le escribirá en horario laboral para agendar la sesión en vivo de 30 minutos. Mientras tanto, recorra aquí la demostración completa.</span>
     </div>
   );
 }

@@ -9,12 +9,13 @@ import { track } from "@/lib/analytics/track";
 import { WHATSAPP, whatsappHref } from "@/lib/contact/whatsapp";
 import { useWhatsappPage } from "@/lib/contact/useWhatsappPage";
 import { resourceFiles } from "@/content/marketing/site";
+import { VideoDemo } from "@/components/marketing/VideoDemo";
 
 type Confirmed = { kind: "diagnosis" | "demo" | "contact" | "resource"; firstName: string; company: string; alreadyConfirmed: boolean; result?: PublicResult; downloadToken?: string; resourceId?: string };
 type State = { phase: "loading" } | { phase: "done"; data: Confirmed } | { phase: "error"; error: string };
 
 const LEAD_COPY = {
-  demo: { title: "Su solicitud de demostración está confirmada", text: "Gracias por confirmar su correo. Le enviamos un correo de bienvenida con los siguientes pasos. Si aún no completó el diagnóstico de trazabilidad, hágalo ahora: con él preparamos una demo de autoservicio de 3 a 5 días o una demostración guiada." },
+  demo: { title: "Su solicitud de demostración está confirmada", text: "Gracias por confirmar su correo. Un especialista le escribirá en horario laboral para agendar la sesión en vivo de 30 minutos. Mientras tanto, aquí tiene la demostración completa en video. Si aún no completó el diagnóstico de trazabilidad, hágalo: con él preparamos una demo de autoservicio de 3 a 5 días o una demostración guiada." },
   contact: { title: "Su mensaje está confirmado", text: "Gracias por confirmar su correo. El equipo de Terra Link le responderá en menos de 4 horas hábiles." },
 };
 
@@ -104,6 +105,7 @@ export function ConfirmView() {
         {data.kind === "demo" && <Link className="btn btn--secondary" href="/diagnostico?objetivo=demo">Completar el diagnóstico para mi demo</Link>}
       </div>
       <p className="field__hint">WhatsApp {WHATSAPP.display}</p>
+      {data.kind === "demo" && <VideoDemo />}
     </div>
   );
 }

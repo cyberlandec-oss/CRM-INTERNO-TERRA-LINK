@@ -18,7 +18,7 @@ const extra = (list: (string | false)[]) => list.filter(Boolean).map((s) => ` ${
 
 /**
  * Cabeceras de seguridad (auditoría 2026-12-27).
- * CSP: el sitio no carga nada de otros dominios (fuente Inter autoalojada, sin analítica de terceros); los enlaces a
+ * CSP: el sitio no carga nada de otros dominios salvo el video de la demostración (youtube-nocookie, en frame-src); los enlaces a
  * WhatsApp, redes y fuentes oficiales son navegación, no recursos. 'unsafe-inline' en scripts lo exige Next para sus
  * scripts de arranque en páginas estáticas (un nonce obligaría a renderizar cada página en el servidor); el riesgo se
  * contiene porque React escapa todo el contenido y los JSON-LD se serializan escapando «<».
@@ -32,7 +32,8 @@ const csp = [
   "font-src 'self'",
   `connect-src 'self'${dev ? " ws: wss:" : ""}${extra(px.connect)}`,
   "media-src 'self'",
-  "frame-src 'none'",
+  // Solo el video de la demostración guiada (src/content/marketing/video-demo.ts), en la confirmación de la demo.
+  "frame-src https://www.youtube-nocookie.com",
   "worker-src 'self'",
   "manifest-src 'self'",
   "frame-ancestors 'none'",

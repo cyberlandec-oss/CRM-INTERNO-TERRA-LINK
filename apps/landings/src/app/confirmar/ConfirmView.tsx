@@ -42,6 +42,8 @@ export function ConfirmView({ site }: { site: string }) {
             a.download = "";
             setTimeout(() => a.click(), 700);
           }
+          // Demostración guiada: confirmado el correo (y registrada en el CRM), se abre de inmediato el video completo.
+          if (b.kind === "demo") setTimeout(() => window.location.replace("/demostracion-en-video?confirmado=1"), 1500);
         } else setSt({ k: "error", msg: MSG[(b as { error?: string }).error ?? ""] ?? "No pudimos confirmar su correo. Inténtelo de nuevo en un momento." });
       })
       .catch(() => setSt({ k: "error", msg: "Sin conexión. Revise su internet y recargue la página." }));
@@ -60,7 +62,7 @@ export function ConfirmView({ site }: { site: string }) {
           <a className="lp-btn lp-btn--primary lp-btn--lg lp-btn--block" href={d.recurso.href} download>Descargar ahora <span className="lp-btn__meta">{d.recurso.detalle}</span></a>
         </>
       ) : d.kind === "demo" ? (
-        <p>Su solicitud de <strong>demostración</strong> está registrada. Un especialista le escribirá en horario laboral para agendar la reunión de 30 minutos y le enviará la invitación.</p>
+        <p>Su solicitud de <strong>demostración</strong> está registrada. Le llevamos ahora a la demostración completa en video; un especialista le escribirá en horario laboral para agendar la reunión de 30 minutos.</p>
       ) : (
         <p>Su correo está confirmado. Gracias.</p>
       )}

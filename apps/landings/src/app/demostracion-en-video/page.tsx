@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ConsentPreferencesButton } from "@/components/ConsentBanner";
 import { Reveal } from "@/components/Reveal";
-import { AvisoCorreo, Reproductor } from "@/components/VideoDemo";
+import { AvisoConfirmado, Reproductor } from "@/components/VideoDemo";
 import { CAPITULOS, VIDEO, fuenteVideo } from "@/campanas/video-demo";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "";
@@ -20,8 +20,9 @@ const VENTAJAS = [
   { titulo: "Asistente de IA por conector MCP", texto: "Pregunte en lenguaje natural qué le falta a un lote o cómo va su organización, con permisos de solo lectura y datos minimizados." },
 ];
 
-/** Se abre justo después de solicitar la demostración guiada: el video completo mientras agendamos la sesión en vivo. */
-export default function VideoDemoPage() {
+/** Se abre al confirmar el correo de la solicitud de demostración: el video completo mientras agendamos la sesión en vivo. */
+export default async function VideoDemoPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const confirmado = (await searchParams).confirmado === "1";
   const fuente = fuenteVideo();
   return (
     <>
@@ -38,7 +39,7 @@ export default function VideoDemoPage() {
         <section className="lp-hero lp-vd">
           <div className="lp-hero__bg" aria-hidden />
           <div className="lp-wrap lp-vd__in">
-            <AvisoCorreo />
+            {confirmado && <AvisoConfirmado />}
             <p className="lp-chip"><span className="lp-dot" aria-hidden />Demostración guiada · video completo</p>
             <h1 className="lp-h1--long">{VIDEO.titulo}</h1>
             <p className="lp-lead">{VIDEO.bajada}</p>
